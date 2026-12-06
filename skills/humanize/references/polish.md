@@ -32,6 +32,7 @@ The pattern families in `tells.md` apply in Polish as they do in English: missin
 - **Consulting:** conclusion first, „zalecamy” or „rekomendujemy”, whichever the author uses, with its reason, figures with units; no „należy zauważyć, że”.
 - **Technical:** the form the documentation already uses – imperative („Kliknij”, „Uruchom”) or infinitive – kept consistent; product and interface names exactly as on screen, including English names that the product does not translate.
 - **Personal:** first person, everyday vocabulary, the author's own turns of phrase kept.
+- **Explanatory:** the form of address the text already uses, a term explained at its first use, a comparison opened with „to tak, jakby” or „podobnie jak”; no „po prostu” and no „jak wiadomo”.
 
 ## Common sense
 
