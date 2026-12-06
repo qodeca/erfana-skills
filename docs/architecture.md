@@ -70,7 +70,7 @@ Every skill follows the superpowers `writing-skills` rule "one skill, one well-d
 
 | Sub-skill | Single concern |
 |---|---|
-| `erfana:humanize` | Rewrite one AI-sounding text or file as good human writing in a chosen voice (business formal, consulting, technical, personal), in English or Polish. Builds a keep list of facts before the rewrite, asks the author for missing details through the question tool instead of inventing them, has the blinded `humanize-checker` agent compare the rewrite with the original, shows the full new text, and saves a file only after approval. Makes no claim about AI detectors. `disable-model-invocation: true`. |
+| `erfana:humanize` | Rewrite one AI-sounding or hard-to-read text or file as good human writing for a named reader, in a chosen voice (business formal, consulting, technical, personal, explanatory), in English or Polish. Diagnoses both machine-sounding patterns and faults that make the text hard for that reader, and shows the diagnosis; works a text of more than 4,000 words in parts, each approved on its own. Builds a keep list of facts before the rewrite, asks the author for missing details through the question tool instead of inventing them, has the blinded `humanize-checker` agent compare the rewrite with the original, shows the full new text, and saves a file only after approval. Makes no claim about AI detectors. `disable-model-invocation: true`. |
 
 ### Session closeout skills (2)
 
@@ -116,7 +116,7 @@ erfana-skills/
 │   ├── backlog/             ← work-session skill (user-invoked only); references/ (bulk rules, plan and apply); uses issue's guide and templates
 │   ├── cut-waste/           ← work-session skill (user-invoked only); references/, templates/, scripts/ (session-log scanner, Gate 21)
 │   ├── design/              ← design skill; references/, templates/, scripts/ (checker, token builder, index builder, Gate 20)
-│   ├── humanize/            ← writing skill (user-invoked only); references/ (patterns, voices, Polish rules, dated word lists)
+│   ├── humanize/            ← writing skill (user-invoked only); references/ (patterns, reader faults, voices, Polish rules, dated word lists)
 │   ├── finish/              ← session-closeout skill (user-invoked only)
 │   ├── handoff/             ← session-closeout skill (user-invoked only); references/ holds MIT upstream files
 │   └── using-erfana/        ← bootstrap meta-router
