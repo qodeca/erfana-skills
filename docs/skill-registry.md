@@ -18,9 +18,9 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
-| humanize | uncommitted | not yet committed |
+| humanize | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text for readers |
+| using-erfana | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text for readers |
 | cut-waste | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
-| using-erfana | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
 | backlog | 2026-11-19 | fix: one dividing line between issue, backlog and cleanup (#99) |
 | expert-panel | 2026-11-19 | feat: add finding-verifier to check review findings (#95) |
 | finish | 2026-11-19 | feat(skills)!: rename the ship skill to finish (#96) |
