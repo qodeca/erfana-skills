@@ -165,3 +165,11 @@ v9.2.0 changes what `draft-goal`, `autopilot`, and `raise-the-bar` print (START 
 3. **The rename has no alias.** `/erfana:ship` stops working on update; the upgrade guide in `docs/how-to.md` is the only notice.
 
 **Staged rollout: waived by explicit maintainer decision (2026-11-19).** The `rc.1` soak was recommended and declined; the owner chose a direct release in this session. The running count of no-soak releases is not extended here, because v9.3.1 and v9.4.0 have no entry in this record.
+
+## v10.4.0 – humanize checks reader fit and gains an explanatory voice, shipped without an rc soak (accepted risk)
+
+1. **No rc soak and no live interactive run.** The evidence is the gate suite, the docs checks, CI, a blinded `skill-reviewer` and `agent-reviewer` pass, and a blind A/B test: the old and new skill ran on two real audit-report sections with scripted answers, and blind judges scored the outputs (new skill ranked first by 4 of 4 judges, no changed fact in any fact check). The skill never ran with a person answering its questions, the checker step was skipped in the test, and the long-text mode (more than 4,000 words, worked in parts) has not run end to end.
+2. **Humanize behaves differently.** It asks more questions (up to 12, against 3 to 7), shows a longer diagnosis before the rewrite, and may call a text "not good for this reader" that it used to call already good. The explanatory voice adds term explanations and comparisons, each listed for the user before saving.
+3. **Flow is still the weak point.** Blind editors scored flow 3 to 4 of 5; definitions placed after the term and runs of "X is Y" sentences remain.
+
+**Staged rollout: waived by explicit maintainer decision (2026-12-06).** The `rc.1` soak was offered and declined; humanize runs only from its slash command. The running count of no-soak releases is not extended here, for the reason given in the v10.0.0 entry.
