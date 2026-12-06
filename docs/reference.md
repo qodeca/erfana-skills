@@ -16,7 +16,7 @@ use the bare name, for example `/issue`. Claude also loads a skill on its own
 when your words match its trigger phrases, unless the skill is marked
 "you start it".
 
-## Skills (21)
+## Skills (22)
 
 | Skill | Started by | What it is for |
 |---|---|---|
@@ -33,6 +33,7 @@ when your words match its trigger phrases, unless the skill is marked
 | [`erfana:finish`](#erfanafinish) | you start it | Closes out the current work – commits, pushes, opens or updates the pull request, and on request waits for the checks, merges, deletes the branch, closes the linked issue, and tidies merged branches and worktrees. |
 | [`erfana:grill-me`](#erfanagrill-me) | you or Claude | Use when the user wants to stress-test a plan or design through relentless one-at-a-time questioning until shared understanding is reached, sized to the stakes of the plan. |
 | [`erfana:handoff`](#erfanahandoff) | you start it | Compacts the current conversation into a handoff document that another agent, harness, directory, or colleague can pick up. |
+| [`erfana:humanize`](#erfanahumanize) | you start it | Rewrites one AI-sounding text or file so that it reads as good human writing in a chosen voice – business formal, consulting, technical, or personal – in English or Polish, keeping every fact and inventing none. |
 | [`erfana:issue`](#erfanaissue) | you or Claude | Works one GitHub issue at a time – drafts a well-formed issue for approval, implements an existing issue end to end with embedded reviews and the user's acceptance at UAT, reviews source code from one file up to a pull request or a spec-compliance audit, and shows issues read-only. |
 | [`erfana:next-batch`](#erfananext-batch) | you or Claude | Picks the next batch of GitHub issues for a working session – reads the open issues, skips the ones other sessions have claimed, ranks the rest by impact on delivery, groups the top ones by theme, and saves the batch for an unattended run. |
 | [`erfana:prompt`](#erfanaprompt) | you or Claude | Interviews the user and writes or improves a prompt for a current Claude model (Opus 5.5, Sonnet 5.5, Fable 5.2), ending with a paste-ready prompt that follows Anthropic's guidance for Claude 5-generation models. |
@@ -154,6 +155,14 @@ Compacts the current conversation into a handoff document that another agent, ha
 - **Started by:** you start it
 - **Source:** [`skills/handoff/SKILL.md`](../skills/handoff/SKILL.md)
 
+### `erfana:humanize`
+
+Rewrites one AI-sounding text or file so that it reads as good human writing in a chosen voice – business formal, consulting, technical, or personal – in English or Polish, keeping every fact and inventing none. Makes no claim about AI detectors.
+
+- **Start:** `/erfana:humanize` `[file path or pasted text]`
+- **Started by:** you start it
+- **Source:** [`skills/humanize/SKILL.md`](../skills/humanize/SKILL.md)
+
 ### `erfana:issue`
 
 Works one GitHub issue at a time – drafts a well-formed issue for approval, implements an existing issue end to end with embedded reviews and the user's acceptance at UAT, reviews source code from one file up to a pull request or a spec-compliance audit, and shows issues read-only.
@@ -223,10 +232,10 @@ Routes a request to the right erfana skill – agents, skills, GitHub issues, sp
 
 - **Start:** `/erfana:using-erfana`
 - **Started by:** you or Claude
-- **Trigger phrases:** "which erfana skill", "what can erfana do", "help me pick a skill", "create an agent", "create a skill", "implement issue", "create a spec", "write an article", "create a report", "grill me", "write a prompt", "draft a goal", "pick the next issues", "claim issue", "fan out specialists", "have specialists review this plan", "run this unattended", "raise the bar", "review my skill", "stress-test this plan", "fact-check this", "merge duplicate issues", "clean up the backlog", "commit and push", "open a pull request", "hand this off to another session"
+- **Trigger phrases:** "which erfana skill", "what can erfana do", "help me pick a skill", "create an agent", "create a skill", "implement issue", "create a spec", "write an article", "create a report", "grill me", "write a prompt", "draft a goal", "pick the next issues", "claim issue", "fan out specialists", "have specialists review this plan", "run this unattended", "raise the bar", "review my skill", "stress-test this plan", "fact-check this", "humanize this text", "merge duplicate issues", "clean up the backlog", "commit and push", "open a pull request", "hand this off to another session"
 - **Source:** [`skills/using-erfana/SKILL.md`](../skills/using-erfana/SKILL.md)
 
-## Agents (41)
+## Agents (42)
 
 Agents are helpers that skills start for a narrow job, such as a blinded
 review. You can also ask Claude to use one by name. Each runs with only the
@@ -252,6 +261,7 @@ tools listed here.
 | [`e2e-test-writer`](../agents/e2e-test-writer.md) | Writes end-to-end tests in Playwright, Cypress, or Selenium. Use when adding or extending e2e coverage for a user flow. | Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch | opus | medium |
 | [`fact-checking-verifier`](../agents/fact-checking-verifier.md) | Used by erfana:fact-checking to verify a batch of extracted claims against confirmed source files and return a verdict with evidence for each. | Read, Grep, Glob | opus | high |
 | [`finding-verifier`](../agents/finding-verifier.md) | Used by erfana:expert-panel, erfana:issue, erfana:backlog, and /erfana:lens-review to rule each review finding confirmed, rejected, or not proven. | Read, Grep, Glob | opus | medium |
+| [`humanize-checker`](../agents/humanize-checker.md) | Used by erfana:humanize to compare a rewrite with its original and report changed facts, shifted meaning, added content, and leftover AI patterns. | Read | opus | medium |
 | [`issue-solution-designer`](../agents/issue-solution-designer.md) | Used by erfana:issue to plan an implementation, verify it against the plan and criteria, and judge embedded-review findings. | Read, Grep, Glob, Write | opus | high |
 | [`lens-agent-discoverer`](../agents/lens-agent-discoverer.md) | Used by /erfana:lens-review to list the available builtin and shared agents with their capabilities and tools. | Read, Glob, Grep | opus | low |
 | [`performance-reviewer`](../agents/performance-reviewer.md) | Reviews code for slow paths, wasteful queries, memory growth, and scaling limits, and separates measured problems from suspected ones. Use when code feels slow, before a load increase, or for hot-path changes; for general quality use code-reviewer. | Read, Grep, Glob | opus | medium |

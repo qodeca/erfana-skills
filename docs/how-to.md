@@ -211,11 +211,13 @@ You rarely need to name a skill. Describe what you want ("create a spec for the 
 | Have specialists review and improve a plan | [`erfana:expert-panel`](reference.md#erfanaexpert-panel) |
 | Design screens or a design system a client can review | [`erfana:design`](reference.md#erfanadesign) |
 
-Four skills never start from a request, because they edit documents, push code, change issues in bulk, or end a session. You type their command yourself:
+Six skills never start from a request, because they edit documents, push code, change issues in bulk, change project rules, or end a session. You type their command yourself:
 
 | You want to | Type |
 |---|---|
 | Check a document's facts against its sources | `/erfana:fact-checking <file>` |
+| Rewrite AI-sounding text as good human writing | `/erfana:humanize [file or text]` |
+| Find where past sessions wasted tokens and time | `/erfana:cut-waste` |
 | Merge duplicate issues, rewrite old ones, or check the open issues against the code | `/erfana:backlog [merge \| refine [#N …] \| apply \| discard]` |
 | Commit, push, open, or merge a pull request | `/erfana:finish [commit \| push \| pr \| merge \| cleanup]` |
 | Hand the work over to another session or person | `/erfana:handoff [what the next session is for]` |
@@ -610,7 +612,7 @@ Check the spelling of the source: `qodeca/erfana-skills:erfana` – the reposito
 
 ### A request does not start the skill you expected
 
-Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases in the [skills reference](reference.md#skills-21), or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
+Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases in the [skills reference](reference.md#skills-22), or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
 
 `erfana:fact-checking`, `erfana:finish`, and `erfana:handoff` never start from a phrase – type their slash command. On Qwen Code, skill choice from a request may be less reliable; name the skill.
 
