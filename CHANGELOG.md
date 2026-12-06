@@ -3,6 +3,17 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.3.0] - 2026-12-06
+
+### Added
+
+- **`erfana:humanize` rewrites AI-sounding text as good human writing.** It takes one text or file, a voice (business formal, consulting, technical, or personal), and works in English or Polish. It keeps every fact, asks the author for missing details instead of inventing them, shows the full new text, and saves a file only after approval. It runs only from `/erfana:humanize` and makes no claim about AI detectors.
+- **`humanize-checker` agent.** A read-only checker that compares a rewrite with its original and reports changed facts, shifted meaning, added content, and leftover patterns. Used by `erfana:humanize`.
+
+### Changed
+
+- **SDLC.md now holds the whole delivery process in one file.** A shared core (version 1.0, the same text in every project that uses it) plus this project's profile. It adds rules for untrusted input, agent permissions and guards, test quality, flaky tests, agent sessions, release and after-release steps. Pull requests now add a changelog fragment in `changelog.d/`.
+
 ## [10.2.0] - 2026-11-20
 
 ### Added
