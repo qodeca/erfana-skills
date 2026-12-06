@@ -6,7 +6,7 @@
 ![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-555)
 ![Qwen Code compatible](https://img.shields.io/badge/Qwen_Code-compatible-555)
 
-*This page describes erfana v10.3.0. See the [changelog](CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.4.0. See the [changelog](CHANGELOG.md) for what changed since.*
 
 **erfana** is an open-source plugin, by [Qodeca](https://github.com/qodeca), that adds ready-made ways of working to your coding agent: writing requirements specs, working GitHub issues end to end, reviewing code, writing reports and articles, drafting prompts and goals, and running long sessions without you watching every step.
 
@@ -70,7 +70,7 @@ erfana ships 22 skills, 42 shared agents, 7 slash commands, and 6 safety hooks. 
 - [`erfana:report`](docs/reference.md#erfanareport) – creates and reviews consulting reports to a house standard.
 - [`erfana:article`](docs/reference.md#erfanaarticle) – researches, drafts, reviews, and publishes 2,000–3,000-word articles in English, Polish, or both.
 - [`erfana:fact-checking`](docs/reference.md#erfanafact-checking) – traces each claim in a document to a passage in your local source files.
-- [`erfana:humanize`](docs/reference.md#erfanahumanize) – rewrites AI-sounding text as good human writing in one of four voices, in English or Polish, and keeps every fact.
+- [`erfana:humanize`](docs/reference.md#erfanahumanize) – rewrites AI-sounding or hard-to-read text as good human writing for a named reader, in one of five voices, in English or Polish, and keeps every fact.
 
 **Prompts and goals:**
 

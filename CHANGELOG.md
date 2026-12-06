@@ -3,6 +3,18 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.4.0] - 2026-12-06
+
+### Added
+
+- **`erfana:humanize` checks whether the named reader can read the text.** A second diagnosis, reader fit, looks for facts and doubts in brackets, shorthand, unexplained terms, several names for one thing, idioms, facts with no joins, runs of short sentences, and terms explained after use. The diagnosis is shown before any verdict, and "already good" now needs both checks and quotes the three hardest passages for that reader. (#114)
+- **A fifth voice, explanatory, for readers new to the subject.** It reads like a good technical book for beginners: the idea before the finding, joined-up prose, and short explanations of general terms and marked everyday comparisons, within hard limits. Every explanation it adds is listed for the user before anything is saved. (#114)
+- **Long texts in one run.** A text of more than 4,000 words is worked part by part, each part checked and approved on its own. (#114)
+
+### Changed
+
+- **`humanize-checker` reports reader faults** against the reader the user named, takes one part of a long file, and lists every explanation the explanatory voice added. (#114)
+
 ## [10.3.0] - 2026-12-06
 
 ### Added

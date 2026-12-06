@@ -18,7 +18,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
-| humanize | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text (#110) |
+| humanize | 2026-12-06 | feat(humanize): check reader fit, add explanatory voice (#114) |
 | using-erfana | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text (#110) |
 | cut-waste | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
 | backlog | 2026-11-19 | fix: one dividing line between issue, backlog and cleanup (#99) |
