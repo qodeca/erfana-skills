@@ -4,7 +4,7 @@ How the erfana plugin is organized internally, and the conventions a maintainer 
 
 ## One domain, one plugin (v7.0+)
 
-The plugin shipped as a focused design toolkit through v3.2.0. v4.0.0 widened it into a design + orchestration toolkit by absorbing a pool of shared agents and 6 orchestrator skills from the maintainer's previously-global `~/.claude/` configuration. **v7.0.0 removed the design half entirely** – the six `design-*` skills, the `design-shared` asset bundle, the brand-system layer, and the six gates that guarded them. What remained was a single-domain orchestration toolkit; a new `design` skill, built on different rules, returned after v9.3.1: six orchestration skills plus single-skill branches (process – `grill-me`; verification – `fact-checking`; prompting – `prompt`, `raise-the-bar`, `draft-goal`; work session – `autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog`, `cut-waste`; design – `design`; session closeout – `finish`, `handoff`) behind one bootstrap router, and 41 shared agents today. How the agent pool grew and shrank release by release is in [`../CHANGELOG.md`](../CHANGELOG.md).
+The plugin shipped as a focused design toolkit through v3.2.0. v4.0.0 widened it into a design + orchestration toolkit by absorbing a pool of shared agents and 6 orchestrator skills from the maintainer's previously-global `~/.claude/` configuration. **v7.0.0 removed the design half entirely** – the six `design-*` skills, the `design-shared` asset bundle, the brand-system layer, and the six gates that guarded them. What remained was a single-domain orchestration toolkit; a new `design` skill, built on different rules, returned after v9.3.1: six orchestration skills plus single-skill branches (process – `grill-me`; verification – `fact-checking`; prompting – `prompt`, `raise-the-bar`, `draft-goal`; work session – `autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog`, `cut-waste`; design – `design`; writing – `humanize`; session closeout – `finish`, `handoff`) behind one bootstrap router, and 42 shared agents today. How the agent pool grew and shrank release by release is in [`../CHANGELOG.md`](../CHANGELOG.md).
 
 Every skill is self-contained. There is no shared asset bundle and no brand data: skills produce code, prose, and repository artifacts for whatever project they run against.
 
@@ -66,6 +66,12 @@ Every skill follows the superpowers `writing-skills` rule "one skill, one well-d
 |---|---|
 | `erfana:design` | Design systems and HTML and CSS designs for desktop, web, and mobile, through seven operations (Create system, Change system, Audit system, New design, Revise, Migrate, Set status). Review pages run no JavaScript and hide nothing, so every comment stays visible. Ships a checker, a token builder, and an index builder in `skills/design/scripts/`, proved by [Gate 20](gates/20-design-checker.md), and the Cascadia Mono files its documentation pages use; `ux-designer`, `ui-designer`, `ux-reviewer`, and `ui-reviewer` do the design and review work. |
 
+### Writing skills (1)
+
+| Sub-skill | Single concern |
+|---|---|
+| `erfana:humanize` | Rewrite one AI-sounding text or file as good human writing in a chosen voice (business formal, consulting, technical, personal), in English or Polish. Builds a keep list of facts before the rewrite, asks the author for missing details through the question tool instead of inventing them, has the blinded `humanize-checker` agent compare the rewrite with the original, shows the full new text, and saves a file only after approval. Makes no claim about AI detectors. `disable-model-invocation: true`. |
+
 ### Session closeout skills (2)
 
 | Sub-skill | Single concern |
@@ -90,7 +96,7 @@ erfana-skills/
 ├── .vale.ini                ← Vale style config; rules in .vale/styles/Erfana (dashes, headings, plain words), vocabulary in .vale/styles/config/vocabularies/Erfana
 ├── .markdownlint-cli2.jsonc ← Markdown structure rules
 ├── lychee.toml              ← link-checker config (local links and #fragments block; the docs CI job reports web links without blocking)
-├── agents/                  ← 41 shared agents; flat directory; Claude Code auto-discovers (history in CHANGELOG.md)
+├── agents/                  ← 42 shared agents; flat directory; Claude Code auto-discovers (history in CHANGELOG.md)
 ├── skills/
 │   ├── agent/     ← orchestration skill; references/ (agent standard, pairs), templates/
 │   ├── article/   ← references/, templates/ (research and review through 2 plugin-root article-* agents)
@@ -110,6 +116,7 @@ erfana-skills/
 │   ├── backlog/             ← work-session skill (user-invoked only); references/ (bulk rules, plan and apply); uses issue's guide and templates
 │   ├── cut-waste/           ← work-session skill (user-invoked only); references/, templates/, scripts/ (session-log scanner, Gate 21)
 │   ├── design/              ← design skill; references/, templates/, scripts/ (checker, token builder, index builder, Gate 20)
+│   ├── humanize/            ← writing skill (user-invoked only); references/ (patterns, voices, Polish rules, dated word lists)
 │   ├── finish/              ← session-closeout skill (user-invoked only)
 │   ├── handoff/             ← session-closeout skill (user-invoked only); references/ holds MIT upstream files
 │   └── using-erfana/        ← bootstrap meta-router
@@ -172,8 +179,8 @@ Slash commands (`commands/`) follow the same auto-discovery pattern as skills: d
 
 ### Shared resources
 
-- **`agents/` at plugin root** – 41 shared agents; flat directory of `*.md` files. Auto-discovered by Claude Code; skills and commands delegate to them through the subagent tool. They fall into three groups:
-  - *Skill-owned* (13) – the name starts with the owning skill's name: `spec-` (3), `issue-` (1), `skill-` (1), `agent-` (2), `article-` (2), `fact-checking-` (1), `report-` (2), `backlog-` (1).
+- **`agents/` at plugin root** – 42 shared agents; flat directory of `*.md` files. Auto-discovered by Claude Code; skills and commands delegate to them through the subagent tool. They fall into three groups:
+  - *Skill-owned* (14) – the name starts with the owning skill's name: `spec-` (3), `issue-` (1), `skill-` (1), `agent-` (2), `article-` (2), `fact-checking-` (1), `report-` (2), `backlog-` (1), `humanize-` (1).
   - *Command-owned* (1) – `lens-agent-discoverer`, used by `/erfana:lens-review`.
   - *Shared or standalone* (27) – the `e2e-` agents (4), the `release-` agents (2), and generic names (21, including `solution-*`, UI/UX and `ux-writer`, `finding-verifier`, and the general reviewers and developers). Most are called by `issue`, `spec`, `expert-panel`, or `lens-review`; five – `e2e-test-reviewer`, `release-preparer`, `release-quality-runner`, `ui-reviewer`, and `ux-writer` – are not referenced by any skill or command and run only when a user or Claude picks them directly.
 
@@ -213,7 +220,7 @@ When a skill file approaches the 500-line cap, hoist the single most cohesive se
 
 ## Cross-skill flow
 
-The bootstrap (`skills/using-erfana/SKILL.md`) routes to the orchestration skills and to single-skill branches: a process branch (`grill-me`, v4.2.3+), a prompting branch (`prompt`, `draft-goal`, `raise-the-bar`), and a work-session branch (`autopilot`, `next-batch`, `coordinate`, `expert-panel`). It does not route to the four user-invoked skills – `fact-checking`, `backlog`, `finish`, and `handoff` – it only suggests their slash command. Orchestration skills are independent of each other; the process branch is a leaf that may hand off to an orchestration skill when the user is ready to execute the locked plan.
+The bootstrap (`skills/using-erfana/SKILL.md`) routes to the orchestration skills and to single-skill branches: a process branch (`grill-me`, v4.2.3+), a prompting branch (`prompt`, `draft-goal`, `raise-the-bar`), and a work-session branch (`autopilot`, `next-batch`, `coordinate`, `expert-panel`). It does not route to the six user-invoked skills – `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff` – it only suggests their slash command. Orchestration skills are independent of each other; the process branch is a leaf that may hand off to an orchestration skill when the user is ready to execute the locked plan.
 
 ### Orchestration flow
 
@@ -236,6 +243,7 @@ User intent → using-erfana (router, one flat table)
                   │    └─ specialist review of a plan? → expert-panel
                   └─ user-invoked only (suggest the command, never route)
                        ├─ fact-check a document → /erfana:fact-checking <file>
+                       ├─ rewrite AI-sounding text → /erfana:humanize
                        ├─ merge duplicates, check open issues → /erfana:backlog
                        ├─ commit, push, pull request → /erfana:finish
                        └─ hand the work over → /erfana:handoff
@@ -256,7 +264,7 @@ If a single conversation spans two skills (e.g. a spec and the issues that imple
    - `when_to_use:` the triggers, starting "Use when the user says …" (specific triggers per Anthropic; ≥3 quoted activation phrases is the plugin-convention Gate 2 v4.2.0+ heuristic for activation reliability, refined v4.2.1).
    - `allowed-tools:` minimal set.
    - Combined `description` + `when_to_use` ≤1,536 chars (Anthropic-documented truncation limit, Gate 2 v4.2.0+).
-   - `disable-model-invocation: true` ONLY if the skill is user-invoked-only (currently `fact-checking`, `backlog`, `cut-waste`, `finish`, and `handoff`).
+   - `disable-model-invocation: true` ONLY if the skill is user-invoked-only (currently `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`).
    - `effort:` and `model:` (v4.2.0+, optional but recommended for orchestrator skills): per the model and effort table in `skills/agent/references/agent-standard.md` section 7.
 3. **Body structure**: write the body as a brief – ground rules first, then one outcome-led section per operation – per section 4 of `skills/skill/references/skill-standard.md` ("The body: write a brief").
 4. **References**: skill-internal docs go under `skills/<name>/references/` and `skills/<name>/templates/` (plus `examples/` where a skill needs worked examples). Prefer citing nothing outside the skill's own folder except plugin-root `agents/`; if the skill must use a sibling's reference file, link it relatively and add it to the cross-skill list under [Shared resources](#shared-resources).
@@ -279,7 +287,7 @@ If a single conversation spans two skills (e.g. a spec and the issues that imple
 - **Project-level skills** (`.claude/skills/` in employee repos). The plugin is plugin-scope only. Personal/project skills override plugin skills per CC's scope precedence; that's documented in README troubleshooting, not enforced by this plugin.
 - **Cross-skill invocation**. No skill invokes another. Apart from the router, the only coupling is the three reference-file links listed under [Shared resources](#shared-resources). A skill that would need a sibling's behaviour prints the sibling's command and ends the turn instead of invoking it.
 
-Note on agents: v4.0.0 added `agents/` and per-skill nested agents; the nested agents are gone and the live count is the one stated at the top of this document. The architectural rule is that agents are an **implementation detail of orchestration skills** – they execute multi-phase work the orchestration skills break down via the `Task` tool. Adding an agent requires updating every "41 shared agents" count claim (`CLAUDE.md`, `README.md`, `docs/architecture.md`, `MAINTAINER.md`) and the agent count in the `plugin.json` description; Gate 15 enforces the prose claims.
+Note on agents: v4.0.0 added `agents/` and per-skill nested agents; the nested agents are gone and the live count is the one stated at the top of this document. The architectural rule is that agents are an **implementation detail of orchestration skills** – they execute multi-phase work the orchestration skills break down via the `Task` tool. Adding an agent requires updating every "42 shared agents" count claim (`CLAUDE.md`, `README.md`, `docs/architecture.md`, `MAINTAINER.md`) and the agent count in the `plugin.json` description; Gate 15 enforces the prose claims.
 
 ## See also
 

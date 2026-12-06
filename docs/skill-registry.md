@@ -18,6 +18,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
+| humanize | uncommitted | not yet committed |
 | cut-waste | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
 | using-erfana | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
 | backlog | 2026-11-19 | fix: one dividing line between issue, backlog and cleanup (#99) |
@@ -40,7 +41,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | grill-me | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 | handoff | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 
-21 skills, one row per folder under `skills/`.
+22 skills, one row per folder under `skills/`.
 
 ## Reading the dates
 
