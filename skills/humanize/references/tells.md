@@ -1,6 +1,6 @@
 # Patterns of machine-sounding text
 
-What to look for in the diagnosis, and what to do about each pattern. The families run from the most durable and most damaging to the least: content first, single words last. Word habits change with every model generation; the structural habits have held since 2023.
+What to look for in the first half of the diagnosis, and what to do about each pattern; the second half, whether the named reader can take the text in, is in `reader-fit.md`. The families run from the most durable and most damaging to the least: content first, single words last. Word habits change with every model generation; the structural habits have held since 2023.
 
 Each pattern carries a strength:
 
@@ -83,7 +83,7 @@ The passive voice is not in this family. Models use it less than people do, and 
 - **Closing summary** (strong in a short text, acceptable in a long report that readers enter at the end). Fix: end on the last real point or the next step.
 - **"Challenges and outlook" ending** (strong): "Despite these challenges, the future looks bright." Fix: remove the formula; keep any real challenge the text names.
 - **Formal connector at each sentence start** (weak): Additionally, Furthermore, Moreover. Fix: drop it, or write the real relation – because, so, but.
-- **Varying a term for elegance** (weak, strong in technical text): the dashboard, the interface, the portal for one thing. Fix: one name per thing.
+- **Varying a term for elegance** (weak, strong in technical text): the dashboard, the interface, the portal for one thing. Fix: one name per thing – after the check in `reader-fit.md` that the names do mean one thing.
 
 ## 7. Formatting applied by rule
 
@@ -137,6 +137,7 @@ Suppressing one habit tends to produce its neighbour. Before the rewrite goes to
 - flat rhythm "fixed" with dramatic fragments;
 - every list of three cut to two;
 - every sentence made short and declarative;
+- an idiom or a figure of speech put in where the original was literal, other than a comparison the explanatory voice allows;
 - hedges removed where the doubt was real.
 
 ## Never add
@@ -145,6 +146,9 @@ The rewrite takes things out and says things straight. It does not put these in:
 
 - a personal experience, reaction, or opinion the author did not give;
 - a specific – number, name, date, example – from anywhere but the text or the author's answers;
+- a cause, a result, or a contrast that joins facts the text left apart, or a figure worked out from its figures;
 - stakes, urgency, or controversy the original did not have;
 - slang, jokes, or deliberate errors to seem informal;
 - first-person asides in a voice that does not use them.
+
+One exception: the explanatory voice may add the two kinds of explanation that `voices.md` allows, within the limits set there. Nothing else on this list is relaxed in any voice.
