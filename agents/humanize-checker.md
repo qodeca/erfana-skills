@@ -2,7 +2,6 @@
 name: humanize-checker
 description: "Used by erfana:humanize to compare a rewrite with its original and report changed facts, shifted meaning, added content, leftover patterns, and reader faults."
 tools: Read
-model: opus
 effort: medium
 ---
 

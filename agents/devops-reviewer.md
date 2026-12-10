@@ -2,7 +2,6 @@
 name: devops-reviewer
 description: Reviews CI workflows, Dockerfiles, and deployment or infrastructure files for security, reliability, and safe rollback. Use when pipeline or deployment files change or before a first deploy; for a code security audit use security-auditor.
 tools: Read, Grep, Glob
-model: opus
 effort: medium
 color: pink
 ---

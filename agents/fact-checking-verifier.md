@@ -2,7 +2,6 @@
 name: fact-checking-verifier
 description: "Used by erfana:fact-checking to verify a batch of extracted claims against confirmed source files and return a verdict with evidence for each."
 tools: Read, Grep, Glob
-model: opus
 effort: high
 color: orange
 capabilities: [text-analysis, source-verification, evidence-matching]

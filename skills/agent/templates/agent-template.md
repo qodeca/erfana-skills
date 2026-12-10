@@ -7,7 +7,6 @@ A starting shape for a new agent. Replace each `<<…>>`, delete sections that d
 name: <<kebab-case-name, same as the filename>>
 description: <<What it does, in one sentence.>> Use when <<the situations that should route here>>.
 tools: <<only what the job needs, e.g. Read, Grep, Glob>>
-model: <<haiku | sonnet | opus | inherit>>
 effort: <<low | medium>>
 ---
 

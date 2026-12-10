@@ -2,7 +2,6 @@
 name: e2e-test-designer
 description: "Designs framework-agnostic e2e test specifications from spec acceptance criteria or use cases. Use when planning e2e tests before any test code is written."
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch
-model: opus
 color: sky
 capabilities: [test-design, requirements-traceability, istqb-techniques, coverage-planning]
 ---

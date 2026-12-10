@@ -24,7 +24,7 @@ Per https://www.anthropic.com/news/claude-opus-5 and https://www.anthropic.com/n
 | Fable 5.2 | `claude-fable-5-2` | Current Fable (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2). Thinking always on; effort `low`–`max`, start at `high` (the API default); history-editing check on every account |
 | Opus 4.8 | `claude-opus-4-8` | Previous generation, still Active (retirement not sooner than 2027-05-28); one of the models an explicit `fallbacks` list may name; `fallbacks: "default"` picks the target per refusal category, and `reasoning_extraction` has none (§3) |
 
-Frontmatter `model:` aliases remain `opus`, `sonnet`, `haiku` (plus `inherit`). **Never pin `fable`** — the alias is not universally available across harnesses, and Mythos-class access is gated; skills that need frontier capability should inherit the session model.
+Frontmatter `model:` aliases remain `opus`, `sonnet`, `haiku`, `fable` (plus `inherit`), but this plugin pins none of them, because Qwen Code passes an alias to a non-Claude provider unchanged and the agent fails with a 400. Agents carry no `model` line; a skill may write `inherit` (agent standard, section 7).
 
 Migrating a 4.x skill requires **no compatibility changes** — the SKILL.md frontmatter spec is unchanged, and 4.x-era skills run on Claude 5 without breakage (◎ confirmed across community reports). Everything in this guide is optimization, not compatibility.
 
@@ -127,7 +127,7 @@ The rule numbers 12.1–12.7 are a stable contract (Gate 2 prints them; `skill-s
 1. Grep for reasoning-display instructions (`show your reasoning`, `display: visible`, `explain your thinking`) — fix first; this is the only correctness item.
 2. Re-read every "ALWAYS spawn parallel subagents" / "explicit fan-out required" line against §5.
 3. Apply the §6 diet with the litmus test; keep the §6 keeper list intact.
-4. Recalibrate `effort:` one step cooler per §4; state the agents' model and effort in the same change (rule 12.5).
+4. Recalibrate `effort:` one step cooler per §4; state the agents' effort in the same change (rule 12.5).
 5. Run the Modernize operation of `erfana:skill` and record the pass in `docs/modernization-registry.md`.
 
 For a skill written as a step-by-step workflow, a larger rewrite into a brief is usually worth more than this checklist – see §12.

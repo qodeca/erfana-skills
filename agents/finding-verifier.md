@@ -2,7 +2,6 @@
 name: finding-verifier
 description: "Used by erfana:expert-panel, erfana:issue, erfana:backlog, and /erfana:lens-review to rule each review finding confirmed, rejected, or not proven."
 tools: Read, Grep, Glob
-model: opus
 effort: medium
 color: red
 capabilities: [finding-verification, evidence-matching, false-positive-filtering]

@@ -265,13 +265,13 @@ If a single conversation spans two skills (e.g. a spec and the issues that imple
    - `allowed-tools:` minimal set.
    - Combined `description` + `when_to_use` ≤1,536 chars (Anthropic-documented truncation limit, Gate 2 v4.2.0+).
    - `disable-model-invocation: true` ONLY if the skill is user-invoked-only (currently `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`).
-   - `effort:` and `model:` (v4.2.0+, optional but recommended for orchestrator skills): per the model and effort table in `skills/agent/references/agent-standard.md` section 7.
+   - `effort:` (v4.2.0+, optional but recommended for orchestrator skills): per section 7 of `skills/agent/references/agent-standard.md`. No `model:` pin – omit it or write `inherit` (a pin fails on Qwen Code with a non-Claude provider).
 3. **Body structure**: write the body as a brief – ground rules first, then one outcome-led section per operation – per section 4 of `skills/skill/references/skill-standard.md` ("The body: write a brief").
 4. **References**: skill-internal docs go under `skills/<name>/references/` and `skills/<name>/templates/` (plus `examples/` where a skill needs worked examples). Prefer citing nothing outside the skill's own folder except plugin-root `agents/`; if the skill must use a sibling's reference file, link it relatively and add it to the cross-skill list under [Shared resources](#shared-resources).
 5. **Add agents (optional)**:
    - Plugin-root agents → `agents/<prefix-name>.md` (use a unique team prefix to avoid generic-name collisions; see `SECURITY.md > Known limitations`).
    - A skill-owned agent starts with its skill's name (`spec-validator`, `skill-reviewer`). No skill ships a nested `agents/` folder.
-   - Choose `model:` and `effort:` per section 7 of `skills/agent/references/agent-standard.md`; omitting `effort` is valid and the agent then follows the session. Routine validators on `sonnet`+`low` are far cheaper than reviewers on `opus`+`high`; the savings compound across long workflows.
+   - Leave out `model:` (Gate 2 fails on any `model` line in an agent, `inherit` included) and choose `effort:` per section 7 of `skills/agent/references/agent-standard.md`; omitting `effort` is valid and the agent then follows the session. Routine validators at `low` effort are far cheaper than reviewers at `high`; the savings compound across long workflows.
    - **Never** declare `temperature`, `top_p`, `top_k` (400 error on Claude Opus 4.7 and later per Anthropic's parameter-deprecation table) or fixed `thinking: {budget_tokens: N}` on Claude 5 models (Haiku 4.5 exempt) in agent code (Gate 2 + Section 13.3/13.4 BLOCKING).
 6. **Update `skills/using-erfana/SKILL.md`** – add a row to its "Which skill" table. For a `disable-model-invocation` skill the row says "Suggest `/erfana:<name>`", and the command also goes in the ground-rules list of user-invoked commands. Add a trigger phrase to its `when_to_use` if useful.
 7. **Update `README.md`** – add a row to the appropriate skills sub-table at the top.

@@ -2,7 +2,6 @@
 name: technical-architect
 description: "Sets code-level architecture and engineering standards – conventions, code structure, code-level ADRs. Use when a coding pattern or convention needs deciding; for system-level design use solution-architect, for audits architecture-reviewer."
 tools: Read, Glob, Grep, Edit, Write, WebSearch, WebFetch, Bash
-model: opus
 color: blue
 ---
 

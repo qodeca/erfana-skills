@@ -2,7 +2,6 @@
 name: documentation-reviewer
 description: Reviews project documentation against the code for accuracy, clarity, and how fast a reader can find a fact. Use after docs change or when docs seem stale; it reports findings only. To write or fix docs use documentation-writer.
 tools: Read, Grep, Glob
-model: sonnet
 effort: medium
 color: violet
 ---

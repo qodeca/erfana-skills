@@ -3,6 +3,19 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.5.0] - 2026-12-10
+
+### Fixed
+
+- **Erfana's agents now start on Qwen Code with any model provider.** All 42 agents pinned `model: opus` or `model: sonnet`. Qwen Code passes that name to the user's provider unchanged, so with a non-Claude provider such as DeepSeek every specialist agent failed with `400 ... you passed opus`, and skills fell back to generic agents. Agents now carry no `model` line and run on the session model. (#119)
+
+### Changed
+
+- **On Claude Code, agents follow the session model.** An Opus session now runs every agent on Opus (higher cost per review), and a Haiku session runs the reviewers on Haiku. To put every agent on one model, set `CLAUDE_CODE_SUBAGENT_MODEL`; [`docs/hosts.md`](docs/hosts.md#choosing-models-for-agents) lists the options on each host. (#119)
+- **Gate 2 fails on a model pin.** Any `model` line in an agent, `inherit` included, and any skill `model` other than `inherit` now fails the gate, pinned by `tests/gate-02-model-fixtures/`. `inherit` is not allowed for agents because on Claude Code it overrides `CLAUDE_CODE_SUBAGENT_MODEL`. (#119)
+- **The agent and skill standards drop per-agent model tiering.** `effort` is the cost lever; no skill names a model when it starts an agent; a Claude-only user agent may still pin, with the trade-off stated. `erfana:agent` and `agent-reviewer` follow the new rule. (#119)
+- **The agent reference page drops its Model column.** (#119)
+
 ## [10.4.0] - 2026-12-06
 
 ### Added

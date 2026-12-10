@@ -2,7 +2,6 @@
 name: article-researcher
 description: "Used by erfana:article to research an article brief on the web and write a sourced research file and source list."
 tools: Read, Write, WebSearch, WebFetch, Grep, Glob
-model: sonnet
 effort: medium
 color: cyan
 capabilities: [web-research, source-organization, research-synthesis, bilingual-research]

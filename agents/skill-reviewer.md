@@ -2,7 +2,6 @@
 name: skill-reviewer
 description: "Used by erfana:skill to review a skill against the skill standard and return every finding with its evidence."
 tools: Read, Grep, Glob
-model: sonnet
 effort: medium
 color: purple
 capabilities: [skill-review, security-review, description-review]

@@ -3,7 +3,6 @@ name: ui-designer
 description: "Designs visual craft – color palettes, typography, spacing, component states, motion, and visual identity. Use for how an interface looks; for flows, interaction, and accessibility use ux-designer."
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
 capabilities: [visual-design, color-systems, typography, design-systems, animation-design, design-qa, creative-direction]
-model: opus
 color: fuchsia
 ---
 

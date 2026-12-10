@@ -35,8 +35,8 @@ happens on the user's machine, after the release.
 **Qwen resolves the latest GitHub release tag, not a branch.** Verified from a
 real install of a newer Qwen release than the tested one: `qwen extensions list`
 reports a header line
-`✓ erfana (10.4.0)`, then `Source: https://github.com/qodeca/erfana-skills
-(Type: github-release)` and `Release tag: v10.4.0`. Two consequences for maintainers. A fix reaches Qwen
+`✓ erfana (10.5.0)`, then `Source: https://github.com/qodeca/erfana-skills
+(Type: github-release)` and `Release tag: v10.5.0`. Two consequences for maintainers. A fix reaches Qwen
 users when it is **released**, not when it merges to `main` – so a correction
 worth shipping needs a release, not just a merge. And the tree a Qwen user runs
 is the tagged tree, while `scripts/qwen-smoke.sh` installs the working tree by
@@ -193,10 +193,26 @@ CLI installed. It skips cleanly when `qwen` is not on the path; CI runs it with
 
 The gates and the smoke test prove the loader and the wiring. They do not prove
 the executor. In particular: no erfana skill has been run end to end inside a
-Qwen session, and `model: opus` on most agents reaches Qwen verbatim, where a
-silent fallback to the default model is indistinguishable from resolution.
+Qwen session.
+
+Resolved in v10.5.0: agents pinned `model: opus` / `sonnet`, which Qwen sends
+to the provider verbatim; a non-Claude provider rejected it with a 400. Agents
+now carry no `model` line, and Gate 2 fails on one (evidence in
+[`known-caveats.md`](known-caveats.md)).
 
 Accepted risks are recorded in [`known-caveats.md`](known-caveats.md).
+
+## Choosing models for agents
+
+Every erfana agent runs on the session model. To choose differently:
+
+| Want | Claude Code | Qwen Code |
+|---|---|---|
+| One model for every agent | Set `CLAUDE_CODE_SUBAGENT_MODEL`; add `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` to override every source | Use that model for the session |
+| A different model for one agent | Not available: a copy in `.claude/agents/` becomes a separate agent (`code-reviewer`), while erfana skills keep calling `erfana:code-reviewer` | Copy it into `.qwen/agents/` or `~/.qwen/agents/` with a `model` your provider serves; a project or user agent with the same name replaces the extension's |
+| A cheaper model for light agents | Not available | Set `fastModel` and copy the agent with `model: fast` |
+
+A copy does not update with the plugin; check it after each erfana release.
 
 ## Adding a third host
 
