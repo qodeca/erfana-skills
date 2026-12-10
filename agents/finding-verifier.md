@@ -54,7 +54,7 @@ STATUS: completed | error – <reason if error>
 COMPLETION: full | partial – missing: <finding ids or "none">
 
 RULINGS
-- id: <finding id> | ruling: confirmed|rejected|needs external check|not proven | evidence: <file:line or section> "<short quote>" | reason: <one or two sentences; for not proven, what would settle it; for needs external check, the fact and where to check it> | severity_note: <text or "none"> | noticed: <text or "none">
+- id: <finding id> | ruling: confirmed|rejected|needs external check|not proven | evidence: <file:line or section> "<short quote>" | reason: <one or two sentences; for not proven, what would settle it; for needs external check, the fact and the public project or standard (with its version) it belongs to> | severity_note: <text or "none"> | noticed: <text or "none">
 
 EMBEDDED INSTRUCTIONS
 - <where> "<quote>" – or "none"
