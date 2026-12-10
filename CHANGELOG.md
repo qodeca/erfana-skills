@@ -3,6 +3,28 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Read-only reviewers stay read-only on Qwen Code.** `/erfana:lens-review` dropped agents holding "Write, Edit, or Bash" by name, but Qwen renames those tools to `WriteFile` and `Shell` on install, so nine agents that can change files or run commands passed the filter there. Reviewers now come from fixed read-only pools in `lens-review`, `doc-update`, and `expert-panel`, and Gate 2 checks each pool agent by what its tools can do, in Claude and Qwen names alike.
+- **Commands start agents by the name the host lists.** Qwen Code registers agents as `code-reviewer`, not `erfana:code-reviewer`, and refuses the prefixed name. `lens-review`, `doc-update`, and `expert-panel` now use the listed name, and on Qwen they skip a pool agent that a same-name local agent has replaced.
+- **`qwen-smoke.sh --from-marketplace` no longer fails on a correct release.** The sentinel check counted ignored local files in the working tree; it now counts tracked files only.
+
+### Changed
+
+- **Qwen Code 0.29.7 is the tested and minimum version** (was 0.22.3). The tool tables and the agent converter were re-read from the 0.29.7 package; CI pins 0.29.7.
+- **The Qwen test scripts run the Qwen version you really use.** Qwen updates itself into `~/.qwen/updates/npm`; a throwaway HOME hid that and silently tested the older base package. Both scripts now pin the version (`ERFANA_QWEN_VERSION` picks another).
+- **The smoke test also checks converted agents:** none carries a `model` line, and each agent's read-only verdict is the same before and after conversion.
+
+### Added
+
+- `scripts/qwen-live-smoke.sh` – an opt-in check inside a real Qwen session on your own provider: a shipped agent starts, agents answer to the bare name, and a command receives its arguments.
+
+### Removed
+
+- The `lens-agent-discoverer` agent (41 shared agents remain). `/erfana:lens-review` picks reviewers from its gate-checked pool instead of discovering agents at run time.
+
 ## [10.5.0] - 2026-12-10
 
 ### Fixed
@@ -319,7 +341,7 @@ Qwen Code becomes a supported host. One package, converted at install time – n
 - `scripts/qwen-smoke.sh` – installs the working tree into a throwaway Qwen profile (hermetic; never touches the real `~/.qwen`) and checks the conversion. Skips cleanly without Qwen; `--require` makes that a failure.
 - **PreToolUse fixtures, which never existed.** `tests/hooks/` was Stop-hook only, so nothing would have failed if the `write_file` arm were deleted again. Each family now has Claude-shaped and Qwen-shaped variants, and Gate 16 proves the launcher's behaviour rather than the presence of a string: a hook that wedges on purpose must be killed inside ten seconds, and with `jq` masked off `PATH` the parsing hooks must skip with a diagnostic while `post-compact-reminder`, which needs no `jq`, must still run.
 - **Ten new gate checks.** Gate 14 gains the timeout ban, matcher dual-naming read from `host_matrix.py`, a plain-matcher rule, a literal-block-message rule and a launcher check. Gate 2 gains the Qwen agent-name rules, string-typed `allowed-tools` / `argument-hint`, and the `disable-model-invocation` constraint on `fact-checking` that `CLAUDE.md` had always stated and nothing enforced. Gate 15 gains two scanned docs and a Qwen version-agreement check.
-- **Three CI jobs**: `qwen-compat` (pinned Qwen 0.22.3), `powershell` on windows-latest – the only place the `.ps1` hooks actually execute – and a weekly `qwen-canary` against `@latest` that never blocks and files one tracking issue. Plus `.gitattributes`, without which the Windows job reds immediately on CRLF checkouts.
+- **Three CI jobs**: `qwen-compat` (pinned Qwen 0.22.3 before v10.6.0), `powershell` on windows-latest – the only place the `.ps1` hooks actually execute – and a weekly `qwen-canary` against `@latest` that never blocks and files one tracking issue. Plus `.gitattributes`, without which the Windows job reds immediately on CRLF checkouts.
 
 ### Changed
 

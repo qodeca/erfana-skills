@@ -230,7 +230,8 @@ def top_bar_problem(body):
 
 # Cross-host agent-name rules, sourced from the one module that knows the hosts.
 sys.path.insert(0, 'scripts')
-from _lib.host_matrix import QWEN_AGENT_NAME_MAX, QWEN_RESERVED_AGENT_NAMES
+from _lib.host_matrix import (QWEN_AGENT_NAME_MAX, QWEN_RESERVED_AGENT_NAMES,
+                              tool_capabilities, is_read_only, converted_tools)
 AGENT_NAME_SHAPE = re.compile(r'^[A-Za-z0-9_-]+$')
 
 # Nested per-skill agents (skills/*/agents/*.md) were outside this loop, so the
@@ -289,6 +290,16 @@ if agent_files:
         problem = top_bar_problem(body)
         if problem:
             print(f'FAIL: {fp} {problem}')
+            ok = False
+
+        # Tool capabilities (v10.6.0): every tool an agent lists must be known
+        # to the capability map in scripts/_lib/host_matrix.py, so the
+        # read-only pool check below cannot be fooled by a name it does not know.
+        unknown = sorted(c[len('unknown:'):] for c in tool_capabilities(m.get('tools') or [])
+                         if c.startswith('unknown:'))
+        if unknown:
+            print(f'FAIL: {fp} lists tools the capability map does not know: {", ".join(unknown)} '
+                  f'(add them to TOOL_ALIASES or TOOL_CAPABILITY in scripts/_lib/host_matrix.py)')
             ok = False
 
         # Cross-host agent name rules (v7.1.0). Qwen Code's converter drops an
@@ -357,6 +368,63 @@ else:
         print(f'FAIL: {MPDIR} holds no fixtures')
         ok = False
     print(f'  model pin fixtures: {checked} checked')
+
+# Read-only reviewer pools (v10.6.0). A command or skill that starts reviewers
+# over untrusted text lists them in an `erfana:read-only-pool` comment. Every
+# agent named there must exist and must be read-only by capability - reading
+# and web search only - both as written and as Qwen's converter rewrites its
+# tools (Bash -> Shell, Write -> WriteFile), where a filter on literal names
+# once let shell- and write-capable agents through.
+POOL_RE = re.compile(r'<!--\s*erfana:read-only-pool:\s*(.*?)\s*-->')
+POOL_GLOBS = ['commands/*.md', 'skills/*/SKILL.md', 'skills/*/references/*.md']
+POOL_REQUIRED = ['commands/lens-review.md', 'commands/doc-update.md', 'skills/expert-panel/SKILL.md']
+pool_files = {}
+for g in POOL_GLOBS:
+    for fp in sorted(glob.glob(g)):
+        names = [n.strip() for mm in POOL_RE.finditer(read_text(fp) or '')
+                 for n in mm.group(1).split(',') if n.strip()]
+        if names:
+            pool_files[fp] = names
+for fp in POOL_REQUIRED:
+    if fp not in pool_files:
+        print(f'FAIL: {fp} has no erfana:read-only-pool comment - it starts reviewers over untrusted text')
+        ok = False
+pool_checked = 0
+for fp, names in pool_files.items():
+    for name in names:
+        pool_checked += 1
+        afp = f'agents/{name}.md'
+        if not os.path.isfile(afp):
+            print(f'FAIL: {fp} read-only pool names {name}, but {afp} does not exist')
+            ok = False
+            continue
+        am = parse_frontmatter(afp, read_text(afp) or '')
+        tools = am.get('tools') if am else None
+        if not is_read_only(tools):
+            caps = sorted(tool_capabilities(tools or [])) if tools else ['all tools (no tools: line)']
+            print(f'FAIL: {fp} read-only pool names {name}, which can {", ".join(caps)} - '
+                  f'pool agents may only read and search the web')
+            ok = False
+        elif not is_read_only(converted_tools(tools)):
+            print(f'FAIL: {name} is read-only as written but not after Qwen converts its tools '
+                  f'({", ".join(converted_tools(tools))})')
+            ok = False
+print(f'  read-only pools: {len(pool_files)} files, {pool_checked} entries checked')
+
+# Capability self-test: the classifier must reach the same verdict whichever
+# host vocabulary names a tool.
+CAPABILITY_CASES = [
+    (['Read', 'Grep', 'Glob'], True), (['ReadFile', 'Grep', 'Glob'], True),
+    (['read_file', 'grep_search', 'glob'], True), (['Read', 'WebSearch', 'WebFetch'], True),
+    (['Read', 'Bash'], False), (['ReadFile', 'Shell'], False), (['read_file', 'run_shell_command'], False),
+    (['Read', 'Write'], False), (['Read', 'WriteFile'], False), (['Read', 'Edit'], False),
+    (['Read', 'MultiEdit'], False), (['Exec'], False), (['Read', 'Agent'], False),
+    (['Read', 'NoSuchTool'], False), ([], False), (None, False), ('Read, Grep', True), ('Read, Bash', False),
+]
+for tools, expected in CAPABILITY_CASES:
+    if is_read_only(tools) != expected:
+        print(f'FAIL: capability self-test: is_read_only({tools!r}) should be {expected}')
+        ok = False
 
 # Widened reasoning-display sweep (v6.3.0): instructional prose beyond SKILL.md and plugin-root
 # agents — nested agents, references, templates, guides, validation, examples, slash commands.
