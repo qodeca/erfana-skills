@@ -43,7 +43,7 @@ Delegation alone does not make an answer better, and protecting the caller's con
 - `name` – kebab-case, at most 64 characters, equal to the filename without `.md`. The platform allows a mismatch; this house rule keeps agents easy to find and invoke.
 - `description` – see section 4.
 - `tools` – listed explicitly (section 5).
-- `model` – `haiku`, `sonnet`, `opus`, or `inherit`; `inherit` is a valid choice that follows the session model.
+- `model` – leave the line out of any agent that ships in a plugin or must run on Qwen Code; see section 7.
 - `effort` – optional; see section 7.
 - No `temperature`, `top_p`, or `top_k`: current models reject non-default sampling parameters with an error. No fixed thinking budget (`budget_tokens`) for Claude 5 models, which only take adaptive thinking.
 - `color` – optional; unique across the agents in the same folder, and different from a pair partner's.
@@ -97,15 +97,21 @@ Wording:
 
 ## 7. Model and effort
 
-For the Claude 5.5 generation, start low and raise only when a test shows a gain:
+The model is the user's choice, not the agent's.
 
-| Work | Model | Effort |
-|---|---|---|
-| Mechanical checks, formatting, classification, link checks | `haiku` (Haiku 5.5) | `medium`, or `low` with a short prompt |
-| Routine implementation, research, focused review | `sonnet` | `medium` |
-| Judgment-heavy review, design, hard investigation | `opus` | `medium` (Opus 5.5 at `medium` matches Opus 5 at `high`) |
+- **Plugin agents and agents that must run on Qwen Code: no `model` line.** Qwen Code sends a pinned value such as `opus` to the user's provider unchanged; a non-Claude provider rejects it and the agent never starts (evidence: `docs/known-caveats.md`, v10.5.0 entry). Write no `inherit` either: on Claude Code `inherit` outranks `CLAUDE_CODE_SUBAGENT_MODEL`, so only an absent line lets the user run every subagent on one model. With no line, the agent runs on the session model on both hosts. Gate 2 fails on any `model` line in this plugin's agents.
+- **Project or user agents that run only on Claude Code** may pin `haiku`, `sonnet`, or `opus` when a test shows the gain. Say in the design that the agent then fails on Qwen Code with a non-Claude provider and ignores `CLAUDE_CODE_SUBAGENT_MODEL`.
+- **Never name a model when starting an agent.** On Claude Code a per-call model outranks everything else; on Qwen Code a name the provider does not serve fails. This holds for every skill and command that starts agents (skill standard, rule 12.5).
 
-Haiku 5.5 is the cheap subagent model for the 5.5 family and the first Haiku with effort levels. At `low` with a long prompt it tends to stop early. For hard agentic coding, use Sonnet 5.5 or Opus 5.5 instead. Keep `xhigh` and `max` for measured gains: higher effort is not always better, and fan-out reviewers at `max` have gone out of scope and timed out. Omitting `effort` is valid; the agent then follows the session.
+Tune cost with `effort`. Start low and raise only when a test shows a gain:
+
+| Work | Effort |
+|---|---|
+| Mechanical checks, formatting, classification, link checks | `low` with a short prompt, otherwise `medium` |
+| Routine implementation, research, focused review | `medium` |
+| Judgment-heavy review, design, hard investigation | `medium`; raise to `high` only on a measured gain |
+
+Keep `xhigh` and `max` for measured gains: higher effort is not always better, and fan-out reviewers at `max` have gone out of scope and timed out. Omitting `effort` is valid; the agent then follows the session. Effort works differently per session model: a small model such as Haiku at `low` with a long prompt tends to stop early, so a checker that must finish its list should stay at `medium`. On Claude Code a skill may also pass a lower `effort` when it starts a low-risk agent. Qwen Code drops `effort`, so there every agent runs at the session's setting.
 
 ## 8. Severity
 
