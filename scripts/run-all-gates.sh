@@ -75,6 +75,26 @@ def report_reasoning_display(fp, text, section):
     for ln in stale:
         print(f'WARN: {fp}:{ln} stale gate2-allow comment (covers no reasoning-display match) — remove it')
 
+# Model pins (v10.5.0, items 12.5 / 13.2). Qwen Code sends a pinned value such
+# as `opus` to the user's provider unchanged; a non-Claude provider rejects it
+# with a 400 and no Qwen setting overrides a pin. An agent omits the field
+# entirely: on Claude Code `model: inherit` outranks CLAUDE_CODE_SUBAGENT_MODEL,
+# so only an absent field lets the user pick one model for every subagent. A
+# skill may write `inherit` (it sets the turn's model, not a subagent's).
+# Pinned both ways by tests/gate-02-model-fixtures.
+def model_pin_problem(m, kind):
+    if 'model' not in m:
+        return None
+    value = m['model']
+    if kind == 'skill':
+        if value == 'inherit':
+            return None
+        return (f'sets `model:` to {value!r} – delete the line or write `inherit` '
+                f'(a pinned model fails on Qwen Code with a non-Claude provider; skill-standard.md 12.5)')
+    return (f'has a `model:` line (value {value!r}) – delete it; an agent with no `model` '
+            f'runs on the session model on both hosts and honours CLAUDE_CODE_SUBAGENT_MODEL, '
+            f'which `inherit` overrides (agent-standard.md section 7)')
+
 # Skills: require name + description; description checks include model patterns (added v4.2.0).
 for fp in sorted(glob.glob('skills/*/SKILL.md')):
     text = read_text(fp)
@@ -93,6 +113,10 @@ for fp in sorted(glob.glob('skills/*/SKILL.md')):
         ok = False
     if 'description' in m and len(m['description']) > 500:
         print(f'WARN: {fp} description is {len(m["description"])} chars (>500); review for workflow language')
+    problem = model_pin_problem(m, 'skill')
+    if problem:
+        print(f'FAIL: {fp} {problem}')
+        ok = False
 
     # Model patterns, Section 12 (added v4.2.0; soft warnings)
     desc = m.get('description', '')
@@ -142,7 +166,7 @@ for fp in sorted(glob.glob('skills/*/SKILL.md')):
     print(f'  {fp} → name={m.get("name", "?")}')
 
 # Agents: require name + description; invariant: name == filename basename.
-# Plus model patterns: warn if effort/model fields missing on skill-owned checking agents; warn if deprecated APIs declared.
+# Plus model patterns: warn if effort is missing on skill-owned checking agents; fail on any `model` line; warn if deprecated APIs declared.
 # Detection: deprecated APIs as YAML-style keys at start of line (with optional indent), NOT mentions
 # inside backticks/code-references (e.g. "Grep -nE \"temperature:|...\"" in detection regexes).
 # Match: `temperature: 0.7` (line-start, key:value)
@@ -237,15 +261,19 @@ if agent_files:
             print(f'FAIL: {fp} name "{m.get("name")}" does not match basename "{expected}"')
             ok = False
 
-        # Model patterns for agents (added v4.2.0; revised v6.3.0; soft warnings)
-        # Items 13.1 / 13.2: effort and model on skill-owned checking agents
-        # (reviewer, checker, validator, verifier roles). Omitting effort is
-        # valid in general; plugin checkers declare it so role intent is
-        # auditable (agent-standard.md section 7).
-        if is_skill_checker(expected):
-            for field in ('effort', 'model'):
-                if field not in m:
-                    print(f'WARN: {fp} missing `{field}` field (skill-owned checking agents declare it; agent-standard.md section 7)')
+        # Item 13.1: effort on skill-owned checking agents (reviewer, checker,
+        # validator, verifier roles). Omitting effort is valid in general;
+        # plugin checkers declare it so role intent is auditable
+        # (agent-standard.md section 7). Soft warning.
+        if is_skill_checker(expected) and 'effort' not in m:
+            print(f'WARN: {fp} missing `effort` field (skill-owned checking agents declare it; agent-standard.md section 7)')
+
+        # Item 13.2 (revised v10.5.0): no `model` line at all. See
+        # model_pin_problem() above. Hard failure.
+        problem = model_pin_problem(m, 'agent')
+        if problem:
+            print(f'FAIL: {fp} {problem}')
+            ok = False
 
         # Item 13.4: deprecated APIs in agent body
         body = agent_body(text)
@@ -301,6 +329,34 @@ else:
                 print(f'FAIL: top 1% bar missed {fp}')
                 ok = False
     print(f'  top 1% bar fixtures: {len(glob.glob(TBDIR + "/*/*.md"))} checked')
+
+# Model pin fixtures: every valid/ file passes model_pin_problem(), every
+# invalid/ file fails it, for agents and for skills.
+MPDIR = 'tests/gate-02-model-fixtures'
+if not os.path.isdir(MPDIR):
+    print(f'FAIL: {MPDIR} missing - model pin fixtures are required')
+    ok = False
+else:
+    checked = 0
+    for kind in ('agent', 'skill'):
+        for verdict in ('valid', 'invalid'):
+            for fp in sorted(glob.glob(f'{MPDIR}/{kind}/{verdict}/*.md')):
+                checked += 1
+                fm = parse_frontmatter(fp, read_text(fp) or '')
+                if fm is None:
+                    ok = False
+                    continue
+                problem = model_pin_problem(fm, kind)
+                if verdict == 'valid' and problem:
+                    print(f'FAIL: model pin false positive in {fp}: {problem}')
+                    ok = False
+                if verdict == 'invalid' and not problem:
+                    print(f'FAIL: model pin check missed {fp}')
+                    ok = False
+    if checked == 0:
+        print(f'FAIL: {MPDIR} holds no fixtures')
+        ok = False
+    print(f'  model pin fixtures: {checked} checked')
 
 # Widened reasoning-display sweep (v6.3.0): instructional prose beyond SKILL.md and plugin-root
 # agents — nested agents, references, templates, guides, validation, examples, slash commands.

@@ -9,7 +9,7 @@
 | Source | Fields read |
 |---|---|
 | `skills/<name>/SKILL.md` frontmatter | `description`, `when_to_use` (quoted trigger phrases), `argument-hint`, `disable-model-invocation` |
-| `agents/<name>.md` frontmatter | `name`, `description`, `tools`, `model`, `effort` |
+| `agents/<name>.md` frontmatter | `name`, `description`, `tools`, `effort` |
 | `commands/<name>.md` frontmatter | `description`, `argument-hint`, `disable-model-invocation` |
 | `hooks/hooks.json` | event and matcher for each `dispatch.sh <hook>` command |
 | `hooks/<name>.sh` | the `# Summary:` header line (first header sentence as a fallback) |

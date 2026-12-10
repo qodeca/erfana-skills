@@ -2,7 +2,7 @@
 
 Walks every `skills/*/SKILL.md` and validates `name`, `description`, description length, and (added v4.2.0+, refined v4.2.1, revised v6.3.0 for the Claude 5 family) model patterns: third-person voice (Anthropic-required per skill-creator/SKILL.md), combined description+when_to_use ≤1,536 chars (Anthropic-documented truncation limit per the [Claude Code skills documentation](https://code.claude.com/docs/en/skills)), the plugin-convention ≥3 quoted activation phrases heuristic, and reasoning-display instructions.
 
-From v4.0.0 onward also walks `agents/*.md` (when the directory exists) and enforces the agent-name invariant: `name` field must equal the filename basename minus `.md`. From v4.2.0 onward also warns when skill-owned checking agents (`ms-*` until v9.0.0) lack the `effort` field (Section 13.1) and when any agent body declares deprecated APIs (Section 13.3/13.4). From v6.3.0 onward also warns when those agents lack the `model` field (Section 13.2) and when instructional prose tells a model to surface its internal reasoning (Section 12.7 / 13.5 – trips the `reasoning_extraction` refusal classifier on current Claude models; `stop_reason: "refusal"`, and a fallback model does not retry it).
+From v4.0.0 onward also walks `agents/*.md` (when the directory exists) and enforces the agent-name invariant: `name` field must equal the filename basename minus `.md`. From v4.2.0 onward also warns when skill-owned checking agents (`ms-*` until v9.0.0) lack the `effort` field (Section 13.1) and when any agent body declares deprecated APIs (Section 13.3/13.4). From v6.3.0 to v10.4.0 it also warned when those agents lacked the `model` field (Section 13.2); since v10.5.0 a `model` line is a hard failure instead (see Hard FAILs). From v6.3.0 onward it also warns when instructional prose tells a model to surface its internal reasoning (Section 12.7 / 13.5 – trips the `reasoning_extraction` refusal classifier on current Claude models; `stop_reason: "refusal"`, and a fallback model does not retry it).
 
 ## Implementation
 
@@ -35,13 +35,14 @@ Every sub-skill and (when present) every agent prints with its name; the fixture
 - `when_to_use` block has fewer than 3 quoted activation phrases (recommended ≥3, Section 12.2)
 - Skill, agent, command, or reference prose instructs reasoning display – Section 12.7 / 13.5 (v6.3.0)
 - Stale `gate2-allow` suppression comment covering no match (v6.3.0)
-- A skill-owned checking agent (name starts with a skill prefix – `agent`, `skill`, `article`, `report`, `spec`, `issue`, `fact-checking`, `lens` – and ends in `-reviewer`, `-checker`, `-validator`, or `-verifier`) missing `effort` (Section 13.1) or `model` (Section 13.2) – both are declared per the model and effort table in `skills/agent/references/agent-standard.md` section 7
+- A skill-owned checking agent (name starts with a skill prefix – `agent`, `skill`, `article`, `report`, `spec`, `issue`, `fact-checking`, `lens` – and ends in `-reviewer`, `-checker`, `-validator`, or `-verifier`) missing `effort` (Section 13.1), declared per the effort table in `skills/agent/references/agent-standard.md` section 7
 - Agent body contains a deprecated API reference at YAML-key syntax: `temperature:`, `top_p:`, `top_k:` (400 on Claude Opus 4.7 and later), `budget_tokens:` (unsupported on Claude 5 models; Haiku 4.5 exempt) – Section 13.3/13.4, hard-blocking semantically; gate emits WARN to allow incremental fix-up
 
 **Hard FAILs** (block CI):
 
 - Missing `name` or `description` frontmatter field; frontmatter absent or not a YAML mapping; unreadable file
 - Agent `name` does not match filename basename minus `.md`
+- A `model` line in an agent, `inherit` included, or a skill `model` other than `inherit` (v10.5.0, Sections 12.5 / 13.2). Qwen Code sends a pinned alias such as `opus` to the user's provider unchanged; a non-Claude provider rejects it with a 400 and the agent never starts. An agent omits the line because on Claude Code `inherit` outranks `CLAUDE_CODE_SUBAGENT_MODEL`. Pinned by `tests/gate-02-model-fixtures/{agent,skill}/{valid,invalid}/`.
 - Agent prompt does not open with the top 1% bar: the first prose line of the body (after HTML comments, `#` headings, and a leading `<context>` tag) must start with `You work at the level of the top 1% of`, and the rest of that paragraph – or the next paragraph or list when the sentence stands alone – must carry at least eight words saying what that level means for the job. Abbreviations (`e.g.`, `i.e.`) and ellipses do not end a sentence. Pinned by `tests/gate-02-top-bar-fixtures/{valid,invalid}/` (house rule; `skills/agent/references/agent-standard.md` section 6)
 - **Any detector-fixture mismatch** – a false positive on `tests/gate-02-fixtures/valid/*.md`, a missed detection from `tests/gate-02-fixtures/invalid/expected.txt`, or an unexpected extra detection. The fixture contract is hard even while the production rule stays WARN.
 
@@ -63,7 +64,7 @@ The phrase regex requires a self-referential determiner (`your`/`its`/`internal`
 ## Reference
 
 - `skills/skill/references/skill-standard.md` – the skill rules, with a rule index mapping 7.4 and 12.1–12.7 to their sections
-- `skills/agent/references/agent-standard.md` – the agent rules (13.1–13.5), including the model and effort table and the top 1% bar
+- `skills/agent/references/agent-standard.md` – the agent rules (13.1–13.5), including the model rule, the effort table, and the top 1% bar
 - `skills/skill/references/claude-5-patterns.md` – current pattern reference for what this gate detects
 
 ## Cross-host frontmatter rules (v7.1.0)

@@ -9,7 +9,7 @@
 #
 #   skills    skills/<name>/SKILL.md frontmatter (description, when_to_use,
 #             argument-hint, disable-model-invocation)
-#   agents    agents/<name>.md frontmatter (description, tools, model, effort)
+#   agents    agents/<name>.md frontmatter (description, tools, effort)
 #   commands  commands/<name>.md frontmatter (description, argument-hint,
 #             disable-model-invocation)
 #   hooks     hooks/hooks.json (event, matcher) + the `# Summary:` line of each
@@ -158,8 +158,8 @@ out += [
     'review. You can also ask Claude to use one by name. Each runs with only the',
     'tools listed here.',
     '',
-    '| Agent | What it does | Tools | Model | Effort |',
-    '|---|---|---|---|---|',
+    '| Agent | What it does | Tools | Effort |',
+    '|---|---|---|---|',
 ]
 for path in agent_files:
     fm = frontmatter(path)
@@ -169,7 +169,7 @@ for path in agent_files:
         tools = ', '.join(tools)
     out.append(
         f'| [`{name}`](../{path}) | {cell(fm.get("description"))} | {cell(tools or "all")} '
-        f'| {cell(fm.get("model") or "session default")} | {cell(fm.get("effort") or "session default")} |'
+        f'| {cell(fm.get("effort") or "session default")} |'
     )
 out.append('')
 
