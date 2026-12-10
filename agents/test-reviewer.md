@@ -2,7 +2,6 @@
 name: test-reviewer
 description: Reviews unit and integration tests for weak checks, heavy mocking, flakiness, and missing cases, and reports whether they would catch a real bug. Use after test-writer or when tests pass but bugs escape; for e2e tests use e2e-test-reviewer.
 tools: Read, Grep, Glob
-model: sonnet
 effort: medium
 color: yellow
 ---

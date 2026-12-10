@@ -2,7 +2,6 @@
 name: ux-writer
 description: "Writes and reviews interface text – labels, buttons, hints, errors, empty states, help – in plain words for non-technical users, in English or Polish. Use when screens or design-system pages gain or change text; for flows use ux-designer, for usability audits ux-reviewer."
 tools: Read, Grep, Glob, Edit
-model: sonnet
 color: neutral
 effort: medium
 ---

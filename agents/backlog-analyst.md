@@ -2,7 +2,6 @@
 name: backlog-analyst
 description: "Used by erfana:backlog to check open issues against a code snapshot, find duplicate and small issues, and draft issue bodies, returning JSON."
 tools: Read, Grep, Glob
-model: sonnet
 effort: medium
 color: slate
 capabilities: [issue-triage, evidence-matching, duplicate-detection]

@@ -2,7 +2,6 @@
 name: report-language-checker
 description: "Used by erfana:report to check a report's sentence case, style, formatting, and precision against the house rules, with line-level evidence."
 tools: Read, Grep, Glob
-model: sonnet
 effort: medium
 capabilities: [sentence-case-review, style-review, formatting-review, precision-review]
 ---

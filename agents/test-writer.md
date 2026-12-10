@@ -2,7 +2,6 @@
 name: test-writer
 description: "Writes unit and integration tests for components, functions, or modules. Use when adding test coverage; for end-to-end tests use e2e-test-writer."
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: opus
 effort: medium
 ---
 

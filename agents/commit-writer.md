@@ -2,7 +2,6 @@
 name: commit-writer
 description: "Writes Conventional Commits messages and pull request descriptions from the current changes. Use when preparing a commit or a PR. Drafts text only; does not commit."
 tools: Bash
-model: opus
 effort: medium
 ---
 

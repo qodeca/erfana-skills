@@ -2,7 +2,6 @@
 name: solution-architect
 description: "Designs system-level solutions – integrations, data models, API contracts – and records decisions as ADRs. Use when a feature or integration needs a design before implementation; for code-level conventions use technical-architect."
 tools: Read, Glob, Grep, Edit, Write, WebSearch, WebFetch
-model: opus
 color: orange
 ---
 
