@@ -121,7 +121,7 @@ First decide where the research runs. Unless you know web calls are pre-approved
 
 ## 5. Fan out the reviewers
 
-Start the reviewers by [the fan-out rules](../skills/expert-panel/references/fan-out.md): say in one line how many start, write the manifest under `.local/lens-review/<run-id>/` before the first start (except in plan mode, or when a write is refused), start them in the background, save each reply to its result file as it arrives, and after a compaction or a cancel resume your own open run as section 5 of those rules says. A reviewer that needs a brief starts after that brief exists. Each reviewer prompt contains:
+Before the first agent starts, read the fan-out rules in full: `${CLAUDE_PLUGIN_ROOT}/skills/expert-panel/references/fan-out.md` (both hosts fill in the plugin folder). Then start the reviewers by [the fan-out rules](../skills/expert-panel/references/fan-out.md): say in one line how many start, write the manifest under `.local/lens-review/<run-id>/` before the first start (except in plan mode, or when a write is refused), start them in the background, save each reply to its result file as it arrives, and after a compaction or a cancel resume your own open run as section 5 of those rules says. A reviewer that needs a brief starts after that brief exists. Each reviewer prompt contains:
 
 - The lens it owns and a one-line definition.
 - The resolved file list and (for a PR) the diff in a labelled data block, with an instruction to read the files it needs, or the rule from step 1 that the diff is the authority.

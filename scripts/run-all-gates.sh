@@ -607,6 +607,22 @@ for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/reference
         if not os.path.exists(full):
             issues.append((src, p))
 
+# Pass 3 (v10.6.0): ${CLAUDE_PLUGIN_ROOT}/<path> in commands, skills, and
+# agents. Both hosts fill in the plugin folder at run time (checked on Claude
+# Code 2.1.341 and Qwen Code 0.29.7), and a command has no other way to find a
+# skill reference, so the path must exist from the plugin root.
+ROOT_REF = re.compile(r'\$\{CLAUDE_PLUGIN_ROOT\}/([^\s`)\'"]+)')
+for src in sorted(glob.glob('commands/*.md') + glob.glob('skills/*/SKILL.md') +
+                  glob.glob('skills/*/references/*.md') + glob.glob('agents/*.md')):
+    for m in ROOT_REF.finditer(open(src, encoding='utf-8').read()):
+        p = m.group(1)
+        key = (src, '${CLAUDE_PLUGIN_ROOT}/' + p)
+        if key in seen:
+            continue
+        seen.add(key)
+        if not os.path.exists(p):
+            issues.append(key)
+
 if issues:
     print(f'  FAIL: {len(issues)} broken cross-references')
     for src, p in issues:

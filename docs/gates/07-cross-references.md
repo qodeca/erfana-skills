@@ -7,6 +7,8 @@ The algorithm runs in two passes to keep false positives at zero:
 1. **SKILL.md structural sections** (`## References`, `## Scripts`, `## Examples`, `## Assets`, `## Demos`, plus the variants `## See also`, `## Related`, `## Related references`). Inside those sections only, extract the FIRST backtick-wrapped token from each `-` bullet. Subsequent backticks describe the path; treating them as paths trips the regex on names like `` `<deck-stage>` `` or `` `c2-slides-pptx.html` ``. Code fences (```...```) inside the section are skipped.
 2. **Markdown links anywhere** in any SKILL.md, `references/*.md`, `agents/*.md` (the plugin-root agent prompts; v4.0.0+), or `commands/*.md` (the slash commands, which link into skill references such as the shared fan-out rules). `[text](path)` syntax is unambiguous, so descriptive prose citing a filename in backticks cannot trip it. This pass catches genuine broken links inside reference prose and inside agent prompts without the false-positive risk of a bare-backtick walk.
 
+3. **Plugin-root paths** (v10.6.0): every `${CLAUDE_PLUGIN_ROOT}/<path>` in a command, SKILL.md, reference, or agent must exist from the repository root. Both hosts fill in the plugin folder at run time, and it is the only way a command can name a skill reference.
+
 Glob patterns (`*`, `?`, `[`) and externally-resolved targets (`http://`, `https://`, `#`, `mailto:`) are skipped in both passes.
 
 ## Implementation
