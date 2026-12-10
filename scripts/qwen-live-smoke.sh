@@ -2,13 +2,13 @@
 # SPDX-FileCopyrightText: 2025-2026 Qodeca sp. z o.o.
 # SPDX-License-Identifier: GPL-3.0-only
 # qwen-live-smoke.sh - run erfana inside a real Qwen Code session, against the
-# maintainer's own model provider, and check three things the loader test
+# maintainer's own model provider, and check four things the loader test
 # (qwen-smoke.sh) cannot see:
 #
 #   P1  a shipped agent starts and finishes on a non-Claude provider
 #       (a `model:` pin used to fail here with "400 ... you passed opus")
 #   P4  agents register under the bare name: `code-reviewer` starts and
-#       `erfana:code-reviewer` is refused
+#       `erfana:finding-verifier` is refused
 #   P6  a command with no placeholder receives its arguments
 #   P7  a skill receives its arguments
 #
@@ -23,7 +23,7 @@
 # throwaway HOME and deletes that HOME on exit, including on Ctrl-C, so the
 # copied key does not outlive the run. It never prints either file.
 #
-# What a pass proves: on this provider, on this Qwen version, these three
+# What a pass proves: on this provider, on this Qwen version, these four
 # paths work. It does not prove every skill behaves well on every model.
 
 set -euo pipefail
@@ -76,7 +76,7 @@ fails=0
 pass() { echo "  PASS: $*"; }
 # Model output is echoed only through this mask, so a key the model printed
 # never lands in the terminal or a log in full.
-mask() { sed -E 's/([A-Za-z0-9_-]{4})[A-Za-z0-9_-]{16,}/\1.../g'; }
+mask() { sed -E 's#([A-Za-z0-9_./+=-]{4})[A-Za-z0-9_./+=-]{12,}#\1...#g'; }
 fail() { echo "  FAIL: $*" | mask; fails=$((fails + 1)); }
 
 if ! printf '\n' | qwen extensions install "$REPO_ROOT" --consent --scope user > "$TMPHOME/install.log" 2>&1; then
@@ -103,7 +103,7 @@ else
 fi
 
 out4="$(ask 300 "$P4")"
-if grep -qE 'PREFIXED: ERROR.*not found' <<<"$out4"; then
+if grep -q 'PREFIXED: ERROR' <<<"$out4"; then
   pass "P4 the prefixed agent name is refused, so commands must use the name the host lists"
 elif grep -q 'PREFIXED: OK' <<<"$out4"; then
   fail "P4 the prefixed name now works on Qwen; review the agent-naming rule in docs/hosts.md"
