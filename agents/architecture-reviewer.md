@@ -1,7 +1,6 @@
 ---
 name: architecture-reviewer
 description: "Reviews code structure – SOLID, design patterns, anti-patterns, code smells, and technical debt – and recommends ordered, risk-rated refactorings without changing code. Use when judging a module's design or planning a refactor; for line-level code quality use code-reviewer."
-model: opus
 tools: Read, Grep, Glob, WebSearch, WebFetch
 color: indigo
 effort: medium

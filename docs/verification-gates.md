@@ -114,5 +114,5 @@ bash scripts/qwen-smoke.sh
 ## What these gates do NOT cover
 
 - Skill-trigger behavior in a live Claude Code / Cursor / Codex session. Frontmatter shape is checked statically (Gate 2); runtime discovery is not.
-- **Runtime behavior on Qwen Code.** The cross-host checks above prove the wiring, and `scripts/qwen-smoke.sh` proves the install and the conversion, but neither proves the executor: no erfana skill has been run end to end inside a Qwen session, and `model:` values reach that host verbatim, where a silent fallback to the default model is indistinguishable from resolution. The standing list is [`hosts.md`](hosts.md) `## What is not verified`; the accepted risks are in [`known-caveats.md`](known-caveats.md).
+- **Runtime behavior on Qwen Code.** The cross-host checks above prove the wiring, and `scripts/qwen-smoke.sh` proves the install and the conversion, but neither proves the executor: no erfana skill has been run end to end inside a Qwen session. The standing list is [`hosts.md`](hosts.md) `## What is not verified`; the accepted risks are in [`known-caveats.md`](known-caveats.md).
 - Auto-update propagation. To verify a release reaches end-users, push a cosmetic version bump and run `claude plugin marketplace update erfana-skills && claude plugin update erfana@erfana-skills` on a second machine – also captured in the MAINTAINER.md checklist.

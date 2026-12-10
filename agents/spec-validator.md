@@ -2,7 +2,6 @@
 name: spec-validator
 description: "Used by erfana:spec to review a spec against the review checks and return every finding with its evidence."
 tools: Read, Grep, Glob
-model: sonnet
 effort: medium
 color: green
 capabilities: [spec-validation, traceability-check, requirements-quality]

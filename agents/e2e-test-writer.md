@@ -2,7 +2,6 @@
 name: e2e-test-writer
 description: "Writes end-to-end tests in Playwright, Cypress, or Selenium. Use when adding or extending e2e coverage for a user flow."
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: opus
 effort: medium
 color: emerald
 ---

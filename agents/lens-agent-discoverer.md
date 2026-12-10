@@ -3,7 +3,6 @@ name: lens-agent-discoverer
 description: "Used by /erfana:lens-review to list the available builtin and shared agents with their capabilities and tools."
 capabilities: [codebase-exploration, file-search, pattern-matching, validation]
 tools: Read, Glob, Grep
-model: opus
 effort: low
 ---
 
@@ -96,7 +95,7 @@ For each file:
 ```
 Read {file} → content
 Parse YAML frontmatter → metadata
-Extract: name, description, capabilities, tools, model
+Extract: name, description, capabilities, tools
 ```
 
 **Validation:**
@@ -116,7 +115,7 @@ For each file:
 ```
 Read {file} → content
 Parse YAML frontmatter → metadata
-Extract: name, description, capabilities, tools, model
+Extract: name, description, capabilities, tools
 ```
 
 **Exclusions:**
@@ -209,7 +208,6 @@ Return exactly:
       "capabilities": ["string"],
       "tools": ["string"],
       "description": "string",
-      "model": "string",
       "path": "string",
       "source": "shared"
     }
@@ -221,7 +219,6 @@ Return exactly:
       "capabilities": ["string"],
       "tools": ["string"],
       "description": "string",
-      "model": "string",
       "path": "string",
       "source": "dedicated"
     }
@@ -288,7 +285,6 @@ On failure: Return partial results with detailed warnings.
       "capabilities": ["code-review", "quality-assessment", "security-scan"],
       "tools": ["Read", "Grep", "Glob", "Bash"],
       "description": "General code review, with React and Nest.js checks",
-      "model": "opus",
       "path": "agents/code-reviewer.md",
       "source": "shared"
     }
@@ -300,7 +296,6 @@ On failure: Return partial results with detailed warnings.
       "capabilities": ["code-search", "web-search", "requirements-analysis", "prior-art-research"],
       "tools": ["Read", "Grep", "Glob", "WebSearch", "AskUserQuestion"],
       "description": "Prior art research and requirements analysis",
-      "model": "sonnet",
       "path": "./agents/analyze-requirements.md",
       "source": "dedicated"
     }
@@ -354,7 +349,6 @@ On failure: Return partial results with detailed warnings.
       "capabilities": [],
       "tools": ["Read"],
       "description": "Legacy agent without capabilities defined",
-      "model": "sonnet",
       "path": "./agents/legacy-agent.md",
       "source": "dedicated"
     }

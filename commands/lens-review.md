@@ -97,7 +97,7 @@ For each lens, read the chosen executor's tools from the catalog. If the executo
 **Cost discipline (the per-lens research is the dominant cost; bound it):**
 - **Shared brief where lenses overlap.** A single pre-pass brief may serve several related lenses (e.g. security + dependency / supply-chain, UI + UX) rather than each researching the same ground. Per-lens independence is the default but is not free – note in coverage when overlap made a shared brief preferable.
 - **Per-reviewer search budget.** At most 6 cited sources; a single pinned lens raises this to 12 (this is what "go deeper" means – an anchored target, not an open-ended dig). Stop when the findings are grounded.
-- **Model tiering.** Route low-reasoning lenses (documentation, i18n, simple accessibility, formatting) to a cheaper executor or lower `effort`; reserve the top tier for high-risk lenses (security, concurrency, architecture, data modeling).
+- **Cost tiering.** Give low-reasoning lenses (documentation, i18n, simple accessibility, formatting) a short brief and a small finding budget; spend depth on high-risk lenses (security, concurrency, architecture, data modeling). On Claude Code, start a low-risk reviewer at a lower `effort`; Qwen ignores it. Never name a model when launching a reviewer: every reviewer runs on the session model, and a model name fails on a host whose provider does not serve it.
 
 **Research bar (self-research and pre-pass alike):**
 - **Current sources.** Cite the current edition of a source, with its date. Prefer the last 12 months for fast-moving practice; an older source counts only if it is the current version of a standard or official documentation. This is what "qualifying source" means below.

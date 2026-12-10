@@ -2,7 +2,6 @@
 name: spec-app-researcher
 description: "Used by erfana:spec to research how similar products solve a feature and return sourced patterns for its requirements."
 tools: WebSearch, WebFetch, Read
-model: sonnet
 effort: medium
 color: cyan
 capabilities: [web-search, competitive-analysis, pattern-analysis]

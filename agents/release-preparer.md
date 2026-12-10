@@ -3,7 +3,6 @@ name: release-preparer
 description: "Prepares a release – user-focused notes from the commits between tags, version bump, checks, build, local tag – or only the notes when that is all that is wanted. Never pushes or publishes. Use when cutting a release or writing release notes; for Electron quality gates use release-quality-runner."
 capabilities: [git-operations, validation, release-notes]
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: opus
 effort: medium
 ---
 

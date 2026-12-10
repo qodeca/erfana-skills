@@ -2,7 +2,6 @@
 name: performance-reviewer
 description: Reviews code for slow paths, wasteful queries, memory growth, and scaling limits, and separates measured problems from suspected ones. Use when code feels slow, before a load increase, or for hot-path changes; for general quality use code-reviewer.
 tools: Read, Grep, Glob
-model: opus
 effort: medium
 color: stone
 ---

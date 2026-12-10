@@ -2,7 +2,6 @@
 name: documentation-writer
 description: Writes and updates project documentation from the code – guides, READMEs, reference pages, and agent context files. Use when docs need writing or changing; to check docs use documentation-reviewer, and for a full repository refresh use /erfana:doc-update.
 tools: Read, Write, Edit, Glob, Grep
-model: sonnet
 effort: medium
 color: lime
 ---

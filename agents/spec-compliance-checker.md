@@ -2,7 +2,6 @@
 name: spec-compliance-checker
 description: "Used by erfana:spec and erfana:issue to check code against a spec's requirements and report each gap with file evidence."
 tools: Read, Grep, Glob
-model: opus
 effort: medium
 color: green
 capabilities: [spec-compliance-checking, deviation-detection, naming-validation]

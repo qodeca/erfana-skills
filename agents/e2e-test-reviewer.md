@@ -2,7 +2,6 @@
 name: e2e-test-reviewer
 description: "Reviews written e2e tests for flakiness, isolation, selector resilience, and best practices. Use after e2e tests are written or when they are flaky; for test design specs use e2e-test-design-reviewer."
 tools: Read, Glob, Grep, WebSearch
-model: opus
 color: slate
 ---
 

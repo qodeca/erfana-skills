@@ -3,7 +3,6 @@ name: ux-designer
 description: "Designs user flows, interaction patterns, information architecture, and accessibility requirements for web, desktop, and mobile. Use for how users navigate and interact; for visual design use ui-designer."
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
 capabilities: [ux-design, accessibility-design, platform-compliance, design-system-review]
-model: opus
 color: purple
 effort: medium
 ---

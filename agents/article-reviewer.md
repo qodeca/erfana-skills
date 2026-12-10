@@ -2,7 +2,6 @@
 name: article-reviewer
 description: "Used by erfana:article to review article drafts against the review standard and return every finding with its evidence."
 tools: Read, Grep, Glob
-model: sonnet
 effort: medium
 color: green
 capabilities: [structure-review, style-review, fact-verification, publication-compliance, bilingual-review]

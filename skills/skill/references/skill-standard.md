@@ -43,7 +43,7 @@ A skill is knowledge and judgment that loads when a task needs it. Choose it for
 - **Shell injection.** A line written as !`command` runs at load time with the user's permissions and pastes its output into the skill. Keep it read-only and bounded (`git log -5`, `git diff --stat`), because its output costs context on every load.
 - **Caching.** A skill body joins a conversation that is already cached, so its size does not decide caching – never pad it. Dates, IDs, or other changing text near the top of `SKILL.md` break the cache for everything after them.
 - **Agents load at session start.** An agent created during a session is not available until the next one. Per-skill `skills/<name>/agents/` folders are not a documented discovery path; agents live in a plugin's `agents/`, `.claude/agents/`, or `~/.claude/agents/`.
-- **Two hosts.** This plugin also installs on Qwen Code, which ignores skill-level `hooks:`, reads `allowedTools` rather than `allowed-tools`, drops `effort`, and does not resolve `model: opus`. So a hard limit lives in `hooks/hooks.json` or in tool grants, and a skill's correctness never depends on a pinned model tier. Details: `docs/hosts.md`.
+- **Two hosts.** This plugin also installs on Qwen Code, which ignores skill-level `hooks:`, reads `allowedTools` rather than `allowed-tools`, drops `effort`, and sends a pinned `model: opus` to the user's provider unchanged, where a non-Claude provider rejects it. So a hard limit lives in `hooks/hooks.json` or in tool grants, a skill writes no `model` other than `inherit`, and its agents carry no `model` line. Details: `docs/hosts.md`.
 
 ## 3. Frontmatter and the description
 
@@ -53,7 +53,7 @@ A skill is knowledge and judgment that loads when a task needs it. Choose it for
 - No filler words (`comprehensive`, `thorough`, `detailed`) – they cost characters and route nothing.
 - `description` + `when_to_use` together stay within 1,536 characters (**7.4**): Claude Code truncates beyond that.
 - `allowed-tools` – the least the skill needs (section 5).
-- `model` – an alias (`haiku`, `sonnet`, `opus`) or `inherit`; omitting it inherits the session model. No retired model IDs.
+- `model` – omit it or write `inherit`, so the skill runs on the session model. No alias or model ID: a pin fails on Qwen Code with a non-Claude provider. Gate 2 fails on any other value.
 - `disable-model-invocation: true` when a skill must run only on the user's command (destructive, costly, or review-on-request skills). `user-invocable: false` hides a skill from the slash menu.
 - No `hooks:` in frontmatter (Qwen ignores it); register hooks in `hooks/hooks.json`.
 - No `temperature`, `top_p`, `top_k`, or fixed thinking budget (**12.7**, section 6).
@@ -71,7 +71,7 @@ Write what a capable colleague would need to do the job well, not a script for a
 - **Hard limits in hooks and agent `tools`**, not in prose: an agent's `tools` line is a real limit; a skill's `allowed-tools` only removes the permission prompt for those tools and does not take the others away; a sentence is a request.
 - **No verify rituals** (**12.3**): no `always verify` / `double-check every step` on routine work – current models check their own work and over-check when told to. Keep checks at irreversible steps and at declared quality gates.
 - **Delegation calibration** (**12.4**): fan out to agents only for independent, sizeable work; small glue work stays in the main conversation, where spawning costs more than it saves. Do not tell agents to verify their own work with more agents.
-- **Agent settings stated** (**12.5**): each agent the skill uses has its model and effort set in its frontmatter, or the skill says they all inherit.
+- **Agent settings stated** (**12.5**): each agent the skill uses has no `model` line and has its effort set in its frontmatter, or the skill says they all follow the session. The skill never names a model when it starts an agent: on Claude Code a per-call model outranks everything else, and on Qwen Code a name the provider does not serve fails. It may pass a lower `effort` for a low-risk agent on Claude Code (agent standard, section 7).
 - **Find, then filter** (**12.6**): a reviewing skill lists every finding first and filters or ranks in a second pass. "Report only critical issues" is followed literally and drops the rest.
 - **Calm wording with reasons.** Capital-letter emphasis and `YOU MUST` make current models over-apply a rule; a plain rule with its reason generalises better.
 - **Ask from the main conversation.** Only the main conversation can ask the user; agents return their questions to it. Ask one decision at a time.
@@ -130,10 +130,11 @@ A skill is ready when it has no high-severity findings and the user has accepted
 | 12.2 – at least three quoted trigger phrases | Section 3 | Gate 2 (warning) |
 | 12.3 – no verify rituals | Section 4 | Review |
 | 12.4 – delegation calibration | Section 4 | Review |
-| 12.5 – agent model and effort stated | Section 4 | Review |
+| 12.5 – no agent model, no model at launch, effort stated | Section 4 | Gate 2 (skill and agent `model` lines), review |
 | 12.6 – find, then filter | Section 4 | Review |
 | 12.7 – sampling parameters, fixed thinking budget, reasoning display | Section 6 | Gate 2 (warning), review |
-| 13.1–13.5 – the same rules for agents | [Agent standard](../../agent/references/agent-standard.md), sections 3, 6, 7 | Gate 2 (warning), review |
+| 13.2 – no `model` line in a plugin agent | [Agent standard](../../agent/references/agent-standard.md), section 7 | Gate 2 (fail), review |
+| 13.1, 13.3–13.5 – the other rules for agents | [Agent standard](../../agent/references/agent-standard.md), sections 3, 6, 7 | Gate 2 (warning), review |
 
 ## Sources
 
