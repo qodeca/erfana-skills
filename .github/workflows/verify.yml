@@ -120,7 +120,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install Qwen Code (pinned)
-        run: npm install -g --ignore-scripts @qwen-code/qwen-code@0.22.3
+        run: npm install -g --ignore-scripts @qwen-code/qwen-code@0.29.7
       # The converted-agent frontmatter check needs a YAML parser, and it is the
       # only thing proving Qwen did not silently drop an agent's frontmatter -
       # the count check passes on file count alone. It ran today only because

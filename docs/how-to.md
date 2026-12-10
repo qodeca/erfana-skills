@@ -71,7 +71,7 @@ Then restart Claude Code, or run `/reload-plugins`.
 
 ## Install on Qwen Code
 
-erfana is tested against Qwen Code 0.22.3. Qwen Code converts the Claude Code plugin on your machine at install time, from the same release Claude Code users install – there is no second package, no second manifest, and no build step. The hooks need `jq` here too.
+erfana is tested against Qwen Code 0.29.7. Qwen Code converts the Claude Code plugin on your machine at install time, from the same release Claude Code users install – there is no second package, no second manifest, and no build step. The hooks need `jq` here too.
 
 First check whether erfana is already installed. From a shell, run:
 
@@ -103,7 +103,7 @@ Check the result with `qwen extensions list` again. On Qwen Code 0.26.2 the outp
 
 The version in the first line and the release tag should match the [latest GitHub release](https://github.com/qodeca/erfana-skills/releases/latest). This list is also the way to see the installed version; these docs name no version command inside a session.
 
-To check from inside a session, type `/` in `qwen`. The skills, such as `/draft-goal` and `/issue`, and the seven commands – `/doc-update`, `/project-status`, `/session-status`, `/session-watch`, `/cleanup`, `/lens-review`, and `/explain-issue` – should appear. On Qwen Code 0.26.2, skills register as bare slash commands; this has not been checked on 0.22.3. If `/issue` does not appear on your version, start the skill with a request in plain words that names it, such as "use the erfana issue skill to show issue #12".
+To check from inside a session, type `/` in `qwen`. The skills, such as `/draft-goal` and `/issue`, and the seven commands – `/doc-update`, `/project-status`, `/session-status`, `/session-watch`, `/cleanup`, `/lens-review`, and `/explain-issue` – should appear. Qwen Code 0.29.7 registers an extension's skills under the extension's name, such as `erfana:issue`, and its commands as bare slash commands. If `/issue` does not appear on your version, start the skill with a request in plain words that names it, such as "use the erfana issue skill to show issue #12".
 
 A few things work differently on Qwen Code:
 

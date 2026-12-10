@@ -15,11 +15,11 @@ around it is written by hand.
 | Host | Key | How it consumes erfana | Install | Version tested | Hook `timeout` |
 |---|---|---|---|---|---|
 | Claude Code | `claude-code` | native plugin | `/plugin marketplace add qodeca/erfana-skills`, then `/plugin install erfana@erfana-skills` | – | seconds, default 600 |
-| Qwen Code | `qwen-code` | converted at install time | `qwen extensions install qodeca/erfana-skills:erfana` | 0.22.3 | milliseconds, default 60000 |
+| Qwen Code | `qwen-code` | converted at install time | `qwen extensions install qodeca/erfana-skills:erfana` | 0.29.7 | milliseconds, default 60000 |
 
 Derived from `scripts/_lib/host_matrix.py`. The Qwen row was read from bundle
-`chunk-UTLCH2FK.js` at version 0.22.3
-(sha256 `f6f993e6177d917a…`); `scripts/qwen-smoke.sh` re-reads that
+`chunk-SBZFGYYS.js` at version 0.29.7
+(sha256 `e18ad7f7bc007fda…`); `scripts/qwen-smoke.sh` re-reads that
 chunk from the installed Qwen and reports when the digest moves.
 <!-- END generated host table -->
 
@@ -182,12 +182,27 @@ would live upstream or would cost Claude Code users something.
 | Hook behaviour on real payloads | `bash scripts/gate-16-hook-fixtures.sh` |
 | Install and conversion on Qwen | `bash scripts/qwen-smoke.sh` |
 | The published release on Qwen | `bash scripts/qwen-smoke.sh --from-marketplace` |
+| Agents and commands in a live Qwen session (opt-in, uses your provider) | `bash scripts/qwen-live-smoke.sh` |
 | The generated table above | `bash scripts/gen-hosts-table.sh` produces no diff |
 
 The smoke test is deliberately not part of `run-all-gates.sh`. That runner has
 to stay executable with only bash and Python, and the smoke test needs a Node
 CLI installed. It skips cleanly when `qwen` is not on the path; CI runs it with
 `--require`, which turns the skip into a failure.
+
+Qwen Code updates itself into `~/.qwen/updates/npm` and runs that copy; the
+npm package is only the base. Both Qwen scripts run in a throwaway HOME, which
+hides that folder, so they pin the run through the launcher's
+`QWEN_CODE_MANAGED_NPM_PIN` setting (`scripts/_lib/qwen_pin.py`). By default
+they run the tested version when it is installed, else the version you use;
+set `ERFANA_QWEN_VERSION` to pick another installed version. Without the pin a
+run silently tests the base package – 0.26.4 on the maintainer's machine.
+
+`scripts/qwen-live-smoke.sh` copies your Qwen `settings.json` and `.env` into
+the throwaway HOME and deletes them on exit. It starts a shipped agent on your
+provider, checks that agents answer to the bare name and not to
+`erfana:<name>`, and checks that a command receives its arguments. It costs
+model tokens, so CI does not run it.
 
 ## What is not verified
 
@@ -199,6 +214,15 @@ Resolved in v10.5.0: agents pinned `model: opus` / `sonnet`, which Qwen sends
 to the provider verbatim; a non-Claude provider rejected it with a 400. Agents
 now carry no `model` line, and Gate 2 fails on one (evidence in
 [`known-caveats.md`](known-caveats.md)).
+
+Since v10.6.0, reviewers of untrusted text come from read-only pools declared
+in the command or skill that starts them (an `erfana:read-only-pool` comment).
+Gate 2 checks each pool agent by what its tools can do – read, web, write,
+shell – in Claude and Qwen names alike, through the capability map in
+`scripts/_lib/host_matrix.py`. Qwen renames `Bash` to `Shell` and `Write` to
+`WriteFile` on install, so a check on literal tool names passed agents that
+could run commands. Agents are started by the name the host lists:
+`erfana:<name>` on Claude Code, `<name>` on Qwen Code.
 
 Accepted risks are recorded in [`known-caveats.md`](known-caveats.md).
 

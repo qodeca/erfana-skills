@@ -235,7 +235,7 @@ Routes a request to the right erfana skill – agents, skills, GitHub issues, sp
 - **Trigger phrases:** "which erfana skill", "what can erfana do", "help me pick a skill", "create an agent", "create a skill", "implement issue", "create a spec", "write an article", "create a report", "grill me", "write a prompt", "draft a goal", "pick the next issues", "claim issue", "fan out specialists", "have specialists review this plan", "run this unattended", "raise the bar", "review my skill", "stress-test this plan", "fact-check this", "humanize this text", "merge duplicate issues", "clean up the backlog", "commit and push", "open a pull request", "hand this off to another session"
 - **Source:** [`skills/using-erfana/SKILL.md`](../skills/using-erfana/SKILL.md)
 
-## Agents (42)
+## Agents (41)
 
 Agents are helpers that skills start for a narrow job, such as a blinded
 review. You can also ask Claude to use one by name. Each runs with only the
@@ -263,7 +263,6 @@ tools listed here.
 | [`finding-verifier`](../agents/finding-verifier.md) | Used by erfana:expert-panel, erfana:issue, erfana:backlog, and /erfana:lens-review to rule each review finding confirmed, rejected, or not proven. | Read, Grep, Glob | medium |
 | [`humanize-checker`](../agents/humanize-checker.md) | Used by erfana:humanize to compare a rewrite with its original and report changed facts, shifted meaning, added content, leftover patterns, and reader faults. | Read | medium |
 | [`issue-solution-designer`](../agents/issue-solution-designer.md) | Used by erfana:issue to plan an implementation, verify it against the plan and criteria, and judge embedded-review findings. | Read, Grep, Glob, Write | high |
-| [`lens-agent-discoverer`](../agents/lens-agent-discoverer.md) | Used by /erfana:lens-review to list the available builtin and shared agents with their capabilities and tools. | Read, Glob, Grep | low |
 | [`performance-reviewer`](../agents/performance-reviewer.md) | Reviews code for slow paths, wasteful queries, memory growth, and scaling limits, and separates measured problems from suspected ones. Use when code feels slow, before a load increase, or for hot-path changes; for general quality use code-reviewer. | Read, Grep, Glob | medium |
 | [`release-preparer`](../agents/release-preparer.md) | Prepares a release – user-focused notes from the commits between tags, version bump, checks, build, local tag – or only the notes when that is all that is wanted. Never pushes or publishes. Use when cutting a release or writing release notes; for Electron quality gates use release-quality-runner. | Read, Write, Edit, Bash, Glob, Grep | medium |
 | [`release-quality-runner`](../agents/release-quality-runner.md) | Runs release quality gates – lint, typecheck, tests, security audit – for Electron apps and reports the results. Use before building release artifacts; it does not prepare the release (release-preparer) or review code. | Bash, Read, Glob, Grep | session default |

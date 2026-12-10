@@ -4,9 +4,9 @@ Maintainer-facing entry point for Claude Code (or any maintainer agent) working 
 
 ## What this is
 
-The **erfana** plugin for Claude Code – an open-source (GPL-3.0-only) orchestration toolkit, distributed via a single-plugin GitHub marketplace at `github.com/qodeca/erfana-skills`. Since v7.1.0 the same package also installs on **Qwen Code** (0.22.3+), which converts Claude Code plugins at install time – one package, no second manifest, no build step, no second release train. Everything the two hosts do differently lives in [`docs/hosts.md`](../docs/hosts.md), generated from `scripts/_lib/host_matrix.py`; read that before changing a hook matcher, a skill frontmatter key, or agent frontmatter. Maintained by Qodeca sp. z o.o. End-user docs: `README.md`. Full catalog, per-command detail, and version history: [`docs/architecture.md`](../docs/architecture.md).
+The **erfana** plugin for Claude Code – an open-source (GPL-3.0-only) orchestration toolkit, distributed via a single-plugin GitHub marketplace at `github.com/qodeca/erfana-skills`. Since v7.1.0 the same package also installs on **Qwen Code** (0.29.7+), which converts Claude Code plugins at install time – one package, no second manifest, no build step, no second release train. Everything the two hosts do differently lives in [`docs/hosts.md`](../docs/hosts.md), generated from `scripts/_lib/host_matrix.py`; read that before changing a hook matcher, a skill frontmatter key, or agent frontmatter. Maintained by Qodeca sp. z o.o. End-user docs: `README.md`. Full catalog, per-command detail, and version history: [`docs/architecture.md`](../docs/architecture.md).
 
-Current version: **v10.5.0**. The plugin ships 22 auto-discovered skills + 42 shared agents + 6 safety hooks + 7 slash commands. Load-bearing summary below.
+Current version: **v10.5.0**. The plugin ships 22 auto-discovered skills + 41 shared agents + 6 safety hooks + 7 slash commands. Load-bearing summary below.
 
 **Skills (22)** – all invoke as `/erfana:<name>`:
 
@@ -66,7 +66,7 @@ Cross-host verification is a separate command, deliberately outside `run-all-gat
 bash scripts/qwen-smoke.sh --require
 ```
 
-It installs the working tree into a throwaway Qwen profile (hermetic – it exports its own `HOME` and never touches the real `~/.qwen`) and checks the conversion. It is not a gate because it needs Qwen Code on `PATH`; without `--require` it prints `SKIP:` and exits 0, so a maintainer without Qwen is not blocked. CI passes `--require` in the `qwen-compat` job. **A green run proves the loader and the conversion, never the executor** – no erfana skill has yet run end to end inside a Qwen session.
+It installs the working tree into a throwaway Qwen profile (hermetic – it exports its own `HOME` and never touches the real `~/.qwen`) and checks the conversion. It is not a gate because it needs Qwen Code on `PATH`; without `--require` it prints `SKIP:` and exits 0, so a maintainer without Qwen is not blocked. CI passes `--require` in the `qwen-compat` job. **A green run proves the loader and the conversion, never the executor** – no erfana skill has yet run end to end inside a Qwen session. `bash scripts/qwen-live-smoke.sh` is the opt-in executor check: it starts a shipped agent on the maintainer's own provider, so it costs tokens and stays out of CI. Both Qwen scripts pin the Qwen version, because a throwaway HOME otherwise hides Qwen's self-updates and tests the older base package ([`docs/hosts.md`](../docs/hosts.md#verifying-a-host)).
 
 The user-facing reference ([`docs/reference.md`](../docs/reference.md)) is also **generated**: after any change to a skill, agent, command, or hook, run `bash scripts/gen-reference.sh`. Gate 19 hard-fails when the page differs from what the generator produces. Documentation style and links are checked by `bash scripts/check-docs.sh` (lychee, vale, markdownlint-cli2); CI runs it with `--offline` in the `docs` job.
 
