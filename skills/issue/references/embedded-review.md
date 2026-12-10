@@ -19,7 +19,7 @@ Tier 1 runs only QG-8. The embedded reviews are agent fan-outs started from this
 | `code-reviewer` (coverage lens) | Implementation reviews – a second brief for missing scenarios and coverage gaps; `test-writer` writes the tests, so it does not review them |
 | `ux-reviewer` | The change touches the UI |
 
-Start three to five reviewers in one message, in parallel; batch beyond that. A reviewer that stalls is recorded as "not reviewed" and the run continues with the others' findings – except `security-auditor`: start it once more, and if it stalls again the gate fails and goes to the user.
+Start three to five reviewers in one message, in parallel; batch beyond that. Start them and keep their results by [the fan-out rules](../../expert-panel/references/fan-out.md), with the run folder under `.local/issue/`, so a compaction mid-review loses no finding and a resumed run starts only the missing reviewers. A reviewer that stalls is recorded as "not reviewed" and the run continues with the others' findings – except `security-auditor`: start it once more, and if it stalls again the gate fails and goes to the user.
 
 ## 2. Brief each reviewer
 
@@ -31,12 +31,13 @@ Merge duplicates, number the findings F1…Fn, and map every severity onto the f
 
 ## 4. Check the critical and high findings
 
-A reviewer asked to look for problems reports some that are not real, and a fix for a problem that is not there adds code and risk. Before anything is fixed, send the critical and high findings to `finding-verifier` in batches of at most eight, the batches in parallel, each with the target, the issue and its acceptance criteria, and the plan – not the reviewers' reasoning or the builder's. It rules each finding **confirmed**, **rejected**, or **not proven**, with the text that shows it.
+A reviewer asked to look for problems reports some that are not real, and a fix for a problem that is not there adds code and risk. Before anything is fixed, send the critical and high findings to `finding-verifier` in batches of at most eight, the batches in parallel, each with the target, the issue and its acceptance criteria, and the plan – not the reviewers' reasoning or the builder's. It rules each finding **confirmed**, **rejected**, **not proven**, or **needs external check**, with the text that shows it.
 
 | Ruling | What happens |
 |---|---|
 | Confirmed | Fixed now (step 5) |
 | Not proven | Fixed now (step 5) – a serious finding nobody could disprove is treated as real |
+| Needs external check | Looked up in the main session (fan-out rules, section 6), ruled there, then handled as that ruling |
 | Rejected | Not fixed; listed in the final account with the ruling's reason and quote |
 | Rejected, from `security-auditor` | Not fixed and not closed: shown to the user at UAT with the ruling, who decides |
 

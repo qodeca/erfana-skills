@@ -63,7 +63,7 @@ The result is a plan that says, for every open issue, what its evidence shows an
 
 1. **Set the scope.** With no numbers after `refine`, the run covers every open issue. With numbers (`refine #87 #88`), it covers only those: each must be digits only and open, and one that is not is reported and left out. The data files still hold every open issue, so a possible duplicate outside the scope can be noted. Write the scope in the plan header.
 2. **Analyse in batches.** Split the issues in scope into batches of five to ten and start `backlog-analyst` in `evidence` mode on them, at most eight at a time. Write each result to `evidence/batch-NN.json` as it arrives. A result that is not valid JSON or reports an error is retried once; after that its issues go under "Skipped".
-3. **Check every close.** For each issue the analyst proposes to close, send its "criterion met" claims to `finding-verifier` in batches of at most eight, with the code snapshot and the issue text as the target and nothing of the analyst's reasoning. The issue keeps its close only if every claim is ruled confirmed. A rejected or not-proven claim turns that criterion to `unknown`, and the issue is decided again from the table below.
+3. **Check every close.** For each issue the analyst proposes to close, send its "criterion met" claims to `finding-verifier` in batches of at most eight, with the code snapshot and the issue text as the target and nothing of the analyst's reasoning. The issue keeps its close only if every claim is ruled confirmed. A rejected, not-proven, or needs-external-check claim turns that criterion to `unknown`, and the issue is decided again from the table below.
 4. **Decide each issue** from its evidence:
 
    | Evidence | Plan lines |
