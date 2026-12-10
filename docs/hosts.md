@@ -164,9 +164,15 @@ would live upstream or would cost Claude Code users something.
   is not registered there. A request in plain words that names the skill also
   starts it. The bare registration has not been checked on the tested version.
 - **`$ARGUMENTS` is not substituted.** Qwen uses `{{args}}` and otherwise
-  appends the raw invocation to the end of the prompt. Each argument-taking
-  command carries both tokens and a rule for telling which one the host filled
-  in.
+  appends the raw invocation to the end of the prompt. Since v10.6.0 erfana's
+  commands carry no placeholder at all: Claude Code then appends the arguments
+  as an `ARGUMENTS:` line and Qwen appends the invocation, so each command reads
+  its arguments from the end of the prompt on both hosts.
+- **A subagent cannot show an approval prompt.** On Qwen Code a background
+  subagent inherits plan mode, and its web request waits for an approval the
+  user never sees. erfana's fan-outs therefore do the web research in the main
+  session in plan mode or any mode that asks before each call, and the
+  reviewers do not search ([`fan-out.md`](../skills/expert-panel/references/fan-out.md)).
 - **`erfana:cut-waste` has nothing to read.** It scans Claude Code's session logs under `~/.claude/projects/`; Qwen Code keeps its sessions elsewhere in another format, so the scanner finds no logs and the skill stops and says so.
 - **Skill activation may be less reliable.** A field report on Claude-authored
   skills under Qwen found the host worse at deciding to load a skill at all, and

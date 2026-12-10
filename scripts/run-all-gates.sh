@@ -589,7 +589,10 @@ for src in sorted(glob.glob('skills/*/SKILL.md')):
 # agent prompts without false positives; [text](path) markdown link syntax is
 # unambiguous, unlike bare backticks.
 agents_md = glob.glob('agents/*.md')
-for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md):
+# commands/*.md too (v10.6.0): commands link into skill references such as
+# skills/expert-panel/references/fan-out.md, and a moved file must fail here.
+commands_md = glob.glob('commands/*.md')
+for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md + commands_md):
     base_dir = os.path.dirname(src)
     content = open(src, encoding='utf-8').read()
     for m in MD_LINK.finditer(content):

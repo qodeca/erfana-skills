@@ -7,12 +7,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow 
 
 ### Fixed
 
+- **Review fan-outs survive a compaction, a restart, or a cancel.** `lens-review`, `expert-panel`, `doc-update`, `issue`'s embedded reviews, and `fact-checking` now follow one shared reference (`skills/expert-panel/references/fan-out.md`): a manifest and a run folder under `.local/<workflow>/`, each reply saved as it arrives, the report built from the saved files, and a resume that starts only the missing agents. Agents start in the background, and each reply is capped at 24,000 characters so Qwen Code's 32,000-character limit never cuts finding rows.
+- **No silent stall in plan mode.** On Qwen Code a subagent's web request waits for an approval the user does not see. In plan mode, or a mode that asks before each call, the main session now does the web research and the reviewers do not search. When no reviewer can start, the main session reviews that part itself, read-only, and says so – never a general-purpose agent.
+- **Commands read their arguments the same way on both hosts.** The two-placeholder blocks are gone from `lens-review`, `doc-update`, `explain-issue`, and `humanize`: with no placeholder, Claude Code adds an `ARGUMENTS:` line and Qwen Code adds the invocation. `qwen-live-smoke.sh` checks this on Qwen.
 - **Read-only reviewers stay read-only on Qwen Code.** `/erfana:lens-review` dropped agents holding "Write, Edit, or Bash" by name, but Qwen renames those tools to `WriteFile` and `Shell` on install, so nine agents that can change files or run commands passed the filter there. Reviewers now come from fixed read-only pools in `lens-review`, `doc-update`, and `expert-panel`, and Gate 2 checks each pool agent by what its tools can do, in Claude and Qwen names alike.
 - **Commands start agents by the name the host lists.** Qwen Code registers agents as `code-reviewer`, not `erfana:code-reviewer`, and refuses the prefixed name. `lens-review`, `doc-update`, and `expert-panel` now use the listed name, and on Qwen they skip a pool agent that a same-name local agent has replaced.
 - **`qwen-smoke.sh --from-marketplace` no longer fails on a correct release.** The sentinel check counted ignored local files in the working tree; it now counts tracked files only.
 
 ### Changed
 
+- **`finding-verifier` can rule "needs external check".** A finding that rests on a public fact outside the target is looked up by the main session, which then rules it; the verifier still has no web access.
+- **`autopilot` reads the running goal from the host** when the host offers a goal tool (Qwen Code's `get_goal`), instead of asking.
+- **`expert-panel` accepts verb-first targets** ("review the entire project") and leaves out third-party and generated folders (`vendor/`, `node_modules/`, `target/`, `dist/`, `build/`) unless named, saying what it skipped.
+- **Gate 7 also checks links in `commands/`.**
 - **Qwen Code 0.29.7 is the tested and minimum version** (was 0.22.3). The tool tables and the agent converter were re-read from the 0.29.7 package; CI pins 0.29.7.
 - **The Qwen test scripts run the Qwen version you really use.** Qwen updates itself into `~/.qwen/updates/npm`; a throwaway HOME hid that and silently tested the older base package. Both scripts now pin the version (`ERFANA_QWEN_VERSION` picks another).
 - **The smoke test also checks converted agents:** none carries a `model` line, and each agent's read-only verdict is the same before and after conversion.

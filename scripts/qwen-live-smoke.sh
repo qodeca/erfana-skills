@@ -9,7 +9,7 @@
 #       (a `model:` pin used to fail here with "400 ... you passed opus")
 #   P4  agents register under the bare name: `code-reviewer` starts and
 #       `erfana:code-reviewer` is refused
-#   P6  a command receives its arguments
+#   P6  a command with no placeholder receives its arguments
 #
 #   bash scripts/qwen-live-smoke.sh                          # opt-in; needs qwen and credentials
 #   ERFANA_QWEN_VERSION=0.29.8 bash scripts/qwen-live-smoke.sh   # another installed version
@@ -104,9 +104,10 @@ else
 fi
 
 # P6 needs a command that echoes its arguments. A throwaway user command does
-# that without shipping a test command in the plugin.
+# that without shipping a test command in the plugin. It has no placeholder,
+# like erfana's own commands since v10.6.0: Qwen must append the invocation.
 mkdir -p "$TMPHOME/.qwen/commands"
-printf -- '---\ndescription: echo test\n---\nPrint exactly one line: GOT: {{args}}\n' > "$TMPHOME/.qwen/commands/echo-args.md"
+printf -- '---\ndescription: echo test\n---\nThe host adds the arguments after the end of this text. Print exactly one line: GOT: followed by those arguments without the command name.\n' > "$TMPHOME/.qwen/commands/echo-args.md"
 out6="$(ask 200 '/echo-args hello world 42')"
 if grep -q 'GOT: hello world 42' <<<"$out6"; then
   pass "P6 a command received its arguments"

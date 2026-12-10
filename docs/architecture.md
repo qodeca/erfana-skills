@@ -184,11 +184,12 @@ Slash commands (`commands/`) follow the same auto-discovery pattern as skills: d
   - *Shared or standalone* (27) – the `e2e-` agents (4), the `release-` agents (2), and generic names (21, including `solution-*`, UI/UX and `ux-writer`, `finding-verifier`, and the general reviewers and developers). Most are called by `issue`, `spec`, `expert-panel`, or `lens-review`; five – `e2e-test-reviewer`, `release-preparer`, `release-quality-runner`, `ui-reviewer`, and `ux-writer` – are not referenced by any skill or command and run only when a user or Claude picks them directly.
 
    The generic-name agents (`code-reviewer`, `commit-writer`, `software-developer`, etc.) carry collision risk with built-ins or other plugins (last-loaded wins) – see `SECURITY.md > Known limitations`.
-- **No shared content bundle.** Since v7.0.0 every skill owns its own references and templates; there is no hoisted bundle. Four skills do link straight into a sibling's folder, and renaming or moving the target file breaks them (Gate 7 catches the broken link):
+- **No shared content bundle.** Since v7.0.0 every skill owns its own references and templates; there is no hoisted bundle. Six skills and two commands link straight into a sibling's folder, and renaming or moving the target file breaks them (Gate 7 catches the broken link):
   - `next-batch` and `autopilot` use the claim rules in `skills/coordinate/references/claims.md`.
   - `autopilot` writes its goal condition by `skills/draft-goal/references/condition-patterns.md`.
   - `skill` points agent authors to `skills/agent/references/agent-standard.md`.
   - `backlog` writes issue bodies by `skills/issue/references/issue-guide.md` and the templates in `skills/issue/templates/create/`.
+  - `issue` (embedded review), `fact-checking`, and the commands `/erfana:lens-review` and `/erfana:doc-update` run their agent fan-outs by `skills/expert-panel/references/fan-out.md` (Gate 7 also scans `commands/` since v10.6.0).
 
 ### Per-skill nested agents
 
