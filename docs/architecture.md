@@ -189,7 +189,7 @@ Slash commands (`commands/`) follow the same auto-discovery pattern as skills: d
   - `autopilot` writes its goal condition by `skills/draft-goal/references/condition-patterns.md`.
   - `skill` points agent authors to `skills/agent/references/agent-standard.md`.
   - `backlog` writes issue bodies by `skills/issue/references/issue-guide.md` and the templates in `skills/issue/templates/create/`.
-  - `issue` (embedded review), `fact-checking`, and the commands `/erfana:lens-review` and `/erfana:doc-update` run their agent fan-outs by `skills/expert-panel/references/fan-out.md` (Gate 7 also scans `commands/` since v10.6.0).
+  - The fan-out workflows listed at the top of `skills/expert-panel/references/fan-out.md` (that file keeps the one list) run their agent fan-outs by it. Gate 7 also scans `commands/`, because two of them are commands.
 
 ### Per-skill nested agents
 
@@ -212,7 +212,7 @@ Canonical shape: the agent returns its question with the context and options the
 - **Agent prompts** → plugin-root `agents/<prefix-name>.md`; a skill-owned agent starts with its skill's name. No skill ships its own `agents/` folder.
 - **Gate logic** → `scripts/`, with a matching detail file under `docs/gates/`.
 
-Nothing is hoisted into a shared bundle; the only cross-skill links are the three listed under [Shared resources](#shared-resources). Gate 7 walks every cited path from each file's perspective and fails on broken links.
+Nothing is hoisted into a shared bundle; the only cross-skill links are those listed under [Shared resources](#shared-resources). Gate 7 walks every cited path from each file's perspective and fails on broken links.
 
 ### File-size convention
 

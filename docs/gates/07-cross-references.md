@@ -1,11 +1,11 @@
 # Gate 7 – cross-references resolve
 
-Check that every cross-reference in `skills/*/SKILL.md`, `skills/*/references/*.md`, or `agents/*.md` resolves to a real file. This gate walks each source file and verifies every cited path exists from that file's perspective.
+Check that every cross-reference in `skills/*/SKILL.md`, `skills/*/references/*.md`, `agents/*.md`, or `commands/*.md` resolves to a real file. This gate walks each source file and verifies every cited path exists from that file's perspective.
 
 The algorithm runs in two passes to keep false positives at zero:
 
 1. **SKILL.md structural sections** (`## References`, `## Scripts`, `## Examples`, `## Assets`, `## Demos`, plus the variants `## See also`, `## Related`, `## Related references`). Inside those sections only, extract the FIRST backtick-wrapped token from each `-` bullet. Subsequent backticks describe the path; treating them as paths trips the regex on names like `` `<deck-stage>` `` or `` `c2-slides-pptx.html` ``. Code fences (```...```) inside the section are skipped.
-2. **Markdown links anywhere** in any SKILL.md, `references/*.md`, or `agents/*.md` (the plugin-root agent prompts; v4.0.0+). `[text](path)` syntax is unambiguous, so descriptive prose citing a filename in backticks cannot trip it. This pass catches genuine broken links inside reference prose and inside agent prompts without the false-positive risk of a bare-backtick walk.
+2. **Markdown links anywhere** in any SKILL.md, `references/*.md`, `agents/*.md` (the plugin-root agent prompts; v4.0.0+), or `commands/*.md` (the slash commands, which link into skill references such as the shared fan-out rules). `[text](path)` syntax is unambiguous, so descriptive prose citing a filename in backticks cannot trip it. This pass catches genuine broken links inside reference prose and inside agent prompts without the false-positive risk of a bare-backtick walk.
 
 Glob patterns (`*`, `?`, `[`) and externally-resolved targets (`http://`, `https://`, `#`, `mailto:`) are skipped in both passes.
 
@@ -55,7 +55,8 @@ for src in sorted(glob.glob('skills/*/SKILL.md')):
             issues.append((src, p))
 
 agents_md = glob.glob('agents/*.md')
-for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md):
+commands_md = glob.glob('commands/*.md')
+for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md + commands_md):
     base = os.path.dirname(src)
     for m in MD_LINK.finditer(open(src, encoding='utf-8').read()):
         p = m.group(1).split()[0]
@@ -78,7 +79,7 @@ PYEOF
 
 The pass-2 glob is `skills/*/references/*.md` – **plural**. A skill that spelled the directory in the singular, `reference/`, would have every link inside those files unchecked; `issue` did until its brief rebuild moved everything to `references/`. The claim in the intro that pass 2 "catches genuine broken links inside reference prose" holds for the plural spelling only.
 
-The same glob list covers only `SKILL.md`, `references/*.md`, and the plugin-root `agents/*.md`, so links **originating** in any other folder are unchecked no matter where they point. Two such folders ship today: `skills/report/examples/` and every `skills/*/templates/` folder (top level and nested). No shipped skill uses `phases/` or `operations/` since `issue` was rebuilt as a brief.
+The same glob list covers only `SKILL.md`, `references/*.md`, the plugin-root `agents/*.md`, and `commands/*.md`, so links **originating** in any other folder are unchecked no matter where they point. Two such folders ship today: `skills/report/examples/` and every `skills/*/templates/` folder (top level and nested). No shipped skill uses `phases/` or `operations/` since `issue` was rebuilt as a brief.
 
 History: before the brief rebuild, the `issue` skill's `reference/`, `operations/`, `phases/`, and `examples/` files (including the Implement hardening of PR #24) sat in this blind spot and were covered by a **manual link-resolution pass** instead – [`../known-caveats.md`](../known-caveats.md) records that gap as an accepted risk. Those folders no longer exist. Still outside the glob today: `skills/report/examples/` and all templates, including the nested ones under `skills/issue/templates/*/` and `skills/spec/templates/t3-lite-spec/` / `t4-standard-spec/`.
 
