@@ -20,7 +20,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 |---|---|---|
 | agent | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
 | design | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
-| expert-panel | 2026-12-10 | fix(expert-panel): name reviewers as the host lists them |
+| expert-panel | 2026-12-10 | fix(qwen): read-only reviewers by capability, Qwen 0.29.7 (#122) |
 | skill | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
 | humanize | 2026-12-06 | feat(humanize): check reader fit, add explanatory voice (#114) |
 | using-erfana | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text (#110) |
