@@ -183,3 +183,5 @@ All 42 agents dropped their `model: opus` / `model: sonnet` pin, and Gate 2 now 
 3. **No `inherit` either.** Agents omit the line instead of writing `model: inherit`, because on Claude Code `inherit` outranks `CLAUDE_CODE_SUBAGENT_MODEL` (code.claude.com/docs/en/sub-agents, "Choose a model", read 2026-12-10). Skills may still write `inherit`.
 
 `effort` stays the per-agent cost control on Claude Code; Qwen drops it, so there every agent runs at the session's effort.
+
+**Staged rollout: waived by explicit maintainer decision (2026-12-10).** The change alters runtime behaviour for every user, a staged-rollout trigger in `.claude/CLAUDE.md`; the `rc.1` soak was offered and declined because every specialist agent was failing on Qwen with a non-Claude provider. Evidence instead: live runs on both hosts (Qwen 0.29.7 with DeepSeek, Claude Code with Haiku and Sonnet sessions), a four-way mutation test of the new gate, and a three-lens `/erfana:lens-review` whose findings were fixed before merge. No full erfana skill has run end to end on Qwen.
