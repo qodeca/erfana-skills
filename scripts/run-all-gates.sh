@@ -607,20 +607,27 @@ for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/reference
         if not os.path.exists(full):
             issues.append((src, p))
 
-# Pass 3 (v10.6.0): ${CLAUDE_PLUGIN_ROOT}/<path> in commands, skills, and
-# agents. Both hosts fill in the plugin folder at run time (checked on Claude
-# Code 2.1.341 and Qwen Code 0.29.7), and a command has no other way to find a
-# skill reference, so the path must exist from the plugin root.
-ROOT_REF = re.compile(r'\$\{CLAUDE_PLUGIN_ROOT\}/([^\s`)\'"]+)')
+# Pass 3 (v10.6.0): plugin-root paths in commands, skills, and agents. Both
+# hosts fill in ${CLAUDE_PLUGIN_ROOT} in a command body (checked on Claude Code
+# 2.1.341 and Qwen Code 0.29.7), and a command has no other way to name a skill
+# reference. The path must stay inside the plugin and be a tracked file, so it
+# ships. Placeholders and globs (<, *, ?, [) are skipped; trailing punctuation
+# is trimmed; the form without braces is checked too.
+import subprocess
+ROOT_REF = re.compile(r'\$\{?CLAUDE_PLUGIN_ROOT\}?/([^\s`)\'"]+)')
+tracked = set(subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.splitlines())
 for src in sorted(glob.glob('commands/*.md') + glob.glob('skills/*/SKILL.md') +
                   glob.glob('skills/*/references/*.md') + glob.glob('agents/*.md')):
     for m in ROOT_REF.finditer(open(src, encoding='utf-8').read()):
-        p = m.group(1)
-        key = (src, '${CLAUDE_PLUGIN_ROOT}/' + p)
+        raw = m.group(1).rstrip('.,;:*]>')
+        if not raw or any(c in raw for c in '<*?['):
+            continue
+        key = (src, '${CLAUDE_PLUGIN_ROOT}/' + raw)
         if key in seen:
             continue
         seen.add(key)
-        if not os.path.exists(p):
+        p = os.path.normpath(raw)
+        if os.path.isabs(raw) or p == '..' or p.startswith('..' + os.sep) or p not in tracked:
             issues.append(key)
 
 if issues:
