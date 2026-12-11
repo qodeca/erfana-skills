@@ -58,13 +58,31 @@ if ! command -v qwen > /dev/null 2>&1; then
   exit 0
 fi
 
-OBSERVED_VERSION="$(qwen --version 2>/dev/null | tr -d '[:space:]')"
 TESTED_VERSION="$(python3 -c "
 import sys
 sys.path.insert(0, 'scripts')
 from _lib.host_matrix import qwen
 print(qwen()['tested_version'])
 ")"
+
+# Qwen updates itself into ~/.qwen/updates/npm and runs that copy; the
+# throwaway HOME below hides it, and the launcher would fall back to the older
+# npm base package. Pin the run to a managed version while the real HOME is
+# still visible: ERFANA_QWEN_VERSION if set, else the tested version when it is
+# installed, else the version the maintainer runs. scripts/_lib/qwen_pin.py
+# explains the pin. CI has no managed updates, so nothing is pinned there.
+QWEN_PACKAGE=""
+PIN_LINE="$(python3 scripts/_lib/qwen_pin.py "${ERFANA_QWEN_VERSION:-$TESTED_VERSION}" 2>/dev/null \
+  || { [ -z "${ERFANA_QWEN_VERSION:-}" ] && python3 scripts/_lib/qwen_pin.py; } || true)"
+if [ -n "$PIN_LINE" ]; then
+  export QWEN_CODE_MANAGED_NPM_PIN="$(printf '%s' "$PIN_LINE" | cut -f1)"
+  QWEN_PACKAGE="$(printf '%s' "$PIN_LINE" | cut -f3)"
+  export ERFANA_QWEN_PACKAGE="$QWEN_PACKAGE"
+elif [ -n "${ERFANA_QWEN_VERSION:-}" ]; then
+  note_fail "ERFANA_QWEN_VERSION=$ERFANA_QWEN_VERSION is not installed under ~/.qwen/updates/npm"
+  exit 1
+fi
+OBSERVED_VERSION="$(qwen --version 2>/dev/null | tr -d '[:space:]')"
 
 if [ "$OBSERVED_VERSION" = "$TESTED_VERSION" ]; then
   note_pass "qwen v$OBSERVED_VERSION matches the tested version in scripts/_lib/host_matrix.py"
@@ -157,7 +175,7 @@ else
   note_fail "skills missing after conversion:$missing_skills"
 fi
 
-# Qwen rewrites all 87 agent frontmatter blocks. A YAML failure there drops an
+# Qwen rewrites every agent frontmatter block. A YAML failure there drops an
 # agent silently, so check each converted file still parses with a name and a
 # description rather than trusting the count alone.
 ERFANA_SMOKE_REQUIRE="$REQUIRE" python3 - "$EXT" <<'PYEOF' || note_fail "converted-agent frontmatter check failed"
@@ -206,6 +224,52 @@ if bad:
 print("  PASS: every converted agent still parses with a name and a description")
 PYEOF
 
+# Converted agents: no model pin (a pin fails on a non-Claude provider), and
+# the read-only verdict for every agent is the same before and after Qwen
+# rewrites its tools - the check the old literal-name filter failed.
+ERFANA_SMOKE_REQUIRE="$REQUIRE" python3 - "$EXT" "$REPO_ROOT" <<'PYEOF' || note_fail "converted-agent model and capability check failed"
+import glob
+import os
+import sys
+
+try:
+    import yaml
+except ImportError:
+    sys.exit(1 if os.environ.get('ERFANA_SMOKE_REQUIRE') == '1' else 0)
+
+ext, repo = sys.argv[1], sys.argv[2]
+sys.path.insert(0, os.path.join(repo, 'scripts'))
+from _lib.host_matrix import is_read_only, tool_capabilities
+
+
+def meta(path):
+    with open(path, encoding='utf-8') as fh:
+        text = fh.read()
+    return yaml.safe_load(text.split('\n---\n', 1)[0][4:]) or {}
+
+
+bad = []
+for path in sorted(glob.glob(os.path.join(ext, 'agents', '*.md'))):
+    name = os.path.basename(path)
+    after = meta(path)
+    source = os.path.join(repo, 'agents', name)
+    if 'model' in after:
+        bad.append(f'{name} carries model: {after["model"]!r} after conversion')
+    unknown = [c for c in tool_capabilities(after.get('tools') or []) if c.startswith('unknown:')]
+    if unknown:
+        bad.append(f'{name} has tools the capability map does not know: {unknown}')
+    if os.path.isfile(source):
+        before = meta(source)
+        if is_read_only(before.get('tools')) != is_read_only(after.get('tools')):
+            bad.append(f'{name} is read-only on one host only '
+                       f'(source {before.get("tools")!r}, converted {after.get("tools")!r})')
+if bad:
+    for line in bad:
+        print(f"  FAIL: {line}")
+    sys.exit(1)
+print("  PASS: no converted agent pins a model, and every read-only verdict survives conversion")
+PYEOF
+
 # hooks.json must survive untouched: Qwen substitutes ${CLAUDE_PLUGIN_ROOT} in
 # memory when it loads the file, never on disk. A byte difference here means
 # the converter rewrote our hook wiring.
@@ -229,14 +293,24 @@ fi
 
 # The four sentinels are load-bearing: verify-completion and the two interview
 # guards match on them, and the converter rewrites every *.md it copies.
+# Count only files git tracks, and look for each one at the same path in the
+# installed copy: a working tree can hold ignored folders (.local/, a nested
+# worktree) that a release never ships, and counting those made a correct
+# --from-marketplace install fail.
 for sentinel in 'erfana:status-template' 'erfana:explain-template' \
                 'erfana:grill-open' 'erfana:ms-grill-open'; do
-  repo_n="$(grep -rlF "$sentinel" --exclude-dir=.git "$REPO_ROOT" 2>/dev/null | wc -l | tr -d ' ')"
-  ext_n="$(grep -rlF "$sentinel" "$EXT" 2>/dev/null | wc -l | tr -d ' ')"
-  if [ "$repo_n" = "$ext_n" ]; then
-    note_pass "sentinel $sentinel survived in $ext_n file(s)"
+  repo_n=0
+  lost=""
+  while IFS= read -r -d '' rel; do
+    repo_n=$((repo_n + 1))
+    grep -qF "$sentinel" "$EXT/$rel" 2>/dev/null || lost="$lost $rel"
+  done < <(git -C "$REPO_ROOT" grep -lzF "$sentinel" -- . 2>/dev/null)
+  if [ "$repo_n" -eq 0 ]; then
+    note_fail "sentinel $sentinel: no tracked file carries it"
+  elif [ -z "$lost" ]; then
+    note_pass "sentinel $sentinel survived in all $repo_n tracked file(s)"
   else
-    note_fail "sentinel $sentinel: $repo_n file(s) in the repo, $ext_n after conversion"
+    note_fail "sentinel $sentinel lost after conversion in:$lost"
   fi
 done
 
@@ -278,6 +352,9 @@ from _lib.host_matrix import QWEN_BUNDLE
 # empty temp home -- so the check skipped itself on the one machine where the
 # bundle was actually present, and said "not found" while it sat on disk.
 def bundle_roots():
+    # The managed copy this run is pinned to, when there is one.
+    if os.environ.get('ERFANA_QWEN_PACKAGE'):
+        yield os.path.join(os.environ['ERFANA_QWEN_PACKAGE'], 'chunks')
     exe = shutil.which('qwen')
     if exe:
         exe = os.path.realpath(exe)
@@ -332,16 +409,16 @@ if qwen_bin is None:
     print("  SKIP: Qwen bundle chunks not found; alias-table provenance unchecked")
     sys.exit(0)
 
-marker = QWEN_BUNDLE['locate_by']
+marker = re.compile(QWEN_BUNDLE['locate_by'])
 match = None
-for path in glob.glob(os.path.join(qwen_bin, '*.js')):
+for path in sorted(glob.glob(os.path.join(qwen_bin, '*.js'))):
     with open(path, encoding='utf-8', errors='replace') as fh:
-        if marker in fh.read():
+        if marker.search(fh.read()):
             match = path
             break
 
 if match is None:
-    print(f"  WARN: no bundle chunk contains {marker!r}; the alias tables may have moved")
+    print(f"  WARN: no bundle chunk matches {marker.pattern!r}; the alias tables may have moved")
     sys.exit(0)
 
 digest = hashlib.sha256(open(match, 'rb').read()).hexdigest()

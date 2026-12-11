@@ -15,11 +15,11 @@ around it is written by hand.
 | Host | Key | How it consumes erfana | Install | Version tested | Hook `timeout` |
 |---|---|---|---|---|---|
 | Claude Code | `claude-code` | native plugin | `/plugin marketplace add qodeca/erfana-skills`, then `/plugin install erfana@erfana-skills` | – | seconds, default 600 |
-| Qwen Code | `qwen-code` | converted at install time | `qwen extensions install qodeca/erfana-skills:erfana` | 0.22.3 | milliseconds, default 60000 |
+| Qwen Code | `qwen-code` | converted at install time | `qwen extensions install qodeca/erfana-skills:erfana` | 0.29.7 | milliseconds, default 60000 |
 
 Derived from `scripts/_lib/host_matrix.py`. The Qwen row was read from bundle
-`chunk-UTLCH2FK.js` at version 0.22.3
-(sha256 `f6f993e6177d917a…`); `scripts/qwen-smoke.sh` re-reads that
+`chunk-SBZFGYYS.js` at version 0.29.7
+(sha256 `e18ad7f7bc007fda…`); `scripts/qwen-smoke.sh` re-reads that
 chunk from the installed Qwen and reports when the digest moves.
 <!-- END generated host table -->
 
@@ -35,8 +35,8 @@ happens on the user's machine, after the release.
 **Qwen resolves the latest GitHub release tag, not a branch.** Verified from a
 real install of a newer Qwen release than the tested one: `qwen extensions list`
 reports a header line
-`✓ erfana (10.5.0)`, then `Source: https://github.com/qodeca/erfana-skills
-(Type: github-release)` and `Release tag: v10.5.0`. Two consequences for maintainers. A fix reaches Qwen
+`✓ erfana (10.6.0)`, then `Source: https://github.com/qodeca/erfana-skills
+(Type: github-release)` and `Release tag: v10.6.0`. Two consequences for maintainers. A fix reaches Qwen
 users when it is **released**, not when it merges to `main` – so a correction
 worth shipping needs a release, not just a merge. And the tree a Qwen user runs
 is the tagged tree, while `scripts/qwen-smoke.sh` installs the working tree by
@@ -162,11 +162,21 @@ would live upstream or would cost Claude Code users something.
 - **Skills start by their bare name.** On a newer Qwen release than the tested one, a skill registers as
   a bare slash command (`/spec`, `/issue`); the Claude Code form `/erfana:spec`
   is not registered there. A request in plain words that names the skill also
-  starts it. The bare registration has not been checked on the tested version.
+  starts it. On 0.29.7 a user-scope test skill started by its bare name and
+  received its arguments (`qwen-live-smoke.sh` P7); erfana's own extension
+  skills are assumed to behave the same.
 - **`$ARGUMENTS` is not substituted.** Qwen uses `{{args}}` and otherwise
-  appends the raw invocation to the end of the prompt. Each argument-taking
-  command carries both tokens and a rule for telling which one the host filled
-  in.
+  appends the raw invocation to the end of the prompt. Since v10.6.0 erfana's
+  commands carry no placeholder at all: Claude Code then appends the arguments
+  as an `ARGUMENTS:` line and Qwen appends the invocation, so each command reads
+  its arguments from the end of the prompt on both hosts. P6 checks this on
+  0.29.7 with a user-scope test command; the extension path is assumed to match.
+- **A subagent cannot show an approval prompt.** On Qwen Code a background
+  subagent cannot show one, and web fetch asks for approval by default
+  (0.29.7), so a reviewer's web request waits for an approval the user never
+  sees. erfana's fan-outs therefore do the web research in the main session
+  unless web calls are pre-approved (`yolo` mode), and the reviewers do not
+  search ([`fan-out.md`](../skills/expert-panel/references/fan-out.md)).
 - **`erfana:cut-waste` has nothing to read.** It scans Claude Code's session logs under `~/.claude/projects/`; Qwen Code keeps its sessions elsewhere in another format, so the scanner finds no logs and the skill stops and says so.
 - **Skill activation may be less reliable.** A field report on Claude-authored
   skills under Qwen found the host worse at deciding to load a skill at all, and
@@ -182,12 +192,27 @@ would live upstream or would cost Claude Code users something.
 | Hook behaviour on real payloads | `bash scripts/gate-16-hook-fixtures.sh` |
 | Install and conversion on Qwen | `bash scripts/qwen-smoke.sh` |
 | The published release on Qwen | `bash scripts/qwen-smoke.sh --from-marketplace` |
+| Agents and commands in a live Qwen session (opt-in, uses your provider) | `bash scripts/qwen-live-smoke.sh` |
 | The generated table above | `bash scripts/gen-hosts-table.sh` produces no diff |
 
 The smoke test is deliberately not part of `run-all-gates.sh`. That runner has
 to stay executable with only bash and Python, and the smoke test needs a Node
 CLI installed. It skips cleanly when `qwen` is not on the path; CI runs it with
 `--require`, which turns the skip into a failure.
+
+Qwen Code updates itself into `~/.qwen/updates/npm` and runs that copy; the
+npm package is only the base. Both Qwen scripts run in a throwaway HOME, which
+hides that folder, so they pin the run through the launcher's
+`QWEN_CODE_MANAGED_NPM_PIN` setting (`scripts/_lib/qwen_pin.py`). By default
+they run the tested version when it is installed, else the version you use;
+set `ERFANA_QWEN_VERSION` to pick another installed version. Without the pin a
+run silently tests the base package – 0.26.4 on the maintainer's machine.
+
+`scripts/qwen-live-smoke.sh` copies your Qwen `settings.json` and `.env` into
+the throwaway HOME and deletes them on exit. It starts a shipped agent on your
+provider, checks that agents answer to the bare name and not to
+`erfana:<name>`, and checks that a command and a skill receive their arguments. It costs
+model tokens, so CI does not run it.
 
 ## What is not verified
 
@@ -199,6 +224,15 @@ Resolved in v10.5.0: agents pinned `model: opus` / `sonnet`, which Qwen sends
 to the provider verbatim; a non-Claude provider rejected it with a 400. Agents
 now carry no `model` line, and Gate 2 fails on one (evidence in
 [`known-caveats.md`](known-caveats.md)).
+
+Since v10.6.0, reviewers of untrusted text come from read-only pools declared
+in the command or skill that starts them (an `erfana:read-only-pool` comment).
+Gate 2 checks each pool agent by what its tools can do – read, web, write,
+shell – in Claude and Qwen names alike, through the capability map in
+`scripts/_lib/host_matrix.py`. Qwen renames `Bash` to `Shell` and `Write` to
+`WriteFile` on install, so a check on literal tool names passed agents that
+could run commands. Agents are started by the name the host lists:
+`erfana:<name>` on Claude Code, `<name>` on Qwen Code.
 
 Accepted risks are recorded in [`known-caveats.md`](known-caveats.md).
 

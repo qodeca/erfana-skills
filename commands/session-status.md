@@ -4,7 +4,7 @@ disable-model-invocation: true
 allowed-tools: Bash(git rev-parse:*), Bash(git branch --show-current), Bash(git log:*), Bash(git status:*), Bash(git rev-list:*)
 ---
 
-Generate a stakeholder-facing summary of the current Claude Code session in executive-brief format following the Pyramid Principle. The reader is a Product Owner / Project Manager / Business Analyst, not a developer. Translate technical artifacts (commits, branches, file diffs, hashes) into outcome language (milestones, capabilities, deliverables, queue items). Source content primarily from this conversation's context with a light read-only git probe for grounding.
+Generate a stakeholder-facing summary of the current agent session (Claude Code or Qwen Code) in executive-brief format following the Pyramid Principle. The reader is a Product Owner / Project Manager / Business Analyst, not a developer. Translate technical artifacts (commits, branches, file diffs, hashes) into outcome language (milestones, capabilities, deliverables, queue items). Source content primarily from this conversation's context with a light read-only git probe for grounding.
 
 # Ground rules
 

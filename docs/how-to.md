@@ -1,6 +1,6 @@
 # How-to guides
 
-*This page describes erfana v10.5.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.6.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 Each section below is a recipe for one goal. It assumes you know what you want to do and need the steps. If you are new to erfana, start with the [tutorial](tutorial.md). For every skill, agent, command, and hook in one list, see the [reference](reference.md). For why erfana works the way it does, see the [explanation](explanation.md).
 
@@ -37,7 +37,7 @@ Restart Claude Code: type `/exit` (or close the session), then run `claude` agai
 
    ```text
      ❯ erfana@erfana-skills
-       Version: 10.5.0
+       Version: 10.6.0
        Scope: user
        Status: ✔ enabled
    ```
@@ -71,7 +71,7 @@ Then restart Claude Code, or run `/reload-plugins`.
 
 ## Install on Qwen Code
 
-erfana is tested against Qwen Code 0.22.3. Qwen Code converts the Claude Code plugin on your machine at install time, from the same release Claude Code users install – there is no second package, no second manifest, and no build step. The hooks need `jq` here too.
+erfana is tested against Qwen Code 0.29.7. Qwen Code converts the Claude Code plugin on your machine at install time, from the same release Claude Code users install – there is no second package, no second manifest, and no build step. The hooks need `jq` here too.
 
 First check whether erfana is already installed. From a shell, run:
 
@@ -94,16 +94,16 @@ Then start a new `qwen` session, because skills, agents, and hooks load at sessi
 Check the result with `qwen extensions list` again. On Qwen Code 0.26.2 the output starts like this, followed by the lists of commands and skills:
 
 ```text
-✓ erfana (10.5.0)
+✓ erfana (10.6.0)
  Path: /Users/you/.qwen/extensions/erfana
  Source: https://github.com/qodeca/erfana-skills (Type: github-release)
  Origin: Claude
- Release tag: v10.5.0
+ Release tag: v10.6.0
 ```
 
 The version in the first line and the release tag should match the [latest GitHub release](https://github.com/qodeca/erfana-skills/releases/latest). This list is also the way to see the installed version; these docs name no version command inside a session.
 
-To check from inside a session, type `/` in `qwen`. The skills, such as `/draft-goal` and `/issue`, and the seven commands – `/doc-update`, `/project-status`, `/session-status`, `/session-watch`, `/cleanup`, `/lens-review`, and `/explain-issue` – should appear. On Qwen Code 0.26.2, skills register as bare slash commands; this has not been checked on 0.22.3. If `/issue` does not appear on your version, start the skill with a request in plain words that names it, such as "use the erfana issue skill to show issue #12".
+To check from inside a session, type `/` in `qwen`. The skills, such as `/draft-goal` and `/issue`, and the seven commands – `/doc-update`, `/project-status`, `/session-status`, `/session-watch`, `/cleanup`, `/lens-review`, and `/explain-issue` – should appear. Qwen Code 0.29.7 registers an extension's skills under the extension's name, such as `erfana:issue`, and its commands as bare slash commands. If `/issue` does not appear on your version, start the skill with a request in plain words that names it, such as "use the erfana issue skill to show issue #12".
 
 A few things work differently on Qwen Code:
 
@@ -502,7 +502,7 @@ For a review grounded in current best practice, type:
 /erfana:lens-review <path | "path path ..." | #PR | "description"> [--lens a,b,c] [--out file.md]
 ```
 
-It chooses up to ten review angles, called lenses (architecture, security, performance, UI, and so on), from the target, has each reviewer research recent practice online, and returns one report ranked by severity, in plain language with the technical detail kept for engineers. `--lens` fixes the lenses yourself. `--out` also writes the report to a `.md` file inside the current folder. A separate agent then checks each must-fix and should-fix finding. A rejected finding moves to the report's Coverage section with the reason; a rejected security finding stays in the table, marked as disputed. See [why findings get a second check](explanation.md#why-findings-get-a-second-check). A pull-request target needs `gh` logged in. It is meant for you to start; erfana skills print it for you rather than run it.
+It chooses up to ten review angles, called lenses (architecture, security, performance, UI, and so on), from the target, grounds each reviewer in recent practice researched online (in the usual case the main session does that research and hands it to the reviewers), and returns one report ranked by severity, in plain language with the technical detail kept for engineers. `--lens` fixes the lenses yourself. `--out` also writes the report to a `.md` file inside the current folder. A separate agent then checks each must-fix and should-fix finding. A rejected finding moves to the report's Coverage section with the reason; a rejected security finding stays in the table, marked as disputed. See [why findings get a second check](explanation.md#why-findings-get-a-second-check). A pull-request target needs `gh` logged in. It is meant for you to start; erfana skills print it for you rather than run it.
 
 ### Review a plan or design instead of code
 
@@ -652,4 +652,4 @@ After a compaction, the `post-compact-reminder` hook prints a line that asks Cla
 
 ### A `.local/` folder appears in your repository
 
-`erfana:autopilot` writes `.local/autopilot.md`, and `erfana:next-batch` writes its batch files under `.local/`. Autopilot adds `.local/` to your clone's local exclude file so git ignores it; next-batch only warns when its file is not ignored. To ignore it for everyone, add `.local/` to your project's `.gitignore` yourself.
+`erfana:autopilot` writes `.local/autopilot.md`, `erfana:next-batch` writes its batch files under `.local/`, and the review workflows (`/erfana:lens-review`, `/erfana:doc-update`, `erfana:expert-panel`, `erfana:issue`, `erfana:fact-checking`) keep one run folder per review under `.local/<workflow>/<run-id>/`, so a review can resume after a compaction. Run folders hold quoted text from what was reviewed; delete them when you no longer need them. Autopilot and the review workflows add `.local/` to your clone's local exclude file so git ignores it; next-batch only warns when its file is not ignored. To ignore it for everyone, add `.local/` to your project's `.gitignore` yourself.

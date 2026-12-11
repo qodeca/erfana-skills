@@ -230,7 +230,8 @@ def top_bar_problem(body):
 
 # Cross-host agent-name rules, sourced from the one module that knows the hosts.
 sys.path.insert(0, 'scripts')
-from _lib.host_matrix import QWEN_AGENT_NAME_MAX, QWEN_RESERVED_AGENT_NAMES
+from _lib.host_matrix import (QWEN_AGENT_NAME_MAX, QWEN_RESERVED_AGENT_NAMES,
+                              tool_capabilities, is_read_only, converted_tools)
 AGENT_NAME_SHAPE = re.compile(r'^[A-Za-z0-9_-]+$')
 
 # Nested per-skill agents (skills/*/agents/*.md) were outside this loop, so the
@@ -289,6 +290,16 @@ if agent_files:
         problem = top_bar_problem(body)
         if problem:
             print(f'FAIL: {fp} {problem}')
+            ok = False
+
+        # Tool capabilities (v10.6.0): every tool an agent lists must be known
+        # to the capability map in scripts/_lib/host_matrix.py, so the
+        # read-only pool check below cannot be fooled by a name it does not know.
+        unknown = sorted(c[len('unknown:'):] for c in tool_capabilities(m.get('tools') or [])
+                         if c.startswith('unknown:'))
+        if unknown:
+            print(f'FAIL: {fp} lists tools the capability map does not know: {", ".join(unknown)} '
+                  f'(add them to TOOL_ALIASES or TOOL_CAPABILITY in scripts/_lib/host_matrix.py)')
             ok = False
 
         # Cross-host agent name rules (v7.1.0). Qwen Code's converter drops an
@@ -357,6 +368,63 @@ else:
         print(f'FAIL: {MPDIR} holds no fixtures')
         ok = False
     print(f'  model pin fixtures: {checked} checked')
+
+# Read-only reviewer pools (v10.6.0). A command or skill that starts reviewers
+# over untrusted text lists them in an `erfana:read-only-pool` comment. Every
+# agent named there must exist and must be read-only by capability - reading
+# and web search only - both as written and as Qwen's converter rewrites its
+# tools (Bash -> Shell, Write -> WriteFile), where a filter on literal names
+# once let shell- and write-capable agents through.
+POOL_RE = re.compile(r'<!--\s*erfana:read-only-pool:\s*(.*?)\s*-->')
+POOL_GLOBS = ['commands/*.md', 'skills/*/SKILL.md', 'skills/*/references/*.md']
+POOL_REQUIRED = ['commands/lens-review.md', 'commands/doc-update.md', 'skills/expert-panel/SKILL.md']
+pool_files = {}
+for g in POOL_GLOBS:
+    for fp in sorted(glob.glob(g)):
+        names = [n.strip() for mm in POOL_RE.finditer(read_text(fp) or '')
+                 for n in mm.group(1).split(',') if n.strip()]
+        if names:
+            pool_files[fp] = names
+for fp in POOL_REQUIRED:
+    if fp not in pool_files:
+        print(f'FAIL: {fp} has no erfana:read-only-pool comment - it starts reviewers over untrusted text')
+        ok = False
+pool_checked = 0
+for fp, names in pool_files.items():
+    for name in names:
+        pool_checked += 1
+        afp = f'agents/{name}.md'
+        if not os.path.isfile(afp):
+            print(f'FAIL: {fp} read-only pool names {name}, but {afp} does not exist')
+            ok = False
+            continue
+        am = parse_frontmatter(afp, read_text(afp) or '')
+        tools = am.get('tools') if am else None
+        if not is_read_only(tools):
+            caps = sorted(tool_capabilities(tools or [])) if tools else ['all tools (no tools: line)']
+            print(f'FAIL: {fp} read-only pool names {name}, which can {", ".join(caps)} - '
+                  f'pool agents may only read and search the web')
+            ok = False
+        elif not is_read_only(converted_tools(tools)):
+            print(f'FAIL: {name} is read-only as written but not after Qwen converts its tools '
+                  f'({", ".join(converted_tools(tools))})')
+            ok = False
+print(f'  read-only pools: {len(pool_files)} files, {pool_checked} entries checked')
+
+# Capability self-test: the classifier must reach the same verdict whichever
+# host vocabulary names a tool.
+CAPABILITY_CASES = [
+    (['Read', 'Grep', 'Glob'], True), (['ReadFile', 'Grep', 'Glob'], True),
+    (['read_file', 'grep_search', 'glob'], True), (['Read', 'WebSearch', 'WebFetch'], True),
+    (['Read', 'Bash'], False), (['ReadFile', 'Shell'], False), (['read_file', 'run_shell_command'], False),
+    (['Read', 'Write'], False), (['Read', 'WriteFile'], False), (['Read', 'Edit'], False),
+    (['Read', 'MultiEdit'], False), (['Exec'], False), (['Read', 'Agent'], False),
+    (['Read', 'NoSuchTool'], False), ([], False), (None, False), ('Read, Grep', True), ('Read, Bash', False),
+]
+for tools, expected in CAPABILITY_CASES:
+    if is_read_only(tools) != expected:
+        print(f'FAIL: capability self-test: is_read_only({tools!r}) should be {expected}')
+        ok = False
 
 # Widened reasoning-display sweep (v6.3.0): instructional prose beyond SKILL.md and plugin-root
 # agents — nested agents, references, templates, guides, validation, examples, slash commands.
@@ -521,7 +589,10 @@ for src in sorted(glob.glob('skills/*/SKILL.md')):
 # agent prompts without false positives; [text](path) markdown link syntax is
 # unambiguous, unlike bare backticks.
 agents_md = glob.glob('agents/*.md')
-for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md):
+# commands/*.md too (v10.6.0): commands link into skill references such as
+# skills/expert-panel/references/fan-out.md, and a moved file must fail here.
+commands_md = glob.glob('commands/*.md')
+for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md + commands_md):
     base_dir = os.path.dirname(src)
     content = open(src, encoding='utf-8').read()
     for m in MD_LINK.finditer(content):
@@ -535,6 +606,29 @@ for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/reference
         seen.add(key)
         if not os.path.exists(full):
             issues.append((src, p))
+
+# Pass 3 (v10.6.0): plugin-root paths in commands, skills, and agents. Both
+# hosts fill in ${CLAUDE_PLUGIN_ROOT} in a command body (checked on Claude Code
+# 2.1.341 and Qwen Code 0.29.7), and a command has no other way to name a skill
+# reference. The path must stay inside the plugin and be a tracked file, so it
+# ships. Placeholders and globs (<, *, ?, [) are skipped; trailing punctuation
+# is trimmed; the form without braces is checked too.
+import subprocess
+ROOT_REF = re.compile(r'\$\{?CLAUDE_PLUGIN_ROOT\}?/([^\s`)\'"]+)')
+tracked = set(subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.splitlines())
+for src in sorted(glob.glob('commands/*.md') + glob.glob('skills/*/SKILL.md') +
+                  glob.glob('skills/*/references/*.md') + glob.glob('agents/*.md')):
+    for m in ROOT_REF.finditer(open(src, encoding='utf-8').read()):
+        raw = m.group(1).rstrip('.,;:*]>')
+        if not raw or any(c in raw for c in '<*?['):
+            continue
+        key = (src, '${CLAUDE_PLUGIN_ROOT}/' + raw)
+        if key in seen:
+            continue
+        seen.add(key)
+        p = os.path.normpath(raw)
+        if os.path.isabs(raw) or p == '..' or p.startswith('..' + os.sep) or p not in tracked:
+            issues.append(key)
 
 if issues:
     print(f'  FAIL: {len(issues)} broken cross-references')

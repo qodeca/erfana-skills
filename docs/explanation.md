@@ -1,6 +1,6 @@
 # Understanding erfana
 
-*This page describes erfana v10.5.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.6.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 This page explains how erfana works and why it is built the way it is. It does not walk you through a task – for that, start with the [tutorial](tutorial.md) or pick a recipe from the [how-to guides](how-to.md). For the full list of what ships, see the [reference](reference.md). Terms in bold at first use are defined in the [glossary](#glossary).
 
@@ -74,7 +74,7 @@ Other skills use the same idea in their own way. `erfana:issue` **fans out** its
 
 A blinded reviewer has the opposite weakness to a writer: asked to look for problems, it reports some that are not there. Anthropic's [Claude Code best practices](https://code.claude.com/docs/en/best-practices) say it in one line: "A reviewer that's asked to find problems will always find something." Acting on every finding adds code and changes nobody needed.
 
-So three places in erfana put a second agent, `finding-verifier`, between "a reviewer found it" and "someone acts on it": `erfana:expert-panel`, `/erfana:lens-review`, and the reviews inside `erfana:issue`. It gets the findings and the target, not the reviewer's reasoning, and rules each finding confirmed, rejected, or not proven, with the text that shows it. "Not proven" never counts as confirmed, and it runs once – the reviewers do not argue back. `erfana:backlog` uses the same agent the other way round: before it closes an issue as done, each "this is done" claim has to be confirmed.
+So three places in erfana put a second agent, `finding-verifier`, between "a reviewer found it" and "someone acts on it": `erfana:expert-panel`, `/erfana:lens-review`, and the reviews inside `erfana:issue`. It gets the findings and the target, not the reviewer's reasoning, and rules each finding confirmed, rejected, not proven, or needs external check, with the text that shows it. A finding that rests on a public fact outside the target, such as a library's documented behaviour, is looked up by the main session, which then rules it; the checker itself never searches the web. "Not proven" never counts as confirmed, and it runs once – the reviewers do not argue back. `erfana:backlog` uses the same agent the other way round: before it closes an issue as done, each "this is done" claim has to be confirmed.
 
 A rejected finding is never hidden. It is listed with the reason, so you can overrule the ruling; where it is listed depends on the skill or command.
 

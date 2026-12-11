@@ -3,6 +3,36 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.6.0] - 2026-12-11
+
+### Fixed
+
+- **Review fan-outs survive a compaction, a restart, or a cancel** (outside plan mode). `lens-review`, `expert-panel`, `doc-update`, `issue`'s embedded reviews, and `fact-checking` now follow one shared reference (`skills/expert-panel/references/fan-out.md`): a manifest and a run folder under `.local/<workflow>/`, each reply saved as it arrives, the report built from the saved files, and a resume of the session's own open run that starts only the agents not done. The run folder is checked first – no symbolic link, no tracked file, nothing under `.claude/` – and a tracked or future-dated manifest is never resumed. The commands read these rules through `${CLAUDE_PLUGIN_ROOT}`, which both hosts fill in, and Gate 7 now checks every such path. Agents start in the background, and each reply is capped at 24,000 characters so Qwen Code's 32,000-character limit never cuts finding rows.
+- **No silent stall waiting for approvals.** On Qwen Code a background subagent cannot show an approval prompt, and web fetch asks by default. Unless web calls are pre-approved, the main session now does the web research – with no target content in the queries – and the reviewers do not search. When no listed reviewer exists, the main session reviews that part itself, read-only, and says so (except `fact-checking`, which reports the claims as unverified, and `issue`'s `security-auditor`, whose gate goes to the user); a reviewer replaced by a same-name local agent is reported as not reviewed instead, because the reviewed code can define that agent.
+- **Commands read their arguments the same way on both hosts.** The two-placeholder blocks are gone from the commands `lens-review`, `doc-update`, and `explain-issue`, and the skill `humanize` no longer embeds `$ARGUMENTS`: with no placeholder, Claude Code adds an `ARGUMENTS:` line and Qwen Code passes the invocation. `qwen-live-smoke.sh` checks a command (P6) and a skill (P7) on Qwen.
+- **Read-only reviewers stay read-only on Qwen Code.** `/erfana:lens-review` dropped agents holding "Write, Edit, or Bash" by name, but Qwen renames those tools to `WriteFile` and `Shell` on install, so nine agents that can change files or run commands passed the filter there. Reviewers now come from fixed read-only pools in `lens-review`, `doc-update`, and `expert-panel`, and Gate 2 checks each pool agent by what its tools can do, in Claude and Qwen names alike.
+- **Commands start agents by the name the host lists.** Qwen Code registers agents as `code-reviewer`, not `erfana:code-reviewer`, and refuses the prefixed name. `lens-review`, `doc-update`, and `expert-panel` now use the listed name, and on Qwen they skip a pool agent that a same-name local agent has replaced.
+- **`qwen-smoke.sh --from-marketplace` no longer fails on a correct release.** The sentinel check counted ignored local files in the working tree; it now counts tracked files only.
+
+### Changed
+
+- **`finding-verifier` can rule "needs external check".** A finding that rests on a public fact outside the target is looked up by the main session, which then rules it; the verifier still has no web access.
+- **`autopilot` reads the running goal from the host** when the host offers a goal tool (on Qwen Code, `get_goal`; its name and answer shape are not yet checked live, and an unexpected answer falls back to asking), instead of asking.
+- **`expert-panel` accepts verb-first targets** ("review the entire project") and leaves out third-party and generated folders (`vendor/`, `node_modules/`, `target/`, `dist/`, `build/`) unless named, saying what it skipped.
+- **Gate 7 also checks links in `commands/`.**
+- **Qwen Code 0.29.7 is the tested and minimum version** (was 0.22.3). The tool tables and the agent converter were re-read from the 0.29.7 package; CI pins 0.29.7.
+- **The Qwen test scripts run the Qwen version you really use.** Qwen updates itself into `~/.qwen/updates/npm`; a throwaway HOME hid that and silently tested the older base package. Both scripts now pin the version (`ERFANA_QWEN_VERSION` picks another).
+- **CI uses `actions/setup-node` 7.2.0** (was 7.1.0). (#118)
+- **The smoke test also checks converted agents:** none carries a `model` line, and each agent's read-only verdict is the same before and after conversion.
+
+### Added
+
+- `scripts/qwen-live-smoke.sh` – an opt-in check inside a real Qwen session on your own provider: a shipped agent starts, agents answer to the bare name, and a command receives its arguments.
+
+### Removed
+
+- The `lens-agent-discoverer` agent (41 shared agents remain). `/erfana:lens-review` picks reviewers from its gate-checked pool instead of discovering agents at run time.
+
 ## [10.5.0] - 2026-12-10
 
 ### Fixed
@@ -319,7 +349,7 @@ Qwen Code becomes a supported host. One package, converted at install time – n
 - `scripts/qwen-smoke.sh` – installs the working tree into a throwaway Qwen profile (hermetic; never touches the real `~/.qwen`) and checks the conversion. Skips cleanly without Qwen; `--require` makes that a failure.
 - **PreToolUse fixtures, which never existed.** `tests/hooks/` was Stop-hook only, so nothing would have failed if the `write_file` arm were deleted again. Each family now has Claude-shaped and Qwen-shaped variants, and Gate 16 proves the launcher's behaviour rather than the presence of a string: a hook that wedges on purpose must be killed inside ten seconds, and with `jq` masked off `PATH` the parsing hooks must skip with a diagnostic while `post-compact-reminder`, which needs no `jq`, must still run.
 - **Ten new gate checks.** Gate 14 gains the timeout ban, matcher dual-naming read from `host_matrix.py`, a plain-matcher rule, a literal-block-message rule and a launcher check. Gate 2 gains the Qwen agent-name rules, string-typed `allowed-tools` / `argument-hint`, and the `disable-model-invocation` constraint on `fact-checking` that `CLAUDE.md` had always stated and nothing enforced. Gate 15 gains two scanned docs and a Qwen version-agreement check.
-- **Three CI jobs**: `qwen-compat` (pinned Qwen 0.22.3), `powershell` on windows-latest – the only place the `.ps1` hooks actually execute – and a weekly `qwen-canary` against `@latest` that never blocks and files one tracking issue. Plus `.gitattributes`, without which the Windows job reds immediately on CRLF checkouts.
+- **Three CI jobs**: `qwen-compat` (pinned Qwen 0.22.3 before v10.6.0), `powershell` on windows-latest – the only place the `.ps1` hooks actually execute – and a weekly `qwen-canary` against `@latest` that never blocks and files one tracking issue. Plus `.gitattributes`, without which the Windows job reds immediately on CRLF checkouts.
 
 ### Changed
 

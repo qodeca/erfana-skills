@@ -26,8 +26,10 @@ syntax-checked without a self-test of its own.
 Consumers:
   scripts/gen-hosts-table.sh   - generates the host table inside docs/hosts.md
   scripts/gate-14-hooks.sh     - matcher dual-naming and the timeout ban
-  scripts/gate-02 (inline)     - agent name rules, frontmatter key allowlist
-  scripts/qwen-smoke.sh        - version drift and the bundle checksum below
+  scripts/gate-02 (inline)     - agent name rules, frontmatter key allowlist,
+                                 the read-only reviewer pools (capabilities)
+  scripts/qwen-smoke.sh        - version drift, the bundle checksum below, and
+                                 the converted agents' capabilities
 
 Every value here was read out of the installed Qwen bundle, not out of
 documentation. Provenance for each block is recorded inline. When Qwen ships a
@@ -67,12 +69,13 @@ HOSTS = {
         "install": ("qwen extensions install qodeca/erfana-skills:erfana",),
         "hook_timeout_unit": "milliseconds",
         "hook_timeout_default": 60000,
-        # Only 0.22.3 has been read and exercised. The floor is set equal to the
-        # tested version deliberately: claiming support for an older release we
-        # never opened would be a guess, and Qwen is pre-1.0 with a two-day
-        # release cadence.
-        "min_version": "0.22.3",
-        "tested_version": "0.22.3",
+        # 0.22.3 was read first; 0.29.7 was re-read and exercised live on
+        # 2026-12-10 (agents started against a DeepSeek provider). The floor is
+        # set equal to the tested version deliberately: claiming support for a
+        # release we never opened would be a guess, and Qwen is pre-1.0 with a
+        # two-day release cadence.
+        "min_version": "0.29.7",
+        "tested_version": "0.29.7",
     },
 }
 
@@ -80,16 +83,17 @@ HOSTS = {
 #
 # esbuild content-hashes the chunk filenames, so the NAME changes on every Qwen
 # release even when the tables inside do not. Locate the chunk by content (the
-# file containing `ToolNames = {`), then compare its digest. A mismatch means
+# file matching the regex `ToolNames\s*=\s*\{` - 0.22.3 printed it with
+# spaces, 0.29.7 minifies it to `ToolNames={`), then compare its digest. A mismatch means
 # the alias tables below may have moved and must be re-read - it is not by
 # itself a failure of erfana, which is why the smoke test reports it rather than
 # the gates.
 
 QWEN_BUNDLE = {
-    "locate_by": "ToolNames = {",
-    "observed_file": "chunk-UTLCH2FK.js",
-    "observed_sha256": "f6f993e6177d917a53c6523cb50e4f783c11728dca58ddda13d4f07d0fa83617",
-    "observed_version": "0.22.3",
+    "locate_by": r"ToolNames\s*=\s*\{",
+    "observed_file": "chunk-SBZFGYYS.js",
+    "observed_sha256": "e18ad7f7bc007fda3a8048406fccaac31e88e803cdcec79a022f10bdfc1d059d",
+    "observed_version": "0.29.7",
 }
 
 # --- Tool vocabulary -------------------------------------------------------
@@ -100,20 +104,22 @@ QWEN_BUNDLE = {
 # matcher into alternatives and exact-matches each against that set, falling
 # back to `new RegExp(matcher).test(canonicalName)`.
 #
-# Only the tools erfana actually names in a matcher or an allowed-tools list are
-# listed. The PreToolUse payload carries the CANONICAL name, which is why
+# Only the tools erfana actually names in a matcher, an allowed-tools list, or an
+# agent `tools:` line are listed. Read from TOOL_NAME_ALIASES in 0.29.7, which
+# now also accepts the Claude names `Bash`, `Write`, and `Read` directly; the
+# partner rule below is kept so matchers stay explicit. The PreToolUse payload carries the CANONICAL name, which is why
 # hooks/secret-detector.sh has to accept `write_file` and `edit` in its body
 # even where the matcher already fires.
 
 TOOL_ALIASES = {
-    "run_shell_command": ["run_shell_command", "Shell", "ShellTool"],
-    "write_file": ["write_file", "WriteFile", "WriteFileTool"],
-    "read_file": ["read_file", "ReadFile", "ReadFileTool"],
+    "run_shell_command": ["run_shell_command", "Shell", "ShellTool", "Bash"],
+    "write_file": ["write_file", "WriteFile", "WriteFileTool", "Write"],
+    "read_file": ["read_file", "ReadFile", "ReadFileTool", "Read"],
     "edit": ["edit", "Edit", "EditTool", "replace"],
     "grep_search": ["grep_search", "Grep", "GrepTool", "search_file_content", "SearchFiles"],
     "glob": ["glob", "Glob", "GlobTool", "FindFiles"],
-    "agent": ["agent", "Agent", "AgentTool", "task", "Task"],
-    "todo_write": ["todo_write", "TodoList", "TodoListTool", "TodoWrite"],
+    "agent": ["agent", "Agent", "AgentTool", "task", "Task", "TaskTool"],
+    "todo_write": ["todo_write", "TodoList", "TodoListTool", "TodoWrite", "TodoWriteTool"],
     "ask_user_question": ["ask_user_question", "AskUserQuestion", "AskUserQuestionTool"],
     "web_search": ["web_search", "WebSearch", "WebSearchTool"],
     "web_fetch": ["web_fetch", "WebFetch", "WebFetchTool"],
@@ -121,6 +127,10 @@ TOOL_ALIASES = {
     "skill": ["skill", "Skill", "SkillTool"],
     "exit_plan_mode": ["exit_plan_mode", "ExitPlanMode", "ExitPlanModeTool"],
     "list_directory": ["list_directory", "ListFiles", "ListFilesTool", "ReadFolder"],
+    # Code mode (0.29.x): one tool that reaches other tools from generated code.
+    # No erfana agent lists it; it is here so the capability map below treats
+    # it as able to change files and run commands.
+    "exec": ["exec", "Exec", "ExecTool"],
 }
 
 # Claude tool name -> the Qwen canonical name a matcher must ALSO carry, or None
@@ -168,7 +178,8 @@ NO_QWEN_COUNTERPART = ["MultiEdit", "SlashCommand"]
 # writes the result back into the installed copy. Anything absent is dropped
 # without a warning. `tools:` values are remapped on the way through
 # (CLAUDE_TOOLS_MAPPING: Bash->Shell, Read->ReadFile, Write->WriteFile,
-# TodoWrite->TodoList, Task->Task; unmapped names pass through unchanged), which
+# TodoWrite->TodoList, LS->ListFiles, Task->Task; BashOutput and KillShell are
+# dropped; unmapped names pass through unchanged), which
 # is why agent tools: lists keep Claude names and hook matchers do not.
 
 AGENT_FRONTMATTER_KEPT = [
@@ -186,6 +197,14 @@ AGENT_FRONTMATTER_DROPPED = {
     "capabilities": "documentation for the agent matcher; never read at runtime",
     "type": "documentation only",
     "file_restrictions": "documentation only; not enforced on either host",
+}
+
+# The converter's tool remap, as data, so a check can reproduce what an
+# installed agent's `tools:` line says. 0.29.7, CLAUDE_TOOLS_MAPPING.
+CLAUDE_TO_QWEN_AGENT_TOOL = {
+    "Bash": "Shell", "Read": "ReadFile", "Write": "WriteFile",
+    "TodoWrite": "TodoList", "LS": "ListFiles",
+    "BashOutput": None, "KillShell": None,   # dropped
 }
 
 # Qwen drops an agent outright, with no warning, when its name is over 50
@@ -276,3 +295,92 @@ KNOWN_MATCHER_NAMES = set(CLAUDE_TO_QWEN_TOOL) | {
 # the plain-name rule - a hook that legitimately wants every tool must stay
 # expressible.
 WILDCARD_MATCHERS = {"", "*"}
+
+
+# --- Tool capabilities -----------------------------------------------------
+#
+# What a tool can do, whichever vocabulary names it: Claude names, Qwen display
+# names, Qwen canonical names. A review that reads untrusted code must not hold
+# a tool that can change files or run commands, and a literal name list cannot
+# say that on both hosts - the converter turns `Bash` into `Shell` and `Write`
+# into `WriteFile`, so a filter on "Write, Edit, or Bash" let nine shell- or
+# write-capable agents through on Qwen (2026-12-10). Gate 2 and the smoke test
+# both classify tools through this map; an unknown name is an error there, so
+# the map cannot silently fall behind a new tool.
+
+CAPABILITY_READ = "read"
+CAPABILITY_WEB = "web"
+CAPABILITY_WRITE = "write"
+CAPABILITY_SHELL = "shell"
+CAPABILITY_AGENT = "agent"
+CAPABILITY_OTHER = "other"
+
+_CAPABILITY_BY_CANONICAL = {
+    "read_file": CAPABILITY_READ, "grep_search": CAPABILITY_READ,
+    "glob": CAPABILITY_READ, "list_directory": CAPABILITY_READ,
+    "web_search": CAPABILITY_WEB, "web_fetch": CAPABILITY_WEB,
+    "write_file": CAPABILITY_WRITE, "edit": CAPABILITY_WRITE,
+    "notebook_edit": CAPABILITY_WRITE, "todo_write": CAPABILITY_OTHER,
+    "run_shell_command": CAPABILITY_SHELL, "exec": CAPABILITY_SHELL,
+    "agent": CAPABILITY_AGENT, "skill": CAPABILITY_AGENT,
+    "ask_user_question": CAPABILITY_OTHER, "exit_plan_mode": CAPABILITY_OTHER,
+}
+
+TOOL_CAPABILITY = {}
+for _canonical, _capability in _CAPABILITY_BY_CANONICAL.items():
+    for _name in TOOL_ALIASES[_canonical]:
+        TOOL_CAPABILITY[_name] = _capability
+TOOL_CAPABILITY.update({
+    # Claude tools with no Qwen alias entry above.
+    "MultiEdit": CAPABILITY_WRITE,
+    "BashOutput": CAPABILITY_SHELL,
+    "KillShell": CAPABILITY_SHELL,
+    "LS": CAPABILITY_READ,
+})
+
+# Capabilities a reviewer of untrusted text may hold.
+READ_ONLY_CAPABILITIES = {CAPABILITY_READ, CAPABILITY_WEB}
+
+
+def tool_capabilities(tools) -> set:
+    """Capabilities of a `tools:` value (list or comma string), any vocabulary.
+
+    `mcp__...` tools are classed as other. An unknown name comes back as
+    `unknown:<name>` so a caller can stop on it instead of guessing.
+    """
+    if isinstance(tools, str):
+        tools = [t.strip() for t in tools.split(",")]
+    caps = set()
+    for tool in tools or []:
+        tool = str(tool).strip()
+        if not tool:
+            continue
+        if tool.startswith("mcp__"):
+            caps.add(CAPABILITY_OTHER)
+            continue
+        caps.add(TOOL_CAPABILITY.get(tool, "unknown:" + tool))
+    return caps
+
+
+def is_read_only(tools) -> bool:
+    """True when every tool reads or searches the web, and none is unknown.
+
+    An agent with no `tools:` line inherits every tool, so it is never
+    read-only: pass `None` and this returns False.
+    """
+    if tools is None:
+        return False
+    caps = tool_capabilities(tools)
+    return bool(caps) and caps <= READ_ONLY_CAPABILITIES
+
+
+def converted_tools(tools) -> list:
+    """The `tools:` list as Qwen's converter writes it into the installed agent."""
+    if isinstance(tools, str):
+        tools = [t.strip() for t in tools.split(",") if t.strip()]
+    out = []
+    for tool in tools or []:
+        mapped = CLAUDE_TO_QWEN_AGENT_TOOL.get(tool, tool)
+        if mapped is not None:
+            out.append(mapped)
+    return out
