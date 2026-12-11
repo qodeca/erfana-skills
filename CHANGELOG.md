@@ -3,7 +3,7 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [10.6.0] - 2026-12-11
 
 ### Fixed
 
@@ -22,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow 
 - **Gate 7 also checks links in `commands/`.**
 - **Qwen Code 0.29.7 is the tested and minimum version** (was 0.22.3). The tool tables and the agent converter were re-read from the 0.29.7 package; CI pins 0.29.7.
 - **The Qwen test scripts run the Qwen version you really use.** Qwen updates itself into `~/.qwen/updates/npm`; a throwaway HOME hid that and silently tested the older base package. Both scripts now pin the version (`ERFANA_QWEN_VERSION` picks another).
+- **CI uses `actions/setup-node` 7.2.0** (was 7.1.0). (#118)
 - **The smoke test also checks converted agents:** none carries a `model` line, and each agent's read-only verdict is the same before and after conversion.
 
 ### Added
