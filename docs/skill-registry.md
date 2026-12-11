@@ -18,15 +18,15 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
+| autopilot | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
+| backlog | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
+| expert-panel | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
+| fact-checking | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
+| humanize | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
+| issue | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
+| skill | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | agent | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
-| autopilot | 2026-12-10 | fix(skills): harden the fan-out run folder, resume, and fallbacks |
-| backlog | 2026-12-10 | feat(skills): resumable background fan-outs and host-neutral input |
 | design | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
-| expert-panel | 2026-12-10 | fix(skills): safer resume, replaced-agent check, and search briefs |
-| fact-checking | 2026-12-10 | fix(skills): safer resume, replaced-agent check, and search briefs |
-| humanize | 2026-12-10 | fix(skills): harden the fan-out run folder, resume, and fallbacks |
-| issue | 2026-12-10 | fix(skills): safer resume, replaced-agent check, and search briefs |
-| skill | 2026-12-10 | fix(skills): harden the fan-out run folder, resume, and fallbacks |
 | using-erfana | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text (#110) |
 | cut-waste | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
 | finish | 2026-11-19 | feat(skills)!: rename the ship skill to finish (#96) |

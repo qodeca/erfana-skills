@@ -185,3 +185,9 @@ All 42 agents dropped their `model: opus` / `model: sonnet` pin, and Gate 2 now 
 `effort` stays the per-agent cost control on Claude Code; Qwen drops it, so there every agent runs at the session's effort.
 
 **Staged rollout: waived by explicit maintainer decision (2026-12-10).** The change alters runtime behaviour for every user, a staged-rollout trigger in `.claude/CLAUDE.md`; the `rc.1` soak was offered and declined because every specialist agent was failing on Qwen with a non-Claude provider. Evidence instead: live runs on both hosts (Qwen 0.29.7 with DeepSeek, Claude Code with Haiku and Sonnet sessions), a four-way mutation test of the new gate, and a three-lens `/erfana:lens-review` whose findings were fixed before merge. No full erfana skill has run end to end on Qwen.
+
+## v10.6.0 – resumable review fan-outs and host-neutral input (accepted risk)
+
+Five review workflows now share one set of fan-out rules (`skills/expert-panel/references/fan-out.md`): a run folder and manifest under `.local/`, saved results, resume, and web research in the main session unless web calls are pre-approved. The commands read their arguments without placeholders, and the `lens-agent-discoverer` agent is gone.
+
+**Staged rollout: waived by explicit maintainer decision (2026-12-11).** The change alters runtime behaviour of every review workflow and removes an agent, both staged-rollout triggers in `.claude/CLAUDE.md`; the `rc.1` soak was offered and declined. Evidence instead: a resume test on Claude Code (cut after 2 of 4 results, only the missing lens restarted), a `lens-review` in Qwen 0.29.7 plan mode (finished in 83 seconds, no hang), live Qwen checks P1, P4, P6 and P7, and three `/erfana:lens-review` rounds whose should-fix findings were fixed before merge. `get_goal` on Qwen is not checked live, and no full erfana skill has run end to end on Qwen.
