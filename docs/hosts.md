@@ -162,11 +162,21 @@ would live upstream or would cost Claude Code users something.
 - **Skills start by their bare name.** On a newer Qwen release than the tested one, a skill registers as
   a bare slash command (`/spec`, `/issue`); the Claude Code form `/erfana:spec`
   is not registered there. A request in plain words that names the skill also
-  starts it. The bare registration has not been checked on the tested version.
+  starts it. On 0.29.7 a user-scope test skill started by its bare name and
+  received its arguments (`qwen-live-smoke.sh` P7); erfana's own extension
+  skills are assumed to behave the same.
 - **`$ARGUMENTS` is not substituted.** Qwen uses `{{args}}` and otherwise
-  appends the raw invocation to the end of the prompt. Each argument-taking
-  command carries both tokens and a rule for telling which one the host filled
-  in.
+  appends the raw invocation to the end of the prompt. Since v10.6.0 erfana's
+  commands carry no placeholder at all: Claude Code then appends the arguments
+  as an `ARGUMENTS:` line and Qwen appends the invocation, so each command reads
+  its arguments from the end of the prompt on both hosts. P6 checks this on
+  0.29.7 with a user-scope test command; the extension path is assumed to match.
+- **A subagent cannot show an approval prompt.** On Qwen Code a background
+  subagent cannot show one, and web fetch asks for approval by default
+  (0.29.7), so a reviewer's web request waits for an approval the user never
+  sees. erfana's fan-outs therefore do the web research in the main session
+  unless web calls are pre-approved (`yolo` mode), and the reviewers do not
+  search ([`fan-out.md`](../skills/expert-panel/references/fan-out.md)).
 - **`erfana:cut-waste` has nothing to read.** It scans Claude Code's session logs under `~/.claude/projects/`; Qwen Code keeps its sessions elsewhere in another format, so the scanner finds no logs and the skill stops and says so.
 - **Skill activation may be less reliable.** A field report on Claude-authored
   skills under Qwen found the host worse at deciding to load a skill at all, and
@@ -201,7 +211,7 @@ run silently tests the base package – 0.26.4 on the maintainer's machine.
 `scripts/qwen-live-smoke.sh` copies your Qwen `settings.json` and `.env` into
 the throwaway HOME and deletes them on exit. It starts a shipped agent on your
 provider, checks that agents answer to the bare name and not to
-`erfana:<name>`, and checks that a command receives its arguments. It costs
+`erfana:<name>`, and checks that a command and a skill receive their arguments. It costs
 model tokens, so CI does not run it.
 
 ## What is not verified

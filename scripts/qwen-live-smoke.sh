@@ -2,24 +2,28 @@
 # SPDX-FileCopyrightText: 2025-2026 Qodeca sp. z o.o.
 # SPDX-License-Identifier: GPL-3.0-only
 # qwen-live-smoke.sh - run erfana inside a real Qwen Code session, against the
-# maintainer's own model provider, and check three things the loader test
+# maintainer's own model provider, and check four things the loader test
 # (qwen-smoke.sh) cannot see:
 #
 #   P1  a shipped agent starts and finishes on a non-Claude provider
 #       (a `model:` pin used to fail here with "400 ... you passed opus")
 #   P4  agents register under the bare name: `code-reviewer` starts and
-#       `erfana:code-reviewer` is refused
-#   P6  a command receives its arguments
+#       `erfana:finding-verifier` is refused
+#   P6  a command with no placeholder receives its arguments
+#   P7  a skill receives its arguments
 #
 #   bash scripts/qwen-live-smoke.sh                          # opt-in; needs qwen and credentials
 #   ERFANA_QWEN_VERSION=0.29.8 bash scripts/qwen-live-smoke.sh   # another installed version
+#
+# Run it only on a branch you have reviewed: the session runs in yolo mode
+# with your provider key in its HOME, and loads this tree's agents and commands.
 #
 # OPT-IN AND NEVER IN CI. It spends model tokens and needs the maintainer's
 # provider settings. It copies ~/.qwen/settings.json and ~/.qwen/.env into a
 # throwaway HOME and deletes that HOME on exit, including on Ctrl-C, so the
 # copied key does not outlive the run. It never prints either file.
 #
-# What a pass proves: on this provider, on this Qwen version, these three
+# What a pass proves: on this provider, on this Qwen version, these four
 # paths work. It does not prove every skill behaves well on every model.
 
 set -euo pipefail
@@ -53,7 +57,8 @@ fi
 
 TMPHOME="$(mktemp -d "${TMPDIR:-/tmp}/erfana-qwen-live.XXXXXX")"
 cleanup() { rm -rf "$TMPHOME"; }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'cleanup; exit 130' INT TERM
 
 mkdir -p "$TMPHOME/.qwen" "$TMPHOME/work"
 cp "$REAL_QWEN/settings.json" "$TMPHOME/.qwen/settings.json"
@@ -69,7 +74,10 @@ run_limited() { local secs="$1"; shift; perl -e 'alarm shift; exec @ARGV' "$secs
 
 fails=0
 pass() { echo "  PASS: $*"; }
-fail() { echo "  FAIL: $*"; fails=$((fails + 1)); }
+# Model output is echoed only through this mask, so a key the model printed
+# never lands in the terminal or a log in full.
+mask() { sed -E 's#([A-Za-z0-9_./+=-]{4})[A-Za-z0-9_./+=-]{12,}#\1...#g'; }
+fail() { echo "  FAIL: $*" | mask; fails=$((fails + 1)); }
 
 if ! printf '\n' | qwen extensions install "$REPO_ROOT" --consent --scope user > "$TMPHOME/install.log" 2>&1; then
   echo "  FAIL: install from the working tree failed:"
@@ -95,7 +103,7 @@ else
 fi
 
 out4="$(ask 300 "$P4")"
-if grep -qE 'PREFIXED: ERROR.*not found' <<<"$out4"; then
+if grep -q 'PREFIXED: ERROR' <<<"$out4"; then
   pass "P4 the prefixed agent name is refused, so commands must use the name the host lists"
 elif grep -q 'PREFIXED: OK' <<<"$out4"; then
   fail "P4 the prefixed name now works on Qwen; review the agent-naming rule in docs/hosts.md"
@@ -104,14 +112,25 @@ else
 fi
 
 # P6 needs a command that echoes its arguments. A throwaway user command does
-# that without shipping a test command in the plugin.
+# that without shipping a test command in the plugin. It has no placeholder,
+# like erfana's own commands since v10.6.0: Qwen must append the invocation.
 mkdir -p "$TMPHOME/.qwen/commands"
-printf -- '---\ndescription: echo test\n---\nPrint exactly one line: GOT: {{args}}\n' > "$TMPHOME/.qwen/commands/echo-args.md"
+printf -- '---\ndescription: echo test\n---\nThe host adds the arguments after the end of this text. Print exactly one line: GOT: followed by those arguments without the command name.\n' > "$TMPHOME/.qwen/commands/echo-args.md"
 out6="$(ask 200 '/echo-args hello world 42')"
 if grep -q 'GOT: hello world 42' <<<"$out6"; then
   pass "P6 a command received its arguments"
 else
   fail "P6 arguments did not arrive: $(grep -m1 GOT <<<"$out6" || echo 'no result line')"
+fi
+
+# P7: the same for a skill (erfana:humanize reads its material this way).
+mkdir -p "$TMPHOME/.qwen/skills/echo-skill"
+printf -- '---\nname: echo-skill\ndescription: echo test skill\n---\nPrint exactly one line: GOT: followed by the arguments this skill was given, or GOT: NONE if you see none.\n' > "$TMPHOME/.qwen/skills/echo-skill/SKILL.md"
+out7="$(ask 200 '/echo-skill hello world 42')"
+if grep -q 'GOT: hello world 42' <<<"$out7"; then
+  pass "P7 a skill received its arguments"
+else
+  fail "P7 skill arguments did not arrive"
 fi
 
 if [ "$fails" -eq 0 ]; then

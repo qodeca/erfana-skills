@@ -19,25 +19,25 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | Skill | Last updated | Last change |
 |---|---|---|
 | agent | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
+| autopilot | 2026-12-10 | fix(skills): harden the fan-out run folder, resume, and fallbacks |
+| backlog | 2026-12-10 | feat(skills): resumable background fan-outs and host-neutral input |
 | design | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
-| expert-panel | 2026-12-10 | fix(qwen): read-only reviewers by capability, Qwen 0.29.7 (#122) |
-| skill | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
-| humanize | 2026-12-06 | feat(humanize): check reader fit, add explanatory voice (#114) |
+| expert-panel | 2026-12-10 | fix(skills): safer resume, replaced-agent check, and search briefs |
+| fact-checking | 2026-12-10 | fix(skills): safer resume, replaced-agent check, and search briefs |
+| humanize | 2026-12-10 | fix(skills): harden the fan-out run folder, resume, and fallbacks |
+| issue | 2026-12-10 | fix(skills): safer resume, replaced-agent check, and search briefs |
+| skill | 2026-12-10 | fix(skills): harden the fan-out run folder, resume, and fallbacks |
 | using-erfana | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text (#110) |
 | cut-waste | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
-| backlog | 2026-11-19 | fix: one dividing line between issue, backlog and cleanup (#99) |
 | finish | 2026-11-19 | feat(skills)!: rename the ship skill to finish (#96) |
-| issue | 2026-11-19 | fix: one dividing line between issue, backlog and cleanup (#99) |
 | next-batch | 2026-11-19 | feat(skills)!: one issue lifecycle with erfana:backlog (#97) |
 | prompt | 2026-11-18 | fix: remove dated prompt patterns found by the prompt audit (#94) |
 | report | 2026-11-18 | fix: remove dated prompt patterns found by the prompt audit (#94) |
 | article | 2026-10-29 | docs: restructure the docs, generate the reference, and check docs in... |
-| autopilot | 2026-10-29 | fix: harden autopilot against replacing or losing a running goal (#73) |
 | draft-goal | 2026-10-29 | fix: harden autopilot against replacing or losing a running goal (#73) |
 | raise-the-bar | 2026-10-29 | fix: harden autopilot against replacing or losing a running goal (#73) |
 | spec | 2026-10-29 | docs: restructure the docs, generate the reference, and check docs in... |
 | coordinate | 2026-10-28 | feat: work-session skills (autopilot, next-batch, coordinate, expert-... |
-| fact-checking | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 | grill-me | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 | handoff | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 

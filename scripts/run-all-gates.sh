@@ -589,7 +589,10 @@ for src in sorted(glob.glob('skills/*/SKILL.md')):
 # agent prompts without false positives; [text](path) markdown link syntax is
 # unambiguous, unlike bare backticks.
 agents_md = glob.glob('agents/*.md')
-for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md):
+# commands/*.md too (v10.6.0): commands link into skill references such as
+# skills/expert-panel/references/fan-out.md, and a moved file must fail here.
+commands_md = glob.glob('commands/*.md')
+for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/references/*.md') + agents_md + commands_md):
     base_dir = os.path.dirname(src)
     content = open(src, encoding='utf-8').read()
     for m in MD_LINK.finditer(content):
@@ -603,6 +606,29 @@ for src in sorted(glob.glob('skills/*/SKILL.md') + glob.glob('skills/*/reference
         seen.add(key)
         if not os.path.exists(full):
             issues.append((src, p))
+
+# Pass 3 (v10.6.0): plugin-root paths in commands, skills, and agents. Both
+# hosts fill in ${CLAUDE_PLUGIN_ROOT} in a command body (checked on Claude Code
+# 2.1.341 and Qwen Code 0.29.7), and a command has no other way to name a skill
+# reference. The path must stay inside the plugin and be a tracked file, so it
+# ships. Placeholders and globs (<, *, ?, [) are skipped; trailing punctuation
+# is trimmed; the form without braces is checked too.
+import subprocess
+ROOT_REF = re.compile(r'\$\{?CLAUDE_PLUGIN_ROOT\}?/([^\s`)\'"]+)')
+tracked = set(subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.splitlines())
+for src in sorted(glob.glob('commands/*.md') + glob.glob('skills/*/SKILL.md') +
+                  glob.glob('skills/*/references/*.md') + glob.glob('agents/*.md')):
+    for m in ROOT_REF.finditer(open(src, encoding='utf-8').read()):
+        raw = m.group(1).rstrip('.,;:*]>')
+        if not raw or any(c in raw for c in '<*?['):
+            continue
+        key = (src, '${CLAUDE_PLUGIN_ROOT}/' + raw)
+        if key in seen:
+            continue
+        seen.add(key)
+        p = os.path.normpath(raw)
+        if os.path.isabs(raw) or p == '..' or p.startswith('..' + os.sep) or p not in tracked:
+            issues.append(key)
 
 if issues:
     print(f'  FAIL: {len(issues)} broken cross-references')
