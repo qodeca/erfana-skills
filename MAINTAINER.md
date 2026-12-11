@@ -21,13 +21,22 @@ Until a backup maintainer is named:
 - **Hotfixes**: same path; no separate emergency channel – downtime is non-blocking for a developer tool.
 - **Major releases (breaking changes)**: announce in the maintainers' release channel at least 48 hours before tagging.
 
+## Dependabot PRs
+
+`.github/dependabot.yml` sets no `target-branch`, so Dependabot opens its PRs against `main`, which takes only release PRs and emergency fixes (fix tracked in [#127](https://github.com/qodeca/erfana-skills/issues/127)). Until that changes, handle each one in this order:
+
+1. Retarget it to `develop`: `gh pr edit <N> --base develop`.
+2. Start a fresh CI run. Changing the base does not start `verify.yml` again. Close the PR and reopen it at once: reopening starts the checks. A `@dependabot rebase` comment is the other route, but on #118 it brought no new commit within five minutes.
+3. Wait for the checks to pass.
+4. Merge it like a feature PR: `gh pr merge <N> --squash --delete-branch`.
+
 ## Pre-release smoke checklist
 
 Run before tagging any release. CI's static gates (`scripts/run-all-gates.sh`) cover content invariants but not runtime correctness – auto-update propagation and skill discovery surface only at runtime. One manual check, ~5 minutes:
 
 1. **Plugin install on a second machine.** On a clean machine (no token needed – public marketplace), run `/plugin marketplace update erfana-skills`, then `/plugin install erfana@erfana-skills` (or `/plugin update erfana@erfana-skills` if it is already installed) as a separate command. Confirm `/plugin list` shows the new version and any new sub-skill appears in autocomplete (`/erfana:<...>`). No per-version install syntax has been confirmed, so this installs whatever the marketplace serves from `main`.
 
-2. **Qwen install from the marketplace.** `bash scripts/qwen-smoke.sh --require` covers the working tree; before a release, repeat it against the tag so what ships is what was tested. The script is hermetic – it exports a throwaway `HOME` and never touches the real `~/.qwen`. Remember what a green run does **not** prove: it exercises the loader and the conversion, never the executor. No erfana skill has yet run end to end inside a Qwen session.
+2. **Qwen install from the marketplace.** `bash scripts/qwen-smoke.sh --require` covers the working tree; run it on the commit you will tag. After the GitHub Release, release step 10 (`.claude/skills/releasing-erfana/SKILL.md`) repeats it against the published tag with `--from-marketplace`. The script is hermetic – it exports a throwaway `HOME` and never touches the real `~/.qwen`. Remember what a green run does **not** prove: it exercises the loader and the conversion, never the executor. No erfana skill has yet run end to end inside a Qwen session.
 3. **Version drift.** Confirm `scripts/_lib/host_matrix.py` `tested_version`, the npm pin in `.github/workflows/verify.yml`, and any version stated in prose all still agree. Gate 15 check 8 enforces this across `host_matrix.py`'s own three version fields, the workflow pin and the prose sites, so a green gate run covers it - with one deliberate hole: a line carrying a historical marker ("and earlier", "upstream in") is exempt, so a genuine drift phrased that way would pass. Check the weekly `qwen-canary` run for an open `qwen-drift` issue, which is the only signal that the pin should move.
 
 If any item fails: do not tag. Fix the underlying issue, re-run CI, re-run the failing item. Successful checklist runs do not need to be recorded – failures should be triaged as a release-blocker bug.
