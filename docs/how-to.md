@@ -366,7 +366,7 @@ An unattended run is work Claude keeps doing turn after turn while you are away.
 
 Your Claude Code version must have the `/goal` command. To check, type `/goal` alone; if Claude Code does not know the command, update Claude Code.
 
-Qwen Code has a `/goal` command of its own, but it works differently (its commands include `/goal pause` and `/goal resume`, and its turn limits are settings rather than words in the goal). Autopilot writes its goal for Claude Code's `/goal`, and a run with Qwen Code's has not been tried. On Qwen Code, the state file and the owner queue work as described below; whether the goal keeps the run going there is not verified.
+Qwen Code has a `/goal` command of its own, but it works differently (its commands include `/goal pause` and `/goal resume`, and its turn limits are settings rather than words in the goal). Autopilot writes its goal for Claude Code's `/goal`, and a run with Qwen Code's has not been tried. On Qwen Code, the state file and the owner queue work as described below; whether the goal keeps the run going there is not verified. To find out whether a goal is already running, autopilot first asks Qwen Code's `get_goal` tool, and asks you only when the tool gives no clear answer. The tool's name and answer shape are not yet checked live.
 
 Autopilot has golden test cases but has not yet had a live end-to-end run; see the v9.1.0 entry in [`known-caveats.md`](known-caveats.md). Keep that in mind before you leave a long run alone.
 
