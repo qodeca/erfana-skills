@@ -1,0 +1,8 @@
+supply,item,price_gbp,unit,valid_from,valid_to
+electricity,use,0.262,per kWh,2025-04-01,2025-06-30
+electricity,use,0.248,per kWh,2025-07-01,2025-09-30
+electricity,standing charge,1.20,per day,2025-04-01,2025-09-30
+gas,use,0.068,per kWh,2025-04-01,2025-09-30
+gas,standing charge,2.40,per day,2025-04-01,2025-09-30
+water,use (supply and waste water together),3.84,per m3,2025-04-01,2025-09-30
+water,standing charge,0.85,per day,2025-04-01,2025-09-30

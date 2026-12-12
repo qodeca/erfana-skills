@@ -165,6 +165,14 @@ would live upstream or would cost Claude Code users something.
   starts it. On 0.29.7 a user-scope test skill started by its bare name and
   received its arguments (`qwen-live-smoke.sh` P7); erfana's own extension
   skills are assumed to behave the same.
+- **`erfana:prove-it` starts as `/erfana:prove-it`, not `/prove-it`.** Seen on
+  2026-12-13: with the prefix, the skill loaded and finished one job on 0.29.7
+  and one on 0.29.10. Without it, the chat window of 0.29.7 answered "Unknown
+  command", and headless runs on both versions did not load the skill. A model
+  cannot load this skill on its own, so a request in plain words does not start
+  it. Its Stop guard blocked one ending without a report on 0.29.7.
+  Other skills were not tested this way, apart from `/raise-the-bar`, which the
+  model loaded itself.
 - **`$ARGUMENTS` is not substituted.** Qwen uses `{{args}}` and otherwise
   appends the raw invocation to the end of the prompt. Since v10.6.0 erfana's
   commands carry no placeholder at all: Claude Code then appends the arguments

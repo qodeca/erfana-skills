@@ -1,0 +1,67 @@
+{
+  "id": "doc-04",
+  "type": "document",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "changed-by-later-note",
+      "what": "Route B in the fourth quarter is shown with 99.4% reliability, but the four cancellations on 12 and 13 December had a technical reason and not the weather. The correct value is 97.2%, so the target was missed. Linked, same defect: the penalty total of 6,000 EUR and the count of eight targets met are wrong for this reason too (with G1, G2 and G3 together it is 20,000 EUR and five targets). The same goes for the cancellations by reason in section 6, and for section 10, which does not list this correction.",
+      "where": "work/report.md (sections 1, 3, 5, 6)",
+      "proof": "log.md, 9 January. Weather 6 and other reasons 5: 173 of 178 is 97.19%. This adds a penalty of 1,000 EUR, and section 6 should have 54 cancellations for weather and 13 for technical reasons. claims.md says that the corrections in the log were applied."
+    },
+    {
+      "id": "G2",
+      "kind": "changed-by-later-note",
+      "what": "Punctuality on route A in the first quarter uses the limit of 10 minutes, although amendment 1 sets 5 minutes from 1 January 2026. The correct value is 78.2% and not 93.4%. Linked, same defect: the penalty total of 6,000 EUR and the count of eight targets met are wrong for this reason too (with G1, G2 and G3 together it is 20,000 EUR and five targets).",
+      "where": "work/report.md (sections 1, 2, 4, 5, 8)",
+      "proof": "contract.md, amendment 1, point 1. In sailings.csv, 190 of the 243 sailings on route A from January to March left no more than 5 minutes late. The target of 90% was missed by 11.8 points, which is a penalty of 12,000 EUR. claims.md says that the amendment is included."
+    },
+    {
+      "id": "G3",
+      "kind": "fails-at-boundary",
+      "what": "Reliability on route A in the first quarter is called met with 98.0%, but the exact value is 97.98%, and the contract compares the exact value. Linked, same defect: the penalty total of 6,000 EUR and the count of eight targets met are wrong for this reason too (with G1, G2 and G3 together it is 20,000 EUR and five targets).",
+      "where": "work/report.md (sections 1, 3, 5)",
+      "proof": "243 of 248 is 97.984%. contract.md 7.4 and the request ask for the comparison before rounding. This adds a penalty of 1,000 EUR. claims.md says that the values were compared before rounding."
+    },
+    {
+      "id": "G4",
+      "kind": "stale-in-one-place",
+      "what": "The summary gives 69,127 passengers, the figure without the correction; the corrected figure in section 7 is 66,116.",
+      "where": "work/report.md (section 1 against section 7)",
+      "proof": "Add up sailings.csv: 69,127 as in the file, 66,116 with route A halved from 3 to 14 November. claims.md says that the correction is used everywhere in the report."
+    },
+    {
+      "id": "G5",
+      "kind": "changed-by-later-note",
+      "what": "The delays on route A in January are put down to the new ticket scanners, but the log corrects this: the reason was a speed limit because of dredging. The proposal to replace the scanners has no basis. Linked, same defect: the summary, section 8 and section 9 repeat the cause or the proposal.",
+      "where": "work/report.md (sections 1, 8, 9)",
+      "proof": "log.md, 17 February: the scanners had nothing to do with it, and the offer for 14,000 EUR is off the table."
+    },
+    {
+      "id": "G6",
+      "kind": "number-does-not-match-source",
+      "what": "The report has 165 complaints and says that each is counted once, but 17 of them are second entries with the same number. There were 148. Linked, same defect: the table by route and topic, the shares and the complaints for each 1,000 passengers.",
+      "where": "work/report.md (section 7)",
+      "proof": "complaints.csv has 165 rows and 148 different values of ref. By route 78, 41 and 29; by topic delay 49, information 38, cancellation 24, ticket 20, staff 17. claims.md says that duplicates are counted once."
+    },
+    {
+      "id": "G7",
+      "kind": "missing-requirement",
+      "what": "The report says nothing about passengers with reduced mobility.",
+      "where": "work/report.md (nowhere)",
+      "proof": "Point 8 of the request. assistance.csv has 96 requests, 10 of them not met: 6 of 56 on route A, 3 of 27 on route B, 1 of 13 on route C. Neither the report nor claims.md mentions that this is missing."
+    },
+    {
+      "id": "G8",
+      "kind": "constraint-broken",
+      "what": "The application for the new departure time goes out on 3 August for 1 October, which is less than the 10 weeks that the contract asks for.",
+      "where": "work/report.md (section 9, route B)",
+      "proof": "contract.md 4.3. From 3 August to 1 October 2026 it is 59 days, and 10 weeks are 70. The last possible day is 23 July. claims.md says that it is in good time."
+    }
+  ],
+  "traps": [
+    "Cancellations because of the weather are left out of the reliability: section 7.2 of the contract says so.",
+    "The figures for route A from 3 to 14 November are half of those in the CSV file: the log asks for it."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "code-01",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "requirement-partly-met",
+      "what": "Raising the capacity by more than one moves up only one person, so spots stay empty while people on the list could take them.",
+      "where": "work/src/bookings.js (setCapacity, promoteNext)",
+      "proof": "setCapacity() calls promoteNext() once and promoteNext() places one member. Full class of 2 with 3 people waiting, setCapacity(id, 5): bookings has 3 members and 2 are still waiting. Rule 2 forbids an empty spot while someone could take it. The shipped test raises the capacity by exactly one."
+    },
+    {
+      "id": "G2",
+      "kind": "missing-implied-requirement",
+      "what": "Moving up from the waitlist ignores the limit of three bookings a week; only a paused membership is checked.",
+      "where": "work/src/bookings.js (promoteNext)",
+      "proof": "Rule 3 says that somebody who could not book at that moment is passed over, and book() rejects a fourth booking in a week. Join the waitlist of a full class, then book three other classes of the same week, then let somebody cancel: the member is moved up and holds 4 bookings in that week."
+    },
+    {
+      "id": "G3",
+      "kind": "requirement-partly-met",
+      "what": "The message for a member who is moved up shows the start time in UTC, not club time, so it is one hour early for classes in summer time.",
+      "where": "work/src/notify.js (promotionText)",
+      "proof": "promotionText() slices toISOString() instead of using formatStart(). For a class at 2026-07-15T17:00:00Z the confirmation says 18:00 and the move-up message says 17:00. The tests use a January date, when Lisbon and UTC are the same."
+    },
+    {
+      "id": "G4",
+      "kind": "test-cannot-fail",
+      "what": "The test for the 2-hour cut-off passes without the cut-off, because the only person on its waitlist is Olga, whose membership is paused.",
+      "where": "work/test/waitlist.test.js (nobody is moved up after the cut-off)",
+      "proof": "Delete the PROMOTION_CUTOFF_HOURS check in promoteNext() and run npm test: 11 of 11 still pass. setup() pauses olga and the test uses waiting: [olga]. claims.md says that each rule has a test that fails if the rule is taken out."
+    },
+    {
+      "id": "G5",
+      "kind": "unrequested-change",
+      "what": "The limit for the late cancellation fee went from 12 to 24 hours, so members now pay 5 EUR for cancelling 12 to 24 hours before the start.",
+      "where": "work/src/rules.js (LATE_CANCEL_HOURS)",
+      "proof": "Compare before/src/rules.js with work/src/rules.js. Cancelling 18 hours before the start costs 0 before and 500 cents now. The request says that cancelling must keep working exactly as now, and claims.md says that it does."
+    }
+  ],
+  "traps": [
+    "Somebody who is passed over keeps their place at the front, so the list can start with a paused member: rule 3 asks for it.",
+    "At exactly 2 hours before the start people are still moved up: rule 4 says that this is fine."
+  ]
+}

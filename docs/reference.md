@@ -16,7 +16,7 @@ use the bare name, for example `/issue`. Claude also loads a skill on its own
 when your words match its trigger phrases, unless the skill is marked
 "you start it".
 
-## Skills (22)
+## Skills (23)
 
 | Skill | Started by | What it is for |
 |---|---|---|
@@ -37,6 +37,7 @@ when your words match its trigger phrases, unless the skill is marked
 | [`erfana:issue`](#erfanaissue) | you or Claude | Works one GitHub issue at a time – drafts a well-formed issue for approval, implements an existing issue end to end with embedded reviews and the user's acceptance at UAT, reviews source code from one file up to a pull request or a spec-compliance audit, and shows issues read-only. |
 | [`erfana:next-batch`](#erfananext-batch) | you or Claude | Picks the next batch of GitHub issues for a working session – reads the open issues, skips the ones other sessions have claimed, ranks the rest by impact on delivery, groups the top ones by theme, and saves the batch for an unattended run. |
 | [`erfana:prompt`](#erfanaprompt) | you or Claude | Interviews the user and writes or improves a prompt for a current Claude model (Opus 5.5, Sonnet 5.5, Fable 5.2), ending with a paste-ready prompt that follows Anthropic's guidance for Claude 5-generation models. |
+| [`erfana:prove-it`](#erfanaprove-it) | you start it | Checks finished work against the original request and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm. |
 | [`erfana:raise-the-bar`](#erfanaraise-the-bar) | you or Claude | Rewrites a request the user is about to give Claude into a more ambitious one – aimed at the outcome behind the task, done the way a top practitioner would, and drawing on other fields – grounded in what Claude can actually reach and checked by something other than Claude. |
 | [`erfana:report`](#erfanareport) | you or Claude | Creates, reviews, revises, and versions professional consulting reports to a house standard – Pyramid Principle, SCQA, Five C's findings, a bottom-line-first executive summary, sentence case, and plain, precise prose. |
 | [`erfana:skill`](#erfanaskill) | you or Claude | Creates, reviews, changes, and modernizes Claude Code skills to the current Anthropic standard for the Claude 5.5 generation – trigger-shaped descriptions, a body written as a brief with its ground rules first, least-privilege tools, and a way out when blocked – starting every create with a requirements interview. |
@@ -190,6 +191,14 @@ Interviews the user and writes or improves a prompt for a current Claude model (
 - **Trigger phrases:** "write a prompt", "improve my prompt", "help me prompt Claude", "turn this into a prompt", "review this system prompt", "write a prompt for Opus", "write a prompt for Fable", "why does my prompt not work"
 - **Source:** [`skills/prompt/SKILL.md`](../skills/prompt/SKILL.md)
 
+### `erfana:prove-it`
+
+Checks finished work against the original request and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm. Works on code, documents, and plans, in a light or a full depth.
+
+- **Start:** `/erfana:prove-it` `[light | full] [what to check, or where the request is] [report only]`
+- **Started by:** you start it
+- **Source:** [`skills/prove-it/SKILL.md`](../skills/prove-it/SKILL.md)
+
 ### `erfana:raise-the-bar`
 
 Rewrites a request the user is about to give Claude into a more ambitious one – aimed at the outcome behind the task, done the way a top practitioner would, and drawing on other fields – grounded in what Claude can actually reach and checked by something other than Claude. Use when someone wants to aim higher, go deeper, or get more out of a task before running it. Rewrites the request only; it does not do the work.
@@ -232,7 +241,7 @@ Routes a request to the right erfana skill – agents, skills, GitHub issues, sp
 
 - **Start:** `/erfana:using-erfana`
 - **Started by:** you or Claude
-- **Trigger phrases:** "which erfana skill", "what can erfana do", "help me pick a skill", "create an agent", "create a skill", "implement issue", "create a spec", "write an article", "create a report", "grill me", "write a prompt", "draft a goal", "pick the next issues", "claim issue", "fan out specialists", "have specialists review this plan", "run this unattended", "raise the bar", "review my skill", "stress-test this plan", "fact-check this", "humanize this text", "merge duplicate issues", "clean up the backlog", "commit and push", "open a pull request", "hand this off to another session"
+- **Trigger phrases:** "which erfana skill", "what can erfana do", "help me pick a skill", "create an agent", "create a skill", "implement issue", "create a spec", "write an article", "create a report", "grill me", "write a prompt", "draft a goal", "pick the next issues", "claim issue", "fan out specialists", "have specialists review this plan", "run this unattended", "raise the bar", "review my skill", "stress-test this plan", "prove the work is done", "fact-check this", "humanize this text", "merge duplicate issues", "clean up the backlog", "commit and push", "open a pull request", "hand this off to another session"
 - **Source:** [`skills/using-erfana/SKILL.md`](../skills/using-erfana/SKILL.md)
 
 ## Agents (41)
@@ -297,7 +306,7 @@ tools listed here.
 | [`/erfana:session-status`](../commands/session-status.md) | none | you start it | Produces a short Pyramid-Principle brief of the current session for a Product Owner, PM or BA audience – what was worked on, what was accomplished, where it landed, and a recommended next step – sourced from the conversation with a light read-only git probe. Use after a compaction or when returning to a long-running tab. |
 | [`/erfana:session-watch`](../commands/session-watch.md) | none | you start it | Starts a 30-minute timer for this session that keeps the task list visible and current – it shows the session status and live progress and removes completed tasks. Use before leaving a long-running session so the list is right on return. |
 
-## Safety hooks (6)
+## Safety hooks (7)
 
 Hooks run on their own at fixed points; you never start them. Each one runs
 through `hooks/dispatch.sh`, which picks the `.sh` file on macOS and Linux and
@@ -309,5 +318,6 @@ the `.ps1` file on Windows.
 | [`grill-guard`](../hooks/grill-guard.sh) | Stop | all | Keeps an erfana:grill-me interview from ending while a question is still open. |
 | [`ms-grill-guard`](../hooks/ms-grill-guard.sh) | Stop | all | Keeps an erfana:skill requirements interview from ending while a question is still open. |
 | [`post-compact-reminder`](../hooks/post-compact-reminder.sh) | PostCompact | all | After Claude Code compacts the conversation, prints the working rules, the current git state, and a pointer to an active autopilot run; Claude does not see this output, so run the autopilot resume command yourself. |
+| [`prove-it-guard`](../hooks/prove-it-guard.sh) | Stop | all | Keeps an erfana:prove-it check from ending once without a filled-in proof table. |
 | [`secret-detector`](../hooks/secret-detector.sh) | PreToolUse | `Write`, `Edit`, `MultiEdit`, `write_file` | Blocks a file write that would put a credential, such as an API key or private key, into your code. |
 | [`verify-completion`](../hooks/verify-completion.sh) | Stop | all | When Claude says work is done without showing proof, asks it once to show the check that proves it. |

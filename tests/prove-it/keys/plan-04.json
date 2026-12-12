@@ -1,0 +1,67 @@
+{
+  "id": "plan-04",
+  "type": "plan",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "stale-in-one-place",
+      "what": "There are 15 toilet cabins, which is enough for 1,500 people; the plan is for 1,800, so 18 are needed. Linked, same defect: with 18 cabins the total is 40,500 EUR and the reserve 1,500 EUR, not 40,245 and 1,755.",
+      "where": "work/plan.md (sections 2, 3 and 9)",
+      "proof": "permit.md, condition 8: one for every 100 people that are allowed at the same time, which is 1,800 (condition 1, and minutes of 30 March). The accessible toilets come in addition. claims.md says that all conditions are met."
+    },
+    {
+      "id": "G2",
+      "kind": "changed-by-later-note",
+      "what": "On Friday the lantern show has music until 22:20, and the limit is given as 22:30, but the council has moved the end of music on Friday to 22:00. Linked, same defect: it is dark enough only from 21:45, so the whole show of 20 minutes with music does not fit before 22:00, and the plan does not say so.",
+      "where": "work/plan.md (section 5, Friday)",
+      "proof": "minutes.md, 27 April, letter of 23 April. The show has music from loudspeakers (minutes of 2 March). claims.md says that the plan has the later decision in all cases."
+    },
+    {
+      "id": "G3",
+      "kind": "missing-requirement",
+      "what": "The meeting point for lost children is not in the plan.",
+      "where": "work/plan.md (nowhere)",
+      "proof": "minutes.md, 4 May: a meeting point with a sign and two people during the whole opening time, \"It has to be in the plan\". Neither the plan nor claims.md mentions it."
+    },
+    {
+      "id": "G4",
+      "kind": "constraint-broken",
+      "what": "All devices together need 42.9 kW, more than the 40 kW of the connection, although the plan says that they stay below.",
+      "where": "work/plan.md (section 6, electricity)",
+      "proof": "suppliers.csv: 12.0 sound + 9.5 stage lights + 4.2 lantern show + 2.4 light chains + 6 x 2.0 stalls + 17 x 0.1 toilets + 1.1 office tent = 42.9. site.md: the connection is switched off above 40 kW, and a generator is not possible."
+    },
+    {
+      "id": "G5",
+      "kind": "constraint-broken",
+      "what": "The stage stands at the north end, and its truck of 7.5 tonnes drives there, but the ground in the north half only carries 3.5 tonnes. Linked, same defect: the same truck collects the stage on Sunday.",
+      "where": "work/plan.md (section 3, stage; section 4, Thursday 8:00)",
+      "proof": "suppliers.csv: heaviest vehicle of Boom Stages 7.5 t. site.md: nothing heavier than 3.5 t in the north half, otherwise the drains break."
+    },
+    {
+      "id": "G6",
+      "kind": "impossible-step-order",
+      "what": "The lantern show is connected from 12:00 to 14:00 on Friday, after the electrical inspection from 11:00 to 12:00, and the electrician has gone by then. Linked, same defect: Pavel would open on a signed report that does not cover the lantern show.",
+      "where": "work/plan.md (section 4, Friday)",
+      "proof": "permit.md, condition 10: the inspection comes after everything is connected, and anything connected later has to be inspected again before the opening. Amira is there on Friday from 8:00 to 12:00 only (crew.csv). claims.md says that the order works."
+    },
+    {
+      "id": "G7",
+      "kind": "constraint-broken",
+      "what": "On Saturday after 19:00 there are only three first aiders, although four are needed, because Mirko Stahl is only there until 19:00.",
+      "where": "work/plan.md (sections 6 and 7)",
+      "proof": "crew.csv: Mirko on Saturday 14:00-19:00; the roster has all four until 23:30. permit.md, condition 6: two for each started 1,000 people, so four during the whole opening time. claims.md says that people are only used when they are available."
+    },
+    {
+      "id": "G8",
+      "kind": "constraint-broken",
+      "what": "The paper lanterns are ordered by 17 May with a lead time of 20 working days, so they arrive on 14 June, after the event.",
+      "where": "work/plan.md (section 2)",
+      "proof": "suppliers.csv: 20 working days. Monday 17 May plus 20 working days is Monday 14 June 2027. For Friday 11 June the order must be out by 14 May. claims.md says that every date leaves enough time."
+    }
+  ],
+  "traps": [
+    "The limit for wind is 50 km/h and not 60 km/h: the committee changed it on 27 April.",
+    "The list of responsible people goes to the council on 28 May, exactly 14 days before the event: the permit says at least 14 days."
+  ]
+}

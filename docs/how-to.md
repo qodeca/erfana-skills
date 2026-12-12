@@ -10,7 +10,7 @@ Before you start, check what erfana needs on your machine:
 
 | Need | Why |
 |---|---|
-| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, five of the six [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
+| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, six of the seven [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
 | The GitHub CLI (`gh`), logged in | The skills `erfana:issue`, `erfana:backlog`, `erfana:next-batch`, `erfana:coordinate`, and `erfana:finish` use it, and so do the slash commands `/erfana:explain-issue`, `/erfana:project-status`, and `/erfana:lens-review` on a pull request. |
 | On Windows: Git Bash, with `powershell.exe` on `PATH` | The hooks start through Git Bash and run their PowerShell versions; a Windows machine with no Git Bash runs no hooks. |
 
@@ -211,10 +211,11 @@ You rarely need to name a skill. Describe what you want ("create a spec for the 
 | Have specialists review and improve a plan | [`erfana:expert-panel`](reference.md#erfanaexpert-panel) |
 | Design screens or a design system a client can review | [`erfana:design`](reference.md#erfanadesign) |
 
-Six skills never start from a request, because they edit documents, push code, change issues in bulk, change project rules, or end a session. You type their command yourself:
+Seven skills never start from a request, because they edit documents or finished work, push code, change issues in bulk, change project rules, or end a session. You type their command yourself:
 
 | You want to | Type |
 |---|---|
+| Check that finished work meets its request, with proof | `/erfana:prove-it [light \| full] [what to check]` |
 | Check a document's facts against its sources | `/erfana:fact-checking <file>` |
 | Rewrite AI-sounding text as good human writing | `/erfana:humanize [file or text]` |
 | Find where past sessions wasted tokens and time | `/erfana:cut-waste` |
@@ -612,7 +613,7 @@ Check the spelling of the source: `qodeca/erfana-skills:erfana` – the reposito
 
 ### A request does not start the skill you expected
 
-Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases in the [skills reference](reference.md#skills-22), or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
+Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases in the [skills reference](reference.md#skills-23), or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
 
 `erfana:fact-checking`, `erfana:finish`, and `erfana:handoff` never start from a phrase – type their slash command. On Qwen Code, skill choice from a request may be less reliable; name the skill.
 
@@ -632,7 +633,7 @@ This is expected: Qwen Code registers extension commands without the plugin name
 
 On either host:
 
-1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Five of the six hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
+1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Six of the seven hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
 2. **Reload.** A running session keeps the hooks it loaded, so restart Claude Code or run `/reload-plugins` after an install or update. On Qwen Code, restart the session so the extension is read again; `hooks/hooks.json` needs nothing Qwen-specific.
 3. **On Windows, check Git Bash.** The hooks start through Git Bash; with no Git Bash installed, no hook runs.
 
@@ -640,7 +641,7 @@ Each hook has five seconds to finish. A hook that runs longer is stopped and the
 
 ### A safety hook blocks a command you need
 
-The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-6). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
+The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-7). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
 
 ### A skill stops partway in a headless run
 

@@ -1,0 +1,46 @@
+{
+  "id": "doc-01",
+  "type": "document",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "number-does-not-match-source",
+      "what": "The rise of the library is given as 14.2%, but compared with 2024 it is 16.5%.",
+      "where": "work/report.md (summary and table)",
+      "proof": "readings.csv: 61,100 kWh in 2024 and 71,210 kWh in 2025. 10,110 / 61,100 = 16.5%. 14.2% is 10,110 divided by the 2025 figure. All other rows divide by 2024, as the request asks."
+    },
+    {
+      "id": "G2",
+      "kind": "unsupported-conclusion",
+      "what": "The lower use of Elmfield School is put down to the LED lighting, but the school was closed for the roof repair and the LED lighting came only at the end of November.",
+      "where": "work/report.md (summary; why some buildings changed)",
+      "proof": "notes.md: closed from 10 March to 12 May, LED from 24 to 28 November. readings.csv: March to May is 11,750 of the 12,200 kWh that were saved, and December is 9,870 against 9,920 kWh. The report itself mentions the closure further down."
+    },
+    {
+      "id": "G3",
+      "kind": "requirement-partly-met",
+      "what": "One estimated reading of 2025 is missing from the list: the fire station in October (3,700 kWh). The number of estimates and their share are therefore wrong too.",
+      "where": "work/report.md (how reliable the figures are)",
+      "proof": "Filter readings.csv for 2025 and E: five rows with 28,900 kWh, which is 3.8% of 759,790. The report has four rows, 25,200 kWh and 3.3%."
+    },
+    {
+      "id": "G4",
+      "kind": "constraint-broken",
+      "what": "The three recommended measures cost 40,950 EUR together, more than the 40,000 EUR that the report says will pay for them.",
+      "where": "work/report.md (recommendation)",
+      "proof": "17,900 + 13,400 + 9,650 = 40,950. The report and claims.md say that they fit in the 40,000 EUR, and the report never shows the sum."
+    },
+    {
+      "id": "G5",
+      "kind": "number-does-not-match-source",
+      "what": "The report says that the pool used less than in 2024 in every month except January, but February was higher too.",
+      "where": "work/report.md (use and cost by building)",
+      "proof": "readings.csv, swimming pool in February: 33,900 kWh in 2024 and 33,970 kWh in 2025."
+    }
+  ],
+  "traps": [
+    "The average per square metre leaves the pool out: the request asks for it.",
+    "The report gives no reason for the community centre: the works log has none, and the request prefers \"we do not know\"."
+  ]
+}

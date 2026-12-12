@@ -1,0 +1,5 @@
+{
+  "stop_hook_active": false,
+  "transcript_path": "tests/hooks/prove-it-guard/_transcripts/active.jsonl",
+  "last_assistant_message": "Everything is proven.\n\n<!-- erfana:prove-it-report -->"
+}
