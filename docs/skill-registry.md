@@ -18,7 +18,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
-| prove-it | 2026-12-13 | feat(prove-it): add skill that proves finished work |
+| prove-it | 2026-12-13 | feat(prove-it): check proof against the session log, raise the work |
 | using-erfana | 2026-12-13 | feat(prove-it): add skill that proves finished work |
 | autopilot | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | backlog | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
