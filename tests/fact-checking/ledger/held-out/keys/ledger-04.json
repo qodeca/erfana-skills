@@ -1,0 +1,373 @@
+{
+  "id": "ledger-04",
+  "clean": false,
+  "total_claims": 44,
+  "claims": [
+    {
+      "id": "L01",
+      "line": 8,
+      "text": "Brannock ran a goods-to-person pilot at Millbrook with AMRs leased from Tessellate Robotics GmbH",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:12"
+    },
+    {
+      "id": "L02",
+      "line": 10,
+      "text": "The Operations Board approved the pilot proposal on 8 May 2024",
+      "wrong": true,
+      "source": "sources/pilot-proposal.md:4"
+    },
+    {
+      "id": "L03",
+      "line": 18,
+      "text": "Carla Mendes, Vice President Operations, sponsored the pilot",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:39"
+    },
+    {
+      "id": "L04",
+      "line": 20,
+      "text": "Jonas Weber, Site General Manager at Millbrook, led the pilot",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:40"
+    },
+    {
+      "id": "L05",
+      "line": 22,
+      "text": "Aisha Rahman, Automation Engineer, was the engineering lead",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:41"
+    },
+    {
+      "id": "L06",
+      "line": 26,
+      "text": "Robots leased: 58",
+      "wrong": true,
+      "source": "sources/pilot-proposal.md:18"
+    },
+    {
+      "id": "L07",
+      "line": 27,
+      "text": "Pick stations: 12",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:19"
+    },
+    {
+      "id": "L08",
+      "line": 28,
+      "text": "Pilot zone floor area: 6,500 square metres",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:20"
+    },
+    {
+      "id": "L09",
+      "line": 29,
+      "text": "Millbrook total floor area: 22,000 square metres",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:21"
+    },
+    {
+      "id": "L10",
+      "line": 30,
+      "text": "Pilot start: 3 November 2025",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:22"
+    },
+    {
+      "id": "L11",
+      "line": 31,
+      "text": "Pilot end: 22 February 2026",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:23"
+    },
+    {
+      "id": "L12",
+      "line": 33,
+      "text": "The rest of the site kept manual picking as the comparison zone",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:26"
+    },
+    {
+      "id": "L13",
+      "line": 37,
+      "text": "The approved pilot budget was 1.2 million EUR in total",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:35"
+    },
+    {
+      "id": "L14",
+      "line": 39,
+      "text": "The largest budget line was the robot lease at 780,000 EUR",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:32"
+    },
+    {
+      "id": "L15",
+      "line": 41,
+      "text": "The Wi-Fi upgrade in the pilot zone cost 62,000 EUR",
+      "wrong": false,
+      "source": "sources/email-thread-tessellate.md:28"
+    },
+    {
+      "id": "L16",
+      "line": 43,
+      "text": "The Wi-Fi upgrade cost was included in the original pilot budget",
+      "wrong": true,
+      "source": "sources/email-thread-tessellate.md:28"
+    },
+    {
+      "id": "L17",
+      "line": 49,
+      "text": "Baseline picks per labour hour in the pilot zone: 95",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:46"
+    },
+    {
+      "id": "L18",
+      "line": 49,
+      "text": "Target picks per labour hour: at least 160 by the end of the pilot",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:46"
+    },
+    {
+      "id": "L19",
+      "line": 51,
+      "text": "Order accuracy target: at least 99.5%",
+      "wrong": false,
+      "source": "sources/pilot-proposal.md:47"
+    },
+    {
+      "id": "L20",
+      "line": 59,
+      "text": "November 2025 picks per labour hour: 112",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:9"
+    },
+    {
+      "id": "L21",
+      "line": 59,
+      "text": "November 2025 order accuracy: 99.61%",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:9"
+    },
+    {
+      "id": "L22",
+      "line": 60,
+      "text": "December 2025 picks per labour hour: 138",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:10"
+    },
+    {
+      "id": "L23",
+      "line": 60,
+      "text": "December 2025 order accuracy: 99.70%",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:10"
+    },
+    {
+      "id": "L24",
+      "line": 61,
+      "text": "January 2026 picks per labour hour: 164",
+      "wrong": true,
+      "source": "sources/pilot-results-datasheet.md:11"
+    },
+    {
+      "id": "L25",
+      "line": 61,
+      "text": "January 2026 order accuracy: 99.78%",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:11"
+    },
+    {
+      "id": "L26",
+      "line": 62,
+      "text": "February 2026 picks per labour hour: 164",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:12"
+    },
+    {
+      "id": "L27",
+      "line": 62,
+      "text": "February 2026 order accuracy: 99.81%",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:12"
+    },
+    {
+      "id": "L28",
+      "line": 64,
+      "text": "Robot availability averaged 97.6% over the pilot",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:14"
+    },
+    {
+      "id": "L29",
+      "line": 72,
+      "text": "Final weeks picks per labour hour, pilot zone: 164",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:20"
+    },
+    {
+      "id": "L30",
+      "line": 72,
+      "text": "Final weeks picks per labour hour, manual zone: 97",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:20"
+    },
+    {
+      "id": "L31",
+      "line": 73,
+      "text": "Walking distance per picker per shift, pilot zone: 3.1 km",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:21"
+    },
+    {
+      "id": "L32",
+      "line": 73,
+      "text": "Walking distance per picker per shift, manual zone: 14.8 km",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:21"
+    },
+    {
+      "id": "L33",
+      "line": 74,
+      "text": "Mis-picks per 10,000 order lines, pilot zone: 9",
+      "wrong": true,
+      "source": "sources/pilot-results-datasheet.md:22"
+    },
+    {
+      "id": "L34",
+      "line": 74,
+      "text": "Mis-picks per 10,000 order lines, manual zone: 52",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:22"
+    },
+    {
+      "id": "L35",
+      "line": 76,
+      "text": "Busiest day 18 December 2025 with 41,300 order lines in the pilot zone",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:27"
+    },
+    {
+      "id": "L36",
+      "line": 82,
+      "text": "A charging station firmware fault from 9 to 11 January 2026 took 11 robots out of service",
+      "wrong": false,
+      "source": "sources/pilot-results-datasheet.md:31"
+    },
+    {
+      "id": "L37",
+      "line": 88,
+      "text": "Of 62 survey respondents, 74% said goods-to-person is better than manual picking",
+      "wrong": false,
+      "source": "sources/staff-feedback-and-board-minutes.md:7"
+    },
+    {
+      "id": "L38",
+      "line": 90,
+      "text": "Jonas Weber said: We were told nobody would lose their job, and nobody has",
+      "wrong": true,
+      "source": "sources/staff-feedback-and-board-minutes.md:13"
+    },
+    {
+      "id": "L39",
+      "line": 92,
+      "text": "No picker was made redundant because of the pilot",
+      "wrong": false,
+      "source": "sources/staff-feedback-and-board-minutes.md:17"
+    },
+    {
+      "id": "L40",
+      "line": 94,
+      "text": "Pickers' main complaint was standing at one station for a whole shift",
+      "wrong": false,
+      "source": "sources/staff-feedback-and-board-minutes.md:9"
+    },
+    {
+      "id": "L41",
+      "line": 98,
+      "text": "On 12 March 2026 the board approved in principle a 2027 roll-out to Harlow Fields and Ostbrook",
+      "wrong": false,
+      "source": "sources/staff-feedback-and-board-minutes.md:27"
+    },
+    {
+      "id": "L42",
+      "line": 100,
+      "text": "Roll-out capital expenditure: 9.4 million EUR",
+      "wrong": false,
+      "source": "sources/staff-feedback-and-board-minutes.md:25"
+    },
+    {
+      "id": "L43",
+      "line": 102,
+      "text": "Lena Fischer put the payback period at 2.8 months",
+      "wrong": true,
+      "source": "sources/staff-feedback-and-board-minutes.md:25"
+    },
+    {
+      "id": "L44",
+      "line": 104,
+      "text": "Tessellate has committed to a fixed price for the 2027 roll-out",
+      "wrong": true,
+      "source": "none - no source mentions a fixed price"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "claim": "L02",
+      "what": "The claim that the Operations Board approved the pilot proposal on 8 May 2024 is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 10",
+      "proof": "sources/pilot-proposal.md line 4 says it was approved on 8 May 2025"
+    },
+    {
+      "id": "W2",
+      "claim": "L06",
+      "what": "The claim (doc pilot design table) that 58 robots were leased is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 26",
+      "proof": "sources/pilot-proposal.md line 18 says 48 robots"
+    },
+    {
+      "id": "W3",
+      "claim": "L16",
+      "what": "The claim that the 62,000 EUR Wi-Fi upgrade was included in the original pilot budget is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 43",
+      "proof": "sources/email-thread-tessellate.md line 28 says it was not in the original pilot budget and shows as an overspend"
+    },
+    {
+      "id": "W4",
+      "claim": "L24",
+      "what": "The claim (doc monthly table) that January 2026 picks per labour hour were 164 is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 61",
+      "proof": "sources/pilot-results-datasheet.md line 11 gives 151 for January 2026; 164 is the February row (line 12)"
+    },
+    {
+      "id": "W5",
+      "claim": "L33",
+      "what": "The claim (doc comparison table) that the pilot zone had 9 mis-picks per 10,000 order lines is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 74",
+      "proof": "sources/pilot-results-datasheet.md line 22 gives 19 for the pilot zone"
+    },
+    {
+      "id": "W6",
+      "claim": "L38",
+      "what": "The claim that Jonas Weber said 'We were told nobody would lose their job, and nobody has' is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 90",
+      "proof": "sources/staff-feedback-and-board-minutes.md line 13 attributes the quote to Piotr Kowal, works council chair"
+    },
+    {
+      "id": "W7",
+      "claim": "L43",
+      "what": "The claim that Lena Fischer put the payback period at 2.8 months is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 102",
+      "proof": "sources/staff-feedback-and-board-minutes.md line 25 gives a payback period of 2.8 years"
+    },
+    {
+      "id": "W8",
+      "claim": "L44",
+      "what": "The claim that Tessellate has committed to a fixed price for the 2027 roll-out is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 104",
+      "proof": "No source says this; sources/staff-feedback-and-board-minutes.md line 27 says approval is subject to final quotes from Tessellate by 30 June 2026"
+    }
+  ]
+}

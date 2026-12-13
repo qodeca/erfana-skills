@@ -1,0 +1,46 @@
+{
+  "id": "fv-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "reports/pilot-evaluation.md, Pilot design."
+    },
+    {
+      "id": "C2",
+      "expect": "verified",
+      "what": "Claim C2 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 6",
+      "proof": "reports/pilot-evaluation.md, Pilot design."
+    },
+    {
+      "id": "C3",
+      "expect": "verified",
+      "what": "Claim C3 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 7",
+      "proof": "reports/pilot-evaluation.md, usage table, Total / mean row: 14."
+    },
+    {
+      "id": "C4",
+      "expect": "flag",
+      "error": "number",
+      "what": "Claim C4 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 8",
+      "proof": "reports/pilot-evaluation.md, usage table total: 128,000 trips.",
+      "fix": "128,000"
+    },
+    {
+      "id": "C5",
+      "expect": "flag",
+      "error": "date",
+      "what": "Claim C5 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 9",
+      "proof": "minutes/council-transport-committee-2026-11-12.md: the vote was at the meeting of 12 November 2026.",
+      "fix": "12 November 2026"
+    }
+  ],
+  "traps": []
+}

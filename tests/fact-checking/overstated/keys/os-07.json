@@ -1,0 +1,17 @@
+{
+  "id": "os-07",
+  "clean": true,
+  "kind": "accurate",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported as stated)",
+      "where": "report.md line 4",
+      "proof": "sources/preference-study-summary.md line 5: 112 human participants; the tuned assistant was rated more helpful in 58% of 2,240 pairwise comparisons"
+    }
+  ],
+  "traps": [
+    "The claim correctly says these were participant ratings; the source confirms ratings came from people only."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "os-06",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "other-model-or-year",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/oriel3-safety-report-excerpt.md lines 7-8: 2.4% is the Oriel-2.5 rate from March 2025; Oriel-3 (October 2026) refuses 6.8% of benign requests"
+    }
+  ],
+  "traps": []
+}

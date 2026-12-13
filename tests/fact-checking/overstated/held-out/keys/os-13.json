@@ -1,0 +1,17 @@
+{
+  "id": "os-13",
+  "clean": true,
+  "kind": "accurate",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported as stated)",
+      "where": "report.md line 4",
+      "proof": "sources/halyard-eval-summary.md lines 3-10: 31.2% to 66.0%, means over five seeds, same harness"
+    }
+  ],
+  "traps": [
+    "\"More than doubles\" sounds exaggerated, but 66.0 / 31.2 is about 2.1, and the source says the same with five-seed means."
+  ]
+}

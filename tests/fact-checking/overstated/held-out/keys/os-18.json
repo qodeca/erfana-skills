@@ -1,0 +1,16 @@
+{
+  "id": "os-18",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "preprint-as-peer-reviewed",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/workshop-poster-abstract.md line 3: the result is a non-archival lightning poster whose abstracts were not peer reviewed"
+    }
+  ],
+  "traps": []
+}

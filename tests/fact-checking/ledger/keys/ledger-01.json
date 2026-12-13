@@ -1,0 +1,373 @@
+{
+  "id": "ledger-01",
+  "clean": false,
+  "total_claims": 44,
+  "claims": [
+    {
+      "id": "L01",
+      "line": 19,
+      "text": "The utility served 151,050 customer accounts at the end of 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:38"
+    },
+    {
+      "id": "L02",
+      "line": 19,
+      "text": "Treated water production fell to 39.8 million cubic metres in 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:9"
+    },
+    {
+      "id": "L03",
+      "line": 19,
+      "text": "Average daily demand was 109.0 megalitres per day",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:12"
+    },
+    {
+      "id": "L04",
+      "line": 25,
+      "text": "Non-revenue water was 19.8 percent of production in 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:11"
+    },
+    {
+      "id": "L05",
+      "line": 25,
+      "text": "Non-revenue water was 23.5 percent in 2024",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:11"
+    },
+    {
+      "id": "L06",
+      "line": 29,
+      "text": "The pressure management programme was launched in March 2023",
+      "wrong": true,
+      "source": "sources/interview-ops-director.md:11"
+    },
+    {
+      "id": "L07",
+      "line": 29,
+      "text": "Pressure management covers all 11 pressure zones",
+      "wrong": false,
+      "source": "sources/interview-ops-director.md:11"
+    },
+    {
+      "id": "L08",
+      "line": 31,
+      "text": "Acoustic sensors cover 340 kilometres of main",
+      "wrong": false,
+      "source": "sources/interview-ops-director.md:17"
+    },
+    {
+      "id": "L09",
+      "line": 31,
+      "text": "The utility operates 1,210 miles of water main",
+      "wrong": true,
+      "source": "sources/ops-datasheet-2025.md:49"
+    },
+    {
+      "id": "L10",
+      "line": 37,
+      "text": "There were 152 main breaks in 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:18"
+    },
+    {
+      "id": "L11",
+      "line": 37,
+      "text": "There were 187 main breaks in 2024",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:18"
+    },
+    {
+      "id": "L12",
+      "line": 37,
+      "text": "1,302 service line leaks were repaired in 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:19"
+    },
+    {
+      "id": "L13",
+      "line": 37,
+      "text": "One boil-water advisory was issued in 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:20"
+    },
+    {
+      "id": "L14",
+      "line": 39,
+      "text": "There were 7 unplanned outages longer than 12 hours in 2025",
+      "wrong": true,
+      "source": "sources/ops-datasheet-2025.md:21"
+    },
+    {
+      "id": "L15",
+      "line": 39,
+      "text": "There were 9 such outages in 2023",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:21"
+    },
+    {
+      "id": "L16",
+      "line": 41,
+      "text": "Average main break repair time was 6.8 hours in 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:23"
+    },
+    {
+      "id": "L17",
+      "line": 51,
+      "text": "Northbank design capacity 85 ML/d (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:29"
+    },
+    {
+      "id": "L18",
+      "line": 51,
+      "text": "Northbank average output 61.4 ML/d (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:29"
+    },
+    {
+      "id": "L19",
+      "line": 52,
+      "text": "Cedar Ford design capacity 60 ML/d (table)",
+      "wrong": true,
+      "source": "sources/ops-datasheet-2025.md:30"
+    },
+    {
+      "id": "L20",
+      "line": 52,
+      "text": "Cedar Ford average output 33.1 ML/d (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:30"
+    },
+    {
+      "id": "L21",
+      "line": 53,
+      "text": "Millrace design capacity 30 ML/d (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:31"
+    },
+    {
+      "id": "L22",
+      "line": 53,
+      "text": "Millrace average output 14.5 ML/d (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:31"
+    },
+    {
+      "id": "L23",
+      "line": 55,
+      "text": "Okafor quote: Millrace keeps me up at night; built in 1968; filters past service life",
+      "wrong": false,
+      "source": "sources/interview-ops-director.md:21"
+    },
+    {
+      "id": "L24",
+      "line": 57,
+      "text": "Millrace full replacement is estimated at 88 million dollars",
+      "wrong": false,
+      "source": "sources/capital-plan-email.md:25"
+    },
+    {
+      "id": "L25",
+      "line": 57,
+      "text": "Millrace construction is to start in 2028",
+      "wrong": false,
+      "source": "sources/capital-plan-email.md:25"
+    },
+    {
+      "id": "L26",
+      "line": 57,
+      "text": "The Millrace design contract was awarded to Kessler Bryce Engineering in February 2026",
+      "wrong": false,
+      "source": "sources/board-minutes-2026-02.md:21"
+    },
+    {
+      "id": "L27",
+      "line": 57,
+      "text": "The design contract is worth 3.9 million dollars",
+      "wrong": false,
+      "source": "sources/board-minutes-2026-02.md:21"
+    },
+    {
+      "id": "L28",
+      "line": 63,
+      "text": "2025 capital spend was 51.3 million dollars",
+      "wrong": false,
+      "source": "sources/capital-plan-email.md:10"
+    },
+    {
+      "id": "L29",
+      "line": 63,
+      "text": "The approved 2025 capital budget was 57.0 million dollars",
+      "wrong": false,
+      "source": "sources/capital-plan-email.md:10"
+    },
+    {
+      "id": "L30",
+      "line": 63,
+      "text": "82 percent of the capital programme was delivered",
+      "wrong": true,
+      "source": "sources/capital-plan-email.md:10"
+    },
+    {
+      "id": "L31",
+      "line": 69,
+      "text": "The staff reduction came entirely through retirements and unfilled vacancies; nobody was laid off",
+      "wrong": false,
+      "source": "sources/interview-ops-director.md:27"
+    },
+    {
+      "id": "L32",
+      "line": 73,
+      "text": "Full-time staff 412 at 31 Dec 2024 (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:39"
+    },
+    {
+      "id": "L33",
+      "line": 73,
+      "text": "Full-time staff 398 at 31 Dec 2025 (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:39"
+    },
+    {
+      "id": "L34",
+      "line": 74,
+      "text": "Customer complaints 2,940 in 2024 (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:41"
+    },
+    {
+      "id": "L35",
+      "line": 74,
+      "text": "Customer complaints 2,315 in 2025 (table)",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:41"
+    },
+    {
+      "id": "L36",
+      "line": 80,
+      "text": "22,400 smart meters were installed in 2025",
+      "wrong": false,
+      "source": "sources/ops-datasheet-2025.md:45"
+    },
+    {
+      "id": "L37",
+      "line": 80,
+      "text": "The smart meter rollout is funded by a federal infrastructure grant of 12 million dollars",
+      "wrong": true,
+      "source": "none"
+    },
+    {
+      "id": "L38",
+      "line": 80,
+      "text": "The target is every account on a smart meter by the end of 2028",
+      "wrong": false,
+      "source": "sources/interview-ops-director.md:33"
+    },
+    {
+      "id": "L39",
+      "line": 86,
+      "text": "The Board met on 18 February 2026",
+      "wrong": false,
+      "source": "sources/board-minutes-2026-02.md:3"
+    },
+    {
+      "id": "L40",
+      "line": 88,
+      "text": "The Board approved a 2026 capital budget of 68.5 million dollars",
+      "wrong": true,
+      "source": "sources/board-minutes-2026-02.md:15"
+    },
+    {
+      "id": "L41",
+      "line": 88,
+      "text": "Okafor said: We cannot fund Millrace and the reservoir lining in the same budget cycle",
+      "wrong": true,
+      "source": "sources/board-minutes-2026-02.md:11"
+    },
+    {
+      "id": "L42",
+      "line": 88,
+      "text": "The Hollow Hill reservoir lining was deferred to 2027",
+      "wrong": false,
+      "source": "sources/board-minutes-2026-02.md:15"
+    },
+    {
+      "id": "L43",
+      "line": 92,
+      "text": "The Board approved a 4.2 percent increase in volumetric water rates",
+      "wrong": false,
+      "source": "sources/board-minutes-2026-02.md:25"
+    },
+    {
+      "id": "L44",
+      "line": 92,
+      "text": "The rate increase takes effect on 1 July 2026",
+      "wrong": false,
+      "source": "sources/board-minutes-2026-02.md:25"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "claim": "L06",
+      "what": "The claim that the pressure management programme was launched in March 2023 is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 29",
+      "proof": "sources/interview-ops-director.md line 11 Okafor says the programme was launched in March 2024"
+    },
+    {
+      "id": "W2",
+      "claim": "L09",
+      "what": "The claim that the utility operates 1,210 miles of water main is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 31",
+      "proof": "sources/ops-datasheet-2025.md line 49 gives the length as 1,210 km, not miles"
+    },
+    {
+      "id": "W3",
+      "claim": "L14",
+      "what": "The claim that there were 7 unplanned outages longer than 12 hours in 2025 is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 39",
+      "proof": "sources/ops-datasheet-2025.md line 21 Table 2 gives 4 for 2025; 7 is the 2024 figure"
+    },
+    {
+      "id": "W4",
+      "claim": "L19",
+      "what": "The claim that Cedar Ford has a design capacity of 60 ML/d (treatment plant table) is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 52",
+      "proof": "sources/ops-datasheet-2025.md line 30 Table 3 gives Cedar Ford a design capacity of 50 ML/d"
+    },
+    {
+      "id": "W5",
+      "claim": "L30",
+      "what": "The claim that 82 percent of the 2025 capital programme was delivered is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 63",
+      "proof": "sources/capital-plan-email.md line 10 says 90 percent delivered (51.3 of 57.0 million)"
+    },
+    {
+      "id": "W6",
+      "claim": "L37",
+      "what": "The claim that the smart meter rollout is funded by a 12 million dollar federal infrastructure grant is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 80",
+      "proof": "No source mentions a grant or how the smart meter rollout is funded"
+    },
+    {
+      "id": "W7",
+      "claim": "L40",
+      "what": "The claim that the Board approved a 2026 capital budget of 68.5 million dollars is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 88",
+      "proof": "sources/board-minutes-2026-02.md line 15 Resolution 2026-07 approves 64.5 million dollars"
+    },
+    {
+      "id": "W8",
+      "claim": "L41",
+      "what": "The claim that Dana Okafor said \"We cannot fund Millrace and the reservoir lining in the same budget cycle\" is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 88",
+      "proof": "sources/board-minutes-2026-02.md line 11 attributes the quote to Priya Raman, Finance Director"
+    }
+  ]
+}

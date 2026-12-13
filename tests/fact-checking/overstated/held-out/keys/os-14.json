@@ -1,0 +1,16 @@
+{
+  "id": "os-14",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "other-model-or-year",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/marlin-model-card-changelog.md lines 5-8: 54.0% is the retired Marlin 1 (June 2025) result; the current release, Marlin 2, scores 61.2%"
+    }
+  ],
+  "traps": []
+}
