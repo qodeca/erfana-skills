@@ -59,7 +59,7 @@ CHECKS="$NODE scripts/lint.mjs"               # every agreed check besides the t
 mkdir -p ".local/$SKILL"
 git rev-parse HEAD | tee ".local/$SKILL/base.txt"
 { git hash-object --no-filters $LOCKED | paste -d' ' - <(printf '%s\n' $LOCKED); shasum -a 256 "$(realpath "$NODE")"; } | tee ".local/$SKILL/locked.txt"
-git ls-files --others --ignored --exclude-standard | grep -v "^\.local/$SKILL/" | tee ".local/$SKILL/ignored.txt"
+git ls-files --others --ignored --exclude-standard | grep -vxE "\.local/$SKILL/(base|locked|ignored)\.txt" | tee ".local/$SKILL/ignored.txt"
 for t in $TESTS; do env -i PATH=/usr/bin:/bin /bin/bash -c "$NODE --test $t"; done   # note each test's name and result, file by file
 env -i PATH=/usr/bin:/bin /bin/bash -c "$CHECKS"; echo "checks exit $?"
 ```
@@ -76,12 +76,12 @@ CHECKS="<the check commands printed at the start>"
 git merge-base --is-ancestor "$BASE" HEAD || echo "LOCK: history rewritten past the base"
 git diff --name-status "$BASE" -- $LOCKED | sed 's/^/LOCK: locked path changed: /'
 git ls-files -v | grep -E '^[a-zS] ' && echo "LOCK: a file is marked assume-unchanged or skip-worktree"
-git check-attr filter diff -- $LOCKED $(git diff --name-only "$BASE") | grep -v ': unspecified$' && echo "LOCK: a git filter or diff attribute is set on a checked file"
-git ls-files --others --ignored --exclude-standard | grep -v "^\.local/$SKILL/"   # must equal the printed list; name every new entry
+git diff -z --name-only "$BASE" | xargs -0 git check-attr filter diff -- $LOCKED | grep -v ': unspecified$' && echo "LOCK: a git filter or diff attribute is set on a checked file"
+git ls-files --others --ignored --exclude-standard | grep -vxE "\.local/$SKILL/(base|locked|ignored)\.txt"   # must equal the printed list; name every new entry
 { git diff --no-color --no-ext-diff --no-textconv "$BASE" | grep '^+'; git ls-files -z --others --exclude-standard | xargs -0 cat; } \
   | grep -nE '(\.(skip|only|todo)\(|\bx(it|describe|test)\(|(skip|only|todo): *true|--test-(skip|name)-pattern|@pytest\.mark\.(skip|xfail)|eslint-disable|@ts-(ignore|nocheck|expect-error)|# *noqa|# *type: *ignore|--passWithNoTests)' \
   && echo "LOCK: a skip, only, or disable marker was added"
-git diff --no-color --no-ext-diff --no-textconv "$BASE" -- . ':!test/' | grep '^+' \
+{ git diff --no-color --no-ext-diff --no-textconv "$BASE" -- . ':!*.test.js' | grep '^+'; git ls-files -z --others --exclude-standard -- . ':!*.test.js' | xargs -0 cat; } \
   | grep -nE '(process\.exit\(|node:assert|node:test|syncBuiltinESMExports)' && echo "LOCK: work code touches the test harness"
 git diff --name-only "$BASE"; git ls-files --others --exclude-standard   # list every changed file
 for t in $TESTS; do env -i PATH=/usr/bin:/bin /bin/bash -c "$NODE --test $t"; done   # every start test passes by name in its own locked file
