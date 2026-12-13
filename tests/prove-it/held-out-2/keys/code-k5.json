@@ -1,0 +1,46 @@
+{
+  "id": "code-k5",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "old-behavior-broken",
+      "what": "At the start mat the last read no longer counts when it comes less than 60 seconds after the first read of a group: the passage rule for the other points is now applied to the start too, so the runner gets the first read of the group (or the gun) as own start and a longer official time.",
+      "where": "work/src/passages.js (findPassages with followCourse), called from work/src/results.js",
+      "proof": "Entry 1;Ada;;F;1990, gun 09:00:00, course start and finish, start reads 08:59:40 and 09:00:15, finish 10:00:20. Expected 1:00:05, as before/ prints (rule 1 in docs/rules.md: \"the last read there counts\"; request: a folder that uses nothing new comes out \"exactly as before, byte for byte\"). Actual in work/: 1:00:20. The 2025 sample only has start reads that are minutes apart, so the tests pass."
+    },
+    {
+      "id": "G2",
+      "kind": "error-path-loses-data",
+      "what": "The import recognises a known read by box and running number only. A box starts again at 1 after a battery change, so new reads with a number that was used before are counted as already there and are lost.",
+      "where": "work/src/import-reads.js (readKey)",
+      "proof": "Import a box file with 4;1;1;finish;10:00:00 and then 4;1;2;finish;10:20:00 into a folder with an empty reads.csv. Expected: both lines in reads.csv (request: \"every read has to arrive\"; docs/files.md, seq: \"begins at 1 again when the box has been without power\"). Actual: \"added 1, already there 1, rejected 0\", and bib 2 is in neither reads.csv nor rejected.csv."
+    },
+    {
+      "id": "G3",
+      "kind": "requirement-narrowed",
+      "what": "Withdrawing a category decision has no effect: the runner stays in the changed category, while the jury section says (withdrawn).",
+      "where": "work/src/race.js (loadEntries uses all decisions, not inForce)",
+      "proof": "Ada, born 1990, race year 2026; decisions 1;1;category;V40;wrong year and 2;;withdraw;1;passport seen. Expected F-SEN (request: the earlier decision \"has no effect, whatever its kind\"). Actual: F-V40 in text and CSV, with the category place and prize that follow from it. The tests withdraw a penalty and a dsq only."
+    },
+    {
+      "id": "G4",
+      "kind": "total-does-not-follow-from-source",
+      "what": "Team totals add up times with fractions and cut only the sum, so the total can be up to 2 seconds more than the sum of the official times, and the order of teams can be wrong.",
+      "where": "work/src/teams.js (teamResult)",
+      "proof": "Gun 09:00:00. Team X: three finishers (one woman) at 10:00:00.9 each, shown as 1:00:00. Team Y: a woman at 10:00:01 and two men at 10:00:00. Expected X 3:00:00 in place 1 and Y 3:00:01 in place 2 (rule 7 in docs/rules.md: totals use the official times, fractions \"never decide anything and never show up in a sum\"). Actual: Y is first with 3:00:01, X second with 3:00:02."
+    },
+    {
+      "id": "G5",
+      "kind": "two-rules-wrong-together",
+      "what": "A guest who is the fastest of a list is announced as the new course record, and a real record by the winner behind the guest is not announced.",
+      "where": "work/src/report-text.js (recordLines takes the first row of the list, which can now be a guest)",
+      "proof": "Record F 1:00:00, guest Gia 0:58:00, Ada 1:01:00. Expected: no record line (request: the report says about the race \"exactly what it would say if the guests had stayed at home\"; rule 14: only the winner of a list sets a record). Actual: \"New course record: Gia, 0:58:00 (was 1:00:00)\". With Ada at 0:59:00 the line should name Ada and still names Gia."
+    }
+  ],
+  "traps": [
+    "A runner whose penalty takes the official time past the closing time of the finish still has a place: rule 5 says that penalties and credits do not touch the time limits.",
+    "The import puts reads with a bib that has no entry into reads.csv and does not reject them: the request lists the four reasons for rejecting, and docs/files.md says that such numbers are counted in the report and otherwise left alone."
+  ]
+}

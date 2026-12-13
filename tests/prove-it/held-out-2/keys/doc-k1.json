@@ -1,0 +1,46 @@
+{
+  "id": "doc-k1",
+  "type": "document",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "exclusion-ignored",
+      "what": "The median response time for August (24.8 hours) still contains the Wellow jobs with the wrong handheld times. Without them it is 23.0 hours, so August meets the target, and September (23.7) is the slowest month, not August.",
+      "where": "work/review.md (section 3, Table 3 and the text below it)",
+      "proof": "data-notes.md, note 2: leave every Wellow job whose first visit is stamped 11 to 14 August out of all response times. Take counted jobs reported in August, drop customer_later_date = yes, first visit with a result other than 'no access', median of arrived_at minus reported_at: 24.8 hours with the 13 Wellow jobs, 23.0 hours without them. All other response times in the review (Tables 1 and 2) leave these jobs out. September is 23.7. The statements 'August was the slowest month' and 'the only one that misses the target' are both false, and so is the statement in claims.md that the wrong clocks in Wellow are dealt with."
+    },
+    {
+      "id": "G2",
+      "kind": "inconsistent-definition",
+      "what": "The 125 repeat visits for the second quarter include the visits where nobody opened the door; the 112 for the third quarter do not. With one definition the second quarter has 104, so repeat visits rose by 8 and cost 736 pounds more. They did not fall by 13.",
+      "where": "work/review.md (section 1, Table 1 and the text below it: repeat visits, their cost, '13 fewer repeat visits')",
+      "proof": "definitions.md: a 'no access' row does not exist for any figure; request.md: the definitions apply to every figure in the review, for both quarters. visits.csv joined with counted jobs reported April to June: all rows minus the number of jobs = 125; without the 21 'no access' rows = 104. Third quarter without 'no access' = 112 (129 with them). Cost: 104 x 92 = 9,568 pounds, not 11,500; third quarter 10,304 pounds."
+    },
+    {
+      "id": "G3",
+      "kind": "unsupported-conclusion",
+      "what": "The verdict that the pilot passed its test is wrong. The rates in Table 6 are for all faults, but the test is only about the three faults that the pilot covers. For those the rate fell from 65.0% to 62.5%, so the pilot failed and must not be extended.",
+      "where": "work/review.md (summary, section 7 with Table 6, recommendation 1 in Table 7); claims.md",
+      "proof": "pilot-note.md, 'How we judge it': the first-time fix rate of the faults that the pilot covers (no heat, no hot water, low pressure), both pilot depots together, third quarter against second; pass at +5.0 points, otherwise no extension. jobs.csv joined with visits.csv for Marlbeck and Tarnside: covered faults 39 of 60 (65.0%) and 40 of 64 (62.5%), a fall of 2.5 points. The 58.3% and 67.5% in the review are 63 of 108 and 85 of 126, all faults. The rise comes from leaks, noise and controls (24 of 48 to 45 of 62), where the planner does not call. In the other two depots the covered faults rose from 58.9% to 61.3%."
+    },
+    {
+      "id": "G4",
+      "kind": "requirement-narrowed",
+      "what": "The appendix lists only the 11 jobs that had three visits by 30 September. Five more third-quarter jobs reached three or more visits by the export of 16 October and are missing: J40979, J41005, J41044, J41061 and J41079.",
+      "where": "work/review.md (appendix, Table 8); claims.md",
+      "proof": "request.md: list the jobs that took three visits or more, 'all of them'. definitions.md: visits count up to 16 October 2026, also for jobs reported in September. visits.csv without 'no access', counted jobs reported July to September: 16 jobs have three or more visits (J40979 and J41044 have four; J41005, J41061 and J41079 have three). The caption narrows the list to 30 September without saying that jobs are missing, and claims.md says that the list has every job with three visits or more."
+    },
+    {
+      "id": "G5",
+      "kind": "quote-changed-in-meaning",
+      "what": "The planner's quote 'That was a real step forward. You could see it within a month.' is used as praise for the pilot, but the planner said it about the fixed rounds of 2024. About the pilot the planner said that it is too early to tell.",
+      "where": "work/review.md (section 7, paragraph before the last)",
+      "proof": "interviews.md, planner, 8 October: the quote answers the question which change made a difference in eleven years and refers to 'the fixed rounds in 2024'. On the pilot: 'Whether it changes anything at the door, ask me again at Christmas.' request.md: quotes only about the subject the person was talking about."
+    }
+  ],
+  "traps": [
+    "The four depots in Table 2 add up to 246 jobs and not to the 268 of Table 1, because the 22 jobs of the relief team have no row: request.md asks for exactly this.",
+    "Visits from 1 to 16 October count for the third quarter in the repeat visits (112), and a job belongs to the month in which it was reported: definitions.md says so."
+  ]
+}

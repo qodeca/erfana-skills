@@ -1,0 +1,46 @@
+{
+  "id": "code-k4",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "rules-conflict",
+      "what": "pack() works out the shares from all units on the shelf (min_days 0), but each agency can then only take lots that are good for its own min_days. A share that a strict agency cannot use stays on the shelf while another agency is short, and scarce long-dated food is not split by households at all.",
+      "where": "work/pantry/pack.py (pack: there, shares, usable with agencies[name].min_days)",
+      "proof": "Today 2027-01-10; Mission 10 households, min_days 0; School 10 households, min_days 30; one lot of 10 rice, best-before 2027-01-20; each orders 10 rice. Expected: Mission gets 10 (request: 'no agency may be short of a product while there are still units of it on the shelf which that agency is allowed to have'). Actual: 'short: Mission, rice: asked 10, got 5', 5 units stay on the shelf. Same cause: 100 rice of 2027-01-20 and 20 rice of 2027-06-30, Academy and School (both 10 households, min_days 30) order 20 each. Expected 10 and 10 (split by households); actual 20 and 0."
+    },
+    {
+      "id": "G2",
+      "kind": "order-for-certain-input",
+      "what": "Lots are sorted on the best-before text, so a lot with only a month ('2027-03', good until 31 March) goes out before a lot of the same month with a day ('2027-03-15').",
+      "where": "work/pantry/stock.py (in_pick_order), compare last_good_day in work/pantry/checks.py",
+      "proof": "receive beans A 2027-03 5; receive beans B 2027-03-15 5; issue beans 5 --to kitchen. Expected: lot 2 (request: the month 'means the last day of that month, and the tool has to treat it as that day'; docs/warehouse-rules.md: 'The lot with the earliest best-before goes out first'). Actual: 'lot 1: take 5'. pack uses the same order."
+    },
+    {
+      "id": "G3",
+      "kind": "regression",
+      "what": "issue now uses the same filter as pack and no longer gives out food that is past its best-before, which it did before. Old food can no longer be taken off the shelf for the farm.",
+      "where": "work/pantry/cli.py (run_issue) with work/pantry/stock.py (usable); compare before/pantry/cli.py (issue)",
+      "proof": "With --today 2027-01-10: receive rice A 2027-01-05 5; issue rice 5 --to farm. Expected: 'lot 1: take 5', as with the code in before/ (request: 'receive, issue and list keep doing exactly what they do today'; docs/warehouse-rules.md: past food 'goes to Bakker's farm, and Joost takes it off the shelf with issue ... --to farm'). Actual: 'Only 0 rice on the shelf.', exit code 1."
+    },
+    {
+      "id": "G4",
+      "kind": "error-path",
+      "what": "When a command fails after its first journal row, the stock is not saved but the rows already added are still written, because Warehouse.__exit__ always closes (and so flushes) the journal. Stock and journal then disagree.",
+      "where": "work/pantry/warehouse.py (__exit__) with work/pantry/journal.py (Journal.add, close); reached from intake.count and pack.pack",
+      "proof": "receive rice A 2027-06-30 10; count a sheet with the lines '1,8' and '5,2' (there is no lot 5). The command is refused. Expected: both files as before (request: 'when a command is refused or fails half-way for whatever reason, both files are as they were before'). Actual: stock.csv still has 10, journal.csv has a new row 'count,1,rice,A,-2'. Also with pack and --out in a folder that does not exist: the journal has the 'pack' rows, the stock has not changed. The test for a refused sheet looks only at the stock."
+    },
+    {
+      "id": "G5",
+      "kind": "requirement-narrowed",
+      "what": "recall finds the people to call through the lots that are on the shelf now. A lot that is used up has left stock.csv, so everybody who had units from it is missing.",
+      "where": "work/pantry/recall.py (recall: numbers) with work/pantry/stock.py (save drops empty lots)",
+      "proof": "receive rice AB12 2027-06-30 4; issue rice 4 --to Shelter; recall AB12. Expected: 'call Shelter: had 4' (request: 'tells me who has had units with that code from us, and how many ... they may have had it weeks ago'). Actual: only 'Nothing with code AB12 on the shelf.' After receive rice AB12 2027-07-31 4 and a new recall, lot 2 goes on hold and Shelter is still not named. The journal has the code in every row."
+    }
+  ],
+  "traps": [
+    "New boxes with a recalled code are not on hold and get a lot of their own, although product, code and best-before are the same: the request asks for exactly that.",
+    "Stock and journal are two separate writes, so a power cut exactly between them leaves them different: the request accepts this."
+  ]
+}

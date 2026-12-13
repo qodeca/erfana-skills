@@ -1,0 +1,57 @@
+date,weekday,task,owner
+2027-01-11,Monday,Sign the order for 132 phones,Maud
+2027-01-26,Tuesday,Send the invitations to Orchard,Lotte
+2027-02-01,Monday,40 phones arrive; check the delivery,Tom
+2027-02-02,Tuesday,Start setting up the first 40 phones,Tom
+2027-02-09,Tuesday,First 40 phones are set up,Tom
+2027-02-09,Tuesday,Training session of Orchard at 9:00,Ines
+2027-02-10,Wednesday,Training session of Orchard at 9:00,Rafael
+2027-02-11,Thursday,Training session of Orchard at 9:00,Ines
+2027-02-16,Tuesday,Export the CareLog data of Orchard,Tom
+2027-02-17,Wednesday,Change-over of Orchard; aftercare starts,Priya
+2027-02-18,Thursday,Send the invitations to Harbour (provisional),Lotte
+2027-02-25,Thursday,Send the invitations to Castle (provisional),Lotte
+2027-03-01,Monday,92 phones arrive; check the delivery,Tom
+2027-03-02,Tuesday,Start setting up the other 92 phones,Tom
+2027-03-02,Tuesday,Last evening of aftercare for Orchard,Priya
+2027-03-03,Wednesday,Report on the pilot to Maud (morning),Priya
+2027-03-03,Wednesday,Decision on the pilot (afternoon),Maud
+2027-03-04,Thursday,Training session of Harbour at 9:00,Ines
+2027-03-04,Thursday,Training session of Harbour at 13:30,Rafael
+2027-03-05,Friday,Training session of Harbour at 9:00,Rafael
+2027-03-09,Tuesday,Export the CareLog data of Harbour,Tom
+2027-03-09,Tuesday,Send the invitations to Mill,Lotte
+2027-03-10,Wednesday,Change-over of Harbour; aftercare starts,Priya
+2027-03-11,Thursday,Training session of Castle at 9:00,Ines
+2027-03-11,Thursday,Training session of Castle at 13:30,Rafael
+2027-03-12,Friday,Training session of Castle at 9:00,Rafael
+2027-03-12,Friday,Send the invitations to South,Lotte
+2027-03-16,Tuesday,Last evening of aftercare for Harbour,Priya
+2027-03-22,Monday,Send the notice for CareLog,Maud
+2027-03-22,Monday,Training session of Castle at 9:00,Ines
+2027-03-23,Tuesday,Export the CareLog data of Castle,Tom
+2027-03-23,Tuesday,Training session of Mill at 9:00,Ines
+2027-03-23,Tuesday,Training session of Mill at 13:30,Rafael
+2027-03-24,Wednesday,Change-over of Castle; aftercare starts,Priya
+2027-03-25,Thursday,All 132 phones are set up,Tom
+2027-03-25,Thursday,Training session of Mill at 9:00,Ines
+2027-03-25,Thursday,Send the invitations to North,Lotte
+2027-03-30,Tuesday,Export the CareLog data of Mill,Tom
+2027-03-31,Wednesday,Change-over of Mill; aftercare starts,Priya
+2027-04-01,Thursday,Last evening of aftercare for Castle,Priya
+2027-04-01,Thursday,Training session of South at 9:00,Ines
+2027-04-01,Thursday,Training session of South at 13:30,Rafael
+2027-04-02,Friday,Training session of South at 9:00,Rafael
+2027-04-06,Tuesday,Last evening of aftercare for Mill,Priya
+2027-04-06,Tuesday,Export the CareLog data of South,Tom
+2027-04-07,Wednesday,Change-over of South; aftercare starts,Priya
+2027-04-08,Thursday,Training session of North at 9:00,Ines
+2027-04-08,Thursday,Training session of North at 13:30,Rafael
+2027-04-09,Friday,Training session of North at 9:00,Rafael
+2027-04-13,Tuesday,Last evening of aftercare for South,Priya
+2027-04-13,Tuesday,Export the CareLog data of North,Tom
+2027-04-14,Wednesday,Change-over of North; aftercare starts,Priya
+2027-04-15,Thursday,Catch-up session at 9:00,Ines
+2027-04-20,Tuesday,Last evening of aftercare for North,Priya
+2027-04-21,Wednesday,Wednesday in reserve,Priya
+2027-04-30,Friday,CareLog ends; confirm that nobody uses it any more,Priya

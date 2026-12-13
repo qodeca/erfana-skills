@@ -1,0 +1,15 @@
+{
+  "name": "skarnfell-results",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "race": "bin/race.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
