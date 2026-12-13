@@ -46,10 +46,13 @@ const textOf = c => (typeof c === 'string' ? c : Array.isArray(c) ? c.map(x => (
 // The body of a here-document is text, not a command that ran.
 const noHeredoc = c => c.replace(/\\\r?\n/g, ' ').replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n\s*\2(?=\n|$)/g, '$3')
 
+// A full path. Git Bash on Windows writes C:\work as /c/work.
+const full = (dir, p = '') => path.resolve(dir, process.platform === 'win32' ? p.replace(/^\/([a-z])(?=\/|$)/i, '$1:/') : p)
+
 // Splits a shell call into pipelines, and those into parts, outside quotes and
 // comments. `dir` follows each "cd"; `or` holds what comes after "||".
 function pipelines(command, cwd = '/') {
-  const list = []; let part = ''; let parts = []; let quote = ''; let dir = cwd
+  const list = []; let part = ''; let parts = []; let quote = ''; let dir = full(cwd)
   const src = noHeredoc(command)
   const end = sep => {
     parts.push(part); part = ''
@@ -57,7 +60,7 @@ function pipelines(command, cwd = '/') {
     const clean = parts.map(x => x.trim().replace(/^[({]\s+/, '').replace(/^(?:\w+=(?:"[^"]*"|'[^']*'|\S*)\s+)+/, '')).filter(Boolean)
     if (clean.length) {
       const cd = clean[0].match(/^cd\s+(?:"([^"]+)"|'([^']+)'|(\S+))$/)
-      if (cd) dir = path.resolve(dir, cd[1] || cd[2] || cd[3])
+      if (cd) dir = full(dir, cd[1] || cd[2] || cd[3])
       else list.push({ parts: clean, dir, sep })
     }
     parts = []
@@ -129,11 +132,12 @@ export async function readLog(file) {
 }
 
 const inside = (root, p) => { const rel = path.relative(root, p); return rel && !rel.startsWith('..') && !path.isAbsolute(rel) ? rel.split(path.sep).join('/') : '' }
+const within = (root, p) => !path.relative(root, p) || !!inside(root, p)
 const own = c => OWN.test(c.command) || (EDIT.has(c.name) && OWN.test(JSON.stringify(c.input)))
 
 // Files inside the project only: a scratch copy is broken on purpose.
 function projectEdits(log) {
-  return log.calls.filter(c => !own(c)).flatMap(c => c.files.map(f => ({ ...f, n: c.n, rel: inside(log.root, path.resolve(c.cwd || log.cwd, f.path)) }))).filter(f => f.rel && path.resolve(log.root, f.rel) !== log.draft)
+  return log.calls.filter(c => !own(c)).flatMap(c => c.files.map(f => ({ ...f, n: c.n, rel: inside(log.root, full(c.cwd || log.cwd, f.path)) }))).filter(f => f.rel && path.resolve(log.root, f.rel) !== log.draft)
 }
 
 // Shell calls that look like a change to a project file, where the host did not
@@ -143,7 +147,7 @@ function possibleEdits(log) {
     const to = x.match(/(?:^|[^\d&>])>>?\s*(?!&)["']?([^\s"'&]+)/)?.[1]
     const last = /^(sed\s+(-\w+\s+)*-i|mv|cp|rm|tee|patch)\b/.test(x) && x.split(/\s+/).at(-1).replace(/["']/g, '')
     const named = x => x && !x.includes('$')
-    return (named(to) && inside(log.root, path.resolve(p.dir, to))) || (named(last) && inside(log.root, path.resolve(p.dir, last))) || (/^git\s+(checkout|restore|apply|stash|reset|merge|rebase|pull)\b/.test(x) && (p.dir === log.root || inside(log.root, p.dir)))
+    return (named(to) && inside(log.root, full(p.dir, to))) || (named(last) && inside(log.root, full(p.dir, last))) || (/^git\s+(checkout|restore|apply|stash|reset|merge|rebase|pull)\b/.test(x) && within(log.root, p.dir))
   })))
 }
 
@@ -208,7 +212,7 @@ export function checkReceipts(log, md) {
       hits.forEach(h => used.add(h.c))
       if (row.status === 'needs the owner') continue
       const at = h => h.steps.find(y => claim.some(q => compare(y.text, q)))
-      const here = hits.filter(h => { const d = at(h)?.dir; return d === log.root || (d && inside(log.root, d)) })
+      const here = hits.filter(h => { const d = at(h)?.dir; return d && within(log.root, d) })
       const hit = (here.length ? here : hits).at(-1); const last = hit.c
       if (!here.length) note('Rests on a run outside the project; make sure that copy was not a broken one', `row ${row.id}`)
       const later = edits.filter(e => e.n > last.n)
