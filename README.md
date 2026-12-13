@@ -63,7 +63,7 @@ erfana ships 23 skills, 41 shared agents, 7 slash commands, and 7 safety hooks. 
 - [`erfana:issue`](docs/reference.md#erfanaissue) – drafts GitHub issues, implements an issue end to end with built-in reviews, reviews code or a pull request, and shows issues.
 - [`erfana:grill-me`](docs/reference.md#erfanagrill-me) – questions you about a plan one question at a time, sized to the stakes; it recommends answers on facts and routine choices and asks about your judgment calls without leaning.
 - [`erfana:expert-panel`](docs/reference.md#erfanaexpert-panel) – has a panel of specialist reviewers critique a plan or design, then writes an improved version.
-- [`erfana:prove-me`](docs/reference.md#erfanaprove-me) – tests a claim such as "the report is ready for the CEO" or "issue 12 is sound": checks finished work against the original request, fixes what it can confirm, and ends with a proof table: proven, not proven, or needs you. In full depth it also improves the weakest parts, and only inside what you asked for.
+- [`erfana:prove-it`](docs/reference.md#erfanaprove-it) – tests a claim such as "the report is ready for the CEO" or "issue 12 is sound": checks finished work against the original request, fixes what it can confirm, and ends with a proof table: proven, not proven, or needs you. In full depth it also improves the weakest parts, and only inside what you asked for.
 - [`erfana:design`](docs/reference.md#erfanadesign) – creates design systems and HTML and CSS designs that clients can review, with every state visible and no JavaScript.
 
 **Write:**
@@ -96,7 +96,7 @@ erfana ships 23 skills, 41 shared agents, 7 slash commands, and 7 safety hooks. 
 - [`erfana:finish`](docs/reference.md#erfanafinish) – commits, pushes, opens or merges the pull request, as far as you say.
 - [`erfana:handoff`](docs/reference.md#erfanahandoff) – writes a handoff document so another session or colleague can continue.
 
-Seven skills never start from a phrase, because Claude may not start them on its own: `prove-me`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`. Type their slash command. The same holds for the `/erfana:project-status`, `/erfana:session-status`, `/erfana:session-watch`, and `/erfana:cleanup` commands.
+Seven skills never start from a phrase, because Claude may not start them on its own: `prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`. Type their slash command. The same holds for the `/erfana:project-status`, `/erfana:session-status`, `/erfana:session-watch`, and `/erfana:cleanup` commands.
 
 The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. The [safety hooks](docs/reference.md#safety-hooks-7) run on their own and block risky actions, such as deleting your home folder or writing an API key into a file. The [41 shared agents](docs/reference.md#agents-41) are the helpers the skills hand work to.
 

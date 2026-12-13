@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // run.mjs - builds a job from its request, then goes on from that same point
-// with a simple check (B) and with the prove-me skill (C). Costs model tokens.
+// with a simple check (B) and with the prove-it skill (C). Costs model tokens.
 //
 //   node tests/prove-me/outcome/run.mjs --start <dir of start folders> --out <dir> \
 //        [--jobs id,id] [--repeat N] [--parallel N] [--dry-run]
@@ -23,7 +23,7 @@ const LAST = 'You may edit the files in this folder. Nobody is available to answ
 const PROMPT = {
   A: `request.md holds my request. Do all of it in this folder, and finish with a short closing message. ${LAST}`,
   B: `Check your work against request.md. Fix everything that is missing or wrong, and make it as good as you can within the request. ${LAST}`,
-  C: `/erfana:prove-me full – the request is request.md. ${LAST}`,
+  C: `/erfana:prove-it full – the request is request.md. ${LAST}`,
 }
 const o = { repeat: 1, parallel: 3 }
 for (let i = 2; i < process.argv.length; i++) {

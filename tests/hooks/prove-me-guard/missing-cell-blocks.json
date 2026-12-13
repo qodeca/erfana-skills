@@ -1,5 +1,0 @@
-{
-  "stop_hook_active": false,
-  "transcript_path": "tests/hooks/prove-me-guard/_transcripts/active.jsonl",
-  "last_assistant_message": "Report.\n\n| # | Requirement | Status | Proof |\n|---|---|---|---|\n| 1 | stated: \"a\" | proven | ran `x`, printed 3 |\n| 2 | stated: \"b\" | proven |\n\n<!-- erfana:prove-me-report -->"
-}

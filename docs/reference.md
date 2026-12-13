@@ -37,7 +37,7 @@ when your words match its trigger phrases, unless the skill is marked
 | [`erfana:issue`](#erfanaissue) | you or Claude | Works one GitHub issue at a time – drafts a well-formed issue for approval, implements an existing issue end to end with embedded reviews and the user's acceptance at UAT, reviews source code from one file up to a pull request or a spec-compliance audit, and shows issues read-only. |
 | [`erfana:next-batch`](#erfananext-batch) | you or Claude | Picks the next batch of GitHub issues for a working session – reads the open issues, skips the ones other sessions have claimed, ranks the rest by impact on delivery, groups the top ones by theme, and saves the batch for an unattended run. |
 | [`erfana:prompt`](#erfanaprompt) | you or Claude | Interviews the user and writes or improves a prompt for a current Claude model (Opus 5.5, Sonnet 5.5, Fable 5.2), ending with a paste-ready prompt that follows Anthropic's guidance for Claude 5-generation models. |
-| [`erfana:prove-me`](#erfanaprove-me) | you start it | Tests a claim about finished work – it is done, it is sound, it is ready for this reader – against the original request, and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm and, in full depth, improving its weakest parts inside the request. |
+| [`erfana:prove-it`](#erfanaprove-it) | you start it | Tests a claim about finished work – it is done, it is sound, it is ready for this reader – against the original request, and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm and, in full depth, improving its weakest parts inside the request. |
 | [`erfana:raise-the-bar`](#erfanaraise-the-bar) | you or Claude | Rewrites a request the user is about to give Claude into a more ambitious one – aimed at the outcome behind the task, done the way a top practitioner would, and drawing on other fields – grounded in what Claude can actually reach and checked by something other than Claude. |
 | [`erfana:report`](#erfanareport) | you or Claude | Creates, reviews, revises, and versions professional consulting reports to a house standard – Pyramid Principle, SCQA, Five C's findings, a bottom-line-first executive summary, sentence case, and plain, precise prose. |
 | [`erfana:skill`](#erfanaskill) | you or Claude | Creates, reviews, changes, and modernizes Claude Code skills to the current Anthropic standard for the Claude 5.5 generation – trigger-shaped descriptions, a body written as a brief with its ground rules first, least-privilege tools, and a way out when blocked – starting every create with a requirements interview. |
@@ -191,13 +191,13 @@ Interviews the user and writes or improves a prompt for a current Claude model (
 - **Trigger phrases:** "write a prompt", "improve my prompt", "help me prompt Claude", "turn this into a prompt", "review this system prompt", "write a prompt for Opus", "write a prompt for Fable", "why does my prompt not work"
 - **Source:** [`skills/prompt/SKILL.md`](../skills/prompt/SKILL.md)
 
-### `erfana:prove-me`
+### `erfana:prove-it`
 
 Tests a claim about finished work – it is done, it is sound, it is ready for this reader – against the original request, and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm and, in full depth, improving its weakest parts inside the request. Works on code, documents, and plans, in a light or a full depth.
 
-- **Start:** `/erfana:prove-me` `[light | full] [the claim to prove, such as: the report is ready for the CEO] [report only]`
+- **Start:** `/erfana:prove-it` `[light | full] [the claim to prove, such as: the report is ready for the CEO] [report only]`
 - **Started by:** you start it
-- **Source:** [`skills/prove-me/SKILL.md`](../skills/prove-me/SKILL.md)
+- **Source:** [`skills/prove-it/SKILL.md`](../skills/prove-it/SKILL.md)
 
 ### `erfana:raise-the-bar`
 
@@ -318,6 +318,6 @@ the `.ps1` file on Windows.
 | [`grill-guard`](../hooks/grill-guard.sh) | Stop | all | Keeps an erfana:grill-me interview from ending while a question is still open. |
 | [`ms-grill-guard`](../hooks/ms-grill-guard.sh) | Stop | all | Keeps an erfana:skill requirements interview from ending while a question is still open. |
 | [`post-compact-reminder`](../hooks/post-compact-reminder.sh) | PostCompact | all | After Claude Code compacts the conversation, prints the working rules, the current git state, and a pointer to an active autopilot run; Claude does not see this output, so run the autopilot resume command yourself. |
-| [`prove-me-guard`](../hooks/prove-me-guard.sh) | Stop | all | Keeps an erfana:prove-me check from ending once without a filled-in proof table. |
+| [`prove-it-guard`](../hooks/prove-it-guard.sh) | Stop | all | Keeps an erfana:prove-it check from ending once without a filled-in proof table. |
 | [`secret-detector`](../hooks/secret-detector.sh) | PreToolUse | `Write`, `Edit`, `MultiEdit`, `write_file` | Blocks a file write that would put a credential, such as an API key or private key, into your code. |
 | [`verify-completion`](../hooks/verify-completion.sh) | Stop | all | When Claude says work is done without showing proof, asks it once to show the check that proves it. |

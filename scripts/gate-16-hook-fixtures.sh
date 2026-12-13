@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2025-2026 Qodeca sp. z o.o.
 # SPDX-License-Identifier: GPL-3.0-only
 # Gate 16 — hook fixtures + sentinel symmetry (verify-completion +
-# grill-guard + ms-grill-guard + prove-me-guard).
+# grill-guard + ms-grill-guard + prove-it-guard).
 #
 # Six responsibilities:
 #   1. For each tests/hooks/verify-completion/*.json fixture, pipe it through
@@ -29,8 +29,8 @@
 #          skills/skill/SKILL.md,
 #          skills/skill/references/interview-protocol.md, and
 #          hooks/ms-grill-guard.{sh,ps1}.
-#        - `<!-- erfana:prove-me-report -->` must appear in
-#          skills/prove-me/SKILL.md and hooks/prove-me-guard.{sh,ps1}.
+#        - `<!-- erfana:prove-it-report -->` must appear in
+#          skills/prove-it/SKILL.md and hooks/prove-it-guard.{sh,ps1}.
 #      If any one is missing, the corresponding hook behaviour would silently
 #      break (a clean-data report would block, or the grill backstop would
 #      never fire).
@@ -47,8 +47,8 @@
 #      (`write_file`, `run_shell_command`). Before v7.1.0 there were no
 #      PreToolUse fixtures at all, so a hook that silently stopped inspecting
 #      one host's payloads would have failed nothing.
-#   6. Same Stop replay for prove-me-guard against
-#      tests/hooks/prove-me-guard/*.json. Its fixtures name a session log under
+#   6. Same Stop replay for prove-it-guard against
+#      tests/hooks/prove-it-guard/*.json. Its fixtures name a session log under
 #      _transcripts/, because the log is what tells it that the skill is
 #      active. Where a PowerShell is on PATH the .ps1 sibling is replayed on
 #      macOS and Linux too, since the two parse a table in different languages.
@@ -71,8 +71,8 @@ GRILL_HOOK_NAME="grill-guard"
 GRILL_FIXTURE_DIR="tests/hooks/grill-guard"
 MS_GRILL_HOOK_NAME="ms-grill-guard"
 MS_GRILL_FIXTURE_DIR="tests/hooks/ms-grill-guard"
-PROVE_HOOK_NAME="prove-me-guard"
-PROVE_FIXTURE_DIR="tests/hooks/prove-me-guard"
+PROVE_HOOK_NAME="prove-it-guard"
+PROVE_FIXTURE_DIR="tests/hooks/prove-it-guard"
 SECRET_HOOK_NAME="secret-detector"
 SECRET_FIXTURE_DIR="tests/hooks/secret-detector"
 BASH_SAFETY_HOOK_NAME="bash-safety"
@@ -81,7 +81,7 @@ STATUS_SENTINEL='<!-- erfana:status-template -->'
 EXPLAIN_SENTINEL='<!-- erfana:explain-template -->'
 GRILL_SENTINEL='<!-- erfana:grill-open -->'
 MS_GRILL_SENTINEL='<!-- erfana:ms-grill-open -->'
-PROVE_SENTINEL='<!-- erfana:prove-me-report -->'
+PROVE_SENTINEL='<!-- erfana:prove-it-report -->'
 
 if [ ! -x "$DISPATCH" ]; then
   echo "  FAIL: $DISPATCH is missing or not executable"
@@ -90,13 +90,13 @@ fi
 for impl in "hooks/${HOOK_NAME}.sh" "hooks/${HOOK_NAME}.ps1" \
             "hooks/grill-guard.sh" "hooks/grill-guard.ps1" \
             "hooks/ms-grill-guard.sh" "hooks/ms-grill-guard.ps1" \
-            "hooks/prove-me-guard.sh" "hooks/prove-me-guard.ps1"; do
+            "hooks/prove-it-guard.sh" "hooks/prove-it-guard.ps1"; do
   if [ ! -f "$impl" ]; then
     echo "  FAIL: $impl is missing (cross-platform sibling required)"
     exit 1
   fi
 done
-for exec_impl in "hooks/grill-guard.sh" "hooks/ms-grill-guard.sh" "hooks/prove-me-guard.sh"; do
+for exec_impl in "hooks/grill-guard.sh" "hooks/ms-grill-guard.sh" "hooks/prove-it-guard.sh"; do
   if [ ! -x "$exec_impl" ]; then
     echo "  FAIL: $exec_impl is not executable"
     exit 1
@@ -154,7 +154,7 @@ declare -a MS_GRILL_CASES=(
   "stop-hook-active|pass|stop_hook_active true skips the check unconditionally"
 )
 
-# prove-me-guard fixtures: the session log says whether the skill is active,
+# prove-it-guard fixtures: the session log says whether the skill is active,
 # the last message must carry a filled-in proof table.
 declare -a PROVE_CASES=(
   "background-shell-blocks|block|a background shell is not the reviewer and does not excuse a missing report"
@@ -389,7 +389,7 @@ run_cases "$HOOK_NAME" "$FIXTURE_DIR" "${CASES[@]}"
 run_cases "$GRILL_HOOK_NAME" "$GRILL_FIXTURE_DIR" "${GRILL_CASES[@]}"
 run_cases "$MS_GRILL_HOOK_NAME" "$MS_GRILL_FIXTURE_DIR" "${MS_GRILL_CASES[@]}"
 run_cases "$PROVE_HOOK_NAME" "$PROVE_FIXTURE_DIR" "${PROVE_CASES[@]}"
-# The .ps1 sibling of prove-me-guard, called directly: dispatch.sh runs it only
+# The .ps1 sibling of prove-it-guard, called directly: dispatch.sh runs it only
 # on Windows, and CI's Linux and macOS jobs would otherwise never see a table
 # that the two versions read differently.
 PROVE_PS=""
@@ -401,7 +401,7 @@ if [ -n "$PROVE_PS" ]; then
   for case_line in "${PROVE_CASES[@]}"; do
     IFS='|' read -r name expect desc <<< "$case_line"
     set +e
-    ps_out=$("$PROVE_PS" -NoProfile -File "hooks/prove-me-guard.ps1" < "$PROVE_FIXTURE_DIR/$name.json" 2>&1)
+    ps_out=$("$PROVE_PS" -NoProfile -File "hooks/prove-it-guard.ps1" < "$PROVE_FIXTURE_DIR/$name.json" 2>&1)
     ps_rc=$?
     set -e
     ps_got=pass
@@ -414,7 +414,7 @@ if [ -n "$PROVE_PS" ]; then
     fi
   done
 else
-  echo "  SKIP: prove-me-guard.ps1 direct replay - no pwsh on PATH, or Windows (covered above)"
+  echo "  SKIP: prove-it-guard.ps1 direct replay - no pwsh on PATH, or Windows (covered above)"
 fi
 run_pre_cases "$SECRET_HOOK_NAME" "$SECRET_FIXTURE_DIR" "${SECRET_CASES[@]}"
 run_pre_cases "$BASH_SAFETY_HOOK_NAME" "$BASH_SAFETY_FIXTURE_DIR" "${BASH_SAFETY_CASES[@]}"
@@ -656,9 +656,9 @@ MS_GRILL_SENTINEL_FILES=(
 )
 
 PROVE_SENTINEL_FILES=(
-  "skills/prove-me/SKILL.md"
-  "hooks/prove-me-guard.sh"
-  "hooks/prove-me-guard.ps1"
+  "skills/prove-it/SKILL.md"
+  "hooks/prove-it-guard.sh"
+  "hooks/prove-it-guard.ps1"
 )
 
 check_sentinel() {
@@ -684,7 +684,7 @@ check_sentinel "$STATUS_SENTINEL" "status"  "${STATUS_SENTINEL_FILES[@]}"
 check_sentinel "$EXPLAIN_SENTINEL" "explain" "${EXPLAIN_SENTINEL_FILES[@]}"
 check_sentinel "$GRILL_SENTINEL" "grill" "${GRILL_SENTINEL_FILES[@]}"
 check_sentinel "$MS_GRILL_SENTINEL" "ms-grill" "${MS_GRILL_SENTINEL_FILES[@]}"
-check_sentinel "$PROVE_SENTINEL" "prove-me" "${PROVE_SENTINEL_FILES[@]}"
+check_sentinel "$PROVE_SENTINEL" "prove-it" "${PROVE_SENTINEL_FILES[@]}"
 
 # --- 3. Guard-drift check -------------------------------------------------
 # ms-grill-guard.sh is a copy of grill-guard.sh differing only in header

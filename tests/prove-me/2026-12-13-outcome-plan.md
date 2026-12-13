@@ -28,4 +28,4 @@ Written on 2026-12-13, before any check or run of this test existed. The earlier
 
 ## Added on 2026-12-13, before any check was finished or any scored run started
 
-On the owner's words, the skill was renamed from `prove-it` to `prove-me` and learned to test a typed claim ("the report is ready to show to the CEO"). C therefore starts with `/erfana:prove-me full` and names no claim, so it is compared with B on the request alone. The rule above stays the same.
+On the owner's words, the skill learned to test a typed claim ("the report is ready to show to the CEO"). It was also called `prove-me` for a few hours, so the runs of this test start it as `/erfana:prove-me full`. The name is the only difference from the skill in this repository. The command names no claim, so C is compared with B on the request alone. The rule above stays the same.

@@ -40,7 +40,7 @@ Every skill follows the superpowers `writing-skills` rule "one skill, one well-d
 | Sub-skill | Single concern |
 |---|---|
 | `erfana:fact-checking` | Validate markdown analysis documents against source materials by extracting atomic factual claims, tracing each to its source passage, classifying findings by severity (Critical / Error / Warning / Info), and applying user-approved corrections. Written as a brief: source discovery, claim extraction, the interactive review, and approved fixes run in the main conversation; one blinded verifier, `fact-checking-verifier`, returns a verdict with quoted evidence per claim. Manual-only via `/erfana:fact-checking <target-file>` (`disable-model-invocation: true`); it is discovered like any skill, but Claude cannot start it on its own. Up to about 50 claims go to one verifier; larger documents are split into batches of about 25 claims verified in parallel, reconciled by claim id, with missing or failed batches sent again. All ingested document/source text is treated as untrusted data, and fix application anchors on verbatim text. Migrated from a prior Qodeca consulting project, Modernize-passed in v4.2.7, and lens-review-hardened in v4.6.0. Brand-agnostic. |
-| `erfana:prove-me` | Check finished work – code, a document, or a plan – against the original request: rebuild the requirements before opening the work, match each to fresh evidence and each change back to a requirement, fix only confirmed gaps, and end with a proof table (open rows first, no totals). Two depths: light, and full, which adds sourced expert rules, named plan faults, breaking a scratch copy, and one separate `solution-reviewer` that never sees the author's claims (`references/full-depth.md`). The `prove-me-guard` Stop hook blocks one stop without a filled table. Measured against planted gaps in `tests/prove-me/`. `disable-model-invocation: true`. |
+| `erfana:prove-it` | Check finished work – code, a document, or a plan – against the original request: rebuild the requirements before opening the work, match each to fresh evidence and each change back to a requirement, fix only confirmed gaps, and end with a proof table (open rows first, no totals). Two depths: light, and full, which adds sourced expert rules, named plan faults, breaking a scratch copy, and one separate `solution-reviewer` that never sees the author's claims (`references/full-depth.md`). The `prove-it-guard` Stop hook blocks one stop without a filled table. Measured against planted gaps in `tests/prove-me/`. `disable-model-invocation: true`. |
 
 ### Prompting skills (3)
 
@@ -107,7 +107,7 @@ erfana-skills/
 │   ├── spec/      ← references/ (tiers, registry, writing requirements, review checks, downstream links), templates/ (T1-T4, schemas)
 │   ├── grill-me/            ← process skill (v4.2.3+); references/ only – its grill-guard lives in plugin-root hooks/ since v7.1.0
 │   ├── fact-checking/       ← verification skill (v4.2.7+); references/ only
-│   ├── prove-me/            ← verification skill (user-invoked only); references/ (full depth, AI faults), scripts/ (log checker, Gate 22); its prove-me-guard lives in plugin-root hooks/
+│   ├── prove-it/            ← verification skill (user-invoked only); references/ (full depth, AI faults), scripts/ (log checker, Gate 22); its prove-it-guard lives in plugin-root hooks/
 │   ├── prompt/              ← prompting skill; references/ (interview, templates, model guidance)
 │   ├── draft-goal/          ← prompting skill; references/ (goal mechanics, condition patterns)
 │   ├── raise-the-bar/       ← prompting skill; references/ (the three ambition lenses)
@@ -126,16 +126,16 @@ erfana-skills/
 ├── commands/                ← slash commands (v4.1+: doc-update; v4.2.5+: project-status; v4.2.6+: session-status; v4.2.11+: lens-review; v4.2.14+: explain-issue; session-watch; cleanup)
 ├── scripts/
 │   ├── run-all-gates.sh     ← runs every gate; gates 1-11 run inline, gates 14-22 call the scripts below
-│   ├── gate-14-hooks.sh, gate-15-doc-claims.sh, gate-16-hook-fixtures.sh, gate-17-publication-readiness.sh, gate-18-skill-registry.sh, gate-19-reference.sh, gate-20-design-checker.sh, gate-21-cut-waste.sh, gate-22-prove-me-log.sh
+│   ├── gate-14-hooks.sh, gate-15-doc-claims.sh, gate-16-hook-fixtures.sh, gate-17-publication-readiness.sh, gate-18-skill-registry.sh, gate-19-reference.sh, gate-20-design-checker.sh, gate-21-cut-waste.sh, gate-22-prove-it-log.sh
 │   ├── gen-skill-registry.sh, gen-reference.sh, gen-hosts-table.sh ← generators for docs/skill-registry.md, docs/reference.md, docs/hosts.md
 │   ├── check-docs.sh        ← lychee + vale + markdownlint-cli2 in one command (--offline skips web links)
 │   ├── qwen-smoke.sh        ← cross-host install check (outside the gates)
 │   └── _lib/                ← host_matrix.py (host vocabulary), gate2_detector.py
 ├── tests/
-│   ├── hooks/               ← fixtures replayed by Gate 16: bash-safety, secret-detector (Claude Code and Qwen Code payloads), verify-completion, grill-guard, ms-grill-guard, prove-me-guard, plus _fixtures (slow hooks for the timeout test)
+│   ├── hooks/               ← fixtures replayed by Gate 16: bash-safety, secret-detector (Claude Code and Qwen Code payloads), verify-completion, grill-guard, ms-grill-guard, prove-it-guard, plus _fixtures (slow hooks for the timeout test)
 │   ├── cut-waste/           ← scanner test (builds made-up session logs at run time), run by Gate 21
-│   ├── prove-me-log/        ← log-checker test (builds made-up Claude Code and Qwen Code logs at run time), run by Gate 22
-│   ├── prove-me/            ← sample jobs with planted gaps, answer keys, runner, and scorer; paid runs, outside the gates
+│   ├── prove-it-log/        ← log-checker test (builds made-up Claude Code and Qwen Code logs at run time), run by Gate 22
+│   ├── prove-it/            ← sample jobs with planted gaps, answer keys, runner, and scorer; paid runs, outside the gates
 │   ├── design/              ← checker fixtures run by Gate 20
 │   ├── gate-02-fixtures/, gate-02-top-bar-fixtures/ ← valid and invalid frontmatter replayed by Gate 2
 │   └── <skill>/cases.md     ← golden cases per skill (agent, article, autopilot, backlog, coordinate, expert-panel, fact-checking, issue, next-batch, report, skill, spec)
@@ -169,7 +169,7 @@ The plugin's hook bundle (`hooks/`) is the project-agnostic safety net that trav
 | `verify-completion.sh` | Stop | Blocks success-without-evidence claims using a regex Stop hook (per Anthropic's Apr 2026 guidance: deterministic regex for hard safety, not prompt-based). v4.2.9+ adds (a) a sentinel-comment allowlist – the literal `<!-- erfana:status-template -->` emitted by `/erfana:project-status` and `/erfana:session-status` bypasses the success-claim check, enforced for symmetry by Gate 16; (b) an unclosed-fence fallback that uses the unstripped body when the message has an odd number of code fences; (c) a `\bverified\b` word-boundary fix so "unverified" no longer satisfies the verification check. v4.2.14+ extends the allowlist to a second sentinel `<!-- erfana:explain-template -->` emitted by `/erfana:explain-issue` (reserved for future `explain-*` siblings); Gate 16 enforces symmetry for the new sentinel across `commands/explain-issue.md` and the hook in addition to the existing status family. |
 | `grill-guard.sh` | Stop | Blocks one stop attempt per turn while a `grill-me` interview is still open – the trailing `<!-- erfana:grill-open -->` marker is present. Fence- and inline-code-aware, so a message merely quoting the marker does not re-trigger it. Backstop only; the protocol lives in the skill (v6.2.0+, promoted to plugin root v7.1.0). |
 | `ms-grill-guard.sh` | Stop | The same one-stop block for a `skill` requirements interview, keyed on `<!-- erfana:ms-grill-open -->` (v6.4.0+, promoted to plugin root v7.1.0). |
-| `prove-me-guard.sh` | Stop | Blocks one stop while `prove-me` is active and the last message has no report marker (`<!-- erfana:prove-me-report -->`) with a filled-in proof table. A bare "verified" counts as an empty cell, because `verify-completion` accepts that word. The skill is active when the host's own skill-load record is in the session log (`transcript_path`, sent by both hosts) and no report or earlier block follows it; with no such record, or no readable log, the hook is silent. It also passes while a background agent runs. It checks that the table is filled, not that it is true. |
+| `prove-it-guard.sh` | Stop | Blocks one stop while `prove-it` is active and the last message has no report marker (`<!-- erfana:prove-it-report -->`) with a filled-in proof table. A bare "verified" counts as an empty cell, because `verify-completion` accepts that word. The skill is active when the host's own skill-load record is in the session log (`transcript_path`, sent by both hosts) and no report or earlier block follows it; with no such record, or no readable log, the hook is silent. It also passes while a background agent runs. It checks that the table is filled, not that it is true. |
 
 **Cross-platform implementation (v4.2.20+).** Each of the seven hooks ships in two forms: the `.sh` shown above (macOS/Linux) and a faithful `.ps1` port (Windows). `hooks.json` never names a `.sh`/`.ps1` directly – every command runs `bash "${CLAUDE_PLUGIN_ROOT}/hooks/dispatch.sh" <hook>`, and `dispatch.sh` picks the sibling: the PowerShell one through `powershell.exe` on Windows (OS detected by `uname`; the script path is handed over in `cygpath -m` forward-slash form to dodge bash-to-native quoting) or the bash one elsewhere. It does not `exec` the hook. It buffers the payload to a temp file and runs the hook in the background under a watchdog with a 5-second bound; `ERFANA_HOOK_TIMEOUT` overrides the bound and is clamped to 1–60 seconds. On macOS and Linux the watchdog kills the hook's whole process group; under Git Bash on Windows it kills only the hook process. A hook killed this way exits 143, which neither host reads as a block. Before a bash hook other than `post-compact-reminder` runs, the launcher checks for `jq` and, when it is missing, prints a note and skips the hook (fail open). Exit codes and stdout still pass through, so exit 2 still blocks and stdout JSON is still honoured. This exists because Git Bash on Windows ships without `jq`, so the bash hooks parsed empty input and silently no-op'd there. The PowerShell ports use built-in `ConvertFrom-Json` (no `jq`), `-cmatch`/`-match` to mirror `grep -E`/`grep -iE` case sensitivity, and `(?m)` to preserve per-line `^`/`$` anchoring. A Windows host without Git Bash is uncovered (PowerShell can't launch `bash dispatch.sh`) – the same gap the prior `.sh`-only bundle had; see [`known-caveats.md`](known-caveats.md).
 
@@ -225,7 +225,7 @@ When a skill file approaches the 500-line cap, hoist the single most cohesive se
 
 ## Cross-skill flow
 
-The bootstrap (`skills/using-erfana/SKILL.md`) routes to the orchestration skills and to single-skill branches: a process branch (`grill-me`, v4.2.3+), a prompting branch (`prompt`, `draft-goal`, `raise-the-bar`), and a work-session branch (`autopilot`, `next-batch`, `coordinate`, `expert-panel`). It does not route to the seven user-invoked skills – `prove-me`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff` – it only suggests their slash command. Orchestration skills are independent of each other; the process branch is a leaf that may hand off to an orchestration skill when the user is ready to execute the locked plan.
+The bootstrap (`skills/using-erfana/SKILL.md`) routes to the orchestration skills and to single-skill branches: a process branch (`grill-me`, v4.2.3+), a prompting branch (`prompt`, `draft-goal`, `raise-the-bar`), and a work-session branch (`autopilot`, `next-batch`, `coordinate`, `expert-panel`). It does not route to the seven user-invoked skills – `prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff` – it only suggests their slash command. Orchestration skills are independent of each other; the process branch is a leaf that may hand off to an orchestration skill when the user is ready to execute the locked plan.
 
 ### Orchestration flow
 
@@ -247,7 +247,7 @@ User intent → using-erfana (router, one flat table)
                   │    ├─ claims and parallel sessions? → coordinate
                   │    └─ specialist review of a plan? → expert-panel
                   └─ user-invoked only (suggest the command, never route)
-                       ├─ prove finished work → /erfana:prove-me
+                       ├─ prove finished work → /erfana:prove-it
                        ├─ fact-check a document → /erfana:fact-checking <file>
                        ├─ rewrite AI-sounding text → /erfana:humanize
                        ├─ merge duplicates, check open issues → /erfana:backlog

@@ -36,14 +36,14 @@ Validates the `verify-completion` Stop hook and the plugin-root `grill-guard` an
 
    **ms-grill-guard replays** (v6.4.0). The same eight scenarios replay from `tests/hooks/ms-grill-guard/*.json` through `bash hooks/dispatch.sh ms-grill-guard`, with the `<!-- erfana:ms-grill-open -->` literal.
 
-   **prove-me-guard replays.** Each `tests/hooks/prove-me-guard/*.json` fixture names a session log under `_transcripts/`, because the log tells this guard whether `erfana:prove-me` is active. The 29 cases cover both hosts' log shapes and a Windows path, a missing table or marker, empty and bare-word proof cells, a table inside a code fence, sessions where the skill is not active, a report already delivered, a skill started again, the one-block limit, and a running reviewer. Where `pwsh` is on `PATH` on macOS or Linux, the same cases also run against `prove-me-guard.ps1` directly.
+   **prove-it-guard replays.** Each `tests/hooks/prove-it-guard/*.json` fixture names a session log under `_transcripts/`, because the log tells this guard whether `erfana:prove-it` is active. The 29 cases cover both hosts' log shapes and a Windows path, a missing table or marker, empty and bare-word proof cells, a table inside a code fence, sessions where the skill is not active, a report already delivered, a skill started again, the one-block limit, and a running reviewer. Where `pwsh` is on `PATH` on macOS or Linux, the same cases also run against `prove-it-guard.ps1` directly.
 
 3. **Sentinel symmetry – five families** (v4.2.14+ two, v6.2.0+ three, v6.4.0 four):
    - **Status family.** `<!-- erfana:status-template -->` must appear in `commands/project-status.md`, `commands/session-status.md`, `hooks/verify-completion.sh`, and `hooks/verify-completion.ps1` (v4.2.20+). If any one is missing, the status allowlist would silently break and every clean-tree status report would block.
    - **Explain family.** `<!-- erfana:explain-template -->` must appear in `commands/explain-issue.md`, `hooks/verify-completion.sh`, and `hooks/verify-completion.ps1` (v4.2.20+). Both implementations check the sentinel (bash `grep -qF`, PowerShell `.Contains`) – if either emitter or either implementation drifts, the corresponding family's reports block silently. Future `explain-*` siblings (e.g. `explain-pr`) reuse this sentinel and will be added to the explain family's symmetry list.
    - **Grill family** (v6.2.0+). `<!-- erfana:grill-open -->` must appear in `skills/grill-me/SKILL.md` (the emitter), `hooks/grill-guard.sh`, and `hooks/grill-guard.ps1` (the matchers). If the emitter drifts, the backstop never fires; if a matcher drifts, one platform silently loses the block.
    - **Ms-grill family** (v6.4.0). `<!-- erfana:ms-grill-open -->` must appear in `skills/skill/SKILL.md` (invocation prose), `skills/skill/references/interview-protocol.md` (the emitter's governing protocol), and `hooks/ms-grill-guard.{sh,ps1}` (the matchers).
-   - **Prove-me family.** `<!-- erfana:prove-me-report -->` must appear in `skills/prove-me/SKILL.md` (the emitter) and `hooks/prove-me-guard.{sh,ps1}` (the matchers).
+   - **Prove-it family.** `<!-- erfana:prove-it-report -->` must appear in `skills/prove-it/SKILL.md` (the emitter) and `hooks/prove-it-guard.{sh,ps1}` (the matchers).
 
    All checks use `grep -qF` (no regex escaping required).
 

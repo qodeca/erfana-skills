@@ -1,2 +1,0 @@
-{"type":"tool_result","message":{"role":"user","parts":[{"functionResponse":{"name":"skill","response":{"output":"Base directory for this skill: /ext/erfana/skills/prove-me\nImportant: ALWAYS resolve absolute paths.\n\n# erfana:prove-me\n"}}}]}}
-{"type":"assistant","message":{"role":"model","parts":[{"text":"Reading."}]}}

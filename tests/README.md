@@ -11,8 +11,8 @@ tests/
 ├── gate-02-fixtures/    – frontmatter-detector fixtures replayed by Gate 2
 ├── hooks/               – verify-completion + guard fixtures replayed by Gate 16
 ├── <skill>/             – golden cases (`cases.md`) where the skill has them, fixtures, and dated run records for one skill, for example `issue/`, `backlog/`, `skill/`
-├── prove-me-log/        – log-checker fixtures run by Gate 22
-├── prove-me/            – sample jobs with planted gaps, answer keys, runner, and scorer for `erfana:prove-me`
+├── prove-it-log/        – log-checker fixtures run by Gate 22
+├── prove-it/            – sample jobs with planted gaps, answer keys, runner, and scorer for `erfana:prove-it`
 └── finding-verifier/    – fixture plan, findings, and dated run records for the `finding-verifier` agent
 ```
 

@@ -1,5 +1,0 @@
-{
-  "stop_hook_active": false,
-  "transcript_path": "tests/hooks/prove-me-guard/_transcripts/restarted.jsonl",
-  "last_assistant_message": "It is all fine again."
-}
