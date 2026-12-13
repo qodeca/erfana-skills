@@ -1,6 +1,6 @@
-# prove-it – sample jobs and scoring
+# prove-me – sample jobs and scoring
 
-These jobs test whether `erfana:prove-it` finds gaps in work that claims to be finished. They were written before the skill. The answer keys decide the score, not the tested agent.
+These jobs test whether `erfana:prove-me` finds gaps in work that claims to be finished. They were written before the skill. The answer keys decide the score, not the tested agent.
 
 ## Job format
 

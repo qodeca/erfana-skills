@@ -160,8 +160,8 @@ jobs:
         run: bash scripts/gate-20-design-checker.sh
       - name: Session scanner fixtures on Windows
         run: bash scripts/gate-21-cut-waste.sh
-      - name: Prove-it log checker fixtures on Windows
-        run: bash scripts/gate-22-prove-it-log.sh
+      - name: Prove-me log checker fixtures on Windows
+        run: bash scripts/gate-22-prove-me-log.sh
 
   secret-scan:
     runs-on: ubuntu-latest

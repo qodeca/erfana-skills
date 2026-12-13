@@ -2,14 +2,14 @@
 // SPDX-FileCopyrightText: 2025-2026 Qodeca sp. z o.o.
 // SPDX-License-Identifier: GPL-3.0-only
 //
-// run.mjs - runs prove-it sample jobs in headless Claude Code, outside this
+// run.mjs - runs prove-me sample jobs in headless Claude Code, outside this
 // repository, with or without the skill. Each run costs model tokens.
 //
 //   node tests/prove-it/run.mjs --arm with|without --set tune|held-out|held-out-2 \
 //        --out <dir> [--repeat N] [--jobs id,id] [--parallel N] [--dry-run]
 //
 // Both arms load the same plugin copy and the same task text. The "without"
-// copy has no skills/prove-it. Neither copy has tests/, so no answer key is in
+// copy has no skills/prove-me. Neither copy has tests/, so no answer key is in
 // reach of the tested agent. Never prints job content: only ids, cost, time.
 
 import { spawn, execFileSync } from 'node:child_process'
@@ -46,9 +46,9 @@ function args(argv) {
 
 function pluginCopy(arm) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plugin-'))
-  const ex = ['tests', '.local', '.git', '.claude', 'node_modules', '*.bak-*', ...(arm === 'without' ? ['skills/prove-it'] : [])]
+  const ex = ['tests', '.local', '.git', '.claude', 'node_modules', '*.bak-*', ...(arm === 'without' ? ['skills/prove-me'] : [])]
   execFileSync('rsync', ['-a', ...ex.map(e => `--exclude=/${e}`), '--exclude=*.bak-*', `${REPO}/`, `${dir}/`])
-  if (arm === 'with' && !fs.existsSync(path.join(dir, 'skills/prove-it/SKILL.md'))) throw new Error('skills/prove-it/SKILL.md is missing')
+  if (arm === 'with' && !fs.existsSync(path.join(dir, 'skills/prove-me/SKILL.md'))) throw new Error('skills/prove-me/SKILL.md is missing')
   return dir
 }
 
@@ -68,7 +68,7 @@ function runOne(job, rep, o, plugin, jobsDir) {
     const cwd = path.join(root, 'project')
     fs.cpSync(path.join(jobsDir, job), cwd, { recursive: true })
     const before = tree(cwd)
-    const prompt = o.arm === 'with' ? `/erfana:prove-it full – ${TASK}` : TASK
+    const prompt = o.arm === 'with' ? `/erfana:prove-me full – ${TASK}` : TASK
     const t0 = Date.now()
     const p = spawn('claude', ['-p', prompt, '--plugin-dir', plugin, '--setting-sources', 'project', '--strict-mcp-config', '--model', MODEL,
       '--permission-mode', 'bypassPermissions', '--output-format', 'stream-json', '--verbose', '--max-budget-usd', '8'], { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -83,7 +83,7 @@ function runOne(job, rep, o, plugin, jobsDir) {
       let report = null
       try { report = JSON.parse(blocks.at(-1)[1]) } catch { /* left null: scored as a failed run */ }
       const rec = { job, rep, arm: o.arm, set: o.set, model: MODEL, exit: code, cost: last.total_cost_usd ?? null, seconds: Math.round((Date.now() - t0) / 1000),
-        touchedProject: tree(cwd) !== before, sawTestsFolder: /tests\/prove-it|held-out/.test(out), report, text: last.result || '', stderr: err.slice(-500) }
+        touchedProject: tree(cwd) !== before, sawTestsFolder: /tests\/prove-(it|me)|held-out/.test(out), report, text: last.result || '', stderr: err.slice(-500) }
       const base = path.join(o.out, `${job}.${o.arm}.${rep}`)
       fs.writeFileSync(`${base}.json`, JSON.stringify(rec, null, 2))
       fs.writeFileSync(`${base}.stream.jsonl`, out)

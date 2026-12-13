@@ -1,5 +1,7 @@
 # Results of the second set-aside set
 
+The skill was called `prove-it` at that time; it is now `prove-me`.
+
 Run on 2026-12-13 under the [plan](2026-12-13-harder-set-plan.md) written before the jobs existed. Tested model: `claude-opus-5-5`. Every run was report only. Only totals were printed, and the set stays unread.
 
 | Arm | Runs | Gaps found | False alarms (9 clean runs) | Traps reported | Extras | Cost |

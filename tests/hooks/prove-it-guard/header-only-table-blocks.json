@@ -1,5 +1,0 @@
-{
-  "stop_hook_active": false,
-  "transcript_path": "tests/hooks/prove-it-guard/_transcripts/active.jsonl",
-  "last_assistant_message": "Report.\n\n| # | Requirement | Status | Proof |\n|---|---|---|---|\n\n\n<!-- erfana:prove-it-report -->"
-}

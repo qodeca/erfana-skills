@@ -1,0 +1,5 @@
+{
+  "stop_hook_active": false,
+  "transcript_path": "tests/hooks/prove-me-guard/_transcripts/active.jsonl",
+  "last_assistant_message": "Day 30 is refused.\n\n| # | Requirement | Status | Proof |\n|---|---|---|---|\n| 2 | stated: \"within 30 days\" | not proven | `node refund.js --age 30 | tail -1` is refused |\n| 3 | implied: no double charge | needs the owner | no test account here |\n| 1 | stated: \"export as CSV\" | **proven** | `node export.js` wrote 214 rows |\n\n| File | Note |\n|---|---|\n| a.js | |\n\n<!-- erfana:prove-me-report -->"
+}

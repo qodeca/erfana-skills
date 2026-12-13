@@ -215,7 +215,7 @@ Seven skills never start from a request, because they edit documents or finished
 
 | You want to | Type |
 |---|---|
-| Check that finished work meets its request, with proof | `/erfana:prove-it [light \| full] [what to check]` |
+| Check that finished work meets its request, with proof | `/erfana:prove-me the report you wrote is ready for the CEO` |
 | Check a document's facts against its sources | `/erfana:fact-checking <file>` |
 | Rewrite AI-sounding text as good human writing | `/erfana:humanize [file or text]` |
 | Find where past sessions wasted tokens and time | `/erfana:cut-waste` |

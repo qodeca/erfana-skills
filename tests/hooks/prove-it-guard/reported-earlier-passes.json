@@ -1,5 +1,0 @@
-{
-  "stop_hook_active": false,
-  "transcript_path": "tests/hooks/prove-it-guard/_transcripts/reported.jsonl",
-  "last_assistant_message": "The file is renamed."
-}

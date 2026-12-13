@@ -165,7 +165,7 @@ would live upstream or would cost Claude Code users something.
   starts it. On 0.29.7 a user-scope test skill started by its bare name and
   received its arguments (`qwen-live-smoke.sh` P7); erfana's own extension
   skills are assumed to behave the same.
-- **`erfana:prove-it` starts as `/erfana:prove-it`, not `/prove-it`.** Seen on
+- **`erfana:prove-me` starts as `/erfana:prove-me`, not `/prove-me`.** Seen on
   2026-12-13: with the prefix, the skill loaded and finished one job on 0.29.7
   and one on 0.29.10. Without it, the chat window of 0.29.7 answered "Unknown
   command", and headless runs on both versions did not load the skill. A model

@@ -1,0 +1,5 @@
+{
+  "stop_hook_active": false,
+  "transcript_path": "tests/hooks/prove-me-guard/_transcripts/nudged.jsonl",
+  "last_assistant_message": "Still waiting for your answer."
+}
