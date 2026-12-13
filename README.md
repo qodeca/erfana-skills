@@ -39,7 +39,7 @@ qwen extensions install qodeca/erfana-skills:erfana
 qwen extensions list
 ```
 
-Then start a new `qwen` session, because skills, agents, and hooks load at session start. On Qwen Code, every skill and command uses its bare name: `/issue`, not `/erfana:issue`.
+Then start a new `qwen` session, because skills, agents, and hooks load at session start. On Qwen Code, skills keep the prefix (`/erfana:issue`) and commands do not have one (`/doc-update`).
 
 Updating, removing, proxies, and other install problems are covered in the [how-to guides](docs/how-to.md#install-on-claude-code).
 

@@ -12,7 +12,8 @@ you get. For how to use these parts together, start with the
 [tutorial](tutorial.md) or the [how-to guides](how-to.md).
 
 On Claude Code, start a skill or command as `/erfana:<name>`. On Qwen Code,
-use the bare name, for example `/issue`. Claude also loads a skill on its own
+a skill keeps the prefix (`/erfana:issue`) and a command has none
+(`/doc-update`). Claude also loads a skill on its own
 when your words match its trigger phrases, unless the skill is marked
 "you start it".
 
