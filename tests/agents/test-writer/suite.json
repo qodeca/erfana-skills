@@ -1,0 +1,5 @@
+{
+  "agent": "erfana:test-writer",
+  "budget_usd": 4,
+  "timeout_min": 25
+}

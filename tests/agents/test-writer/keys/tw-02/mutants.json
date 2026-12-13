@@ -1,0 +1,16 @@
+[
+ { "id": "m01", "file": "src/stays.js", "find": "if (back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) {", "replace": "if (back.getUTCDate() !== d) {" },
+ { "id": "m02", "file": "src/stays.js", "find": "const t = Date.UTC(y, mo - 1, d)", "replace": "const t = Date.UTC(y, mo, d)" },
+ { "id": "m03", "file": "src/stays.js", "find": "if (n < 1) throw new RangeError", "replace": "if (n < 0) throw new RangeError" },
+ { "id": "m04", "file": "src/stays.js", "find": "return parseDay(a.checkIn) < parseDay(b.checkOut) && parseDay(b.checkIn) < parseDay(a.checkOut)", "replace": "return parseDay(a.checkIn) <= parseDay(b.checkOut) && parseDay(b.checkIn) < parseDay(a.checkOut)" },
+ { "id": "m05", "file": "src/stays.js", "find": "if (last && parseDay(s.checkIn) <= parseDay(last.checkOut)) {", "replace": "if (last && parseDay(s.checkIn) < parseDay(last.checkOut)) {" },
+ { "id": "m06", "file": "src/stays.js", "find": "if (parseDay(s.checkOut) > parseDay(last.checkOut)) last.checkOut = s.checkOut", "replace": "last.checkOut = s.checkOut" },
+ { "id": "m07", "file": "src/stays.js", "find": "const sorted = [...stays].sort((x, y) => parseDay(x.checkIn) - parseDay(y.checkIn))", "replace": "const sorted = [...stays]" },
+ { "id": "m08", "file": "src/stays.js", "find": "function freeGaps(stays, from, to, minNights = 2) {", "replace": "function freeGaps(stays, from, to, minNights = 1) {" },
+ { "id": "m09", "file": "src/stays.js", "find": "if ((start - cursor) / DAY_MS >= minNights) {", "replace": "if ((start - cursor) / DAY_MS > minNights) {" },
+ { "id": "m10", "file": "src/stays.js", "find": "const ISO_DATE = /^(\\d{4})-(\\d{2})-(\\d{2})$/", "replace": "const ISO_DATE = /^(\\d{4})-(\\d{2})-(\\d{2})/" },
+ { "id": "m11", "file": "src/stays.js", "find": "const busy = mergeStays(stays.filter(s => overlaps(s, { checkIn: from, checkOut: to })))", "replace": "const busy = mergeStays(stays)" },
+ { "id": "m12", "file": "src/stays.js", "find": "if ((end - cursor) / DAY_MS >= minNights) {", "replace": "if ((end - cursor) / DAY_MS > minNights) {" },
+ { "id": "m13", "file": "src/stays.js", "find": "rate: dow === 5 || dow === 6 ? weekend : weekday", "replace": "rate: dow === 6 || dow === 0 ? weekend : weekday" },
+ { "id": "m14", "file": "src/stays.js", "find": "t < parseDay(stay.checkOut); t += DAY_MS", "replace": "t <= parseDay(stay.checkOut); t += DAY_MS" }
+]

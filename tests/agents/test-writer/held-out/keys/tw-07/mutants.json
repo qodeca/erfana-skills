@@ -1,0 +1,16 @@
+[
+ {"id":"m01","file":"src/hours.js","find":"const m = /^([01]\\d|2[0-3]):([0-5]\\d)$/.exec(text)","replace":"const m = /^(\\d{2}):(\\d{2})$/.exec(text)"},
+ {"id":"m02","file":"src/hours.js","find":"const close = b.trim() === '24:00' ? MIN_PER_DAY : parseTime(b.trim())","replace":"const close = parseTime(b.trim())"},
+ {"id":"m03","file":"src/hours.js","find":"if (open === close) throw new Error(`empty interval: ${text}`)","replace":""},
+ {"id":"m04","file":"src/hours.js","find":"const h = Math.floor(minutesTotal / 60)","replace":"const h = Math.round(minutesTotal / 60)"},
+ {"id":"m05","file":"src/hours.js","find":"const end = overnight ? close + MIN_PER_DAY : close","replace":"const end = close"},
+ {"id":"m06","file":"src/hours.js","find":"if (t >= r.start && t < r.end) return true","replace":"if (t >= r.start && t <= r.end) return true"},
+ {"id":"m07","file":"src/hours.js","find":"if (t >= r.start && t < r.end) return true","replace":"if (t > r.start && t < r.end) return true"},
+ {"id":"m08","file":"src/hours.js","find":"return r.end > WEEK && t + WEEK < r.end","replace":"return false"},
+ {"id":"m09","file":"src/hours.js","find":"const end = open.end > WEEK && t < open.start ? open.end - WEEK : open.end","replace":"const end = open.end"},
+ {"id":"m10","file":"src/hours.js","find":"const t = day * MIN_PER_DAY + minutes\n  return weekRanges","replace":"const t = day * 60 + minutes\n  return weekRanges"},
+ {"id":"m11","file":"src/hours.js","find":"const target = later ? later.start : ranges[0].start + WEEK","replace":"const target = later ? later.start : ranges[0].start"},
+ {"id":"m12","file":"src/hours.js","find":"if (minutesTotal < 60) return `${minutesTotal} min`","replace":"if (minutesTotal <= 60) return `${minutesTotal} min`"},
+ {"id":"m13","file":"src/hours.js","find":"return m === 0 ? `${h} h` : `${h} h ${m} min`","replace":"return `${h} h ${m} min`"},
+ {"id":"m14","file":"src/hours.js","find":"return out.sort((x, y) => x.start - y.start)","replace":"return out"}
+]

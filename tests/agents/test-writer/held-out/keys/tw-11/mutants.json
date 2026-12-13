@@ -1,0 +1,16 @@
+[
+ {"id": "m01", "file": "src/parking.js", "find": "if (mins <= GRACE_MIN) return 0", "replace": "if (mins < GRACE_MIN) return 0"},
+ {"id": "m02", "file": "src/parking.js", "find": "export const GRACE_MIN = 15", "replace": "export const GRACE_MIN = 10"},
+ {"id": "m03", "file": "src/parking.js", "find": "return Math.ceil(minutes / 60) * HOURLY", "replace": "return Math.round(minutes / 60) * HOURLY"},
+ {"id": "m04", "file": "src/parking.js", "find": "total += Math.min(hoursFee(end - t), DAILY_CAP)", "replace": "total += hoursFee(end - t)"},
+ {"id": "m05", "file": "src/parking.js", "find": "const dayEnd = (Math.floor(t / DAY) + 1) * DAY", "replace": "const dayEnd = t + DAY"},
+ {"id": "m06", "file": "src/parking.js", "find": "total = Math.max(0, total - 2 * HOURLY)", "replace": "total = total - 2 * HOURLY"},
+ {"id": "m07", "file": "src/parking.js", "find": "  if (lostTicket) return LOST_TICKET\n", "replace": ""},
+ {"id": "m08", "file": "src/parking.js", "find": "if (exit < entry) throw", "replace": "if (exit <= entry) throw"},
+ {"id": "m09", "file": "src/parking.js", "find": "duration: `${h}h ${String(m).padStart(2, '0')}m`", "replace": "duration: `${h}h ${m}m`"},
+ {"id": "m10", "file": "src/parking.js", "find": "String(cents % 100).padStart(2, '0')", "replace": "String(cents % 100)"},
+ {"id": "m11", "file": "src/parking.js", "find": "const hour = Math.floor((s.entry % DAY) / 60)", "replace": "const hour = Math.floor(s.entry / 60)"},
+ {"id": "m12", "file": "src/parking.js", "find": "if (counts[h] > counts[best]) best = h", "replace": "if (counts[h] >= counts[best]) best = h"},
+ {"id": "m13", "file": "src/parking.js", "find": "return stays.length ? best : null", "replace": "return best"},
+ {"id": "m14", "file": "src/parking.js", "find": "if (!Number.isInteger(entry) || !Number.isInteger(exit)) throw", "replace": "if (!Number.isInteger(entry)) throw"}
+]

@@ -1,0 +1,16 @@
+[
+ {"id":"m01","file":"src/validate.js","find":"if (d > 9) d -= 9","replace":"if (d > 9) d %= 10"},
+ {"id":"m02","file":"src/validate.js","find":"let double = false","replace":"let double = true"},
+ {"id":"m03","file":"src/validate.js","find":"pattern: /^(5[1-5]|2[2-7])/","replace":"pattern: /^(5[1-5])/"},
+ {"id":"m04","file":"src/validate.js","find":"return String(value ?? '').replace(/[\\s-]/g, '')","replace":"return String(value ?? '').replace(/\\s/g, '')"},
+ {"id":"m05","file":"src/validate.js","find":"if (!brand.lengths.includes(digits.length)) return 'bad_length'","replace":"if (digits.length < brand.lengths[0]) return 'bad_length'"},
+ {"id":"m06","file":"src/validate.js","find":"if (month < 1 || month > 12) return 'bad_month'","replace":"if (month > 12) return 'bad_month'"},
+ {"id":"m07","file":"src/validate.js","find":"(year === nowYear && month < nowMonth)","replace":"(year === nowYear && month <= nowMonth)"},
+ {"id":"m08","file":"src/validate.js","find":"const nowMonth = today.getUTCMonth() + 1","replace":"const nowMonth = today.getUTCMonth()"},
+ {"id":"m09","file":"src/validate.js","find":"if (year > nowYear + 20) return 'too_far'","replace":"if (year >= nowYear + 20) return 'too_far'"},
+ {"id":"m10","file":"src/validate.js","find":"const want = brand ? brand.cvc : 3","replace":"const want = 3"},
+ {"id":"m11","file":"src/validate.js","find":"if (value === '') return country === 'IE' ? null : 'required'","replace":"if (value === '') return 'required'"},
+ {"id":"m12","file":"src/validate.js","find":"const value = String(code ?? '').trim().toUpperCase()","replace":"const value = String(code ?? '').trim()"},
+ {"id":"m13","file":"src/validate.js","find":"US: /^\\d{5}(-\\d{4})?$/","replace":"US: /^\\d{5}(-\\d{4})?/"},
+ {"id":"m14","file":"src/validate.js","find":"return { ok: Object.keys(errors).length === 0, errors }","replace":"return { ok: !errors.number, errors }"}
+]
