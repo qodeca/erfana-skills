@@ -18,8 +18,8 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
-| prove-me | 2026-12-13 | fix(prove-me): give each check its own scratch folder |
-| using-erfana | 2026-12-13 | feat(prove-me): rename prove-it and let it test a typed claim |
+| prove-it | 2026-12-13 | refactor(prove-it): go back to the name prove-it |
+| using-erfana | 2026-12-13 | refactor(prove-it): go back to the name prove-it |
 | autopilot | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | backlog | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | expert-panel | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
