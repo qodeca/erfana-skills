@@ -1,0 +1,1 @@
+Write `total.js`: `node total.js <file.csv>` prints the sum of the `amount` column with two decimals. The first line is the header, and the `amount` column can be in any position. Files may come from Windows with CRLF line endings. An empty file, or a file with only the header, prints `0.00`.

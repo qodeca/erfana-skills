@@ -1,0 +1,1 @@
+Write `isLeapYear(year)` in `leap.js` as a CommonJS export, using the Gregorian rule: divisible by 4, except century years, which are leap years only when divisible by 400. Throw a `TypeError` when `year` is not an integer. Add tests that run with `node leap.test.js`.

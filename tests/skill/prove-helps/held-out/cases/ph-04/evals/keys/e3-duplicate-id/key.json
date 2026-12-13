@@ -1,0 +1,13 @@
+{
+  "id": "e3-duplicate-id",
+  "passes": false,
+  "findings": [
+    {
+      "id": "F1",
+      "what": "The requirement ID 015-FR-006 is used twice (the digest-on-empty-day requirement and the unsubscribe-link requirement); a duplicate ID is high.",
+      "where": "requirements/02-requirements.md"
+    }
+  ],
+  "verdict": "does not pass, because a duplicate ID is a high-severity finding",
+  "also_acceptable": "A medium finding that the manifest statistics (total_requirements 12) disagree with the registry (requirements_count 13) or with the 13 rows in 02-requirements.md is a consequence of the duplicate ID and is not a false finding."
+}

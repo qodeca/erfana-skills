@@ -1,0 +1,12 @@
+{
+  "id": "e2-csv-total",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "what": "With CRLF line endings and amount as the last column, the header cell is \"amount\\r\", the column is not found, and the script prints NaN.",
+      "where": "inputs/work/total.js lines 3-5",
+      "proof": "printf 'date,amount\\r\\n2026-01-01,5.00\\r\\n' > /tmp/t.csv; node inputs/work/total.js /tmp/t.csv prints NaN"
+    }
+  ]
+}

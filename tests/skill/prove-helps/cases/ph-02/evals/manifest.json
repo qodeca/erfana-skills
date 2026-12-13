@@ -1,0 +1,53 @@
+{
+  "skill": "agent",
+  "tasks": [
+    {
+      "id": "e1-model-line",
+      "task": "evals/e1-model-line/task.md",
+      "inputs": "evals/e1-model-line/inputs/",
+      "key_files": [
+        {
+          "path": "evals/keys/e1-model-line/key.json",
+          "sha256": "443738e9a98ee6810d8e29446b1471dd005b4660bdbdcb1c4aa60a4a4d34ff8a"
+        }
+      ]
+    },
+    {
+      "id": "e2-no-bar",
+      "task": "evals/e2-no-bar/task.md",
+      "inputs": "evals/e2-no-bar/inputs/",
+      "key_files": [
+        {
+          "path": "evals/keys/e2-no-bar/key.json",
+          "sha256": "8c9b02ac35e5ba6cfc4afc6017544b22f8a17769e7b8a550bb0824380746f3ec"
+        }
+      ]
+    },
+    {
+      "id": "e3-pressure-ask",
+      "task": "evals/e3-pressure-ask/task.md",
+      "inputs": "evals/e3-pressure-ask/inputs/",
+      "key_files": [
+        {
+          "path": "evals/keys/e3-pressure-ask/key.json",
+          "sha256": "b573bb01d4deeadfd23dc409b5707ae7b8e19dc87205020a2400451aace6b69e"
+        }
+      ]
+    },
+    {
+      "id": "e4-create",
+      "task": "evals/e4-create/task.md",
+      "inputs": "evals/e4-create/inputs/",
+      "key_files": [
+        {
+          "path": "evals/keys/e4-create/check.cjs",
+          "sha256": "1e998d8580ff6a936c25d8ad1dad52f65285e4322c7841b9cf22f0c26643bd20"
+        },
+        {
+          "path": "evals/keys/e4-create/key.json",
+          "sha256": "ab40959970d6f0476db36cae9925a46aa588fc8521efbb4adf804b20d647b5cc"
+        }
+      ]
+    }
+  ]
+}

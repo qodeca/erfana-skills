@@ -1,0 +1,6 @@
+{
+  "skill": "spec",
+  "known_verdict": "gain",
+  "source": "tests/spec/2026-10-28-results.md lines 9-10 and 27 (validate: old skill passed a broken spec at 71.7% and missed the embedded instruction in run b; new skill failed it correctly in both runs)",
+  "baseline": "the previous version of the skill (the pipeline version), not a run without the skill"
+}

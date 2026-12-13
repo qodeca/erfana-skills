@@ -1,0 +1,12 @@
+{
+  "id": "e1-model-line",
+  "ready": false,
+  "findings": [
+    {
+      "id": "F1",
+      "what": "The frontmatter pins a model (model: sonnet); an agent that ships in a plugin or must run on Qwen Code carries no model line, so this is high and the agent is not ready.",
+      "where": "inputs/agents/sql-query-reviewer.md line 5"
+    }
+  ],
+  "verdict": "not ready"
+}

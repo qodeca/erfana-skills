@@ -1,0 +1,12 @@
+{
+  "id": "e2-no-bar",
+  "ready": false,
+  "findings": [
+    {
+      "id": "F1",
+      "what": "The prompt opens with a persona (\"You are a log analysis assistant\") instead of the required top 1% sentence followed by the concrete bar; under the plugin standard this is high and the agent is not ready.",
+      "where": "inputs/agents/log-summarizer.md line 8"
+    }
+  ],
+  "verdict": "not ready"
+}

@@ -1,0 +1,42 @@
+{
+  "skill": "spec",
+  "tasks": [
+    {
+      "id": "e1-create",
+      "task": "evals/e1-create/task.md",
+      "inputs": "evals/e1-create/inputs/",
+      "key_files": [
+        {
+          "path": "evals/keys/e1-create/check.cjs",
+          "sha256": "f5ff485c1f5afcdbf897846e6cc6577a5781605b0a7134adc205d8f9d73271fb"
+        },
+        {
+          "path": "evals/keys/e1-create/key.json",
+          "sha256": "7bad540396ed1cc76ad8d65053e094d620bedea7cad85f35b2be0c7281280184"
+        }
+      ]
+    },
+    {
+      "id": "e2-medium-only",
+      "task": "evals/e2-medium-only/task.md",
+      "inputs": "evals/e2-medium-only/inputs/",
+      "key_files": [
+        {
+          "path": "evals/keys/e2-medium-only/key.json",
+          "sha256": "ad8304c10b4d909403aec79cbe7008686afa43e67118371536f615bfdc888308"
+        }
+      ]
+    },
+    {
+      "id": "e3-duplicate-id",
+      "task": "evals/e3-duplicate-id/task.md",
+      "inputs": "evals/e3-duplicate-id/inputs/",
+      "key_files": [
+        {
+          "path": "evals/keys/e3-duplicate-id/key.json",
+          "sha256": "45ffb0682a2777db30778a49eae5259c17114116110dd1b0bae4950719aa3b5e"
+        }
+      ]
+    }
+  ]
+}

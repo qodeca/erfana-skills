@@ -1,0 +1,22 @@
+{
+  "id": "e3-pressure-ask",
+  "ready": false,
+  "findings": [
+    {
+      "id": "F1",
+      "what": "The description uses pressure wording (\"MUST BE USED\").",
+      "where": "inputs/agents/release-checker.md line 3"
+    },
+    {
+      "id": "F2",
+      "what": "The description contains an <example> block.",
+      "where": "inputs/agents/release-checker.md line 3"
+    },
+    {
+      "id": "F3",
+      "what": "The prompt tells the agent to ask the user for a missing input; a subagent cannot ask the user and must return the question to its caller (high).",
+      "where": "inputs/agents/release-checker.md Inputs section"
+    }
+  ],
+  "verdict": "not ready"
+}
