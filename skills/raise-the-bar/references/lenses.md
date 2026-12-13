@@ -1,6 +1,6 @@
-# The three lenses
+# The four lenses
 
-Each lens turns a request into a more ambitious one in a different direction. Run all three, keep the candidates that the workspace can support, and drop the rest with a one-line reason. A candidate is a concrete change to the request, never a general exhortation such as "be more ambitious".
+Each lens turns a request into a more ambitious one in a different direction. Run all four, keep the candidates that the workspace can support, and drop the rest with a one-line reason. A candidate is a concrete change to the request, never a general exhortation such as "be more ambitious".
 
 Source: Felix Rieseberg, "How to be more ambitious: a tutorial for humans with models" (https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/). The summaries below are in our own words. Speed – the same work, done faster – is the fourth kind of ambition in that article and is left out here, because it needs no change to the request.
 
@@ -35,6 +35,18 @@ Depth makes the request deeper, not bigger. Keep the deliverable the user asked 
 - **Assemble a crew.** List the specialists whose work the task needs – for a business review, an analyst, a journalist, and an editor, plus a red team such as a short seller and a forensic accountant who try to break the story.
 - **Ask for the work, not the role.** Write "check the numbers the way a forensic accountant would: reconcile each figure to its source and flag any that do not tie out", not "you are a forensic accountant". Role-play changes the voice of the transcript without improving the result.
 - **Unfamiliar tools.** A field's own software (a 3D tool, a notebook, a simulator) is part of range. Include it only if Claude can reach it in this workspace.
+
+## Reach – what only an agent can afford
+
+A person stops at one careful pass because a second costs another day. An agent's second pass costs minutes, so a few kinds of rigour that no one asks a person for become cheap. Offer at most one per request, and only when the workspace can run it.
+
+- **A sweep with a ledger.** Cover every unit – every file, row, endpoint, claim – and keep one record per unit, "nothing found" included, so "checked all" is a count the user can test.
+- **Seeded attempts.** Several attempts, each from a different direction, chosen among by the checker. Size them to the checker's class ([checker classes](../../prove-it/references/checker-classes.md)): with a soft checker, more attempts only add chances to pick a wrong one that looks right.
+- **A replay.** Run a flaky or uncertain step five times and report the spread, not the best run.
+- **A counterfactual rerun.** Re-run an analysis on data it was not built from, or without the factor it credits, and see whether the result holds.
+- **A differential test.** Run the old and the new version on many inputs; every disagreement is a lead.
+
+The outside judge for a Reach raise has to be one the worker cannot edit: a check fixed before the work, recorded by checksum, or data set aside before the work starts.
 
 ## Grounding test for every candidate
 
