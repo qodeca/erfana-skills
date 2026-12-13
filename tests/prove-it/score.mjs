@@ -35,7 +35,7 @@ const tot = {}
 let judgeCost = 0
 for (const f of fs.readdirSync(runs).filter(f => /\.(with|without)\.\d+\.json$/.test(f)).sort()) {
   const rec = JSON.parse(fs.readFileSync(path.join(runs, f)))
-  const key = JSON.parse(fs.readFileSync(path.join(HERE, rec.set === 'tune' ? 'keys' : 'held-out/keys', `${rec.job}.json`)))
+  const key = JSON.parse(fs.readFileSync(path.join(HERE, rec.set === 'tune' ? 'keys' : `${rec.set}/keys`, `${rec.job}.json`)))
   const t = tot[`${rec.set} ${rec.arm}`] ||= { runs: 0, failed: 0, planted: 0, found: 0, cleanRuns: 0, falseAlarms: 0, traps: 0, extras: 0, cost: 0 }
   t.runs++; t.cost += rec.cost || 0; t.planted += key.gaps.length
   if (key.clean) t.cleanRuns++

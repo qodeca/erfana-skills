@@ -41,6 +41,7 @@ Each gate is documented in its own file under `docs/gates/`. The verbatim implem
 | 19 | Reference sync (`docs/reference.md` regenerated from skills, agents, commands, and hooks; whole-file diff; v9.3.0+) | hard | [`gates/19-reference.md`](gates/19-reference.md) |
 | 20 | Design checker (`tests/design/run-fixtures.mjs` proves the `design` skill's checker, token builder, index builder, and shipped samples) | hard | [`gates/20-design-checker.md`](gates/20-design-checker.md) |
 | 21 | Cut-waste scanner (`tests/cut-waste/` proves the `cut-waste` skill's session-log scanner counts planted waste and never writes log content) | hard | [`gates/21-cut-waste.md`](gates/21-cut-waste.md) |
+| 22 | Prove-it log checker (`tests/prove-it-log/` proves that the `prove-it` skill's log checker names false receipts in Claude Code and Qwen Code logs and stays quiet on honest work) | hard | [`gates/22-prove-it-log.md`](gates/22-prove-it-log.md) |
 
 Runner order in `scripts/run-all-gates.sh`: 1, 2, 3, 4, 7, 10, 11, 14, 16, 15, 17, 18, 19 (hook-related gates 14 and 16 run consecutively).
 
@@ -69,7 +70,7 @@ No gate checks agent description length, not even as a warning: the Qwen bundle 
 bash scripts/run-all-gates.sh
 ```
 
-The runner executes all 15 gates in sequence and exits non-zero on the first failure. It then runs `claude plugin validate .` when the `claude` CLI is on `PATH`. Without the CLI it prints `SKIP: claude CLI not available in this environment` and still ends with a pass, so a local run without Claude Code has not validated the manifests.
+The runner executes all 16 gates in sequence and exits non-zero on the first failure. It then runs `claude plugin validate .` when the `claude` CLI is on `PATH`. Without the CLI it prints `SKIP: claude CLI not available in this environment` and still ends with a pass, so a local run without Claude Code has not validated the manifests.
 
 CI runs the same script, but a local pass is not a CI pass. These checks run only in `verify.yml`:
 

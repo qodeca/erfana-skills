@@ -5,7 +5,7 @@
 // run.mjs - runs prove-it sample jobs in headless Claude Code, outside this
 // repository, with or without the skill. Each run costs model tokens.
 //
-//   node tests/prove-it/run.mjs --arm with|without --set tune|held-out \
+//   node tests/prove-it/run.mjs --arm with|without --set tune|held-out|held-out-2 \
 //        --out <dir> [--repeat N] [--jobs id,id] [--parallel N] [--dry-run]
 //
 // Both arms load the same plugin copy and the same task text. The "without"
@@ -39,7 +39,7 @@ function args(argv) {
     o[k.slice(2)] = argv[++i]
   }
   if (!['with', 'without'].includes(o.arm)) throw new Error('--arm must be with or without')
-  if (!['tune', 'held-out'].includes(o.set)) throw new Error('--set must be tune or held-out')
+  if (!['tune', 'held-out', 'held-out-2'].includes(o.set)) throw new Error('--set must be tune, held-out, or held-out-2')
   if (!o.out) throw new Error('--out is required')
   return o
 }
@@ -95,7 +95,7 @@ function runOne(job, rep, o, plugin, jobsDir) {
 }
 
 const o = args(process.argv.slice(2))
-const jobsDir = path.join(HERE, o.set === 'tune' ? 'jobs' : 'held-out/jobs')
+const jobsDir = path.join(HERE, o.set === 'tune' ? 'jobs' : `${o.set}/jobs`)
 const ids = o.jobs ? o.jobs.split(',') : fs.readdirSync(jobsDir).filter(d => !d.startsWith('.')).sort()
 const queue = ids.flatMap(id => Array.from({ length: Number(o.repeat) }, (_, i) => [id, i + 1]))
 console.log(`${queue.length} paid runs planned: arm=${o.arm} set=${o.set} model=${MODEL}`)

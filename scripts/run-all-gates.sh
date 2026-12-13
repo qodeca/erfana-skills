@@ -711,6 +711,12 @@ echo "=== Gate 21 — cut-waste scanner ==="
 # scripts/gate-21-cut-waste.sh.
 bash scripts/gate-21-cut-waste.sh
 
+echo "=== Gate 22 — prove-it log checker ==="
+# Replays made-up Claude Code and Qwen Code logs through the prove-it skill's
+# log checker: false receipts are named and honest work passes. Standalone
+# runner: scripts/gate-22-prove-it-log.sh.
+bash scripts/gate-22-prove-it-log.sh
+
 echo "=== claude plugin validate ==="
 if command -v claude > /dev/null; then
     cv_log=$(mktemp)

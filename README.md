@@ -63,7 +63,7 @@ erfana ships 23 skills, 41 shared agents, 7 slash commands, and 7 safety hooks. 
 - [`erfana:issue`](docs/reference.md#erfanaissue) – drafts GitHub issues, implements an issue end to end with built-in reviews, reviews code or a pull request, and shows issues.
 - [`erfana:grill-me`](docs/reference.md#erfanagrill-me) – questions you about a plan one question at a time, sized to the stakes; it recommends answers on facts and routine choices and asks about your judgment calls without leaning.
 - [`erfana:expert-panel`](docs/reference.md#erfanaexpert-panel) – has a panel of specialist reviewers critique a plan or design, then writes an improved version.
-- [`erfana:prove-it`](docs/reference.md#erfanaprove-it) – checks finished work against the original request and ends with a proof table: proven, not proven, or needs you.
+- [`erfana:prove-it`](docs/reference.md#erfanaprove-it) – checks finished work against the original request fixes what it can confirm, and ends with a proof table: proven, not proven, or needs you. In full depth it also improves the weakest parts, and only inside what you asked for.
 - [`erfana:design`](docs/reference.md#erfanadesign) – creates design systems and HTML and CSS designs that clients can review, with every state visible and no JavaScript.
 
 **Write:**

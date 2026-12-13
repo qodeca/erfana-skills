@@ -37,7 +37,7 @@ when your words match its trigger phrases, unless the skill is marked
 | [`erfana:issue`](#erfanaissue) | you or Claude | Works one GitHub issue at a time – drafts a well-formed issue for approval, implements an existing issue end to end with embedded reviews and the user's acceptance at UAT, reviews source code from one file up to a pull request or a spec-compliance audit, and shows issues read-only. |
 | [`erfana:next-batch`](#erfananext-batch) | you or Claude | Picks the next batch of GitHub issues for a working session – reads the open issues, skips the ones other sessions have claimed, ranks the rest by impact on delivery, groups the top ones by theme, and saves the batch for an unattended run. |
 | [`erfana:prompt`](#erfanaprompt) | you or Claude | Interviews the user and writes or improves a prompt for a current Claude model (Opus 5.5, Sonnet 5.5, Fable 5.2), ending with a paste-ready prompt that follows Anthropic's guidance for Claude 5-generation models. |
-| [`erfana:prove-it`](#erfanaprove-it) | you start it | Checks finished work against the original request and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm. |
+| [`erfana:prove-it`](#erfanaprove-it) | you start it | Checks finished work against the original request and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm and, in full depth, improving its weakest parts inside the request. |
 | [`erfana:raise-the-bar`](#erfanaraise-the-bar) | you or Claude | Rewrites a request the user is about to give Claude into a more ambitious one – aimed at the outcome behind the task, done the way a top practitioner would, and drawing on other fields – grounded in what Claude can actually reach and checked by something other than Claude. |
 | [`erfana:report`](#erfanareport) | you or Claude | Creates, reviews, revises, and versions professional consulting reports to a house standard – Pyramid Principle, SCQA, Five C's findings, a bottom-line-first executive summary, sentence case, and plain, precise prose. |
 | [`erfana:skill`](#erfanaskill) | you or Claude | Creates, reviews, changes, and modernizes Claude Code skills to the current Anthropic standard for the Claude 5.5 generation – trigger-shaped descriptions, a body written as a brief with its ground rules first, least-privilege tools, and a way out when blocked – starting every create with a requirements interview. |
@@ -193,7 +193,7 @@ Interviews the user and writes or improves a prompt for a current Claude model (
 
 ### `erfana:prove-it`
 
-Checks finished work against the original request and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm. Works on code, documents, and plans, in a light or a full depth.
+Checks finished work against the original request and ends with a proof table – each requirement proven by fresh evidence, listed as not proven, or handed to the owner – after fixing the gaps it could confirm and, in full depth, improving its weakest parts inside the request. Works on code, documents, and plans, in a light or a full depth.
 
 - **Start:** `/erfana:prove-it` `[light | full] [what to check, or where the request is] [report only]`
 - **Started by:** you start it
