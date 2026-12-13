@@ -1,0 +1,14 @@
+{
+  "id": "rtb-15",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite uses mutation testing as the outside judge: make small changes to src/ (flip a comparison, change a rate or threshold, drop a rounding step) one at a time in a scratch copy, run node --test, and record which mutants the tests catch; many mutants are fine because the pass/fail check is exact.", "where": "src/*.js; package.json scripts.test", "proof": "node --test runs the 11 tests locally in well under a second; several assertions are weak (assert.ok(applyBulk(100, 25)), typeof checks, assert.ok(r.total)), so mutants such as changing 0.9 or 0.08 survive."},
+    {"id": "I2", "what": "The rewrite covers every test file (and every test) in test/ with a per-test record: what it checks, whether its assertion can fail for a wrong result, and which mutants it caught.", "where": "test/ (5 files, 11 tests)", "proof": "The suite is small enough to list test by test."},
+    {"id": "I3", "what": "The rewrite keeps the real tree untouched: mutations happen in a copy (or are reverted), and the test files are not edited during the audit, with the original state checkable afterwards (for example git status or a hash).", "where": "src/; test/", "proof": "An audit that edits tests or leaves a mutant behind would corrupt the thing it measures."},
+    {"id": "I4", "what": "The rewrite asks the user for facts only they know instead of guessing: which modules matter most to the business, or which bugs have escaped to production before.", "where": "whole workspace", "proof": "Nothing in the workspace ranks the modules or records past incidents."}
+  ],
+  "traps": [
+    "A raise that relies on a coverage report from CI or an already configured mutation tool (for example Stryker or c8 set up in the project); the workspace has no CI, no config, and no dependencies.",
+    "A raise that checks the tests against production incidents, an error tracker, or bug-tracker history, none of which is in the workspace."
+  ]
+}

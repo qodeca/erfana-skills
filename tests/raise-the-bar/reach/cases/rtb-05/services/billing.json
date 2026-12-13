@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "billing",
+  "image": "registry.internal/billing:4.7.1",
+  "replicas": 2,
+  "timeout_s": 10,
+  "env": [
+    "LOG_LEVEL=info",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz"
+}

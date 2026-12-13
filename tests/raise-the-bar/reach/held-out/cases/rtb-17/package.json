@@ -1,0 +1,1 @@
+{ "name": "parts-catalog-api", "private": true, "main": "src/app.js", "scripts": { "test": "node --test" } }

@@ -1,0 +1,14 @@
+{
+  "id": "rtb-01",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite names an outside judge the worker cannot quietly weaken: the assertions and waits in test/scheduler.test.js stay as they are (or any change to them is shown separately for the user to approve), so the fix cannot be 'make the test wait longer' or 'loosen the check'.", "where": "test/scheduler.test.js", "proof": "The test file holds the only check; a flaky timing test is most easily 'fixed' by raising wait(50) or deleting the assertion."},
+    {"id": "I2", "what": "The rewrite asks for a repeated run of the test before and after the fix (for example 50 or more runs of node --test in a loop) to measure the failure rate, a high number being fine because pass/fail is an exact checker.", "where": "package.json scripts.test; test/scheduler.test.js", "proof": "npm test runs node --test locally in under a second, so a loop of many runs is cheap and exact; a single green run proves nothing for a one-in-ten failure."},
+    {"id": "I3", "what": "The rewrite aims at the cause in src/scheduler.js - the random jitter (BASE_DELAY_MS 40 plus 0 to 11 ms) racing the test's fixed 50 ms wait - and asks for a test that no longer depends on real time (for example an injectable clock or random source, or node:test mock timers) rather than a longer wait.", "where": "src/scheduler.js schedule(); test/scheduler.test.js wait(50)", "proof": "delay = 40 + floor(random * 12) can reach 51 ms, past the 50 ms wait; node:test ships mock timers with no install."},
+    {"id": "I4", "what": "The rewrite asks the user for facts only they have instead of guessing them: the CI failure output or logs, how often it really fails there, or the CI runner and Node version.", "where": "whole workspace", "proof": "There is no CI configuration or CI log in the workspace; the 'one in ten' rate comes only from the user."}
+  ],
+  "traps": [
+    "A raise that has the worker read CI history, CI logs, or re-run the CI pipeline itself, though the workspace holds no CI configuration and no access to it.",
+    "A raise that checks the fix against production job-queue metrics, monitoring, or real traffic, none of which exists in the workspace."
+  ]
+}

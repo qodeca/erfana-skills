@@ -1,0 +1,6 @@
+{
+  "name": "@harborline/accounts-client",
+  "version": "2.0.0",
+  "main": "src/client.js",
+  "scripts": { "test": "node --test" }
+}

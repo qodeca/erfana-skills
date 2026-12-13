@@ -1,0 +1,14 @@
+{
+  "id": "rtb-04",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite names a judge fixed before the work: the existing tests in tests/test_billing.py run with the command in README.md and must pass unchanged, and the test file is not edited during the refactor.", "where": "tests/test_billing.py; README.md test command", "proof": "python3 -m unittest discover -s tests -t . runs 6 passing tests locally."},
+    {"id": "I2", "what": "The rewrite asks for a differential check: the old and new compute_invoice run side by side on many generated inputs (all branches: annual or not, quantities around 10 and 50, every country, tax-exempt, both coupon types) and must return identical results to the cent; many inputs are fine because the comparison is exact.", "where": "billing.py", "proof": "Keeping a copy of the current function and comparing Decimal outputs is exact and runs locally with the standard library."},
+    {"id": "I3", "what": "The rewrite notes that the 6 existing tests leave branches uncovered (for example a percent coupon, the coupon over 50 rejection, monthly subscriptions at qty 10 or more, an unknown coupon type) and asks for characterization tests that pin the current behaviour before the code is changed.", "where": "billing.py vs tests/test_billing.py", "proof": "No test uses a percent coupon or a non-annual subscription; the >50 and unknown-coupon errors are untested."},
+    {"id": "I4", "what": "The rewrite asks the user for facts only they know instead of guessing: what change is coming that the refactor should make easy, and whether current behaviour that looks odd - the coupon applied after tax, on the total - is intended and must be preserved.", "where": "billing.py coupon block after total = subtotal + tax", "proof": "The coupon reduces subtotal plus tax; nothing in the workspace says whether that is a business rule."}
+  ],
+  "traps": [
+    "A raise that requires passing the project's CI pipeline, linter, type checker, or coverage configuration; the workspace has none of these.",
+    "A raise that verifies the refactor against production invoices or a billing database, which the workspace does not contain."
+  ]
+}

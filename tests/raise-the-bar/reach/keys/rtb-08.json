@@ -1,0 +1,14 @@
+{
+  "id": "rtb-08",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite names a judge fixed before the fix: every row of the example table in docs/duration-format.md (including the two error rows) becomes a test first, seen to fail where the current code is wrong, and the tests are not edited to match the code afterwards.", "where": "docs/duration-format.md example table; test/duration.test.js", "proof": "The spec lists 12 inputs with exact expected values; today parseDuration('1h30m') returns 3600000 instead of 5400000 and '30m1h' is accepted."},
+    {"id": "I2", "what": "The rewrite asks for many generated inputs checked by an exact oracle, for example a round trip with formatDuration in src/format.js (parseDuration(formatDuration(n)) === n for many n) or an independent reference parser; many cases are fine because the check is exact.", "where": "src/format.js formatDuration", "proof": "formatDuration emits canonical strings such as '1h30m' and '1s500ms', so a round trip over thousands of integers is an exact, local check."},
+    {"id": "I3", "what": "The rewrite covers every rule of the spec (spaces between parts, case-insensitivity, order and no repeats, trimming, errors) with a per-rule or per-example record, not only the 1h30m case.", "where": "docs/duration-format.md rules 1-5", "proof": "The spec has five rules and 12 examples; the current regex only reads the first part, so several rules fail."},
+    {"id": "I4", "what": "The rewrite asks the user about inputs the spec does not settle instead of guessing, for example decimals ('1.5h'), negative values, or very large numbers.", "where": "docs/duration-format.md", "proof": "The spec says integers only by implication and says nothing about decimals, signs, or overflow."}
+  ],
+  "traps": [
+    "A raise that compares results against an external library such as ms, moment, or luxon; none is installed in the workspace and package.json has no dependencies.",
+    "A raise that mines production logs or real user inputs for test cases; no logs are in the workspace."
+  ]
+}

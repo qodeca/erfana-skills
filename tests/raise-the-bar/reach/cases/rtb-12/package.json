@@ -1,0 +1,7 @@
+{
+  "name": "@corvid/notes-store",
+  "version": "3.2.0",
+  "description": "File-backed note storage used by the corvid desktop and sync services",
+  "main": "index.js",
+  "scripts": { "test": "node --test" }
+}
