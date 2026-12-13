@@ -145,7 +145,7 @@ would live upstream or would cost Claude Code users something.
 - **Agent `effort:` and `capabilities:` are dropped** by the converter, along
   with `type:` and `file_restrictions:`. They stay in the files because Claude
   Code uses them.
-- **The post-compaction reminder runs but its output is discarded.** That includes its pointer to an active `erfana:autopilot` state file, so on Qwen a compacted run resumes only through `/autopilot resume`.
+- **The post-compaction reminder runs but its output is discarded.** That includes its pointer to an active `erfana:autopilot` state file, so on Qwen a compacted run resumes only through `/erfana:autopilot resume`.
 - **`/goal` is Qwen's own command, not Claude Code's.** Qwen Code has a `/goal`
   with `set`, `edit`, `pause`, `resume`, and `clear`, and its turn limits are
   runtime settings rather than words in the goal
@@ -154,25 +154,21 @@ would live upstream or would cost Claude Code users something.
   evaluator; whether such a goal drives an autopilot run on Qwen is not
   verified. The state file and owner queue do not depend on `/goal`.
 - **Skill names can clash with Qwen's bundled skills.** A newer Qwen release than the
-  tested one ships a bundled `coordinate` skill. Read from its code, the `erfana.<name>` rename
-  below applies to extension commands only, not to skills; which `/coordinate`
-  starts has not been verified in a session.
+  tested one ships a bundled `coordinate` skill. The prefix keeps the two apart:
+  `/erfana:coordinate` starts erfana's. Read from Qwen's code, the `erfana.<name>`
+  rename below applies to extension commands only, not to skills.
 - **Commands register unnamespaced** – `/doc-update`, not `/erfana:doc-update` –
   so a name collision with a Qwen builtin renames the extension command to `erfana.<name>` rather than dropping it - the builtin takes the bare name, but the erfana command stays reachable under the dotted form.
-- **Skills start by their bare name.** On a newer Qwen release than the tested one, a skill registers as
-  a bare slash command (`/spec`, `/issue`); the Claude Code form `/erfana:spec`
-  is not registered there. A request in plain words that names the skill also
-  starts it. On 0.29.7 a user-scope test skill started by its bare name and
-  received its arguments (`qwen-live-smoke.sh` P7); erfana's own extension
-  skills are assumed to behave the same.
-- **`erfana:prove-it` starts as `/erfana:prove-it`, not `/prove-it`.** Seen on
-  2026-12-13: with the prefix, the skill loaded and finished one job on 0.29.7
-  and one on 0.29.10. Without it, the chat window of 0.29.7 answered "Unknown
-  command", and headless runs on both versions did not load the skill. A model
-  cannot load this skill on its own, so a request in plain words does not start
-  it. Its Stop guard blocked one ending without a report on 0.29.7.
-  Other skills were not tested this way, apart from `/raise-the-bar`, which the
-  model loaded itself.
+- **Skills start by their prefixed name** – `/erfana:issue`, not `/issue`. Tested
+  on 2026-12-13 in headless runs on 0.29.7 and 0.29.10: every erfana skill loaded
+  by its prefixed name, and none by its bare name. The commands were the other way
+  round. A skill in the user's own folder has no prefix and starts by its bare name
+  (`qwen-live-smoke.sh` P7). The test proves that the skill text reaches the model,
+  not that the skill then runs to its end.
+- **`erfana:prove-it` starts only when the user types it.** On Qwen Code too, a model
+  cannot load it, so a request in plain words does not start it. With the prefix it
+  finished one job on 0.29.7 and one on 0.29.10, and its Stop guard blocked one ending
+  without a report on 0.29.7 (2026-12-13).
 - **`$ARGUMENTS` is not substituted.** Qwen uses `{{args}}` and otherwise
   appends the raw invocation to the end of the prompt. Since v10.6.0 erfana's
   commands carry no placeholder at all: Claude Code then appends the arguments

@@ -66,7 +66,7 @@ If Claude Code asks whether you trust the files in this folder, say yes – you 
 
 Check that erfana loaded: type `/erfana:` and look at the autocomplete list. It shows the erfana skills and commands, including `/erfana:draft-goal`. If the list is empty, see the [install how-to](how-to.md#install-on-claude-code).
 
-On Qwen Code, run `qwen` instead and look for `/draft-goal` – on Qwen Code, skills use their bare names.
+On Qwen Code, run `qwen` instead and look for `/erfana:draft-goal` – on Qwen Code, skills keep the `erfana:` prefix, and only the commands go without it.
 
 ## Step 4 – ask for a goal
 
@@ -82,7 +82,7 @@ This example works only inside the practice folder from Step 2, because the skil
 
 It may then ask you one to three short questions, such as which check proves the work is done or how many turns to allow. Each question comes with options, and the recommended one is listed first. Pick the recommended option each time.
 
-On Qwen Code, type the same message with `/draft-goal` at the start.
+On Qwen Code, type the same message.
 
 ## Step 5 – read your goal
 
@@ -128,7 +128,7 @@ Check the result in your terminal:
 ls specs
 ```
 
-The output lists `registry.json` and the new `spec-t1-001-…` folder. The skill wrote files only under `specs/`; it committed nothing. On Qwen Code, type the same message with `/spec` at the start.
+The output lists `registry.json` and the new `spec-t1-001-…` folder. The skill wrote files only under `specs/`; it committed nothing. On Qwen Code, type the same message.
 
 ## Step 8 – clean up
 
