@@ -4,7 +4,7 @@
 
 In this tutorial you install erfana, make a small practice project, and use the `erfana:draft-goal` skill to write a finished `/goal` condition for it. A `/goal` condition is a short text that tells Claude Code what "done" means, so it can keep working, turn after turn, until every check passes.
 
-Everything happens on your own computer, in a folder you create and delete at the end. Nothing is pushed, published, or sent anywhere.
+You work in a folder on your own computer that you create and delete at the end. Nothing is pushed or published. As in every Claude Code session, what you type and the files Claude reads go to your model provider ([your data](../README.md#your-data)).
 
 It takes about 15 minutes, or 25 with the optional spec step. The steps use Claude Code; if you use Qwen Code, see the note at the end of each step.
 

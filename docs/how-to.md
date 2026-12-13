@@ -11,7 +11,8 @@ Before you start, check what erfana needs on your machine:
 | Need | Why |
 |---|---|
 | On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, six of the seven [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
-| The GitHub CLI (`gh`), logged in | The skills `erfana:issue`, `erfana:backlog`, `erfana:next-batch`, `erfana:coordinate`, and `erfana:finish` use it, and so do the slash commands `/erfana:explain-issue`, `/erfana:project-status`, and `/erfana:lens-review` on a pull request. |
+| The GitHub CLI (`gh`), logged in | The skills `erfana:issue`, `erfana:backlog`, `erfana:next-batch`, `erfana:coordinate`, and `erfana:finish` use it, `erfana:prove-it` uses it when the request is an issue, and so do the slash commands `/erfana:explain-issue`, `/erfana:project-status`, `/erfana:cleanup`, and `/erfana:lens-review` on a pull request. |
+| Node (18 or later for `erfana:cut-waste`) | Only `erfana:design` and `erfana:cut-waste` need it, and `erfana:prove-it` uses it to compare its report with the session log. |
 | On Windows: Git Bash, with `powershell.exe` on `PATH` | The hooks start through Git Bash and run their PowerShell versions; a Windows machine with no Git Bash runs no hooks. |
 
 The marketplace is public, so you need no GitHub token. Inside Claude Code, run:
@@ -112,7 +113,7 @@ A few things work differently on Qwen Code:
 - Qwen Code ships its own bundled skill named `coordinate`. To start erfana's, type `/erfana:coordinate`.
 - Qwen Code may be less reliable at picking a skill from your request. Naming the skill helps.
 - Skills get no pre-approved tools, because Qwen Code does not read the `allowed-tools` field.
-- No erfana skill has yet been run end to end inside a Qwen Code session. The automated checks prove the install and the conversion, not a full run.
+- The automated checks prove the install and the conversion, not that a skill runs to its end there. See [what is not verified](hosts.md#what-is-not-verified).
 
 The full list of differences is in [`docs/hosts.md`](hosts.md). Why one package serves both hosts is in [one package, two hosts](explanation.md#one-package-two-hosts).
 
@@ -215,7 +216,7 @@ Seven skills never start from a request, because they edit documents or finished
 
 | You want to | Type |
 |---|---|
-| Check that finished work meets its request, with proof | `/erfana:prove-it the report you wrote is ready for the CEO` |
+| [Check that finished work meets its request, with proof](#check-finished-work-against-its-request) | `/erfana:prove-it the report you wrote is ready for the CEO` |
 | Check a document's facts against its sources | `/erfana:fact-checking <file>` |
 | Rewrite AI-sounding text as good human writing | `/erfana:humanize [file or text]` |
 | Find where past sessions wasted tokens and time | `/erfana:cut-waste` |
@@ -307,7 +308,7 @@ The skill does not commit or push. Review the new files under `specs/` and commi
 
 In a headless run (`claude -p`, with nobody to answer questions), the skill stops before writing and says which tier it recommends and what it needs.
 
-On Qwen Code, start it the same way, with `/erfana:spec`, or with a request in plain words. `erfana:spec` has not been run end to end there, like every erfana skill; see [`known-caveats.md`](known-caveats.md).
+On Qwen Code, start it the same way, with `/erfana:spec`, or with a request in plain words. `erfana:spec` has not been run end to end there; see [`hosts.md`](hosts.md#what-is-not-verified).
 
 When the spec is ready, [work the issue end to end](#work-a-github-issue-end-to-end).
 
@@ -511,6 +512,35 @@ Say "have specialists review this plan" or run `/erfana:expert-panel <path> [rev
 
 A separate agent then tries to disprove each finding. Confirmed findings are ranked. Unproven ones stay in the list with that label. Rejected ones are listed apart with the reason, so you can overrule a ruling. After that, the skill asks you the decisions that are yours. The default, `improve`, writes an improved version to a new file next to the target (`<name>-improved.md`); `review` stops at the findings; `apply` changes the original after backing it up.
 
+## Check finished work against its request
+
+`erfana:prove-it` tests a claim about finished work: code, a document, or a plan. Claude never starts it, so type the command. **By default it also fixes the gaps it confirms.** To change no project file, add `report only`.
+
+Before you start, log in to `gh` if the request is a GitHub issue. Install Node if you want the skill to compare its proof with the session log; without Node the report says that this was not done.
+
+1. Stay in the session that did the work, or name the request, such as an issue number or a file. Without the request, the skill stops and asks for it.
+2. Type the claim you want tested:
+
+   ```text
+   /erfana:prove-it the implementation of issue 12 is sound report only
+   ```
+
+3. Read the first sentence of the report. It answers your claim.
+4. Read the proof table from the top. The open rows come first:
+
+   | Status | Meaning | What you do |
+   |---|---|---|
+   | `not proven`, proof starts with `broken:` | A confirmed fault | Run the command again without `report only`, or ask for the fix |
+   | `not proven`, other | A doubt that could not be settled | Do the check that the row names |
+   | `needs the owner` | Only you can decide or supply something | Answer the question |
+   | `proven` | A check was run, and the row shows what it printed | Nothing |
+
+To set the depth, put `light` or `full` first, as in `/erfana:prove-it full the report is ready for the CEO`. Without either word, the skill chooses. `light` is for small work that is easy to undo. `full` is for work that is large, costly, hard to undo, or that others will rely on. Among other checks, it adds a separate reviewer and up to three improvements inside the request.
+
+`full` takes longer and costs more than asking for a plain "check your work". In the maintainers' one test it added about 8 minutes to a job, against 1 minute, and showed no gain in the delivered work ([results](../tests/prove-it/2026-12-13-outcome-results.md)).
+
+The report does not prove that the work is right. It shows which requirements have evidence, and the list of requirements itself may be incomplete.
+
 ## Design screens for a product
 
 `erfana:design` draws static HTML and CSS pages with every state visible, so a client can comment on each one. It needs Node.
@@ -615,7 +645,7 @@ Check the spelling of the source: `qodeca/erfana-skills:erfana` – the reposito
 
 Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases in the [skills reference](reference.md#skills-23), or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
 
-`erfana:fact-checking`, `erfana:finish`, and `erfana:handoff` never start from a phrase – type their slash command. On Qwen Code, skill choice from a request may be less reliable; name the skill.
+Seven skills never start from a phrase, such as `erfana:finish`. Type their slash command; [Pick the right skill](#pick-the-right-skill) lists them. On Qwen Code, skill choice from a request may be less reliable; name the skill.
 
 ### Both `/erfana:issue` and `/issue` appear in autocomplete
 

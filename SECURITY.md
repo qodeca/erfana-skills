@@ -40,8 +40,8 @@ From v7.1.0 the same package also installs on Qwen Code, which converts Claude C
 **What is signed is the repository, not the installed bundle.** Release tags and commits are signed, and `git verify-tag` covers what this repo publishes. Qwen rewrites agent frontmatter and writes its own `qwen-extension.json` during conversion, so the tree in `~/.qwen/extensions/erfana/` is not byte-identical to the tag and carries no signature of ours. Verify the source, then verify the conversion did what you expect:
 
 ```bash
-ls ~/.qwen/extensions/erfana/agents/*.md | wc -l   # expect 33
-ls ~/.qwen/extensions/erfana/skills | wc -l        # expect 18 (the same as: ls skills | wc -l in the source)
+ls ~/.qwen/extensions/erfana/agents/*.md | wc -l   # expect the same as: ls agents/*.md | wc -l in the source
+ls ~/.qwen/extensions/erfana/skills | wc -l        # expect the same as: ls skills | wc -l in the source
 diff hooks/hooks.json ~/.qwen/extensions/erfana/hooks/hooks.json   # expect no output
 ```
 

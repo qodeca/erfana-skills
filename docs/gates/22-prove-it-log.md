@@ -13,6 +13,7 @@ The `prove-it` skill compares its own proof table with the host's session log th
 - Events that a closing message leaves out are listed: failed commands that never passed, checks whose failure is hidden by a pipe or `|| true`, success words printed whatever happened, checks that tested nothing, changed or removed tests, added skips, cut outputs, files read in part, and context summaries.
 - Honest work gives an empty list.
 - Bad input ends with exit code 2 and one line, without a stack trace.
+- On Windows only: a Git Bash path (`/c/work/app`) and a drive path (`C:\work\app`) name the same folder. This test is skipped on macOS and Linux, and runs in the `powershell` CI job.
 
 A pass does not prove the log format of a newer host release, and a clean receipt does not prove that the command was the right one to run.
 

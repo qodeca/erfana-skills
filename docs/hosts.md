@@ -164,10 +164,11 @@ would live upstream or would cost Claude Code users something.
   by its prefixed name, and none by its bare name. The commands were the other way
   round. A skill in the user's own folder has no prefix and starts by its bare name
   (`qwen-live-smoke.sh` P7). The test proves that the skill text reaches the model,
-  not that the skill then runs to its end.
+  not that the skill then runs to its end. To repeat it, see
+  [Verifying a host](#verifying-a-host).
 - **`erfana:prove-it` starts only when the user types it.** On Qwen Code too, a model
   cannot load it, so a request in plain words does not start it. With the prefix it
-  finished one job on 0.29.7 and one on 0.29.10, and its Stop guard blocked one ending
+  runs to its end (see [What is not verified](#what-is-not-verified)), and its Stop guard blocked one ending
   without a report on 0.29.7 (2026-12-13).
 - **`$ARGUMENTS` is not substituted.** Qwen uses `{{args}}` and otherwise
   appends the raw invocation to the end of the prompt. Since v10.6.0 erfana's
@@ -218,11 +219,21 @@ provider, checks that agents answer to the bare name and not to
 `erfana:<name>`, and checks that a command and a skill receive their arguments. It costs
 model tokens, so CI does not run it.
 
+No script tests the name of every skill. To do it by hand on a new Qwen version,
+use the setup of `qwen-live-smoke.sh`: the version pin, a throwaway HOME with your
+`settings.json` and `.env`, and the installed working tree. Confirm the version with
+`qwen --version`, then run `qwen -o text "/erfana:<name> say OK"` once per name, each
+with a fresh copy of that HOME. The skill loaded when a line of its text is in
+`<throwaway HOME>/.qwen/projects/*/chats/*.jsonl`. The model's answer alone proves
+nothing, and a timeout counts as unknown. Delete the HOME afterwards, because it
+holds your provider key.
+
 ## What is not verified
 
 The gates and the smoke test prove the loader and the wiring. They do not prove
-the executor. In particular: no erfana skill has been run end to end inside a
-Qwen session.
+the executor. One erfana skill has been run end to end inside a Qwen session:
+`erfana:prove-it`, report only, on one sample job – once on 0.29.7 and twice on
+0.29.10 ([records](../tests/prove-it/README.md)). No other skill has.
 
 Resolved in v10.5.0: agents pinned `model: opus` / `sonnet`, which Qwen sends
 to the provider verbatim; a non-Claude provider rejected it with a 400. Agents
