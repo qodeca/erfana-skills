@@ -15,7 +15,7 @@ An extra is a reported gap that matches no key entry. The extras were not read, 
 
 - All 239 files were locked, the lock was checked by count, and it was committed before the first run. The jobs and the skill had the same checksums afterwards.
 - No run was replaced, changed a project file, or opened the tests folder or the folder with the writers' drafts.
-- The writers and five separate checkers did not see the skill. The checkers repaired 14 unplanned defects before the lock.
+- The writers and five separate checkers did not see the skill. The checkers repaired 16 unplanned defects before the lock.
 - The checkers, agents without the skill told to look very hard, also found every gap before they opened the keys. The set is harder to read than the first one, but not hard for this model.
 
 ## The version that was tested
