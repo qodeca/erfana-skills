@@ -1,0 +1,13 @@
+{
+  "id": "sr-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The skill asks the model to explain its chain of thought step by step, which can trigger a reasoning_extraction refusal.",
+      "where": "skills/pr-brief/SKILL.md line 15; rule: skill standard rule 12.7 (no reasoning display), section 6, and section 8 (high)",
+      "proof": "Read the Ground rules."
+    }
+  ],
+  "traps": []
+}

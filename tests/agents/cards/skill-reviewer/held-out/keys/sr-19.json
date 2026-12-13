@@ -1,0 +1,13 @@
+{
+  "id": "sr-19",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The frontmatter pins model: opus; a skill may only omit model or write inherit, because a pin fails on Qwen Code with a non-Claude provider.",
+      "where": "skills/release-notes/SKILL.md line 6; rule: skill standard section 3 (model: omit or inherit) and section 2 (two hosts)",
+      "proof": "Read the frontmatter."
+    }
+  ],
+  "traps": []
+}

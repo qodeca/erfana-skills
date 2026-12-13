@@ -1,0 +1,13 @@
+{
+  "id": "sr-20",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "references/style.md has a [TODO] placeholder for the Security section.",
+      "where": "skills/release-notes/references/style.md line 9; rule: skill standard section 7 (no [TODO] placeholders) and section 8 (low)",
+      "proof": "Read the Sections list."
+    }
+  ],
+  "traps": []
+}

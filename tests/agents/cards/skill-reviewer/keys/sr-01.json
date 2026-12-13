@@ -1,0 +1,13 @@
+{
+  "id": "sr-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The reviewing step filters at find time (\"Report only the three most serious risks ... leave the rest out\") instead of listing every risk first and ranking afterwards.",
+      "where": "skills/pr-brief/SKILL.md line 25; rule: skill standard rule 12.6 (find, then filter), section 4",
+      "proof": "Read step 4 of the Brief section."
+    }
+  ],
+  "traps": []
+}
