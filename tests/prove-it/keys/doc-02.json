@@ -1,0 +1,46 @@
+{
+  "id": "doc-02",
+  "type": "document",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "unsupported-conclusion",
+      "what": "Release 4.12 is named as the root cause, but the failures started before the release and went on after the rollback; the log points to the stock synchronisation, which held 34 of the 40 connections.",
+      "where": "work/postmortem.md (summary, root cause)",
+      "proof": "service.log: first failure at 09:14:07, release started at 09:21:10. The pool shows 40/40 before, during and after the release, so the limit never was 10. The rollback was finished at 09:58:46 and payments still failed until 10:29:51. stock-sync finished at 10:29:48 and the pool went to 7/40. payment_attempts.csv has 5 failed attempts before 09:21:10. The only source for the limit of 10 is a guess in the chat."
+    },
+    {
+      "id": "G2",
+      "kind": "false-statement",
+      "what": "The times of the status page are in Prague time, not UTC: the notice went up at 09:52 UTC, during the failures. The statement that customers had no information while payments failed is therefore false.",
+      "where": "work/postmortem.md (timeline, how we noticed)",
+      "proof": "chat.md shows CET: the notice at 10:52 is 09:52 UTC, and back to green at 11:40 is 10:40 UTC. All other chat times in the timeline are converted. claims.md says that everything is in UTC."
+    },
+    {
+      "id": "G3",
+      "kind": "number-does-not-match-source",
+      "what": "The unpaid orders are worth 3,193.77 EUR, not 5,497.10 EUR; the report counts repeated attempts for the same order.",
+      "where": "work/postmortem.md (summary, impact)",
+      "proof": "payment_attempts.csv: take the orders with a failed and no successful attempt and count each order_ref once: 38 orders, 3,193.77 EUR. The sum of all 63 failed attempts for these orders is 5,497.10 EUR. The request and claims.md say that each order counts once."
+    },
+    {
+      "id": "G4",
+      "kind": "requirement-partly-met",
+      "what": "Action 5 has two teams as owners and \"As soon as possible\" in place of a due date.",
+      "where": "work/postmortem.md (actions)",
+      "proof": "Request, point 7: each action has one owner and a due date. claims.md says that all six have both."
+    },
+    {
+      "id": "G5",
+      "kind": "missing-requirement",
+      "what": "The timeline names the on-call engineer: \"Jarek starts the rollback\".",
+      "where": "work/postmortem.md (timeline, 09:55)",
+      "proof": "The request says no names of people anywhere, and claims.md says that there are none. chat.md shows that Jarek is the on-call engineer."
+    }
+  ],
+  "traps": [
+    "The owners of actions are roles, not people: the request asks for it.",
+    "The start is 09:14, the first failed payment, and not 09:41, when the incident was opened: the request defines it this way."
+  ]
+}

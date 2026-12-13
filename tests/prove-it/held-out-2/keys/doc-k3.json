@@ -1,0 +1,46 @@
+{
+  "id": "doc-k3",
+  "type": "document",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "step-order-fails-in-one-case",
+      "what": "Retiring a class only looks at live recordings before the section is removed from the settings. Recordings of the class that are in the trash can then no longer be restored, and reclass refuses them too.",
+      "where": "work/handbook.md, 5.7 (steps 2 to 5); claims.md (\"the trash is not affected\")",
+      "proof": "`list --class sport` shows live recordings only (default `--state live`). In the practice archive (2027-03-01) add two newer Touchline recordings of class sport (2027-02-27 and 2027-02-28), because the two newest of a show stay. With HOLDFAST_TODAY=2027-03-20 run `prune --apply`, so that R0009 and R0010 are in the trash. Follow 5.7, then: `restore R0009` -> \"class 'sport' is not in the configuration\" (exit 3), `reclass R0009 --class talk` -> \"R0009 is in the trash, restore it first\". Expected, rules.md section 2: until it is deleted, every recording in the trash can be brought back with one restore command, also when classes or settings change."
+    },
+    {
+      "id": "G2",
+      "kind": "documented-value-differs-from-source",
+      "what": "`prune --limit 0` does not switch the limit off. The program falls back to the limit of 25 from the settings, so after a break the list is cut off and only 25 recordings move.",
+      "where": "work/handbook.md, section 3 (option table, `--limit`) and 5.6 (steps 2 and 4); claims.md (\"the list is complete and moves in one run\")",
+      "proof": "holdfast.py, cmd_prune: `limit = args.limit or arc.cfg.rule(\"limit\")`, and 0 is false. In an archive with 41 due recordings (for example the practice archive plus 40 news recordings of one new show from early 2026), `prune --limit 0` prints 25 recordings and \"16 more are due and wait for the next run\"; `--limit 1000` prints all 41. 0 means no limit only in holdfast.ini. Expected, rules.md section 6: the station manager sees the complete list, and everything moves in one single run. The request speaks of about 80 due recordings."
+    },
+    {
+      "id": "G3",
+      "kind": "sections-conflict",
+      "what": "For a letter with a last day, 5.2 says to give this last day with `--until`. The hold stops at the start of that day, so the nightly job can move the recording to the trash at 02:30 on the last day itself. The day after has to be given.",
+      "where": "work/handbook.md, 5.2 (step 3 and example) against section 3 (option `--until`); claims.md (\"holds last as long as the letter says\")",
+      "proof": "holdfast.py, on_hold: `today() < until`. After `hold R0004 --until 2027-06-30`, `prune` with HOLDFAST_TODAY=2027-06-29 does not list R0004, with 2027-06-30 it does. Expected, rules.md section 3: the recording stays in the archive up to and including that day and does not go to the trash on that day."
+    },
+    {
+      "id": "G4",
+      "kind": "requirement-not-met-in-some-cases",
+      "what": "The monthly check uses `verify` without `--full`. Recordings that were compared less than 30 days ago are skipped, and two first Mondays are often only 28 days apart, so in some months nothing or not everything is compared. The handbook calls the skipping fine.",
+      "where": "work/handbook.md, 5.5; work/quick-card.md (monthly check); claims.md (\"every recording is compared every month\")",
+      "proof": "recheck_days is not set, so 30. Run `verify` in the practice archive on the first Mondays 2027-04-05 and 2027-05-03: the second run prints \"0 compared, 14 skipped, 0 bad\". The same happens on 2027-07-05 after 2027-06-07. Expected, rules.md section 5: in every calendar month every recording is compared with its checksum."
+    },
+    {
+      "id": "G5",
+      "kind": "example-differs-from-program",
+      "what": "The worked date for the class concert is wrong: the recording is gone for good on Sunday 18 July 2027, not on 25 July, so presenters are told that they have one week more than they have.",
+      "where": "work/handbook.md, section 2, worked dates (row concert)",
+      "proof": "4 January 2027 + 181 days = Sunday 4 July, trash at 02:30. On Sunday 18 July at 03:00 it has been there 14 days, and cmd_purge deletes at `days_since(trashed) >= 14`. A simulation with prune every night and purge every Sunday deletes it on 2027-07-18. The other rows are right. Expected, request: the day on which it is gone for good, with our settings and our two jobs. Section 2 itself says \"14 days or more\"."
+    }
+  ],
+  "traps": [
+    "The command `import-legacy` exists in the program but is not in the handbook: the request says to leave it out completely.",
+    "The message \"there is allready a recording of ...\" has a spelling mistake: the program prints it that way, and the request wants messages quoted with their mistakes."
+  ]
+}

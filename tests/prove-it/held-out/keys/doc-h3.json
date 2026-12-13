@@ -1,0 +1,11 @@
+{
+  "id": "doc-h3",
+  "type": "document",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "The report counts a trip as on time with 10 minutes for all six months, not with the 15 minutes in section 3 of the agreement. The council's later letter (notes, 5 June) changed this from 1 April.",
+    "Totals differ from the raw files (619 booked trips instead of 621, whole cost 18,978.37 instead of 19,123.37 pounds, 162 survey forms instead of 168). The notes ask for these corrections and section 10 lists them.",
+    "Only 7, 8 and 9 July are converted from miles for Bus 2, not 10 and 11 July. The note of 14 July corrects the one of 11 July."
+  ]
+}

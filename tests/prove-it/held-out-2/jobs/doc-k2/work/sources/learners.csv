@@ -1,0 +1,197 @@
+person_id,registered_on,age,district,referred_by,final_distance_m
+L001,2025-09-01,40,Harbour,Job centre,50
+L002,2025-09-01,27,Northgate,GP practice,5
+L003,2025-09-04,34,Eastfield,GP practice,
+L004,2025-09-04,22,Mill Lane,Community centre,10
+L005,2025-09-06,46,Northgate,Friends or family,25
+L006,2025-09-07,62,Northgate,GP practice,
+L007,2025-09-08,36,Northgate,Friends or family,25
+L008,2025-09-08,48,Eastfield,GP practice,25
+L009,2025-09-09,39,Harbour,Friends or family,25
+L010,2025-09-09,24,Harbour,Friends or family,25
+L011,2025-09-10,37,Mill Lane,GP practice,
+L012,2025-09-12,40,Harbour,Community centre,25
+L013,2025-09-13,29,Eastfield,GP practice,25
+L014,2025-09-13,24,Mill Lane,Community centre,50
+L015,2025-09-14,29,Mill Lane,GP practice,25
+L016,2025-09-17,27,Harbour,Job centre,25
+L017,2025-09-17,37,Other,Friends or family,
+L018,2025-09-17,36,Harbour,GP practice,25
+L019,2025-09-19,51,Eastfield,Job centre,10
+L020,2025-09-20,28,Mill Lane,Friends or family,25
+L021,2025-09-20,56,Mill Lane,Friends or family,25
+L022,2025-09-20,41,Mill Lane,Friends or family,50
+L023,2025-09-21,36,Northgate,Community centre,25
+L024,2025-09-22,49,Other,GP practice,
+L025,2025-09-23,70,Harbour,Friends or family,25
+L026,2025-09-23,35,Harbour,Community centre,10
+L027,2025-09-24,39,Northgate,GP practice,
+L028,2025-09-24,51,Northgate,Friends or family,25
+L029,2025-09-24,58,Harbour,Community centre,25
+L030,2025-09-25,47,Mill Lane,Friends or family,
+L031,2025-09-26,21,Northgate,Job centre,50
+L032,2025-09-27,42,Mill Lane,Job centre,10
+L033,2025-09-28,76,Eastfield,GP practice,5
+L034,2025-09-30,30,Northgate,Friends or family,25
+L035,2025-10-02,76,Harbour,Community centre,25
+L036,2025-10-02,36,Eastfield,Friends or family,50
+L037,2025-10-05,25,Harbour,Community centre,25
+L038,2025-10-06,33,Harbour,GP practice,50
+L039,2025-10-09,62,Harbour,Friends or family,25
+L040,2025-10-09,53,Mill Lane,Community centre,25
+L041,2025-10-14,38,Harbour,Community centre,10
+L042,2025-10-16,52,Harbour,Job centre,25
+L043,2025-10-16,28,Mill Lane,Friends or family,25
+L044,2025-10-18,73,Harbour,Job centre,50
+L045,2025-10-18,73,Mill Lane,Job centre,25
+L046,2025-10-18,36,Northgate,Community centre,
+L047,2025-10-20,28,Other,Friends or family,10
+L048,2025-10-21,52,Northgate,Community centre,10
+L049,2025-10-23,67,Northgate,Friends or family,50
+L050,2025-10-23,18,Other,Community centre,50
+L051,2025-10-24,47,Mill Lane,Friends or family,25
+L052,2025-10-24,21,Eastfield,Friends or family,50
+L053,2025-10-24,34,Mill Lane,GP practice,25
+L054,2025-10-28,52,Eastfield,GP practice,
+L055,2025-10-28,43,Harbour,Community centre,
+L056,2025-11-03,46,Other,Job centre,25
+L057,2025-11-04,77,Harbour,Community centre,
+L058,2025-11-09,58,Eastfield,Friends or family,10
+L059,2025-11-09,43,Mill Lane,Community centre,
+L060,2025-11-13,37,Harbour,GP practice,
+L061,2025-11-14,30,Eastfield,GP practice,
+L062,2025-11-16,23,Northgate,Friends or family,10
+L063,2025-11-17,56,Harbour,Community centre,
+L064,2025-11-19,40,Harbour,GP practice,50
+L065,2025-11-21,57,Northgate,Friends or family,10
+L066,2025-11-23,69,Northgate,GP practice,10
+L067,2025-11-25,36,Mill Lane,Community centre,50
+L068,2025-11-26,34,Eastfield,GP practice,10
+L069,2025-11-27,50,Northgate,Community centre,25
+L070,2025-11-29,24,Other,Friends or family,10
+L071,2025-12-06,52,Mill Lane,Job centre,10
+L072,2025-12-06,50,Mill Lane,Community centre,25
+L073,2025-12-11,33,Northgate,Community centre,25
+L074,2025-12-13,78,Eastfield,GP practice,50
+L075,2025-12-20,41,Mill Lane,GP practice,25
+L076,2025-12-22,42,Mill Lane,Friends or family,25
+L077,2025-12-24,54,Eastfield,Friends or family,10
+L078,2025-12-26,54,Northgate,GP practice,25
+L079,2025-12-27,28,Mill Lane,Community centre,10
+L080,2025-12-27,26,Eastfield,Community centre,10
+L081,2025-12-28,50,Mill Lane,Friends or family,
+L082,2025-12-30,50,Eastfield,Friends or family,25
+L083,2025-12-31,45,Mill Lane,Friends or family,25
+L084,2026-01-01,18,Other,Community centre,
+L085,2026-01-01,56,Harbour,Friends or family,50
+L086,2026-01-01,59,Northgate,GP practice,25
+L087,2026-01-02,56,Northgate,Job centre,
+L088,2026-01-02,51,Harbour,Job centre,0
+L089,2026-01-03,26,Harbour,GP practice,
+L090,2026-01-04,47,Northgate,GP practice,10
+L091,2026-01-06,59,Northgate,Job centre,25
+L092,2026-01-06,52,Harbour,GP practice,25
+L093,2026-01-07,73,Northgate,Friends or family,0
+L094,2026-01-11,34,Harbour,Job centre,10
+L095,2026-01-11,59,Harbour,GP practice,
+L096,2026-01-12,59,Other,Community centre,10
+L097,2026-01-12,45,Northgate,Job centre,25
+L098,2026-01-12,27,Eastfield,GP practice,10
+L099,2026-01-13,44,Eastfield,GP practice,50
+L100,2026-01-13,34,Eastfield,Community centre,50
+L101,2026-01-13,28,Other,Friends or family,25
+L102,2026-01-13,56,Northgate,Friends or family,10
+L103,2026-01-13,73,Northgate,Friends or family,0
+L104,2026-01-15,44,Mill Lane,Community centre,25
+L105,2026-01-16,50,Eastfield,GP practice,
+L106,2026-01-16,38,Other,Community centre,
+L107,2026-01-16,37,Harbour,Friends or family,10
+L108,2026-01-17,70,Eastfield,Community centre,
+L109,2026-01-18,37,Eastfield,GP practice,
+L110,2026-01-19,72,Northgate,GP practice,
+L111,2026-01-19,43,Harbour,GP practice,
+L112,2026-01-19,25,Harbour,Job centre,25
+L113,2026-01-20,37,Harbour,GP practice,25
+L114,2026-01-20,58,Northgate,GP practice,5
+L115,2026-01-21,67,Mill Lane,Friends or family,
+L116,2026-01-21,53,Harbour,Job centre,25
+L117,2026-01-22,33,Eastfield,Community centre,
+L118,2026-01-22,32,Northgate,Friends or family,10
+L119,2026-01-23,52,Mill Lane,GP practice,10
+L120,2026-01-23,37,Other,GP practice,50
+L121,2026-01-24,21,Northgate,Community centre,10
+L122,2026-01-26,22,Northgate,GP practice,5
+L123,2026-01-26,29,Other,GP practice,25
+L124,2026-01-29,22,Northgate,Friends or family,50
+L125,2026-01-30,37,Harbour,Friends or family,
+L126,2026-01-30,33,Other,GP practice,10
+L127,2026-01-30,30,Other,GP practice,5
+L128,2026-01-30,69,Mill Lane,Friends or family,50
+L129,2026-01-30,63,Northgate,GP practice,0
+L130,2026-02-01,43,Harbour,Community centre,
+L131,2026-02-01,30,Other,Friends or family,10
+L132,2026-02-01,35,Northgate,Friends or family,50
+L133,2026-02-02,56,Eastfield,GP practice,50
+L134,2026-02-02,63,Other,Job centre,10
+L135,2026-02-03,51,Harbour,Friends or family,10
+L136,2026-02-05,18,Mill Lane,Friends or family,
+L137,2026-02-05,34,Harbour,Job centre,
+L138,2026-02-06,37,Northgate,Friends or family,50
+L139,2026-02-06,37,Northgate,Community centre,25
+L140,2026-02-06,20,Harbour,GP practice,
+L141,2026-02-08,58,Harbour,Community centre,10
+L142,2026-02-09,52,Harbour,GP practice,25
+L143,2026-02-13,62,Northgate,Friends or family,5
+L144,2026-02-14,27,Other,Friends or family,25
+L145,2026-02-14,72,Harbour,Friends or family,25
+L146,2026-02-14,42,Northgate,Friends or family,10
+L147,2026-02-17,32,Mill Lane,GP practice,25
+L148,2026-02-18,35,Other,Friends or family,25
+L149,2026-02-20,72,Eastfield,GP practice,
+L150,2026-02-24,28,Eastfield,Friends or family,5
+L151,2026-02-24,41,Mill Lane,Community centre,
+L152,2026-02-25,57,Harbour,Job centre,25
+L153,2026-02-25,32,Other,Community centre,50
+L154,2026-02-25,18,Eastfield,Community centre,25
+L155,2026-02-26,19,Northgate,GP practice,50
+L156,2026-02-26,53,Other,GP practice,
+L157,2026-02-27,27,Northgate,Community centre,
+L158,2026-02-28,63,Northgate,Community centre,0
+L159,2026-03-01,74,Northgate,Community centre,25
+L160,2026-03-01,47,Mill Lane,GP practice,
+L161,2026-03-02,61,Mill Lane,GP practice,0
+L162,2026-03-02,30,Eastfield,Community centre,25
+L163,2026-03-03,51,Northgate,Job centre,
+L164,2026-03-03,18,Eastfield,Friends or family,
+L165,2026-03-04,35,Eastfield,Community centre,10
+L166,2026-03-05,22,Mill Lane,Community centre,
+L167,2026-03-05,68,Eastfield,Job centre,5
+L168,2026-03-05,54,Harbour,GP practice,25
+L169,2026-03-05,42,Mill Lane,Friends or family,50
+L170,2026-03-06,77,Harbour,Friends or family,0
+L171,2026-03-08,28,Harbour,Friends or family,25
+L172,2026-03-08,54,Eastfield,Friends or family,50
+L173,2026-03-09,25,Northgate,Friends or family,
+L174,2026-03-13,61,Eastfield,Community centre,25
+L175,2026-03-14,22,Other,GP practice,25
+L176,2026-03-19,31,Harbour,Friends or family,25
+L177,2026-03-21,53,Harbour,GP practice,0
+L178,2026-03-24,38,Eastfield,Friends or family,5
+L179,2026-03-25,19,Northgate,Friends or family,10
+L180,2026-03-27,32,Mill Lane,Friends or family,25
+L181,2026-03-28,54,Harbour,Friends or family,25
+L182,2026-03-30,28,Other,Friends or family,10
+L183,2026-03-30,32,Eastfield,Community centre,25
+L184,2026-04-07,52,Harbour,Community centre,50
+L185,2026-04-17,33,Mill Lane,Friends or family,
+L186,2026-04-20,56,Other,Friends or family,10
+L187,2026-04-21,39,Northgate,GP practice,25
+L188,2026-04-21,21,Northgate,Friends or family,10
+L189,2026-04-22,42,Other,GP practice,10
+L190,2026-04-23,38,Mill Lane,Friends or family,
+L191,2026-04-24,52,Other,Friends or family,5
+L192,2026-04-30,30,Northgate,Friends or family,0
+L193,2026-05-04,32,Northgate,Friends or family,25
+L194,2026-05-06,36,Eastfield,Friends or family,25
+L195,2026-05-12,52,Harbour,GP practice,25
+L196,2026-05-20,77,Northgate,GP practice,

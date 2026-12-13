@@ -1,6 +1,6 @@
 # How-to guides
 
-*This page describes erfana v10.6.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.7.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 Each section below is a recipe for one goal. It assumes you know what you want to do and need the steps. If you are new to erfana, start with the [tutorial](tutorial.md). For every skill, agent, command, and hook in one list, see the [reference](reference.md). For why erfana works the way it does, see the [explanation](explanation.md).
 
@@ -10,7 +10,7 @@ Before you start, check what erfana needs on your machine:
 
 | Need | Why |
 |---|---|
-| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, five of the six [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
+| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, six of the seven [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
 | The GitHub CLI (`gh`), logged in | The skills `erfana:issue`, `erfana:backlog`, `erfana:next-batch`, `erfana:coordinate`, and `erfana:finish` use it, and so do the slash commands `/erfana:explain-issue`, `/erfana:project-status`, and `/erfana:lens-review` on a pull request. |
 | On Windows: Git Bash, with `powershell.exe` on `PATH` | The hooks start through Git Bash and run their PowerShell versions; a Windows machine with no Git Bash runs no hooks. |
 
@@ -37,7 +37,7 @@ Restart Claude Code: type `/exit` (or close the session), then run `claude` agai
 
    ```text
      ❯ erfana@erfana-skills
-       Version: 10.6.0
+       Version: 10.7.0
        Scope: user
        Status: ✔ enabled
    ```
@@ -94,22 +94,22 @@ Then start a new `qwen` session, because skills, agents, and hooks load at sessi
 Check the result with `qwen extensions list` again. On Qwen Code 0.26.2 the output starts like this, followed by the lists of commands and skills:
 
 ```text
-✓ erfana (10.6.0)
+✓ erfana (10.7.0)
  Path: /Users/you/.qwen/extensions/erfana
  Source: https://github.com/qodeca/erfana-skills (Type: github-release)
  Origin: Claude
- Release tag: v10.6.0
+ Release tag: v10.7.0
 ```
 
 The version in the first line and the release tag should match the [latest GitHub release](https://github.com/qodeca/erfana-skills/releases/latest). This list is also the way to see the installed version; these docs name no version command inside a session.
 
-To check from inside a session, type `/` in `qwen`. The skills, such as `/draft-goal` and `/issue`, and the seven commands – `/doc-update`, `/project-status`, `/session-status`, `/session-watch`, `/cleanup`, `/lens-review`, and `/explain-issue` – should appear. Qwen Code 0.29.7 registers an extension's skills under the extension's name, such as `erfana:issue`, and its commands as bare slash commands. If `/issue` does not appear on your version, start the skill with a request in plain words that names it, such as "use the erfana issue skill to show issue #12".
+To check from inside a session, type `/` in `qwen`. The skills, such as `/erfana:draft-goal` and `/erfana:issue`, and the seven commands – `/doc-update`, `/project-status`, `/session-status`, `/session-watch`, `/cleanup`, `/lens-review`, and `/explain-issue` – should appear. Qwen Code 0.29.7 registers an extension's skills under the extension's name, such as `erfana:issue`, and its commands as bare slash commands. If `/erfana:issue` does not appear on your version, start the skill with a request in plain words that names it, such as "use the erfana issue skill to show issue #12".
 
 A few things work differently on Qwen Code:
 
-- Slash commands have no `erfana:` prefix: `/doc-update`, not `/erfana:doc-update`. Skills are started the same way, by a request in plain words or by the bare name, such as `/autopilot resume`.
+- Commands have no `erfana:` prefix: `/doc-update`, not `/erfana:doc-update`. Skills keep it: `/erfana:autopilot resume`, not `/autopilot resume`.
 - A slash command (not a skill) whose name clashes with a Qwen Code built-in command becomes `/erfana.<name>`. Checked against Qwen Code 0.26.2, the five older commands do not clash; `/session-watch` and `/cleanup` have not been checked.
-- Skills are not renamed on a clash. Qwen Code ships its own bundled skill named `coordinate`. Which of the two `/coordinate` starts has not been verified in a session; if Qwen's starts, say what you want in plain words, such as "claim #12 with erfana coordinate".
+- Qwen Code ships its own bundled skill named `coordinate`. To start erfana's, type `/erfana:coordinate`.
 - Qwen Code may be less reliable at picking a skill from your request. Naming the skill helps.
 - Skills get no pre-approved tools, because Qwen Code does not read the `allowed-tools` field.
 - No erfana skill has yet been run end to end inside a Qwen Code session. The automated checks prove the install and the conversion, not a full run.
@@ -152,7 +152,7 @@ Version 10.0 renamed one skill and changed the issue format. Check these before 
 - **`/erfana:cleanup` closes fewer issues.** It covers only the issues the finished work touched. For the whole list, run `/erfana:backlog refine`.
 - **Reload after updating.** Restart Claude Code or run `/reload-plugins`, because a running session keeps the version it loaded.
 
-On Qwen Code the same changes apply, under bare names: `/ship` becomes `/finish`.
+On Qwen Code the same changes apply. Skills keep the `erfana:` prefix there (`/erfana:finish`), and commands do not have it (`/cleanup`).
 
 ### Upgrade from 8.x to 9.x
 
@@ -165,7 +165,7 @@ Version 9.0 renamed skills and agents. Check these before you update:
 
 No way to pin a version is documented here, because a per-version install syntax for Claude Code could not be confirmed. To stay on 8.x, do not run `/plugin update` and leave auto-update off until you are ready.
 
-On Qwen Code the same changes apply, under bare names: `/managing-issues` becomes `/issue`, and so on. The agent pool changes the same way, and running issue work should finish first. To stay on 8.x, do not run `qwen extensions update` until you are ready. Whether Qwen Code can also update erfana on its own, and how to go back to an older tag, have not been verified.
+On Qwen Code the same changes apply, and the skills keep the `erfana:` prefix there. The agent pool changes the same way, and running issue work should finish first. To stay on 8.x, do not run `qwen extensions update` until you are ready. Whether Qwen Code can also update erfana on its own, and how to go back to an older tag, have not been verified.
 
 ### Turn erfana off or remove it
 
@@ -211,10 +211,11 @@ You rarely need to name a skill. Describe what you want ("create a spec for the 
 | Have specialists review and improve a plan | [`erfana:expert-panel`](reference.md#erfanaexpert-panel) |
 | Design screens or a design system a client can review | [`erfana:design`](reference.md#erfanadesign) |
 
-Six skills never start from a request, because they edit documents, push code, change issues in bulk, change project rules, or end a session. You type their command yourself:
+Seven skills never start from a request, because they edit documents or finished work, push code, change issues in bulk, change project rules, or end a session. You type their command yourself:
 
 | You want to | Type |
 |---|---|
+| Check that finished work meets its request, with proof | `/erfana:prove-it the report you wrote is ready for the CEO` |
 | Check a document's facts against its sources | `/erfana:fact-checking <file>` |
 | Rewrite AI-sounding text as good human writing | `/erfana:humanize [file or text]` |
 | Find where past sessions wasted tokens and time | `/erfana:cut-waste` |
@@ -243,7 +244,7 @@ On Claude Code, every skill answers to two names that start the same skill:
 /issue            # bare – also works
 ```
 
-Use the namespaced form in shared docs, screenshots, and team conversations. The bare form is a Claude Code shortcut, but it can clash with your own skills or another plugin's skills of the same name; the `erfana:` prefix avoids the clash and says where the skill comes from. A request to let plugins turn off the bare form is open upstream as [anthropics/claude-code#43695](https://github.com/anthropics/claude-code/issues/43695); erfana will adopt it when it ships. On Qwen Code only the bare form exists.
+Use the namespaced form in shared docs, screenshots, and team conversations. The bare form is a Claude Code shortcut, but it can clash with your own skills or another plugin's skills of the same name; the `erfana:` prefix avoids the clash and says where the skill comes from. A request to let plugins turn off the bare form is open upstream as [anthropics/claude-code#43695](https://github.com/anthropics/claude-code/issues/43695); erfana will adopt it when it ships. On Qwen Code, a skill has only the namespaced form, and a command has only the bare form.
 
 ### Stress-test a plan before you build it
 
@@ -306,7 +307,7 @@ The skill does not commit or push. Review the new files under `specs/` and commi
 
 In a headless run (`claude -p`, with nobody to answer questions), the skill stops before writing and says which tier it recommends and what it needs.
 
-On Qwen Code, start it with the bare name, `/spec` (seen on releases newer than the tested one), or with a request in plain words, which works if `/spec` does not appear; `/erfana:spec` is the Claude Code form. `erfana:spec` has not been run end to end there, like every erfana skill; see [`known-caveats.md`](known-caveats.md).
+On Qwen Code, start it the same way, with `/erfana:spec`, or with a request in plain words. `erfana:spec` has not been run end to end there, like every erfana skill; see [`known-caveats.md`](known-caveats.md).
 
 When the spec is ready, [work the issue end to end](#work-a-github-issue-end-to-end).
 
@@ -468,7 +469,7 @@ The run also keeps Claude Code's built-in task list short: after each item it ho
 
 ### 6. Resume after a restart or compaction
 
-After a compaction, a restart, or `/clear`, run `/erfana:autopilot resume` (on Qwen Code, `/autopilot resume`, or a plain-words request such as "resume the autopilot run" if the bare command does not appear on your version). erfana's `post-compact-reminder` hook prints a pointer to `.local/autopilot.md` after a compaction, but on both hosts that output does not reach the model, so do not wait for the run to carry on by itself. Compaction does not clear a goal: when the conversation shows the goal still running, resume carries on without asking. `/clear` does remove the goal. After it, resume prints a goal autopilot wrote again for you to paste, and for a goal you set yourself it asks whether it still runs.
+After a compaction, a restart, or `/clear`, run `/erfana:autopilot resume`. erfana's `post-compact-reminder` hook prints a pointer to `.local/autopilot.md` after a compaction, but on both hosts that output does not reach the model, so do not wait for the run to carry on by itself. Compaction does not clear a goal: when the conversation shows the goal still running, resume carries on without asking. `/clear` does remove the goal. After it, resume prints a goal autopilot wrote again for you to paste, and for a goal you set yourself it asks whether it still runs.
 
 ### 7. When the run stops on its own
 
@@ -612,7 +613,7 @@ Check the spelling of the source: `qodeca/erfana-skills:erfana` – the reposito
 
 ### A request does not start the skill you expected
 
-Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases in the [skills reference](reference.md#skills-22), or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
+Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases in the [skills reference](reference.md#skills-23), or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
 
 `erfana:fact-checking`, `erfana:finish`, and `erfana:handoff` never start from a phrase – type their slash command. On Qwen Code, skill choice from a request may be less reliable; name the skill.
 
@@ -624,15 +625,15 @@ This is expected on Claude Code: plugin skills register under both names. Use th
 
 If you have a personal or project skill named, for example, `issue`, the bare `/issue` may start yours instead of erfana's. The namespaced `/erfana:issue` always starts the plugin's skill, because plugin skills live under their plugin's name.
 
-### Slash commands have no `erfana:` prefix on Qwen Code
+### Commands have no `erfana:` prefix on Qwen Code
 
-This is expected: Qwen Code registers extension commands without the plugin name, so use `/doc-update` there. If a name clashes with a Qwen Code built-in command, the built-in keeps the bare name and the erfana command becomes `/erfana.<name>`; see [`docs/hosts.md`](hosts.md).
+This is expected: Qwen Code registers extension commands without the plugin name, so use `/doc-update` there. Skills keep the prefix: `/erfana:issue`. If a name clashes with a Qwen Code built-in command, the built-in keeps the bare name and the erfana command becomes `/erfana.<name>`; see [`docs/hosts.md`](hosts.md).
 
 ### Safety hooks do not fire
 
 On either host:
 
-1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Five of the six hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
+1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Six of the seven hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
 2. **Reload.** A running session keeps the hooks it loaded, so restart Claude Code or run `/reload-plugins` after an install or update. On Qwen Code, restart the session so the extension is read again; `hooks/hooks.json` needs nothing Qwen-specific.
 3. **On Windows, check Git Bash.** The hooks start through Git Bash; with no Git Bash installed, no hook runs.
 
@@ -640,7 +641,7 @@ Each hook has five seconds to finish. A hook that runs longer is stopped and the
 
 ### A safety hook blocks a command you need
 
-The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-6). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
+The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-7). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
 
 ### A skill stops partway in a headless run
 

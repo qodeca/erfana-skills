@@ -1,0 +1,23 @@
+id,name,town,category,singers
+C01,Sol & Sang,Lydvik,adult,26
+C02,Fjordklang,Nesodd,adult,35
+C03,"Kor ""Morild""",Haugvik,youth,36
+C04,Vox Borealis,Tromvik,adult,20
+C05,"Skolekoret, Lia",Lia,children,24
+C06,Smaatrollene,Lydvik,children,57
+C07,Barnekoret Vaar,Elvebakken,children,14
+C08,Ungdomskoret Nord,Tromvik,youth,17
+C09,Cantus Juvenis,Haugvik,youth,20
+C10,Resonans,Lydvik,adult,27
+C11,Ekko,Nesodd,youth,44
+C12,Kammerkoret Lys,Elvebakken,adult,25
+C13,Mannskoret Bragi,Haugvik,adult,37
+C14,Damekoret Iris,Lydvik,adult,53
+C15,Vesper,Tromvik,adult,13
+C16,Canto Alegre,Elvebakken,youth,41
+C17,Gospel Roots,Nesodd,adult,43
+C18,Septett Sju,Lydvik,adult,7
+C19,Senior Swing,Haugvik,seniors,41
+C20,Graa Toner,Lydvik,seniors,36
+C21,Kveldssol,Nesodd,seniors,43
+C22,Minnesang,Tromvik,seniors,48

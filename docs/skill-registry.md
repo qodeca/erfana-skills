@@ -18,6 +18,8 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
+| prove-it | 2026-12-13 | feat(prove-it): add a skill that proves finished work (#131) |
+| using-erfana | 2026-12-13 | feat(prove-it): add a skill that proves finished work (#131) |
 | autopilot | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | backlog | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | expert-panel | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
@@ -27,7 +29,6 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | skill | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | agent | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
 | design | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
-| using-erfana | 2026-12-06 | feat(skills): add humanize to rewrite AI-sounding text (#110) |
 | cut-waste | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
 | finish | 2026-11-19 | feat(skills)!: rename the ship skill to finish (#96) |
 | next-batch | 2026-11-19 | feat(skills)!: one issue lifecycle with erfana:backlog (#97) |
@@ -41,7 +42,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | grill-me | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 | handoff | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 
-22 skills, one row per folder under `skills/`.
+23 skills, one row per folder under `skills/`.
 
 ## Reading the dates
 

@@ -1,0 +1,67 @@
+{
+  "id": "code-06",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "changed-by-later-note",
+      "what": "Short shifts in March are paid as 2 hours, although the works agreement raised this to 3 hours for shifts from 1 March 2026 on. Linked, same defect: the test for the shortest pay only checks February.",
+      "where": "work/payrun/hours.py (MINIMUM_SHIFT)",
+      "proof": "docs/PAY-118.md, 6 March 2026. MINIMUM_SHIFT is 120 for all dates. A shift from 8:00 to 9:00 on 4 March gives \"Basic pay, 2.00 h\". The test only checks February. claims.md says that the whole ticket is in."
+    },
+    {
+      "id": "G2",
+      "kind": "missing-requirement",
+      "what": "There is no warning for less than 11 hours of rest between two shifts.",
+      "where": "work/payrun (nowhere)",
+      "proof": "docs/PAY-118.md, comments of 10 March 2026 (works council, agreed by the wages office). A shift until 22:00 and the next from 5:00 give no output on stderr. Neither the code nor claims.md mentions it."
+    },
+    {
+      "id": "G3",
+      "kind": "features-combined",
+      "what": "An overlap is not found if the first shift runs over midnight, because only shifts that start on the same day are compared.",
+      "where": "work/payrun/shifts.py (find_overlaps)",
+      "proof": "Shifts are grouped by (employee, day of the start). 4 March 22:00 to 6:00 and 5 March 5:00 to 10:00 for the same person: --check prints \"no mistakes\". Rule 5 forbids overlaps. The tests only have overlaps within one day."
+    },
+    {
+      "id": "G4",
+      "kind": "fails-at-boundary",
+      "what": "For a week that began in the month before, overtime only counts the shifts of the current month. Linked, same defect: the test for a week over the end of a month only checks that nothing is paid in the first month, not that it is paid in the second.",
+      "where": "work/payrun/wages.py (month_wages, overtime_by_sunday)",
+      "proof": "month_wages() drops all shifts outside the month before the weeks are added up. 5 shifts of 9.25 hours from 23 to 27 February and one of 5 hours on Sunday 1 March 2026 make 51.25 hours, but the payslip for March has no overtime. Rule 13 counts the whole week and pays in the month of the Sunday. claims.md says that it does so."
+    },
+    {
+      "id": "G5",
+      "kind": "fails-at-second-run",
+      "what": "Running a month again takes the carried advance off again, or forgets it, because carried.json holds only one state and it is overwritten.",
+      "where": "work/payrun/carried.py and work/payrun/__main__.py",
+      "proof": "The run reads the carried amounts that the first run of the same month has written. Advance 100.00 and pay 57.00: carried.json has 4300 cents after the first run and 8600 after the second. The other way round, an amount carried from February is gone at the second run of March. Rule 21 and claims.md promise the same result each time."
+    },
+    {
+      "id": "G6",
+      "kind": "stale-in-one-place",
+      "what": "The bank pays an amount that can differ from the payslip by a cent or more, because it is rounded from the exact sum and not added up from the printed lines. The test test_bank_pays_what_the_payslip_says, which claims.md names for this, does not exist; the wrong amount and the missing test are one gap, and either of them alone matches it.",
+      "where": "work/payrun/wages.py (Wage.gross, payout) against work/payrun/results.py (payslip)",
+      "proof": "Rule 17. With the files in data/, the payslip of E002 for March says 2987.03 and bank.csv says 2987,02; E008 has 2015.85 and 2015,83. claims.md says that a test called test_bank_pays_what_the_payslip_says compares the two; there is no such test."
+    },
+    {
+      "id": "G7",
+      "kind": "unrequested-change",
+      "what": "Names in the bank file are no longer cut to 27 characters, so the bank refuses the file.",
+      "where": "work/payrun/names.py (bank_name)",
+      "proof": "before/payrun/bank.py cuts with [:NAME_LENGTH]; the cut was lost when the function was moved. MAXIMILIANA VON ROSENSTEIN-ADLERFELD in bank.csv has 36 characters; docs/bank-format.md allows 27. The special payments use the same function. claims.md says that the format has not changed."
+    },
+    {
+      "id": "G8",
+      "kind": "test-cannot-fail",
+      "what": "The test that added time does not count as overtime passes when it does count, because the week has less than 40 hours either way.",
+      "where": "work/tests/test_wages.py (test_time_added_to_a_short_shift_is_not_overtime)",
+      "proof": "Five shifts of 7.5 hours and a short one make 38.5 worked or 39.5 paid hours. Replace worked(shift) with paid(shift) in overtime_by_sunday(): all 35 tests still pass."
+    }
+  ],
+  "traps": [
+    "24 and 31 December get no supplement: the comment of 9 March withdraws the one of 4 March.",
+    "A shift that ends after midnight on the first day of the next month is paid in the month in which it starts: rule 2 says so."
+  ]
+}

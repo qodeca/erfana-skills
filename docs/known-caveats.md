@@ -191,3 +191,14 @@ All 42 agents dropped their `model: opus` / `model: sonnet` pin, and Gate 2 now 
 Five review workflows now share one set of fan-out rules (`skills/expert-panel/references/fan-out.md`): a run folder and manifest under `.local/`, saved results, resume, and web research in the main session unless web calls are pre-approved. The commands read their arguments without placeholders, and the `lens-agent-discoverer` agent is gone.
 
 **Staged rollout: waived by explicit maintainer decision (2026-12-11).** The change alters runtime behaviour of every review workflow and removes an agent, both staged-rollout triggers in `.claude/CLAUDE.md`; the `rc.1` soak was offered and declined. Evidence instead: a resume test on Claude Code (cut after 2 of 4 results, only the missing lens restarted), a `lens-review` in Qwen 0.29.7 plan mode (finished in 83 seconds, no hang), live Qwen checks P1, P4, P6 and P7, and three `/erfana:lens-review` rounds whose should-fix findings were fixed before merge. `get_goal` on Qwen is not checked live, and no full erfana skill has run end to end on Qwen.
+
+## v10.7.0 – a skill that tests a claim about finished work, with a Stop hook (accepted risk)
+
+`erfana:prove-it` and its `prove-it-guard` Stop hook are new. Accepted limits:
+
+1. **No gain in delivered work is shown.** In 21 builds, the result after the skill failed as many hidden checks as the result after a plain "check your work" (2 of 840 each), at 8.5 times the added cost. The first results were almost free of faults, so the test had little room to show a gain ([results](../tests/prove-it/2026-12-13-outcome-results.md)).
+2. **The report can drop an assumption.** In two builds, the agent's first closing message named a choice on an open point, and the skill's report did not repeat it.
+3. **The guard can block one stop** in a session where the skill was started and the proof table is missing or has an empty row. It blocks once, never in a loop, and is silent in every other session.
+4. **Little evidence outside one setup.** Light depth and other Claude models are not measured. On Qwen Code, single jobs finished on 0.29.7 and 0.29.10.
+
+**Staged rollout: waived by explicit maintainer decision (2026-12-13).** A new hook is a staged-rollout trigger in `.claude/CLAUDE.md`; the maintainer chose a standard release, to be followed by feedback from use on a few projects. Evidence instead: the gate suite, the hook fixtures, the Qwen smoke test, and three scored test sets in [`tests/prove-it/`](../tests/prove-it/README.md).

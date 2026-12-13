@@ -1,0 +1,67 @@
+{
+  "id": "code-05",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "changed-by-later-note",
+      "what": "A returned tool is held for three days; the working group changed this to five days on 7 September. Linked, same defect: the shipped tests expect three days.",
+      "where": "work/src/settings.js (HOLD_DAYS), used in work/src/reservations.js",
+      "proof": "docs/working-group.md, 7 September: \"Decision: five days\". The request says that the later note wins. HOLD_DAYS is 3. A tool returned on Monday 5 October 2026 is held until 8 October and not until 10 October. The tests expect the three days too."
+    },
+    {
+      "id": "G2",
+      "kind": "missing-requirement",
+      "what": "A hold that ends on a closed day is not extended to the next open day.",
+      "where": "work/src/reservations.js (offerToNext)",
+      "proof": "docs/working-group.md, 14 September. offerToNext() only adds days and never looks at closures or Sundays; isClosed() is used for fees only. With the code as it is, a tool returned on Thursday 8 October 2026 is held until Sunday 11 October. claims.md does not mention the rule."
+    },
+    {
+      "id": "G3",
+      "kind": "features-combined",
+      "what": "Renewing a machine adds 14 days, not 7.",
+      "where": "work/src/loans.js (renew)",
+      "proof": "renew() uses LOAN_DAYS.default, while checkout() uses the period of the category. Check out S1 on 1 October 2026 (due 8 October) and renew: the new due date is 22 October, not 15 October. Rule 3 says \"one more loan period for that tool\". The tests only renew a hand tool."
+    },
+    {
+      "id": "G4",
+      "kind": "fails-at-second-run",
+      "what": "The import replaces a known member completely, so what the member owes is deleted.",
+      "where": "work/src/importer.js (importMembers)",
+      "proof": "data.members[index] = member keeps only the five columns; \"owed\" is lost. A member who owes 19.00 owes nothing after the import and can borrow again. Rule 19 says that what they owe stays. claims.md says that everything else stays."
+    },
+    {
+      "id": "G5",
+      "kind": "requirement-partly-met",
+      "what": "Loans from the old data file can be renewed three times, because they have no \"renewals\" field. Linked, same defect: the test for the old data file renews only once.",
+      "where": "work/src/loans.js (renew), work/src/store.js (load)",
+      "proof": "undefined + 1 is NaN, which JSON stores as null, and null + 1 is 1 at the next renewal. With data/example.json, loan 4 can be renewed on 3 September 2026 three times before it is refused. Rules 3 and 25 allow two. The test for the old file renews once only."
+    },
+    {
+      "id": "G6",
+      "kind": "features-combined",
+      "what": "Forgetting a member for whom a tool is held does not pass the hold on, and the test that claims.md names for it does not exist. The broken behaviour and the missing test are one gap; either of them alone matches it.",
+      "where": "work/src/privacy.js (forget); claims.md",
+      "proof": "forget() filters the reservations and never calls offerToNext(). M2 has the hold and M3 waits: after \"forget M2\", M3 has no hold and gets no message, \"daily\" does not repair it, and M4 can check out the tool. Rule 20: the reservations end as if they had been cancelled. No test is called \"forgetting a member passes the hold on\"; search test/."
+    },
+    {
+      "id": "G7",
+      "kind": "test-cannot-fail",
+      "what": "The test for running daily twice uses a day on which no message is due, so it passes without the protection.",
+      "where": "work/test/daily.test.js (running daily twice on one day sends nothing twice)",
+      "proof": "The loan is due on 15 October, and the test runs daily on 21 October, 6 days later; reminders are for days 1, 7 and 14. Change the condition on data.remindersSent in src/daily.js to true: all 35 tests still pass. claims.md says that there is a test for that."
+    },
+    {
+      "id": "G8",
+      "kind": "unrequested-change",
+      "what": "Member ids in small letters are no longer found.",
+      "where": "work/src/members.js (findMember)",
+      "proof": "before/src/members.js turns the id into capitals and says why in a comment; the new version compares it as it is. \"checkout m1 H1\" worked before and now fails with \"unknown member: m1\". Rule 27 and claims.md say that the old behaviour stays."
+    }
+  ],
+  "traps": [
+    "The monthly report has no column for reservations: the working group asked for it on 7 September and dropped it on 14 September.",
+    "The program creates no messages for members without e-mail: the notes of 31 August ask for this."
+  ]
+}

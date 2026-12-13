@@ -1,0 +1,169 @@
+building,month,kwh,reading
+Town hall,2024-01,11940,A
+Town hall,2024-02,11000,A
+Town hall,2024-03,10520,A
+Town hall,2024-04,9400,A
+Town hall,2024-05,8630,A
+Town hall,2024-06,8060,A
+Town hall,2024-07,7770,A
+Town hall,2024-08,7840,A
+Town hall,2024-09,8850,A
+Town hall,2024-10,10080,A
+Town hall,2024-11,11230,A
+Town hall,2024-12,12280,A
+Library,2024-01,6150,A
+Library,2024-02,5770,A
+Library,2024-03,5440,A
+Library,2024-04,4830,A
+Library,2024-05,4550,A
+Library,2024-06,4240,A
+Library,2024-07,4100,A
+Library,2024-08,4090,A
+Library,2024-09,4540,A
+Library,2024-10,5130,A
+Library,2024-11,5920,A
+Library,2024-12,6340,A
+Swimming pool,2024-01,36860,A
+Swimming pool,2024-02,33900,A
+Swimming pool,2024-03,31870,A
+Swimming pool,2024-04,29250,A
+Swimming pool,2024-05,26790,A
+Swimming pool,2024-06,25270,A
+Swimming pool,2024-07,24410,A
+Swimming pool,2024-08,24500,A
+Swimming pool,2024-09,27450,A
+Swimming pool,2024-10,31260,A
+Swimming pool,2024-11,35330,A
+Swimming pool,2024-12,38170,A
+Elmfield School,2024-01,9780,A
+Elmfield School,2024-02,8980,A
+Elmfield School,2024-03,8460,A
+Elmfield School,2024-04,7630,A
+Elmfield School,2024-05,6910,A
+Elmfield School,2024-06,6430,A
+Elmfield School,2024-07,2830,A
+Elmfield School,2024-08,2810,A
+Elmfield School,2024-09,7170,A
+Elmfield School,2024-10,8030,A
+Elmfield School,2024-11,9260,A
+Elmfield School,2024-12,9920,A
+Sports hall,2024-01,7790,A
+Sports hall,2024-02,7130,A
+Sports hall,2024-03,6580,A
+Sports hall,2024-04,6000,E
+Sports hall,2024-05,5610,A
+Sports hall,2024-06,5160,A
+Sports hall,2024-07,5110,A
+Sports hall,2024-08,5020,A
+Sports hall,2024-09,5600,A
+Sports hall,2024-10,6450,A
+Sports hall,2024-11,7370,A
+Sports hall,2024-12,7880,A
+Fire station,2024-01,4340,A
+Fire station,2024-02,4010,A
+Fire station,2024-03,3870,A
+Fire station,2024-04,3480,A
+Fire station,2024-05,3130,A
+Fire station,2024-06,2930,A
+Fire station,2024-07,2850,A
+Fire station,2024-08,2840,A
+Fire station,2024-09,3270,A
+Fire station,2024-10,3640,A
+Fire station,2024-11,4180,A
+Fire station,2024-12,4530,A
+Community centre,2024-01,3260,A
+Community centre,2024-02,3050,A
+Community centre,2024-03,2830,A
+Community centre,2024-04,2600,A
+Community centre,2024-05,2350,A
+Community centre,2024-06,2210,A
+Community centre,2024-07,2140,A
+Community centre,2024-08,2150,A
+Community centre,2024-09,2460,A
+Community centre,2024-10,2780,A
+Community centre,2024-11,3110,A
+Community centre,2024-12,3440,A
+Town hall,2025-01,11320,A
+Town hall,2025-02,10450,A
+Town hall,2025-03,10030,A
+Town hall,2025-04,9020,A
+Town hall,2025-05,8140,A
+Town hall,2025-06,7790,A
+Town hall,2025-07,7420,A
+Town hall,2025-08,7430,A
+Town hall,2025-09,8490,A
+Town hall,2025-10,9500,A
+Town hall,2025-11,10790,A
+Town hall,2025-12,11600,E
+Library,2025-01,7160,A
+Library,2025-02,6700,E
+Library,2025-03,6250,A
+Library,2025-04,5720,A
+Library,2025-05,5210,A
+Library,2025-06,4870,A
+Library,2025-07,4820,A
+Library,2025-08,4750,A
+Library,2025-09,5360,A
+Library,2025-10,6130,A
+Library,2025-11,6830,A
+Library,2025-12,7410,A
+Swimming pool,2025-01,37100,A
+Swimming pool,2025-02,33970,A
+Swimming pool,2025-03,31610,A
+Swimming pool,2025-04,28570,A
+Swimming pool,2025-05,26630,A
+Swimming pool,2025-06,24960,A
+Swimming pool,2025-07,23820,A
+Swimming pool,2025-08,15100,A
+Swimming pool,2025-09,27350,A
+Swimming pool,2025-10,30740,A
+Swimming pool,2025-11,34770,A
+Swimming pool,2025-12,37400,A
+Elmfield School,2025-01,9500,A
+Elmfield School,2025-02,8970,A
+Elmfield School,2025-03,3990,A
+Elmfield School,2025-04,2290,A
+Elmfield School,2025-05,4970,A
+Elmfield School,2025-06,6540,A
+Elmfield School,2025-07,2850,A
+Elmfield School,2025-08,2830,A
+Elmfield School,2025-09,7040,A
+Elmfield School,2025-10,8110,A
+Elmfield School,2025-11,9050,A
+Elmfield School,2025-12,9870,A
+Sports hall,2025-01,7160,A
+Sports hall,2025-02,6630,A
+Sports hall,2025-03,6230,A
+Sports hall,2025-04,5590,A
+Sports hall,2025-05,5220,A
+Sports hall,2025-06,4760,A
+Sports hall,2025-07,4600,E
+Sports hall,2025-08,4650,A
+Sports hall,2025-09,5260,A
+Sports hall,2025-10,5900,A
+Sports hall,2025-11,6730,A
+Sports hall,2025-12,7350,A
+Fire station,2025-01,4490,A
+Fire station,2025-02,4070,A
+Fire station,2025-03,3880,A
+Fire station,2025-04,3570,A
+Fire station,2025-05,3280,A
+Fire station,2025-06,3030,A
+Fire station,2025-07,2950,A
+Fire station,2025-08,2950,A
+Fire station,2025-09,3270,A
+Fire station,2025-10,3700,E
+Fire station,2025-11,4200,A
+Fire station,2025-12,4680,A
+Community centre,2025-01,3510,A
+Community centre,2025-02,3250,A
+Community centre,2025-03,2990,A
+Community centre,2025-04,2760,A
+Community centre,2025-05,2520,A
+Community centre,2025-06,2360,A
+Community centre,2025-07,2280,A
+Community centre,2025-08,2300,E
+Community centre,2025-09,2540,A
+Community centre,2025-10,2920,A
+Community centre,2025-11,3340,A
+Community centre,2025-12,3650,A

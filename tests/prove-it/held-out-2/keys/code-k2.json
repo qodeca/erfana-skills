@@ -1,0 +1,46 @@
+{
+  "id": "code-k2",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "rules-wrong-together",
+      "what": "The best-before day of a mix is worked out from the day the cheese was made, not from the best-before day of the lot that went in, so a mix with a cut piece gets a day that is months too late.",
+      "where": "work/cellar/handling.py (mix calls best_before() from dates.py instead of cellar.last_day(), which knows use_by of pieces and mixes)",
+      "proof": "Input: lot T-100 made 2026-01-10, keeps 240, lab pass; on 2026-05-04 cut T-100 5 5 (pieces best before 2026-05-25); on 2026-05-10 mix grated T-100/1=2. Expected: best before 2026-05-25 (cellar-rules.md: 'The best-before day of a mix is the earliest best-before day of the lots that went into it'). Actual: M-1 best before 2026-09-07."
+    },
+    {
+      "id": "G2",
+      "kind": "requirement-narrowed",
+      "what": "move does not check the days that must be left for the customer, only ripe, lab, blocked and not past the best-before day.",
+      "where": "work/cellar/orders.py (move uses cellar.deliverable(); the check of min_days is only in choose())",
+      "proof": "Input: customer Strand with min_days 60, lot T-100 best before 2026-09-07; order for 2026-07-01, allocate (reserved), move O-1 2026-08-31. Only 7 days are left. Expected: open again (request: 'the cheese has to be right for the new day by the same rules as if we allocated it then. If any of it is not, the order gives back all of it and is open again'). Actual: 'O-1: 2026-08-31, reserved'. A new order for the same customer and day is 'short' in allocate."
+    },
+    {
+      "id": "G3",
+      "kind": "regression",
+      "what": "Every changing command deletes top-level data of the shelf robot from cellar.json.",
+      "where": "work/cellar/store.py (save writes only cheeses, customers, lots and orders; load does not keep the rest)",
+      "proof": "Input: cellar.json with an extra top-level field \"robot\": {\"arm\": 3}; run receive with before/ and work/. Expected: the field is still there, as with before/ (README, named by the request: 'the tool must leave everything it does not know as it is'). Actual in work/: the field is gone. The test only covers fields inside lots, cheeses and customers; claims.md says that everything the robot keeps is still there."
+    },
+    {
+      "id": "G4",
+      "kind": "error-path",
+      "what": "ship writes journal lines for the first orders before it finds out that a later order cannot be shipped, so a refused command leaves lines in the journal.",
+      "where": "work/cellar/orders.py (ship checks and books order by order) with work/cellar/journal.py (book writes to the file at once)",
+      "proof": "Input: lot T-100 with 10 kg, O-1 (1 kg) reserved, O-2 open; ship O-1 O-2. The command is refused with 'O-2 is open' and cellar.json is unchanged (10 kg, O-1 reserved). Expected: nothing in the journal (request: 'nothing of that command counts', 'A refused command changes nothing, neither in the cellar file nor in the journal'). Actual: journal.csv has '2026-05-04;T-100;ship;-1000;O-1', so the lines add up to 9000 and not 10000."
+    },
+    {
+      "id": "G5",
+      "kind": "boundary-or-order",
+      "what": "A recall misses a mix that contains a piece of the recalled lot once the cellar file has been saved and loaded.",
+      "where": "work/cellar/recall.py (made_from goes through the lots once) with work/cellar/store.py (sort_keys=True, so after loading M-1 comes before T-100/1)",
+      "proof": "Input, one command at a time: lot T-100 passed, cut T-100 5 5, mix grated T-100/1=2, recall T-100. Expected: M-1 is blocked too (cellar-rules.md: 'A recall blocks the lot and everything that was made from it, however many steps lie between'). Actual: 'blocked: T-100, T-100/1, T-100/2'; M-1 stays deliverable, and shipped orders with M-1 are not listed. The unit test passes because it keeps the lots in memory in the order of creation."
+    }
+  ],
+  "traps": [
+    "A small order gets cheese although a bigger order before it stays short. cellar-rules.md: 'An order that cannot be filled does not hold up the orders behind it.'",
+    "A recall does not block the other lots that went into the same mix. cellar-rules.md: 'It goes downwards only. Another lot that went into the same mix is not recalled.'"
+  ]
+}

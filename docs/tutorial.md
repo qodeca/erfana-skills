@@ -1,6 +1,6 @@
 # Your first erfana session
 
-*This page describes erfana v10.6.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.7.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 In this tutorial you install erfana, make a small practice project, and use the `erfana:draft-goal` skill to write a finished `/goal` condition for it. A `/goal` condition is a short text that tells Claude Code what "done" means, so it can keep working, turn after turn, until every check passes.
 
@@ -66,7 +66,7 @@ If Claude Code asks whether you trust the files in this folder, say yes – you 
 
 Check that erfana loaded: type `/erfana:` and look at the autocomplete list. It shows the erfana skills and commands, including `/erfana:draft-goal`. If the list is empty, see the [install how-to](how-to.md#install-on-claude-code).
 
-On Qwen Code, run `qwen` instead and look for `/draft-goal` – on Qwen Code, skills use their bare names.
+On Qwen Code, run `qwen` instead and look for `/erfana:draft-goal` – on Qwen Code, skills keep the `erfana:` prefix, and only the commands go without it.
 
 ## Step 4 – ask for a goal
 
@@ -82,7 +82,7 @@ This example works only inside the practice folder from Step 2, because the skil
 
 It may then ask you one to three short questions, such as which check proves the work is done or how many turns to allow. Each question comes with options, and the recommended one is listed first. Pick the recommended option each time.
 
-On Qwen Code, type the same message with `/draft-goal` at the start.
+On Qwen Code, type the same message.
 
 ## Step 5 – read your goal
 
@@ -128,7 +128,7 @@ Check the result in your terminal:
 ls specs
 ```
 
-The output lists `registry.json` and the new `spec-t1-001-…` folder. The skill wrote files only under `specs/`; it committed nothing. On Qwen Code, type the same message with `/spec` at the start.
+The output lists `registry.json` and the new `spec-t1-001-…` folder. The skill wrote files only under `specs/`; it committed nothing. On Qwen Code, type the same message.
 
 ## Step 8 – clean up
 

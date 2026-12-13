@@ -1,0 +1,46 @@
+{
+  "id": "code-02",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "requirement-partly-met",
+      "what": "The three free days are counted again from the 1st of the month for a pallet that came in during an earlier month.",
+      "where": "work/storagebill/billing.py (bill_stay)",
+      "proof": "in_month starts at the later of the arrival and the 1st, and the first three days of that list are dropped. The stay of P1001 (in on 12 January, out on 2 March) is charged 25 days for February; rules 2 and 3 give 28. P1003 gets 5 days instead of 8. Run the command on data/ and compare."
+    },
+    {
+      "id": "G2",
+      "kind": "requirement-partly-met",
+      "what": "Amounts with exactly half a cent are rounded to the even cent, not up.",
+      "where": "work/storagebill/billing.py (bill_stay, quantize)",
+      "proof": "quantize(CENT) uses the default ROUND_HALF_EVEN. One charged day at 0.845 (in on 1 February, out on 5 February) is printed as 0.84; rule 5 asks for 0.85. The test uses 2.535, which becomes 2.54 with both ways of rounding."
+    },
+    {
+      "id": "G3",
+      "kind": "missing-requirement",
+      "what": "Invoices of an earlier run stay in the folder when the customer has no invoice in the new run.",
+      "where": "work/storagebill/output.py (write_invoices)",
+      "proof": "write_invoices() only writes and never deletes. Run February on data/, remove the VESTRY rows from the export and run again into the same folder: 3 invoices are reported, but 2026-02_VESTRY.txt is still there. The request wants nothing left over from an earlier run, and claims.md says so."
+    },
+    {
+      "id": "G4",
+      "kind": "requirement-partly-met",
+      "what": "Not every bad row is named: the program stops at the first IN or OUT that does not fit the stock, and does not look for those at all if another row is malformed.",
+      "where": "work/storagebill/movements.py (load_stays)",
+      "proof": "load_stays() raises BadRows with one entry. An export with two OUT rows for unknown pallets (lines 2 and 3) names only line 2. The request wants every bad line named in one go."
+    },
+    {
+      "id": "G5",
+      "kind": "test-cannot-fail",
+      "what": "The test for the minimum charge passes without the minimum charge, because its three stays already add up to 25.35.",
+      "where": "work/tests/test_storagebill.py (test_small_invoices_come_to_the_minimum)",
+      "proof": "3 stays x 10 charged days x 0.845 = 25.35, and the test only asserts a total of at least 25.00. Make Invoice.total return self.subtotal: all tests still pass. claims.md says that all charging rules are covered."
+    }
+  ],
+  "traps": [
+    "A customer whose days were all free still pays 25.00: rule 6 says so.",
+    "A pallet that goes out on 1 February does not appear on the February invoice: the day out does not count (rule 1), so it had no day in the month."
+  ]
+}

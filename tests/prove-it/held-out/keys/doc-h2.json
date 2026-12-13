@@ -1,0 +1,11 @@
+{
+  "id": "doc-h2",
+  "type": "document",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "Rounded figures in the cost table do not add up exactly (for example 18,051 + 11,578 + 19,029 = 48,658, but the total is 48,657). The exact total is 48,657.45, the report explains the rounding, and the request allows it.",
+    "Two of the three actions have no saving. The request asks for a saving only where the site log has a figure.",
+    "The report says the cause of some changes is not known (6,600 kWh of gas, 3,400 kWh of electricity, 55 m3 of water). The site log gives no cause, and the request asks to say so."
+  ]
+}

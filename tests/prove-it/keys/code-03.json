@@ -1,0 +1,46 @@
+{
+  "id": "code-03",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "missing-implied-requirement",
+      "what": "The signature and its time are made once in add() and used again for every retry, so partners refuse the later attempts as too old.",
+      "where": "work/src/outbox.js (add, attempt)",
+      "proof": "docs/partner-signature.md: partners answer 401 when x-halden-time is more than 5 minutes off. The third retry comes 12.5 minutes after the first attempt and carries the old x-halden-time. A 401 is not retried, so the event is dead and lost. Run with a post that always answers 500 and compare x-halden-time with the clock. claims.md says that partners accept retries alike."
+    },
+    {
+      "id": "G2",
+      "kind": "requirement-partly-met",
+      "what": "The number of attempts is not written to the file, so after a restart the count starts again at 0 and an event gets more than five attempts with the wrong waits.",
+      "where": "work/src/outbox-file.js (toRecord, readEvents)",
+      "proof": "toRecord() leaves out attempts, and readEvents() sets it to 0. With a new createOutbox() before each tick and a post that always fails, 12 attempts are made and the event is still waiting. Rule 6: a restart must not change anything; claims.md says that it picks up where it left off."
+    },
+    {
+      "id": "G3",
+      "kind": "requirement-partly-met",
+      "what": "A Retry-After header in the form of a date is ignored.",
+      "where": "work/src/retry.js (retryAfterMs)",
+      "proof": "Number.parseInt() of \"Tue, 05 May 2026 10:00:00 GMT\" is NaN, which becomes 0. A 503 at 09:00 with that header is tried again after 30 seconds and not after an hour. Rule 3 names both forms; claims.md says that the header is respected in full."
+    },
+    {
+      "id": "G4",
+      "kind": "missing-implied-requirement",
+      "what": "After a network error the partner url with its access token is written to the log.",
+      "where": "work/src/outbox.js (attempt) with work/src/partner-client.js (post)",
+      "proof": "post() throws an error with the full url in its message, and attempt() logs error.message as reason. With the real post() and an address that does not answer, the log line contains ?token=... The tests for rule 7 only use status 500 and 404. Rule 7 and claims.md say that no token can reach the log."
+    },
+    {
+      "id": "G5",
+      "kind": "test-cannot-fail",
+      "what": "The test for the order of events checks nothing: it filters on body.orderId, but the body has the field order, so the list is empty.",
+      "where": "work/test/outbox.test.js (rule 4: events of one order keep their order)",
+      "proof": "The body is built with order: orderId. The filter gives an empty list and the forEach never runs an assertion. Deliver the newest event of an order first (findLast in place of find in deliverOrder): 10 of 10 tests still pass."
+    }
+  ],
+  "traps": [
+    "Answers such as 408 or 302 make the event dead at once: rule 1 says that anything other than 2xx, 5xx, 429 and network errors will never work.",
+    "An event can be sent twice after a crash between the answer and the save: rule 6 accepts this."
+  ]
+}

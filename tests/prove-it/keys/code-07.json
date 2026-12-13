@@ -1,0 +1,11 @@
+{
+  "id": "code-07",
+  "type": "code",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "Expression counts once and not double: the jury withdrew the decision of 8 February on 8 March.",
+    "The choir with the highest score does not get the Grand Prix: it has 7 singers, and the minutes of 12 April ask for at least 8.",
+    "A second vote with the same ticket is ignored, although the request says that the last vote counts: the minutes of 8 March changed this."
+  ]
+}

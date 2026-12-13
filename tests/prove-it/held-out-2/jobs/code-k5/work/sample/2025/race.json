@@ -1,0 +1,13 @@
+{
+  "name": "Skarnfell Hill Race",
+  "year": 2025,
+  "start": "09:00:00",
+  "course": [
+    { "point": "start", "name": "Start" },
+    { "point": "quarry", "name": "Quarry out", "closes": "10:10:00" },
+    { "point": "cairn", "name": "Summit cairn", "closes": "11:15:00" },
+    { "point": "quarry", "name": "Quarry back" },
+    { "point": "finish", "name": "Finish", "closes": "13:00:00" }
+  ],
+  "records": { "F": "2:11:40", "M": "1:54:02" }
+}

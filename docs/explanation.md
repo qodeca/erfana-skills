@@ -1,6 +1,6 @@
 # Understanding erfana
 
-*This page describes erfana v10.6.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.7.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 This page explains how erfana works and why it is built the way it is. It does not walk you through a task – for that, start with the [tutorial](tutorial.md) or pick a recipe from the [how-to guides](how-to.md). For the full list of what ships, see the [reference](reference.md). Terms in bold at first use are defined in the [glossary](#glossary).
 
@@ -25,7 +25,7 @@ Three design rules shape the rest of this page:
 - **Every skill stands alone.** A skill carries its own reference notes and templates in its own folder. Nothing is shared between skills, so changing one cannot break another.
 - **No skill starts another skill or a slash command.** When a skill wants you to run something next, it prints the command and stops, so you see what is about to run before it runs. The one skill that only picks other skills, `erfana:using-erfana`, works the same way: it names the skill to use and leaves the work to that skill.
 
-The skills fall into a few groups: six that manage a whole piece of work from start to finish (`agent`, `article`, `issue`, `report`, `skill`, `spec`), one that stress-tests a plan by questioning you (`grill-me`), one that checks a document against its sources (`fact-checking`), three that help you write prompts and goals (`prompt`, `draft-goal`, `raise-the-bar`), six for long or parallel sessions, the issue list behind them, and the waste they leave (`autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog`, `cut-waste`), two that close a session (`finish`, `handoff`), one that rewrites AI-sounding text as good human writing (`humanize`), and the router `using-erfana`. Each one is described in the [skills reference](reference.md#skills-22).
+The skills fall into a few groups: six that manage a whole piece of work from start to finish (`agent`, `article`, `issue`, `report`, `skill`, `spec`), one that stress-tests a plan by questioning you (`grill-me`), one that checks a document against its sources (`fact-checking`), one that checks finished work against its request (`prove-it`), three that help you write prompts and goals (`prompt`, `draft-goal`, `raise-the-bar`), six for long or parallel sessions, the issue list behind them, and the waste they leave (`autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog`, `cut-waste`), two that close a session (`finish`, `handoff`), one that rewrites AI-sounding text as good human writing (`humanize`), and the router `using-erfana`. Each one is described in the [skills reference](reference.md#skills-23).
 
 ## Skills, agents, commands, and hooks
 
@@ -104,10 +104,11 @@ The hooks are a safety net that comes with the plugin. They work in any project 
 | `verify-completion` | When Claude is about to stop | Asks Claude once to show proof when it claims success without any. |
 | `grill-guard` | When Claude is about to stop | Blocks one stop while a `grill-me` interview is still open. |
 | `ms-grill-guard` | When Claude is about to stop | Does the same for the `skill` requirements interview. |
+| `prove-it-guard` | When Claude is about to stop | Blocks one stop while a `prove-it` check has no filled-in proof table. |
 
-The last two only act while an interview is open. While the interview is open, it ends every message with a hidden marker – a **sentinel** – and the guard checks for it. With no marker in the reply, the guard does nothing. The status commands use a sentinel the other way round: their output carries a marker that tells `verify-completion` the brief is not a success claim.
+The two interview guards only act while an interview is open. While the interview is open, it ends every message with a hidden marker – a **sentinel** – and the guard checks for it. With no marker in the reply, the guard does nothing. `prove-it-guard` looks in the session log instead, to see whether you started `prove-it`; in every other session it does nothing. It checks that the proof table is filled in, not that it is true. The status commands use a sentinel the other way round: their output carries a marker that tells `verify-completion` the brief is not a success claim.
 
-`post-compact-reminder` also names the run's state file while an `erfana:autopilot` run is active. Today this output does not reach Claude: Claude Code writes the output of a `PostCompact` hook to its debug log, not to the model's context, and Qwen Code discards it. So after a compaction, run `/erfana:autopilot resume` (on Qwen Code, `/autopilot resume`) to pick the run up again.
+`post-compact-reminder` also names the run's state file while an `erfana:autopilot` run is active. Today this output does not reach Claude: Claude Code writes the output of a `PostCompact` hook to its debug log, not to the model's context, and Qwen Code discards it. So after a compaction, run `/erfana:autopilot resume` to pick the run up again.
 
 ### What fail open means
 
@@ -118,7 +119,7 @@ The reason is a trade-off. A hook that blocks whenever it breaks would stop all 
 These are the cases where a hook fails open:
 
 - **It takes too long.** Each hook gets five seconds. After that it is stopped, and the action goes ahead. The `ERFANA_HOOK_TIMEOUT` setting can change the limit to any whole number of seconds from 1 to 60.
-- **`jq` is missing on macOS or Linux.** Five of the six hooks read their input with `jq`, a small JSON tool. Without it they are skipped; only `post-compact-reminder` still runs. macOS does not ship `jq`, so install it first.
+- **`jq` is missing on macOS or Linux.** Six of the seven hooks read their input with `jq`, a small JSON tool. Without it they are skipped; only `post-compact-reminder` still runs. macOS does not ship `jq`, so install it first.
 - **Windows has no Git Bash.** On Windows the hooks run as PowerShell scripts, started through Git Bash. Without Git Bash, they do not run.
 
 To make a failing hook visible rather than silent, the launcher writes a short note to the error output when it skips a hook, for example `dispatch.sh: jq not found; bash-safety cannot parse its payload (hook skipped)`.
@@ -133,10 +134,10 @@ This works because Qwen Code converts the plugin on your machine when you instal
 
 What you notice as a Qwen Code user:
 
-- **Slash commands have no prefix.** You type `/lens-review`, not `/erfana:lens-review`. If a name clashes with a Qwen Code built-in command, the erfana command becomes `/erfana.<name>`.
+- **Commands have no prefix, skills do.** You type `/lens-review`, not `/erfana:lens-review`, but `/erfana:issue`, not `/issue`. If a command's name clashes with a Qwen Code built-in command, the erfana command becomes `/erfana.<name>`.
 - **Updates come from releases.** Qwen Code installs the latest tagged GitHub release, so a fix reaches you when it is released, not when it is merged.
 - **Some limits are not applied.** The tool pre-approvals that skills and commands declare are not read on Qwen Code, and a few agent settings are dropped during the conversion.
-- **The compaction reminder has no effect.** The hook runs, but Qwen Code discards its output. On Claude Code the output also stays out of the model's context, so on both hosts you resume a compacted autopilot run yourself (`/autopilot resume` here).
+- **The compaction reminder has no effect.** The hook runs, but Qwen Code discards its output. On Claude Code the output also stays out of the model's context, so on both hosts you resume a compacted autopilot run yourself (`/erfana:autopilot resume`).
 - **Skills may load less reliably.** Qwen Code can be slower to recognise that a request matches a skill. Naming the skill or the kind of work directly helps.
 
 The hooks themselves need nothing extra on Qwen Code. Both hosts read the same `hooks/hooks.json`, and both read a hook's exit code the same way, so the same scripts block and allow the same things.

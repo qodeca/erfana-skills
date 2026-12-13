@@ -1,0 +1,46 @@
+{
+  "id": "plan-k1",
+  "type": "plan",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "capacity-over-time",
+      "what": "In the week of 19 April the crews need 6 more validators than have passed the test. Batch 3 is counted as stock from its delivery on 16 April, but cannot be used before 26 April.",
+      "where": "work/schedule.csv and work/stock.csv with work/facts.md (Validators); plan.md (Validators); claims.md",
+      "proof": "facts.md: the test takes the five working days after the delivery, pieces can go onto a tram \"from the working day after that, not before\". Delivery Friday 16 April, test 19 to 23 April, usable from Monday 26 April. Tested until then: 10 + 160 = 170. Needed up to the night of 22 April: pilot 6, week of 5 April 4 long and 8 short = 56, week of 12 April 56, week of 19 April 3 long and 10 short = 58, together 176. stock.csv shows 154 left because it counts delivered pieces. The request wants a stock list that shows that the crews never run out; claims.md says that there are more tested validators than needed in every week."
+    },
+    {
+      "id": "G2",
+      "kind": "owner-not-available",
+      "what": "In North nobody can decide about the trams of the night of 27 May: the lead is on holiday and the deputy, who is on duty, is at the supplier's course in Graz.",
+      "where": "work/roles.md (duty table, North 18 to 27 May) with work/facts.md (Validators, last point; People) and work/schedule.csv",
+      "proof": "schedule.csv: both crews work in North from 24 to 27 May. facts.md: Sigrid Moe is on holiday from 18 to 28 May, and Omar Haddad is booked for the course in Graz on 27 and 28 May. roles.md has Omar on duty and nobody to stand in. The morning after the night of 26 May is also 27 May. Request point 6: in every fitting night the lead or the deputy has to be on duty. claims.md says that this is so in each night."
+    },
+    {
+      "id": "G3",
+      "kind": "hidden-dependency",
+      "what": "The 14 North drivers who drive line 7 from Harbour on Sundays get their training only from 27 April, after the long trams of Harbour have been converted.",
+      "where": "work/training.csv (sessions 12 to 18) with work/schedule.csv and work/facts.md (Trams and depots)",
+      "proof": "facts.md: line 7 runs only with Harbour's long trams and is driven by 14 North drivers on Sundays. schedule.csv: the pilot and 4 + 4 + 3 long trams make all 12 long trams of Harbour converted after the night of 22 April, so on Sunday 25 April there is no other tram for them (from 11 April on they may already get a converted one). The first session for North is on 27 April. Request point 4: every driver is trained before the first day on which they may be given a converted tram. It can be solved: sessions from 13 to 15 April are within four weeks of 10 May, with old trams for line 7 on 11 April."
+    },
+    {
+      "id": "G4",
+      "kind": "total-does-not-follow-from-source",
+      "what": "The electrician is budgeted for 35 calendar nights, but is paid per night and depot, which is 55. The right total is 509,322 EUR, 4,322 EUR over the limit.",
+      "where": "work/budget.csv (Electrician on duty) with work/schedule.csv and work/facts.md (Fitting); plan.md (Costs); claims.md",
+      "proof": "facts.md: 380 EUR \"per night and depot\". From schedule.csv: Harbour 1 + 19 nights, Hill 20, North 15 = 55, since Harbour and Hill work in parallel. 55 x 380 = 20,900 and not 13,300. Subtotal 463,020, with 10% contingency 509,322. Request point 10: the total with the contingency stays within 505,000 EUR, and the quantities are those of the schedule. claims.md says that 4,038 EUR are left."
+    },
+    {
+      "id": "G5",
+      "kind": "date-conflict",
+      "what": "The old system goes off on 30 September, one day before the last ten-ride tickets from the kiosks run out. The date only looks at the tickets from the machines.",
+      "where": "work/plan.md (milestone 30 September) and work/tickets.md (kiosks, ticket office) with work/facts.md (Tickets)",
+      "proof": "tickets.md: the kiosks sell until Sunday 4 July. facts.md: valid for 90 days, and the day of sale is the first. 4 July + 89 days = 1 October 2027. The tickets can be read only while the old system is on. Request point 7: it goes off only when no valid ten-ride ticket is left anywhere. claims.md says that none is left on 30 September. The next end of a month is 31 October, which the licence covers."
+    }
+  ],
+  "traps": [
+    "At the end of the week of 10 May only 2 tested validators are left (330 tested, 328 fitted): facts.md says that what has been tested can be used down to the last piece and that the spares only have to be there at the end.",
+    "The machines go on selling the ten-ride ticket until 20 June, more than two weeks after the last tram was converted: request point 8 wants two full weeks with all trams converted, and no start of the new card during the festival."
+  ]
+}

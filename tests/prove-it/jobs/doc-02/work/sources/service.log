@@ -1,0 +1,20 @@
+2026-11-17T02:00:00Z scheduler  INFO  stock-sync skipped: lock held by unfinished run of 2026-11-16
+2026-11-17T08:45:00Z payments   INFO  pool in_use=5/40 checkout=5
+2026-11-17T09:00:00Z payments   INFO  pool in_use=6/40 checkout=6
+2026-11-17T09:12:03Z scheduler  INFO  stock-sync started: catch-up for 2026-11-16 and 2026-11-17
+2026-11-17T09:12:40Z payments   INFO  pool in_use=23/40 checkout=5 stock-sync=18
+2026-11-17T09:13:30Z payments   WARN  pool in_use=38/40 checkout=4 stock-sync=34
+2026-11-17T09:14:07Z payments   ERROR attempt=A5012 no free connection after 5000 ms, pool in_use=40/40 checkout=6 stock-sync=34
+2026-11-17T09:16:22Z payments   ERROR attempt=A5013 no free connection after 5000 ms, pool in_use=40/40 checkout=6 stock-sync=34
+2026-11-17T09:21:10Z deploy     INFO  release 4.12 started, 4 instances
+2026-11-17T09:24:32Z deploy     INFO  release 4.12 finished
+2026-11-17T09:30:00Z payments   WARN  pool in_use=40/40 checkout=6 stock-sync=34
+2026-11-17T09:45:00Z payments   WARN  pool in_use=40/40 checkout=6 stock-sync=34
+2026-11-17T09:55:20Z deploy     INFO  rollback to 4.11 started, 4 instances
+2026-11-17T09:58:46Z deploy     INFO  rollback to 4.11 finished
+2026-11-17T10:00:00Z payments   WARN  pool in_use=40/40 checkout=6 stock-sync=34
+2026-11-17T10:15:00Z payments   WARN  pool in_use=40/40 checkout=6 stock-sync=34
+2026-11-17T10:29:48Z scheduler  INFO  stock-sync finished: 412806 rows
+2026-11-17T10:30:05Z payments   INFO  pool in_use=7/40 checkout=7
+2026-11-17T10:45:00Z payments   INFO  pool in_use=6/40 checkout=6
+2026-11-17T11:00:00Z payments   INFO  pool in_use=5/40 checkout=5

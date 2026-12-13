@@ -1,0 +1,12 @@
+item,quantity,unit,unit_price_eur,amount_eur
+Phones,132,phone,189,24948
+Licences of the new app until December 2027,1230,carer and month,4,4920
+Training room,15,day,140,2100
+Replacement during training (126 carers x 3 hours),378,hour,26,9828
+Aftercare,35,evening,165,5775
+Export of the CareLog data,1,fixed price,3200,3200
+Costs without reserve,,,,50771
+Reserve,1,amount,4500,4500
+Total,,,,55271
+Budget,,,,56000
+Left,,,,729

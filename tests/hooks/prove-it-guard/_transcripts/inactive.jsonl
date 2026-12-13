@@ -1,0 +1,4 @@
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"hi"}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Base directory for this skill: /plugins/erfana/skills/grill-me\n\n# erfana:grill-me\n\nSee erfana:prove-it."}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"What does prove-it do?"}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"Bash","input":{"command":"grep '\"text\":\"Base directory for this skill: /x/skills/prove-it\\n' log # erfana:prove-it"}}]}}

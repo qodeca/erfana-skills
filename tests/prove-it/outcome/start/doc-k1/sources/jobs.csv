@@ -1,0 +1,548 @@
+job_ref,reported_at,depot,contract,fault,customer_later_date,duplicate_of,status
+J40118,2026-04-01 06:06,Oxcombe,Landlord,Noise,,,closed
+J40121,2026-04-01 06:57,Marlbeck,Landlord,No heat,,,closed
+J40122,2026-04-02 15:29,Oxcombe,Landlord,Low pressure,,,closed
+J40125,2026-04-02 18:00,Wellow,Home cover,No heat,,,closed
+J40128,2026-04-03 06:16,Relief,Home cover,No heat,,,cancelled
+J40130,2026-04-03 18:21,Tarnside,One-off,Controls,,,closed
+J40133,2026-04-04 10:03,Marlbeck,One-off,Leak,,,closed
+J40136,2026-04-04 18:30,Tarnside,Home cover,Controls,,,closed
+J40137,2026-04-04 19:35,Relief,Home cover,Noise,,,closed
+J40138,2026-04-05 09:11,Marlbeck,Landlord,Low pressure,,,closed
+J40140,2026-04-05 21:23,Wellow,Home cover,Leak,,,closed
+J40141,2026-04-06 06:42,Marlbeck,Home cover,No heat,,,closed
+J40142,2026-04-06 18:30,Oxcombe,Landlord,Controls,,,closed
+J40144,2026-04-07 07:52,Marlbeck,Landlord,Low pressure,yes,,closed
+J40146,2026-04-07 09:48,Marlbeck,Home cover,Leak,,,closed
+J40147,2026-04-07 19:34,Tarnside,Landlord,Low pressure,,,closed
+J40148,2026-04-08 07:17,Marlbeck,Landlord,Low pressure,,,closed
+J40149,2026-04-08 07:48,Wellow,Home cover,Leak,,,closed
+J40150,2026-04-08 16:06,Wellow,Home cover,Leak,,J40149,closed
+J40151,2026-04-08 21:14,Wellow,Landlord,No hot water,,,closed
+J40152,2026-04-09 06:24,Tarnside,Home cover,Leak,yes,,closed
+J40155,2026-04-09 20:47,Relief,Landlord,Low pressure,,,closed
+J40157,2026-04-09 21:41,Marlbeck,Landlord,No heat,,,closed
+J40159,2026-04-10 12:34,Tarnside,Landlord,No heat,,,closed
+J40161,2026-04-11 06:22,Wellow,Home cover,Leak,,,closed
+J40162,2026-04-11 14:53,Marlbeck,Home cover,No heat,,,closed
+J40163,2026-04-11 18:28,Tarnside,Landlord,No hot water,yes,,closed
+J40165,2026-04-12 08:33,Oxcombe,One-off,Leak,,,closed
+J40166,2026-04-12 15:09,Wellow,Home cover,No heat,,,closed
+J40167,2026-04-13 06:28,Tarnside,Home cover,No heat,,,closed
+J40168,2026-04-13 09:03,Marlbeck,Landlord,Noise,,,closed
+J40169,2026-04-14 07:09,Wellow,Landlord,Low pressure,,,closed
+J40171,2026-04-14 09:37,Wellow,One-off,No heat,,,cancelled
+J40172,2026-04-14 10:28,Wellow,Home cover,No heat,,,closed
+J40173,2026-04-14 12:32,Oxcombe,Home cover,Low pressure,,,closed
+J40175,2026-04-14 15:08,Tarnside,Home cover,No hot water,,,closed
+J40177,2026-04-14 16:17,Tarnside,One-off,Leak,,,closed
+J40178,2026-04-14 19:16,Marlbeck,Landlord,Low pressure,,,closed
+J40179,2026-04-14 19:23,Tarnside,Landlord,No heat,,,closed
+J40180,2026-04-15 06:32,Tarnside,One-off,Controls,,,closed
+J40181,2026-04-15 10:14,Tarnside,Landlord,Leak,,,closed
+J40183,2026-04-15 13:36,Marlbeck,Landlord,Leak,,,closed
+J40184,2026-04-15 16:10,Marlbeck,Home cover,Noise,,,closed
+J40187,2026-04-15 19:15,Oxcombe,One-off,Leak,,,closed
+J40189,2026-04-16 07:03,Wellow,Landlord,Leak,,,closed
+J40190,2026-04-16 10:02,Marlbeck,Home cover,No heat,,,closed
+J40191,2026-04-16 13:58,Wellow,Home cover,No heat,,,closed
+J40193,2026-04-16 15:14,Marlbeck,Home cover,Leak,yes,,closed
+J40194,2026-04-16 21:48,Marlbeck,One-off,Controls,,,closed
+J40196,2026-04-17 21:44,Wellow,Landlord,No heat,,,closed
+J40198,2026-04-18 06:00,Relief,Home cover,No heat,,,closed
+J40199,2026-04-18 06:52,Oxcombe,Landlord,No heat,,,closed
+J40200,2026-04-18 11:42,Oxcombe,One-off,No heat,,,closed
+J40201,2026-04-18 13:28,Tarnside,One-off,No heat,,,closed
+J40203,2026-04-18 21:03,Marlbeck,Landlord,Leak,,,closed
+J40206,2026-04-19 07:45,Tarnside,Landlord,No heat,,,closed
+J40207,2026-04-19 15:48,Marlbeck,One-off,Controls,,,closed
+J40208,2026-04-20 06:10,Wellow,Home cover,No heat,,,closed
+J40210,2026-04-20 08:23,Wellow,Home cover,Low pressure,,,closed
+J40211,2026-04-20 14:56,Oxcombe,Home cover,Leak,,,closed
+J40213,2026-04-20 16:02,Tarnside,Landlord,No heat,,,closed
+J40216,2026-04-20 18:11,Oxcombe,Home cover,Leak,,J40211,closed
+J40219,2026-04-21 16:25,Tarnside,Home cover,No hot water,yes,,closed
+J40220,2026-04-21 17:24,Marlbeck,One-off,No heat,,,closed
+J40223,2026-04-21 19:30,Oxcombe,Landlord,No heat,,,closed
+J40224,2026-04-23 12:32,Tarnside,Landlord,Controls,,,closed
+J40225,2026-04-23 18:19,Relief,Home cover,Leak,,,closed
+J40227,2026-04-24 08:14,Tarnside,Landlord,Controls,,,closed
+J40230,2026-04-24 09:04,Relief,Landlord,No hot water,,,closed
+J40231,2026-04-24 10:30,Wellow,One-off,Noise,,,cancelled
+J40232,2026-04-24 12:25,Tarnside,Home cover,Leak,,,closed
+J40234,2026-04-24 12:42,Wellow,Home cover,No heat,,,closed
+J40236,2026-04-24 13:56,Relief,One-off,No hot water,,,cancelled
+J40237,2026-04-25 17:41,Wellow,Home cover,No heat,,,closed
+J40238,2026-04-25 20:52,Wellow,One-off,Controls,,,cancelled
+J40240,2026-04-26 08:29,Oxcombe,Landlord,No hot water,,,closed
+J40241,2026-04-26 10:05,Oxcombe,Home cover,Leak,,,closed
+J40244,2026-04-26 19:17,Oxcombe,Home cover,Noise,,,closed
+J40246,2026-04-27 06:55,Marlbeck,Home cover,No heat,,,closed
+J40247,2026-04-27 13:07,Oxcombe,Home cover,Noise,,,closed
+J40248,2026-04-27 16:39,Relief,Landlord,No heat,,,closed
+J40249,2026-04-28 06:06,Wellow,Home cover,Controls,,,closed
+J40252,2026-04-28 14:29,Oxcombe,Landlord,No heat,,,closed
+J40253,2026-04-28 16:29,Relief,Home cover,No heat,,,closed
+J40254,2026-04-28 19:52,Oxcombe,Home cover,Noise,,,closed
+J40257,2026-04-29 08:13,Oxcombe,Home cover,Leak,,,closed
+J40259,2026-04-29 11:18,Wellow,Landlord,No heat,,,closed
+J40262,2026-04-29 21:27,Tarnside,Home cover,Leak,,,closed
+J40263,2026-04-30 18:01,Oxcombe,Landlord,No heat,,,closed
+J40265,2026-04-30 21:34,Oxcombe,Home cover,Low pressure,,,closed
+J40268,2026-05-01 14:29,Tarnside,Landlord,Low pressure,,,closed
+J40270,2026-05-02 07:00,Marlbeck,One-off,Leak,,,closed
+J40273,2026-05-02 13:32,Wellow,Home cover,No hot water,,,closed
+J40275,2026-05-02 15:22,Oxcombe,Home cover,No heat,yes,,closed
+J40277,2026-05-03 09:15,Wellow,Home cover,No hot water,,,closed
+J40278,2026-05-03 16:17,Oxcombe,Home cover,Controls,,,closed
+J40279,2026-05-04 07:01,Oxcombe,Home cover,Low pressure,,,closed
+J40280,2026-05-04 14:06,Oxcombe,Landlord,No heat,,,closed
+J40281,2026-05-05 09:13,Tarnside,Home cover,Controls,,,cancelled
+J40284,2026-05-05 19:54,Marlbeck,Landlord,Leak,,,closed
+J40285,2026-05-06 08:28,Wellow,Home cover,No hot water,,,closed
+J40288,2026-05-06 13:00,Wellow,Home cover,Leak,,,closed
+J40289,2026-05-07 15:51,Oxcombe,Landlord,Leak,,,closed
+J40291,2026-05-07 16:06,Marlbeck,Home cover,Noise,,,closed
+J40292,2026-05-08 10:37,Marlbeck,Landlord,No heat,,,closed
+J40295,2026-05-08 11:43,Marlbeck,One-off,No hot water,,,closed
+J40297,2026-05-08 12:47,Marlbeck,Home cover,Leak,,,closed
+J40299,2026-05-08 18:35,Oxcombe,One-off,Noise,,,closed
+J40301,2026-05-08 20:43,Tarnside,Home cover,Controls,,,closed
+J40302,2026-05-09 01:03,Marlbeck,Landlord,No heat,,J40292,closed
+J40305,2026-05-09 11:19,Marlbeck,Landlord,No heat,,,closed
+J40308,2026-05-09 16:46,Marlbeck,Home cover,No hot water,,,closed
+J40309,2026-05-09 21:29,Oxcombe,Home cover,No hot water,,,closed
+J40310,2026-05-11 09:48,Marlbeck,Home cover,Controls,,,closed
+J40311,2026-05-12 12:57,Marlbeck,Home cover,No hot water,,,closed
+J40313,2026-05-12 20:15,Relief,Home cover,No hot water,yes,,closed
+J40314,2026-05-12 21:01,Oxcombe,One-off,Low pressure,,,closed
+J40317,2026-05-13 06:29,Wellow,Home cover,Controls,,,closed
+J40320,2026-05-13 07:22,Wellow,One-off,Controls,,,closed
+J40321,2026-05-13 07:26,Tarnside,Home cover,Low pressure,,,closed
+J40324,2026-05-13 11:36,Tarnside,Landlord,Noise,,,closed
+J40325,2026-05-13 18:54,Oxcombe,Landlord,Noise,,,closed
+J40327,2026-05-13 21:19,Wellow,One-off,No heat,,,cancelled
+J40330,2026-05-14 00:33,Tarnside,Landlord,Noise,,J40324,closed
+J40331,2026-05-14 08:31,Oxcombe,Home cover,No hot water,,,closed
+J40334,2026-05-14 10:45,Oxcombe,Home cover,Controls,,,closed
+J40336,2026-05-14 12:29,Wellow,Landlord,No heat,,,closed
+J40339,2026-05-14 12:49,Oxcombe,Home cover,Controls,yes,,closed
+J40340,2026-05-14 14:03,Tarnside,Home cover,No heat,,,closed
+J40341,2026-05-14 14:26,Marlbeck,Home cover,Leak,,,closed
+J40342,2026-05-14 14:28,Oxcombe,One-off,Leak,,,closed
+J40343,2026-05-14 20:45,Wellow,Landlord,No heat,,,closed
+J40345,2026-05-16 09:53,Marlbeck,Home cover,No heat,,,closed
+J40346,2026-05-16 18:36,Relief,One-off,No heat,,,closed
+J40347,2026-05-17 17:46,Relief,Home cover,Noise,yes,,closed
+J40348,2026-05-18 15:39,Wellow,Home cover,Leak,,,closed
+J40351,2026-05-18 19:50,Oxcombe,Home cover,No hot water,,,closed
+J40352,2026-05-19 20:10,Tarnside,Home cover,No heat,,,closed
+J40355,2026-05-20 19:11,Marlbeck,Landlord,No heat,,,closed
+J40356,2026-05-20 21:19,Oxcombe,Home cover,Low pressure,,,closed
+J40359,2026-05-21 10:34,Wellow,Home cover,No heat,,,closed
+J40362,2026-05-21 11:53,Tarnside,Home cover,No hot water,,,closed
+J40363,2026-05-21 13:14,Wellow,Home cover,Leak,,,closed
+J40366,2026-05-22 08:40,Oxcombe,Home cover,No heat,,,closed
+J40369,2026-05-22 08:45,Oxcombe,Home cover,No heat,,,closed
+J40372,2026-05-22 16:26,Tarnside,Home cover,Low pressure,,,closed
+J40375,2026-05-23 09:19,Relief,Home cover,Low pressure,,,closed
+J40376,2026-05-23 18:44,Marlbeck,Home cover,No heat,yes,,closed
+J40379,2026-05-23 19:16,Marlbeck,Home cover,Controls,yes,,closed
+J40382,2026-05-24 08:26,Tarnside,Landlord,Leak,,,closed
+J40383,2026-05-24 14:34,Wellow,Home cover,Noise,,,closed
+J40384,2026-05-25 10:26,Wellow,Landlord,No heat,,,closed
+J40386,2026-05-26 13:42,Oxcombe,One-off,No hot water,yes,,closed
+J40387,2026-05-26 18:08,Wellow,Landlord,Leak,,,cancelled
+J40388,2026-05-27 19:05,Tarnside,Home cover,Leak,,,closed
+J40389,2026-05-28 10:32,Oxcombe,Home cover,No heat,,,closed
+J40390,2026-05-28 18:19,Oxcombe,Landlord,No heat,yes,,closed
+J40393,2026-05-28 21:36,Marlbeck,Home cover,Low pressure,,,closed
+J40394,2026-05-29 08:52,Wellow,Home cover,No heat,yes,,closed
+J40396,2026-05-29 13:58,Tarnside,Landlord,No heat,,,closed
+J40398,2026-05-29 19:22,Tarnside,Landlord,No heat,yes,,closed
+J40401,2026-05-30 07:12,Oxcombe,Home cover,Controls,,,closed
+J40404,2026-05-30 12:18,Marlbeck,Landlord,No heat,,,closed
+J40407,2026-05-30 21:02,Tarnside,Home cover,Leak,,,closed
+J40410,2026-05-31 13:32,Marlbeck,Landlord,Leak,,,closed
+J40412,2026-05-31 21:45,Marlbeck,Landlord,Leak,,,cancelled
+J40413,2026-06-02 18:31,Tarnside,Home cover,No heat,,,closed
+J40416,2026-06-03 17:43,Marlbeck,Landlord,Low pressure,,,closed
+J40418,2026-06-03 18:02,Tarnside,Home cover,Leak,,,closed
+J40420,2026-06-04 07:42,Marlbeck,Landlord,Controls,,,closed
+J40423,2026-06-04 11:22,Wellow,Home cover,Low pressure,,,closed
+J40424,2026-06-05 06:32,Marlbeck,Home cover,No hot water,,,closed
+J40425,2026-06-05 07:13,Tarnside,Home cover,Controls,,,closed
+J40426,2026-06-05 10:08,Relief,Landlord,Leak,,,closed
+J40427,2026-06-05 11:09,Oxcombe,One-off,Controls,,,cancelled
+J40428,2026-06-05 14:45,Marlbeck,Home cover,Leak,,,closed
+J40431,2026-06-05 15:32,Oxcombe,Home cover,No heat,,,closed
+J40432,2026-06-06 06:01,Wellow,Landlord,Leak,,,closed
+J40434,2026-06-06 12:49,Wellow,Landlord,Low pressure,,,closed
+J40435,2026-06-06 21:44,Marlbeck,One-off,No heat,yes,,closed
+J40437,2026-06-07 07:37,Tarnside,One-off,No hot water,,,closed
+J40440,2026-06-07 14:25,Marlbeck,Home cover,Controls,,,closed
+J40441,2026-06-08 08:22,Marlbeck,One-off,Leak,,,closed
+J40444,2026-06-08 09:35,Tarnside,Landlord,Noise,yes,,closed
+J40445,2026-06-08 11:42,Wellow,Home cover,Noise,,,closed
+J40446,2026-06-08 12:54,Wellow,Home cover,Noise,,J40445,closed
+J40447,2026-06-08 14:47,Tarnside,One-off,Low pressure,,,closed
+J40449,2026-06-09 11:05,Oxcombe,Landlord,Controls,yes,,closed
+J40450,2026-06-09 12:33,Marlbeck,Home cover,No heat,,,closed
+J40452,2026-06-09 15:00,Relief,One-off,No heat,,,closed
+J40454,2026-06-09 15:34,Wellow,One-off,Controls,,,closed
+J40456,2026-06-09 16:43,Marlbeck,Landlord,No heat,,,closed
+J40457,2026-06-10 06:32,Tarnside,One-off,Leak,,,closed
+J40460,2026-06-11 08:33,Relief,Landlord,Noise,,,closed
+J40461,2026-06-11 08:59,Wellow,Landlord,No heat,,,closed
+J40462,2026-06-12 20:08,Oxcombe,Home cover,Controls,,,closed
+J40464,2026-06-13 15:05,Wellow,Landlord,No heat,yes,,closed
+J40465,2026-06-13 15:26,Marlbeck,One-off,Controls,,,cancelled
+J40466,2026-06-13 16:15,Oxcombe,Landlord,Controls,,,closed
+J40468,2026-06-13 16:28,Wellow,Home cover,No hot water,,,closed
+J40470,2026-06-14 13:37,Wellow,Landlord,Controls,,,closed
+J40471,2026-06-14 13:38,Marlbeck,Landlord,Controls,yes,,closed
+J40474,2026-06-14 16:59,Marlbeck,Landlord,Controls,,J40471,closed
+J40476,2026-06-14 18:04,Wellow,Landlord,Controls,,J40470,closed
+J40477,2026-06-14 20:18,Marlbeck,One-off,Controls,,,closed
+J40478,2026-06-15 06:08,Marlbeck,One-off,Noise,,,closed
+J40481,2026-06-15 10:20,Marlbeck,One-off,Controls,,J40477,closed
+J40484,2026-06-15 20:17,Oxcombe,Home cover,No hot water,,,cancelled
+J40485,2026-06-16 11:01,Tarnside,Landlord,No heat,,,closed
+J40486,2026-06-16 13:11,Relief,Home cover,Leak,,,closed
+J40489,2026-06-16 14:12,Oxcombe,Landlord,Leak,,,closed
+J40490,2026-06-16 17:02,Marlbeck,Landlord,Low pressure,,,closed
+J40491,2026-06-16 17:43,Wellow,One-off,No heat,,,closed
+J40493,2026-06-17 15:49,Oxcombe,Landlord,No heat,,,closed
+J40496,2026-06-17 17:00,Relief,One-off,Controls,yes,,closed
+J40499,2026-06-17 21:41,Tarnside,Landlord,Controls,,,closed
+J40500,2026-06-20 12:46,Tarnside,One-off,Leak,,,closed
+J40501,2026-06-20 17:59,Marlbeck,Landlord,No heat,,,closed
+J40502,2026-06-20 19:30,Marlbeck,Landlord,Low pressure,yes,,closed
+J40505,2026-06-21 06:18,Wellow,Landlord,Controls,,,closed
+J40508,2026-06-21 08:06,Oxcombe,One-off,No heat,,,closed
+J40511,2026-06-21 12:50,Oxcombe,Landlord,Noise,,,closed
+J40512,2026-06-22 06:12,Relief,Home cover,Noise,,,closed
+J40514,2026-06-23 10:30,Tarnside,Landlord,Low pressure,,,closed
+J40515,2026-06-23 13:36,Oxcombe,One-off,Controls,,,cancelled
+J40518,2026-06-23 19:49,Oxcombe,One-off,No hot water,,,cancelled
+J40519,2026-06-24 08:31,Wellow,Home cover,Controls,,,closed
+J40520,2026-06-24 13:58,Wellow,Landlord,Leak,,,closed
+J40521,2026-06-24 17:54,Wellow,Home cover,Controls,,,closed
+J40524,2026-06-24 20:30,Wellow,One-off,No heat,,,closed
+J40526,2026-06-25 09:11,Wellow,One-off,Noise,,,closed
+J40529,2026-06-25 17:20,Tarnside,Landlord,Low pressure,,,closed
+J40531,2026-06-26 06:17,Tarnside,One-off,No heat,,,closed
+J40534,2026-06-26 06:51,Marlbeck,Home cover,Controls,,,closed
+J40535,2026-06-26 08:00,Marlbeck,Home cover,No heat,,,closed
+J40537,2026-06-26 11:34,Relief,Landlord,No hot water,,,closed
+J40539,2026-06-26 16:21,Oxcombe,One-off,No heat,,,closed
+J40541,2026-06-26 17:21,Relief,One-off,Low pressure,,,cancelled
+J40544,2026-06-26 21:55,Tarnside,Home cover,No hot water,yes,,closed
+J40545,2026-06-27 08:40,Oxcombe,One-off,Low pressure,,,closed
+J40546,2026-06-27 17:55,Marlbeck,Home cover,No hot water,,,closed
+J40547,2026-06-28 15:51,Tarnside,Landlord,No hot water,,,closed
+J40548,2026-06-28 18:43,Tarnside,Landlord,No hot water,,,closed
+J40550,2026-06-29 08:59,Marlbeck,Landlord,Leak,,,closed
+J40551,2026-06-29 15:39,Oxcombe,Home cover,No heat,,,closed
+J40553,2026-06-29 16:34,Marlbeck,Landlord,No heat,,,closed
+J40554,2026-06-29 20:09,Wellow,Landlord,Leak,,,closed
+J40555,2026-06-30 12:02,Oxcombe,Home cover,No hot water,,,closed
+J40557,2026-06-30 18:49,Tarnside,Home cover,Leak,,,closed
+J40558,2026-07-01 07:15,Wellow,Home cover,Controls,,,closed
+J40559,2026-07-01 12:40,Tarnside,Landlord,Controls,,,closed
+J40561,2026-07-01 19:15,Relief,One-off,Leak,,,closed
+J40563,2026-07-02 07:29,Relief,Landlord,Controls,,,closed
+J40566,2026-07-02 18:19,Oxcombe,Landlord,Leak,,,closed
+J40567,2026-07-03 15:22,Tarnside,Home cover,Leak,,,closed
+J40568,2026-07-03 19:07,Marlbeck,Home cover,No hot water,,,closed
+J40569,2026-07-04 10:45,Oxcombe,Home cover,No heat,,,closed
+J40570,2026-07-04 15:47,Wellow,Landlord,Low pressure,,,closed
+J40572,2026-07-04 15:57,Oxcombe,Home cover,Noise,,,closed
+J40575,2026-07-05 09:49,Oxcombe,Home cover,Noise,,,closed
+J40576,2026-07-05 17:06,Tarnside,One-off,Low pressure,,,closed
+J40577,2026-07-05 19:13,Tarnside,Home cover,Leak,,,closed
+J40579,2026-07-05 21:29,Wellow,Home cover,Leak,,,closed
+J40581,2026-07-06 10:51,Wellow,Home cover,No hot water,,,closed
+J40584,2026-07-06 11:12,Oxcombe,Home cover,Leak,,,closed
+J40586,2026-07-06 11:50,Marlbeck,Landlord,No heat,,,cancelled
+J40589,2026-07-06 18:36,Oxcombe,Landlord,Leak,,,closed
+J40590,2026-07-07 06:51,Marlbeck,Home cover,No hot water,,,closed
+J40591,2026-07-07 13:06,Relief,Home cover,Low pressure,yes,,closed
+J40593,2026-07-07 21:28,Tarnside,Home cover,Noise,,,closed
+J40596,2026-07-08 14:14,Oxcombe,Landlord,Low pressure,,,closed
+J40597,2026-07-08 15:06,Wellow,One-off,No heat,,,closed
+J40598,2026-07-08 20:15,Marlbeck,Landlord,Low pressure,,,closed
+J40601,2026-07-09 20:58,Tarnside,Home cover,Leak,,,closed
+J40603,2026-07-10 08:08,Tarnside,Landlord,Controls,,,closed
+J40604,2026-07-10 18:20,Oxcombe,One-off,Noise,yes,,closed
+J40607,2026-07-11 04:10,Oxcombe,One-off,Noise,,J40604,closed
+J40610,2026-07-11 09:41,Marlbeck,Home cover,No heat,,,closed
+J40612,2026-07-11 21:58,Tarnside,Home cover,No heat,,,closed
+J40615,2026-07-12 15:32,Tarnside,Home cover,No hot water,,,closed
+J40618,2026-07-12 18:45,Wellow,Landlord,Low pressure,,,closed
+J40619,2026-07-12 20:34,Relief,Home cover,No heat,,,closed
+J40620,2026-07-12 21:17,Tarnside,One-off,Leak,,,closed
+J40621,2026-07-12 21:31,Marlbeck,One-off,No heat,,,closed
+J40622,2026-07-13 09:39,Tarnside,One-off,Leak,,J40620,closed
+J40625,2026-07-13 11:05,Wellow,One-off,Noise,,,closed
+J40626,2026-07-13 17:46,Oxcombe,Home cover,Low pressure,,,closed
+J40627,2026-07-14 15:12,Marlbeck,Home cover,Leak,,,closed
+J40628,2026-07-14 16:01,Oxcombe,Home cover,Controls,,,closed
+J40630,2026-07-14 20:07,Oxcombe,Home cover,Leak,,,closed
+J40631,2026-07-14 20:14,Tarnside,Home cover,Controls,,,closed
+J40632,2026-07-15 09:05,Oxcombe,Landlord,No heat,,,closed
+J40633,2026-07-15 14:00,Relief,One-off,No heat,,,closed
+J40636,2026-07-15 14:03,Tarnside,Home cover,No heat,,,closed
+J40637,2026-07-15 16:21,Marlbeck,Landlord,Noise,,,closed
+J40638,2026-07-15 18:57,Tarnside,Landlord,No hot water,,,closed
+J40641,2026-07-15 20:03,Tarnside,Home cover,No heat,,J40636,closed
+J40642,2026-07-16 07:48,Oxcombe,Home cover,Low pressure,,,closed
+J40644,2026-07-17 07:55,Oxcombe,Home cover,No hot water,yes,,closed
+J40647,2026-07-18 08:09,Oxcombe,One-off,Leak,,,cancelled
+J40648,2026-07-18 11:20,Wellow,Landlord,Leak,,,closed
+J40650,2026-07-18 18:31,Tarnside,Home cover,Leak,yes,,closed
+J40652,2026-07-18 20:36,Marlbeck,Home cover,Controls,,,closed
+J40653,2026-07-20 07:02,Oxcombe,Home cover,No hot water,,,closed
+J40655,2026-07-20 09:32,Tarnside,One-off,No hot water,,,cancelled
+J40656,2026-07-20 09:41,Tarnside,Landlord,No hot water,,,cancelled
+J40659,2026-07-20 16:47,Relief,Landlord,Noise,,,closed
+J40660,2026-07-20 18:51,Oxcombe,Home cover,Noise,,,closed
+J40663,2026-07-21 14:23,Oxcombe,Landlord,No heat,,,closed
+J40664,2026-07-21 19:11,Tarnside,Landlord,No heat,,,closed
+J40667,2026-07-21 19:52,Oxcombe,Home cover,No heat,,,closed
+J40668,2026-07-22 15:54,Tarnside,One-off,Leak,,,closed
+J40671,2026-07-22 20:28,Wellow,Home cover,No heat,,,closed
+J40673,2026-07-22 21:38,Wellow,Home cover,Noise,,,closed
+J40676,2026-07-22 21:51,Marlbeck,Home cover,Noise,,,closed
+J40678,2026-07-24 12:14,Marlbeck,Landlord,No hot water,,,closed
+J40680,2026-07-24 14:55,Marlbeck,Home cover,No hot water,,,closed
+J40683,2026-07-24 16:45,Oxcombe,Landlord,No hot water,,,cancelled
+J40685,2026-07-24 18:38,Wellow,Landlord,No heat,,,closed
+J40686,2026-07-24 20:28,Marlbeck,Home cover,No hot water,,,closed
+J40687,2026-07-24 21:34,Oxcombe,Home cover,Low pressure,,,closed
+J40688,2026-07-24 21:37,Wellow,Home cover,No heat,yes,,closed
+J40689,2026-07-25 06:10,Marlbeck,Home cover,No hot water,,J40686,closed
+J40692,2026-07-25 09:16,Tarnside,One-off,Leak,,,closed
+J40694,2026-07-25 15:13,Wellow,Home cover,Low pressure,,,closed
+J40695,2026-07-25 17:04,Tarnside,Home cover,No hot water,,,closed
+J40698,2026-07-25 18:52,Wellow,Landlord,No heat,,,cancelled
+J40699,2026-07-26 12:24,Oxcombe,Home cover,Leak,,,closed
+J40700,2026-07-26 20:22,Tarnside,Home cover,Leak,,,closed
+J40701,2026-07-27 07:08,Tarnside,Home cover,No heat,,,closed
+J40704,2026-07-27 09:44,Tarnside,One-off,Low pressure,yes,,closed
+J40706,2026-07-27 14:31,Relief,Landlord,Leak,,,closed
+J40707,2026-07-27 14:34,Wellow,Home cover,No heat,,,closed
+J40710,2026-07-28 07:29,Wellow,Landlord,No heat,,,closed
+J40711,2026-07-28 10:19,Relief,Landlord,Leak,,,closed
+J40713,2026-07-28 12:04,Tarnside,Landlord,No hot water,,,closed
+J40715,2026-07-28 13:07,Oxcombe,Home cover,No heat,,,closed
+J40716,2026-07-29 10:26,Relief,Landlord,Controls,,,closed
+J40717,2026-07-29 18:38,Relief,Landlord,Controls,,,closed
+J40719,2026-07-29 19:44,Oxcombe,One-off,Leak,,,closed
+J40722,2026-07-29 20:45,Oxcombe,Landlord,Noise,,,cancelled
+J40723,2026-07-30 09:57,Oxcombe,Landlord,No heat,,,closed
+J40724,2026-07-30 10:16,Tarnside,Home cover,Leak,yes,,closed
+J40725,2026-07-30 12:20,Marlbeck,Home cover,No hot water,,,closed
+J40726,2026-07-30 21:03,Oxcombe,Landlord,Leak,,,closed
+J40727,2026-07-31 09:48,Oxcombe,Home cover,Noise,,,closed
+J40728,2026-07-31 13:28,Wellow,One-off,No heat,,,cancelled
+J40729,2026-07-31 19:28,Tarnside,Landlord,Low pressure,,,closed
+J40731,2026-07-31 21:47,Marlbeck,Home cover,Leak,,,cancelled
+J40732,2026-08-01 10:43,Wellow,Landlord,Noise,,,closed
+J40734,2026-08-01 13:04,Marlbeck,Landlord,No hot water,,,closed
+J40735,2026-08-01 15:59,Wellow,Home cover,Leak,,,closed
+J40736,2026-08-01 20:24,Wellow,Home cover,No heat,,,closed
+J40737,2026-08-02 07:47,Wellow,Landlord,Noise,,,cancelled
+J40738,2026-08-02 16:24,Marlbeck,Landlord,No hot water,,,closed
+J40739,2026-08-03 08:03,Wellow,Home cover,No hot water,,,closed
+J40742,2026-08-03 09:36,Oxcombe,Home cover,No heat,,,closed
+J40745,2026-08-03 13:14,Marlbeck,Landlord,Leak,,,closed
+J40747,2026-08-03 13:26,Tarnside,Landlord,No hot water,,,closed
+J40748,2026-08-03 16:51,Marlbeck,One-off,Low pressure,,,closed
+J40750,2026-08-04 07:36,Oxcombe,Landlord,Controls,,,closed
+J40752,2026-08-04 11:52,Marlbeck,One-off,Controls,,,cancelled
+J40753,2026-08-04 12:25,Wellow,Home cover,No hot water,,,closed
+J40755,2026-08-04 14:15,Oxcombe,Home cover,Leak,,,closed
+J40756,2026-08-05 11:30,Oxcombe,Home cover,No heat,,,closed
+J40757,2026-08-05 17:24,Tarnside,One-off,Leak,,,closed
+J40759,2026-08-05 18:54,Tarnside,Landlord,No heat,,,closed
+J40762,2026-08-05 21:42,Oxcombe,Home cover,No heat,,,closed
+J40763,2026-08-06 13:51,Tarnside,Landlord,No heat,,,closed
+J40765,2026-08-06 20:14,Marlbeck,Home cover,Noise,,,closed
+J40767,2026-08-07 10:39,Marlbeck,One-off,Low pressure,,,closed
+J40768,2026-08-07 19:37,Marlbeck,Home cover,No heat,,,closed
+J40769,2026-08-08 09:25,Marlbeck,Home cover,Leak,,,closed
+J40770,2026-08-09 20:42,Wellow,Landlord,Controls,,,closed
+J40771,2026-08-09 20:52,Tarnside,Home cover,Leak,,,closed
+J40773,2026-08-10 07:20,Oxcombe,Landlord,Noise,,,closed
+J40774,2026-08-10 10:15,Oxcombe,Landlord,Noise,,J40773,closed
+J40776,2026-08-10 14:09,Wellow,Landlord,Leak,,,closed
+J40779,2026-08-10 14:41,Wellow,Home cover,Controls,,,closed
+J40780,2026-08-10 15:03,Wellow,Home cover,No heat,,,closed
+J40781,2026-08-10 15:24,Wellow,Landlord,Leak,,,closed
+J40782,2026-08-10 15:57,Marlbeck,One-off,Leak,yes,,closed
+J40784,2026-08-10 17:02,Wellow,Home cover,No heat,,,closed
+J40786,2026-08-11 07:16,Wellow,Home cover,No hot water,,,closed
+J40789,2026-08-11 07:51,Wellow,One-off,No heat,,,closed
+J40792,2026-08-11 08:42,Wellow,Landlord,Leak,,,closed
+J40793,2026-08-11 14:56,Marlbeck,Home cover,No hot water,,,closed
+J40795,2026-08-11 15:07,Tarnside,Home cover,Noise,,,closed
+J40796,2026-08-11 16:56,Wellow,Home cover,Noise,,,closed
+J40797,2026-08-11 20:03,Tarnside,Home cover,No hot water,,,closed
+J40800,2026-08-11 20:16,Tarnside,Landlord,Leak,,,closed
+J40802,2026-08-12 08:21,Wellow,One-off,Controls,,,closed
+J40805,2026-08-12 09:36,Wellow,Landlord,Noise,,,closed
+J40806,2026-08-12 11:18,Tarnside,One-off,Low pressure,yes,,closed
+J40807,2026-08-12 18:14,Tarnside,Landlord,No hot water,,,closed
+J40810,2026-08-12 19:35,Wellow,Home cover,Noise,,,closed
+J40811,2026-08-13 08:01,Oxcombe,Landlord,Leak,,,closed
+J40812,2026-08-13 20:20,Marlbeck,Landlord,Leak,,,closed
+J40814,2026-08-14 09:51,Marlbeck,Home cover,No hot water,,,closed
+J40815,2026-08-14 20:07,Tarnside,Landlord,Leak,,,closed
+J40816,2026-08-15 08:38,Tarnside,Home cover,No heat,,,closed
+J40817,2026-08-16 07:54,Wellow,Landlord,Noise,,,closed
+J40820,2026-08-16 10:00,Wellow,Landlord,Noise,,J40817,closed
+J40822,2026-08-16 14:51,Marlbeck,Landlord,No hot water,,,closed
+J40823,2026-08-16 15:35,Marlbeck,Landlord,Noise,,,closed
+J40825,2026-08-17 06:12,Wellow,Home cover,Leak,,,closed
+J40826,2026-08-17 07:28,Tarnside,Home cover,Low pressure,,,closed
+J40827,2026-08-17 08:07,Marlbeck,Home cover,Noise,,,closed
+J40830,2026-08-17 15:51,Wellow,Home cover,No heat,,,closed
+J40832,2026-08-17 16:40,Oxcombe,One-off,No heat,,,closed
+J40835,2026-08-18 06:15,Marlbeck,Landlord,Leak,,,closed
+J40837,2026-08-18 17:11,Tarnside,Home cover,Noise,,,closed
+J40838,2026-08-18 21:57,Marlbeck,Landlord,Controls,,,closed
+J40840,2026-08-19 13:45,Wellow,Landlord,Leak,,,closed
+J40841,2026-08-19 16:38,Marlbeck,Home cover,Controls,,,closed
+J40844,2026-08-19 19:20,Relief,Home cover,No heat,,,closed
+J40845,2026-08-20 09:12,Oxcombe,Home cover,Leak,,,closed
+J40848,2026-08-20 10:43,Marlbeck,Home cover,Leak,,,closed
+J40851,2026-08-20 14:03,Wellow,One-off,Noise,,,closed
+J40854,2026-08-21 07:19,Wellow,Home cover,No hot water,,,closed
+J40856,2026-08-21 07:21,Tarnside,Home cover,No hot water,,,closed
+J40858,2026-08-21 08:57,Oxcombe,Home cover,No heat,,,closed
+J40859,2026-08-21 10:46,Wellow,One-off,No heat,,,closed
+J40860,2026-08-21 21:06,Wellow,Landlord,No hot water,,,closed
+J40861,2026-08-22 09:11,Marlbeck,Home cover,Controls,,,closed
+J40862,2026-08-22 12:51,Wellow,One-off,Low pressure,,,closed
+J40864,2026-08-22 19:56,Oxcombe,Home cover,No heat,,,closed
+J40865,2026-08-23 17:20,Marlbeck,Home cover,Controls,,,closed
+J40866,2026-08-24 18:49,Tarnside,Landlord,No heat,,,closed
+J40868,2026-08-25 06:46,Tarnside,Home cover,Controls,,,closed
+J40869,2026-08-25 12:20,Tarnside,Home cover,Controls,,J40868,closed
+J40871,2026-08-25 16:08,Oxcombe,One-off,No heat,,,closed
+J40872,2026-08-25 17:57,Marlbeck,Home cover,Leak,,,closed
+J40874,2026-08-26 13:20,Oxcombe,Home cover,No heat,,,closed
+J40877,2026-08-26 13:32,Relief,Home cover,Noise,yes,,closed
+J40880,2026-08-26 20:34,Oxcombe,One-off,No heat,yes,,closed
+J40883,2026-08-28 10:24,Oxcombe,Home cover,No hot water,,,closed
+J40884,2026-08-28 13:41,Marlbeck,Landlord,Controls,,,closed
+J40885,2026-08-28 15:51,Relief,Landlord,Controls,,,closed
+J40888,2026-08-29 16:33,Marlbeck,Landlord,Controls,,,closed
+J40889,2026-08-30 16:27,Marlbeck,One-off,Low pressure,,,closed
+J40892,2026-08-30 19:02,Wellow,Home cover,Leak,,,closed
+J40894,2026-08-31 08:43,Marlbeck,One-off,No hot water,,,closed
+J40896,2026-08-31 09:54,Oxcombe,Home cover,Leak,,,closed
+J40897,2026-09-02 07:07,Wellow,One-off,Leak,,,closed
+J40898,2026-09-02 10:30,Tarnside,Home cover,Leak,,,closed
+J40900,2026-09-02 12:17,Marlbeck,Landlord,Controls,,,closed
+J40901,2026-09-02 16:11,Marlbeck,Home cover,No hot water,,,closed
+J40902,2026-09-02 16:56,Marlbeck,Home cover,Controls,,,closed
+J40904,2026-09-02 20:46,Wellow,Home cover,Low pressure,,,closed
+J40905,2026-09-03 06:50,Marlbeck,Home cover,No hot water,,J40901,closed
+J40906,2026-09-03 09:29,Wellow,Home cover,Noise,,,closed
+J40908,2026-09-03 10:26,Marlbeck,Home cover,No heat,,,closed
+J40911,2026-09-03 11:25,Tarnside,One-off,Noise,,,closed
+J40913,2026-09-03 12:04,Wellow,Home cover,Noise,,,closed
+J40914,2026-09-03 15:50,Tarnside,Home cover,Leak,,,closed
+J40915,2026-09-03 17:21,Tarnside,One-off,No hot water,,,closed
+J40918,2026-09-04 10:28,Marlbeck,One-off,No heat,,,closed
+J40919,2026-09-04 12:02,Tarnside,Home cover,No heat,yes,,closed
+J40922,2026-09-04 14:51,Relief,Home cover,Controls,,,closed
+J40925,2026-09-04 17:33,Marlbeck,Landlord,Controls,,,closed
+J40928,2026-09-05 12:59,Oxcombe,Landlord,Noise,,,closed
+J40930,2026-09-05 20:58,Tarnside,Landlord,No heat,,,closed
+J40932,2026-09-06 11:07,Oxcombe,Home cover,Controls,,,closed
+J40933,2026-09-06 17:44,Wellow,One-off,Low pressure,,,closed
+J40934,2026-09-07 07:26,Tarnside,Landlord,No hot water,,,closed
+J40937,2026-09-07 19:11,Oxcombe,Landlord,Controls,,,closed
+J40938,2026-09-09 08:34,Oxcombe,One-off,Controls,,,closed
+J40939,2026-09-09 13:58,Oxcombe,Landlord,No heat,,,closed
+J40940,2026-09-09 21:38,Oxcombe,Landlord,No heat,,,closed
+J40943,2026-09-09 22:04,Oxcombe,One-off,Controls,,J40938,closed
+J40944,2026-09-10 07:44,Wellow,Home cover,No hot water,,,closed
+J40945,2026-09-10 12:12,Marlbeck,Home cover,Leak,yes,,closed
+J40947,2026-09-10 12:16,Tarnside,Home cover,Leak,,,closed
+J40948,2026-09-10 16:45,Wellow,One-off,Low pressure,,,closed
+J40950,2026-09-10 21:59,Marlbeck,Home cover,No hot water,,,closed
+J40951,2026-09-11 07:23,Oxcombe,Landlord,Controls,,,closed
+J40952,2026-09-11 20:05,Wellow,Landlord,No heat,yes,,closed
+J40954,2026-09-12 08:59,Tarnside,Home cover,No hot water,,,closed
+J40957,2026-09-12 11:00,Oxcombe,Landlord,No hot water,,,closed
+J40958,2026-09-12 15:17,Relief,Home cover,No heat,,,cancelled
+J40959,2026-09-12 20:16,Tarnside,Landlord,Leak,,,closed
+J40960,2026-09-13 06:22,Marlbeck,Landlord,Controls,,,closed
+J40963,2026-09-13 08:03,Oxcombe,Landlord,Noise,,,closed
+J40964,2026-09-13 10:08,Tarnside,One-off,No heat,,,closed
+J40966,2026-09-13 15:11,Marlbeck,Home cover,Leak,,,closed
+J40969,2026-09-13 17:31,Wellow,Home cover,Leak,,,closed
+J40970,2026-09-14 07:42,Marlbeck,Home cover,No heat,,,closed
+J40972,2026-09-14 16:41,Marlbeck,Home cover,No hot water,,,closed
+J40973,2026-09-14 19:33,Wellow,Home cover,No hot water,,,closed
+J40976,2026-09-14 20:27,Oxcombe,One-off,No heat,,,awaiting part
+J40979,2026-09-15 07:14,Oxcombe,One-off,Controls,yes,,closed
+J40981,2026-09-15 08:36,Oxcombe,Home cover,Leak,,,closed
+J40982,2026-09-15 09:27,Wellow,Home cover,No hot water,,J40973,closed
+J40985,2026-09-15 09:33,Oxcombe,One-off,No hot water,,,closed
+J40986,2026-09-15 21:06,Marlbeck,One-off,No heat,yes,,closed
+J40987,2026-09-16 07:52,Oxcombe,Home cover,No heat,,,closed
+J40988,2026-09-16 13:27,Relief,One-off,No heat,,,closed
+J40989,2026-09-16 16:41,Marlbeck,Home cover,No heat,,,closed
+J40990,2026-09-16 19:51,Marlbeck,Landlord,Low pressure,,,awaiting part
+J40992,2026-09-16 21:41,Tarnside,Landlord,Controls,,,closed
+J40993,2026-09-17 08:30,Marlbeck,Home cover,No heat,,,awaiting part
+J40996,2026-09-17 10:57,Marlbeck,One-off,No heat,,,cancelled
+J40997,2026-09-17 15:08,Oxcombe,Landlord,No heat,,,cancelled
+J41000,2026-09-18 09:06,Relief,Landlord,No hot water,yes,,closed
+J41002,2026-09-18 11:51,Relief,Home cover,No heat,,,closed
+J41004,2026-09-18 15:35,Relief,One-off,No heat,,,cancelled
+J41005,2026-09-19 10:26,Wellow,Landlord,Noise,,,closed
+J41006,2026-09-19 11:08,Oxcombe,Landlord,Low pressure,,,closed
+J41009,2026-09-20 06:02,Marlbeck,Home cover,No hot water,,,closed
+J41012,2026-09-20 07:59,Tarnside,Home cover,Noise,,,closed
+J41015,2026-09-20 12:56,Oxcombe,One-off,Controls,,,closed
+J41016,2026-09-20 17:58,Tarnside,Home cover,Leak,,,closed
+J41019,2026-09-20 20:22,Marlbeck,Home cover,Low pressure,,,closed
+J41020,2026-09-20 21:27,Marlbeck,Home cover,No heat,,,closed
+J41022,2026-09-21 15:39,Oxcombe,Landlord,Controls,,,closed
+J41023,2026-09-21 18:59,Marlbeck,One-off,Leak,,,closed
+J41024,2026-09-22 00:58,Oxcombe,Landlord,Controls,,J41022,closed
+J41027,2026-09-22 09:35,Tarnside,Home cover,No hot water,,,closed
+J41029,2026-09-22 12:16,Marlbeck,Home cover,No hot water,,,closed
+J41032,2026-09-22 18:11,Wellow,Home cover,No hot water,,,cancelled
+J41033,2026-09-23 06:39,Wellow,Landlord,Low pressure,,,closed
+J41035,2026-09-23 09:41,Marlbeck,Landlord,Leak,,,closed
+J41036,2026-09-23 11:51,Oxcombe,Home cover,Low pressure,,,closed
+J41037,2026-09-23 12:31,Tarnside,Home cover,Low pressure,,,closed
+J41040,2026-09-23 12:51,Marlbeck,Landlord,Noise,,,closed
+J41041,2026-09-23 14:58,Tarnside,One-off,Leak,,,closed
+J41042,2026-09-23 17:06,Marlbeck,Landlord,Low pressure,,,cancelled
+J41043,2026-09-23 19:34,Relief,One-off,No heat,,,cancelled
+J41044,2026-09-24 08:40,Oxcombe,Home cover,Controls,,,closed
+J41047,2026-09-24 10:03,Wellow,Home cover,Controls,,,cancelled
+J41050,2026-09-24 14:33,Wellow,Home cover,Leak,,,closed
+J41051,2026-09-24 17:14,Relief,Landlord,No heat,yes,,closed
+J41053,2026-09-25 07:43,Oxcombe,Landlord,Low pressure,,,open
+J41056,2026-09-25 12:32,Tarnside,Landlord,Controls,yes,,closed
+J41058,2026-09-25 15:54,Relief,Home cover,No heat,,,closed
+J41061,2026-09-25 17:15,Relief,Landlord,No heat,,,closed
+J41062,2026-09-25 17:54,Relief,One-off,No heat,,,closed
+J41065,2026-09-26 08:15,Tarnside,Landlord,No hot water,,,awaiting part
+J41066,2026-09-26 15:36,Wellow,Landlord,Low pressure,,,closed
+J41069,2026-09-27 13:27,Marlbeck,One-off,Leak,,,closed
+J41072,2026-09-28 08:29,Relief,One-off,Leak,,,closed
+J41075,2026-09-28 08:52,Marlbeck,Home cover,Noise,,,closed
+J41078,2026-09-28 18:36,Oxcombe,Landlord,No heat,,,closed
+J41079,2026-09-29 16:14,Marlbeck,Home cover,No hot water,,,closed
+J41080,2026-09-30 08:38,Marlbeck,Home cover,Leak,,,closed
+J41083,2026-09-30 20:35,Wellow,Home cover,Controls,,,closed

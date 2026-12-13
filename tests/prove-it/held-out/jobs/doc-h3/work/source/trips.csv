@@ -1,0 +1,622 @@
+trip_id,date,vehicle,driver_id,purpose,passengers,distance_km,booked_pickup,actual_pickup,status
+T0001,2025-04-01,Bus 2,D02,social,4,7.7,10:45,11:12,completed
+T0002,2025-04-01,Car,D08,medical,1,20.9,13:00,13:01,completed
+T0003,2025-04-01,Car,D10,day centre,3,20.2,14:40,14:37,completed
+T0004,2025-04-01,Bus 2,D01,social,4,7.4,14:55,15:03,completed
+T0005,2025-04-02,Bus 1,D09,day centre,2,11.6,09:10,09:19,completed
+T0006,2025-04-02,Bus 2,D03,medical,6,23.0,09:55,09:55,completed
+T0007,2025-04-02,Car,D05,shopping,2,10.6,10:25,10:32,completed
+T0008,2025-04-02,Bus 1,D07,social,3,17.0,12:35,12:39,completed
+T0009,2025-04-02,Car,D17,day centre,3,10.5,15:10,15:07,completed
+T0010,2025-04-03,Bus 2,D17,shopping,7,23.2,09:50,09:58,completed
+T0011,2025-04-03,Bus 1,D16,medical,7,6.4,12:00,12:01,completed
+T0012,2025-04-03,Car,D07,medical,1,13.5,12:20,12:19,completed
+T0013,2025-04-03,Bus 2,D13,medical,7,10.4,14:55,14:53,completed
+T0014,2025-04-04,Bus 2,D09,medical,3,19.5,08:55,09:05,completed
+T0015,2025-04-04,Car,D08,medical,2,20.4,10:25,10:29,completed
+T0016,2025-04-04,Bus 2,D05,medical,5,3.7,11:05,11:02,completed
+T0017,2025-04-04,Car,D03,shopping,2,5.4,13:55,13:56,completed
+T0018,2025-04-04,Car,D13,medical,1,9.2,15:35,15:33,completed
+T0019,2025-04-07,Car,D17,social,1,,08:45,,cancelled by client
+T0020,2025-04-07,Car,D16,medical,3,10.5,10:00,09:59,completed
+T0021,2025-04-07,Car,D12,medical,3,22.0,12:25,12:33,completed
+T0022,2025-04-07,Car,D15,day centre,1,7.9,14:35,14:42,completed
+T0023,2025-04-07,Car,D17,medical,1,16.4,15:40,15:36,completed
+T0024,2025-04-08,Car,D12,medical,1,21.0,08:15,08:29,completed
+T0025,2025-04-08,Car,D04,shopping,2,20.8,10:05,10:10,completed
+T0026,2025-04-08,Bus 2,D17,medical,5,7.8,10:10,10:11,completed
+T0027,2025-04-08,Car,D20,shopping,3,22.9,11:15,11:23,completed
+T0028,2025-04-08,Bus 2,D12,day centre,3,12.5,15:30,15:30,completed
+T0029,2025-04-09,Car,D16,medical,2,8.9,11:15,11:18,completed
+T0030,2025-04-09,Bus 1,D05,medical,2,21.6,11:40,11:50,completed
+T0031,2025-04-09,Car,D13,medical,3,,12:50,,cancelled by client
+T0032,2025-04-09,Car,D04,day centre,1,19.4,15:55,15:57,completed
+T0033,2025-04-10,Car,D02,medical,1,13.2,08:00,08:04,completed
+T0034,2025-04-10,Bus 2,D05,medical,5,7.5,08:20,08:17,completed
+T0035,2025-04-10,Car,D07,medical,3,17.9,11:40,11:40,completed
+T0036,2025-04-10,Bus 1,D17,social,6,19.2,13:15,13:12,completed
+T0037,2025-04-10,Bus 2,D16,medical,5,24.0,14:50,14:56,completed
+T0038,2025-04-11,Car,D05,medical,3,20.8,10:20,10:21,completed
+T0039,2025-04-11,Bus 1,D11,shopping,6,22.9,11:25,11:25,completed
+T0040,2025-04-11,Car,D16,day centre,3,16.0,11:30,11:42,completed
+T0041,2025-04-11,Bus 2,D08,social,5,5.7,11:50,11:46,completed
+T0042,2025-04-11,Bus 1,D09,medical,1,12.6,15:10,15:10,completed
+T0043,2025-04-14,Bus 1,D17,medical,1,19.9,09:40,09:38,completed
+T0044,2025-04-14,Bus 2,D12,day centre,5,12.5,09:50,09:54,completed
+T0045,2025-04-14,Bus 2,D20,medical,5,7.4,10:50,10:49,completed
+T0046,2025-04-14,Bus 1,D01,shopping,5,16.1,12:30,12:30,completed
+T0047,2025-04-14,Bus 1,D05,shopping,1,,15:45,,cancelled by us
+T0048,2025-04-15,Bus 2,D02,day centre,7,,08:40,,cancelled by client
+T0049,2025-04-15,Bus 1,D10,medical,6,,10:25,,cancelled by client
+T0050,2025-04-15,Bus 1,D15,social,1,12.9,12:00,12:03,completed
+T0051,2025-04-15,Bus 2,D17,day centre,3,10.9,15:05,15:15,completed
+T0052,2025-04-15,Car,D18,shopping,1,22.9,15:15,15:12,completed
+T0053,2025-04-16,Bus 1,D06,medical,6,17.8,08:45,08:50,completed
+T0054,2025-04-16,Bus 2,D01,social,5,7.0,10:40,10:38,completed
+T0055,2025-04-16,Bus 1,D18,medical,1,18.6,14:10,14:17,completed
+T0056,2025-04-16,Car,D06,social,2,19.6,15:50,15:51,completed
+T0057,2025-04-16,Bus 1,D04,shopping,3,23.0,15:55,15:57,completed
+T0058,2025-04-17,Bus 2,D05,day centre,7,19.9,08:25,08:27,completed
+T0059,2025-04-17,Bus 1,D16,day centre,4,6.3,10:20,10:28,completed
+T0060,2025-04-17,Bus 1,D10,day centre,4,4.6,13:00,13:03,completed
+T0061,2025-04-17,Bus 1,D11,shopping,6,14.2,15:00,15:07,completed
+T0062,2025-04-17,Bus 2,D18,shopping,7,12.7,15:10,15:10,completed
+T0063,2025-04-22,Car,D12,day centre,2,12.9,09:00,09:02,completed
+T0064,2025-04-22,Bus 1,D08,medical,1,4.8,09:45,09:57,completed
+T0065,2025-04-22,Car,D04,medical,2,14.8,11:40,11:36,completed
+T0066,2025-04-22,Car,D14,shopping,3,11.3,12:55,13:02,completed
+T0067,2025-04-23,Bus 2,D03,shopping,4,23.4,09:00,08:56,completed
+T0068,2025-04-23,Bus 1,D02,shopping,2,18.5,12:05,12:15,completed
+T0069,2025-04-23,Bus 1,D08,shopping,2,21.6,13:15,13:12,completed
+T0070,2025-04-23,Bus 1,D07,medical,2,8.7,14:40,14:51,completed
+T0071,2025-04-23,Bus 2,D06,medical,4,19.2,15:30,15:30,completed
+T0072,2025-04-24,Bus 2,D09,medical,4,20.4,09:00,09:02,completed
+T0073,2025-04-24,Bus 1,D18,day centre,2,20.0,09:45,09:50,completed
+T0074,2025-04-24,Bus 1,D03,medical,6,,12:55,,cancelled by client
+T0075,2025-04-24,Car,D08,social,2,18.8,13:00,13:05,completed
+T0076,2025-04-24,Car,D17,shopping,1,18.8,13:55,14:09,completed
+T0077,2025-04-25,Bus 2,D02,medical,1,8.1,08:00,08:01,completed
+T0078,2025-04-25,Car,D09,medical,2,22.1,08:20,08:35,completed
+T0079,2025-04-25,Bus 1,D06,medical,4,14.3,09:15,09:11,completed
+T0080,2025-04-25,Car,D16,day centre,2,19.5,11:10,11:29,completed
+T0081,2025-04-25,Bus 2,D09,medical,2,8.0,15:10,15:14,completed
+T0082,2025-04-28,Bus 1,D07,medical,1,6.6,09:30,09:32,completed
+T0083,2025-04-28,Car,D16,medical,1,14.3,12:40,12:48,completed
+T0084,2025-04-28,Car,D16,medical,3,7.5,13:40,13:42,completed
+T0085,2025-04-28,Bus 1,D09,medical,3,,15:05,,cancelled by client
+T0086,2025-04-28,Bus 2,D05,social,3,3.7,15:50,16:01,completed
+T0087,2025-04-29,Bus 1,D08,shopping,7,6.3,08:30,08:34,completed
+T0088,2025-04-29,Bus 1,D08,medical,2,14.7,09:45,10:12,completed
+T0089,2025-04-29,Bus 2,D01,medical,2,4.4,10:30,10:38,completed
+T0090,2025-04-29,Bus 1,D08,day centre,7,6.4,11:50,12:01,completed
+T0091,2025-04-29,Car,D04,shopping,2,7.1,13:15,13:16,completed
+T0092,2025-04-30,Bus 1,D13,shopping,7,7.7,09:40,09:46,completed
+T0093,2025-04-30,Bus 2,D16,shopping,2,19.3,11:20,11:21,completed
+T0094,2025-04-30,Car,D18,medical,3,8.6,12:40,12:40,completed
+T0095,2025-04-30,Bus 2,D01,shopping,2,3.8,14:10,14:09,completed
+T0096,2025-04-30,Bus 2,D01,day centre,5,6.9,15:25,15:34,completed
+T0097,2025-05-01,Bus 2,D17,shopping,1,,08:35,,cancelled by us
+T0098,2025-05-01,Bus 1,D03,medical,4,11.2,10:10,10:15,completed
+T0099,2025-05-01,Bus 2,D10,day centre,1,12.9,10:30,10:27,completed
+T0100,2025-05-01,Bus 2,D14,day centre,4,14.8,13:05,13:06,completed
+T0101,2025-05-01,Car,D05,social,3,16.7,13:15,13:23,completed
+T0102,2025-05-02,Car,D03,medical,3,18.3,09:55,09:51,completed
+T0103,2025-05-02,Bus 2,D20,social,3,20.3,10:15,10:15,completed
+T0104,2025-05-02,Bus 2,D12,social,3,17.0,11:25,11:30,completed
+T0105,2025-05-02,Bus 1,D07,medical,3,20.7,13:55,13:57,completed
+T0106,2025-05-02,Car,D17,day centre,1,22.5,15:10,15:06,completed
+T0107,2025-05-06,Bus 1,D08,medical,1,19.0,13:05,13:34,completed
+T0108,2025-05-06,Bus 2,D09,social,4,7.3,13:20,13:25,completed
+T0109,2025-05-06,Bus 2,D15,medical,1,8.4,15:05,15:12,completed
+T0110,2025-05-06,Bus 1,D06,social,2,12.5,15:10,15:10,completed
+T0111,2025-05-06,Car,D12,medical,1,4.8,15:30,15:26,completed
+T0112,2025-05-07,Bus 1,D11,shopping,3,8.6,09:00,09:04,completed
+T0113,2025-05-07,Bus 1,D08,medical,1,8.3,11:10,11:07,completed
+T0114,2025-05-07,Bus 2,D20,medical,1,13.9,14:20,14:17,completed
+T0115,2025-05-07,Bus 1,D10,medical,5,,15:35,,cancelled by client
+T0116,2025-05-08,Bus 2,D14,shopping,2,19.9,08:15,08:22,completed
+T0117,2025-05-08,Bus 2,D20,medical,4,14.0,10:20,10:16,completed
+T0118,2025-05-08,Bus 1,D12,day centre,3,8.3,10:45,10:46,completed
+T0119,2025-05-08,Car,D02,medical,3,10.4,11:05,11:10,completed
+T0120,2025-05-08,Bus 2,D07,medical,2,10.2,12:50,12:51,completed
+T0121,2025-05-08,Bus 1,D01,medical,7,12.8,13:05,13:03,completed
+T0122,2025-05-09,Bus 2,D15,medical,1,8.2,09:10,09:18,completed
+T0123,2025-05-09,Car,D02,day centre,3,,09:10,,cancelled by client
+T0124,2025-05-09,Bus 2,D15,medical,4,13.3,13:10,13:28,completed
+T0125,2025-05-09,Car,D16,medical,2,19.2,13:20,13:20,completed
+T0126,2025-05-09,Bus 2,D14,shopping,2,20.6,14:55,14:56,completed
+T0127,2025-05-09,Car,D14,social,1,13.7,15:50,15:49,completed
+T0128,2025-05-12,Bus 2,D17,medical,2,6.3,08:20,08:25,completed
+T0129,2025-05-12,Bus 1,D12,medical,5,21.7,08:45,09:01,completed
+T0130,2025-05-12,Bus 1,D04,shopping,3,14.4,14:40,14:52,completed
+T0131,2025-05-12,Bus 2,D01,shopping,4,19.9,15:25,15:26,completed
+T0132,2025-05-12,Car,D04,medical,3,22.8,15:35,15:44,completed
+T0133,2025-05-13,Car,D15,medical,1,14.5,08:15,08:13,completed
+T0134,2025-05-13,Bus 1,D03,shopping,4,15.0,10:00,10:01,completed
+T0135,2025-05-13,Car,D17,social,1,7.3,12:00,12:05,completed
+T0136,2025-05-13,Bus 1,D18,medical,2,10.8,12:45,12:45,completed
+T0137,2025-05-13,Bus 1,D14,social,7,21.6,15:05,15:06,completed
+T0138,2025-05-13,Car,D15,medical,1,14.5,08:15,08:13,completed
+T0139,2025-05-13,Bus 1,D03,shopping,4,15.0,10:00,10:01,completed
+T0140,2025-05-14,Car,D18,medical,2,,09:15,,cancelled by client
+T0141,2025-05-14,Car,D09,medical,2,10.0,11:20,11:18,completed
+T0142,2025-05-14,Bus 2,D17,medical,3,11.1,11:35,11:36,completed
+T0143,2025-05-14,Bus 2,D04,medical,5,22.2,15:20,15:16,completed
+T0144,2025-05-14,Car,D08,medical,2,6.6,15:25,15:51,completed
+T0145,2025-05-15,Bus 2,D15,social,6,14.2,08:10,08:10,completed
+T0146,2025-05-15,Bus 2,D17,medical,6,6.4,09:10,09:11,completed
+T0147,2025-05-15,Bus 2,D12,medical,1,,10:05,,cancelled by client
+T0148,2025-05-15,Car,D01,medical,1,17.4,12:35,12:48,completed
+T0149,2025-05-15,Bus 2,D10,shopping,6,10.1,14:00,14:10,completed
+T0150,2025-05-15,Bus 1,D09,medical,6,17.3,15:55,16:01,completed
+T0151,2025-05-16,Car,D13,shopping,1,18.5,08:00,08:10,completed
+T0152,2025-05-16,Bus 1,D20,social,6,16.9,08:35,08:41,completed
+T0153,2025-05-16,Bus 1,D04,medical,4,17.2,12:05,12:03,completed
+T0154,2025-05-16,Bus 1,D20,medical,1,,14:30,,cancelled by us
+T0155,2025-05-16,Bus 1,D14,day centre,1,,15:30,,cancelled by us
+T0156,2025-05-19,Bus 2,D18,shopping,4,7.6,08:45,08:45,completed
+T0157,2025-05-19,Bus 1,D20,day centre,6,18.9,09:55,10:09,completed
+T0158,2025-05-19,Bus 2,D07,day centre,6,15.2,12:00,12:00,completed
+T0159,2025-05-19,Car,D09,medical,3,19.1,12:35,12:40,completed
+T0160,2025-05-19,Car,D13,shopping,3,,14:15,,cancelled by us
+T0161,2025-05-20,Bus 2,D09,medical,4,6.5,08:35,08:37,completed
+T0162,2025-05-20,Car,D17,medical,2,5.6,10:05,10:12,completed
+T0163,2025-05-20,Bus 1,D08,social,3,12.2,11:10,11:10,completed
+T0164,2025-05-20,Car,D05,day centre,1,20.9,13:05,13:10,completed
+T0165,2025-05-20,Bus 1,D08,social,5,21.7,13:35,13:35,completed
+T0166,2025-05-21,Bus 2,D05,day centre,3,8.4,09:10,09:12,completed
+T0167,2025-05-21,Bus 2,D02,medical,4,17.8,10:55,11:00,completed
+T0168,2025-05-21,Bus 1,D05,shopping,7,14.6,11:05,11:10,completed
+T0169,2025-05-21,Bus 2,D04,medical,6,19.8,13:35,13:40,completed
+T0170,2025-05-21,Car,D15,medical,3,18.4,15:20,15:30,completed
+T0171,2025-05-22,Bus 1,D13,medical,1,,09:05,,cancelled by client
+T0172,2025-05-22,Bus 2,D15,medical,3,10.9,11:30,11:28,completed
+T0173,2025-05-22,Bus 1,D02,medical,7,13.2,12:35,12:33,completed
+T0174,2025-05-22,Car,D16,medical,2,23.1,13:55,14:05,completed
+T0175,2025-05-22,Bus 2,D05,medical,6,16.7,15:50,15:50,completed
+T0176,2025-05-23,Bus 2,D10,medical,5,14.8,08:00,07:59,completed
+T0177,2025-05-23,Bus 1,D07,day centre,4,22.0,08:05,08:13,completed
+T0178,2025-05-23,Car,D09,medical,2,16.1,12:15,12:14,completed
+T0179,2025-05-23,Bus 2,D02,social,1,,14:05,,cancelled by client
+T0180,2025-05-27,Bus 2,D03,day centre,6,18.0,09:05,09:13,completed
+T0181,2025-05-27,Car,D04,social,3,18.0,09:35,09:34,completed
+T0182,2025-05-27,Bus 2,D15,medical,4,18.0,10:30,10:36,completed
+T0183,2025-05-27,Car,D18,medical,1,6.5,11:05,11:15,completed
+T0184,2025-05-27,Bus 2,D08,shopping,5,16.0,13:15,13:23,completed
+T0185,2025-05-27,Car,D10,shopping,1,5.4,13:25,13:23,completed
+T0186,2025-05-28,Car,D13,shopping,1,18.8,10:10,10:15,completed
+T0187,2025-05-28,Bus 1,D09,shopping,7,7.2,13:25,13:24,completed
+T0188,2025-05-28,Bus 2,D08,social,4,20.3,13:35,13:38,completed
+T0189,2025-05-28,Bus 1,D16,medical,1,17.2,14:25,14:28,completed
+T0190,2025-05-29,Car,D15,social,3,23.4,08:10,08:11,completed
+T0191,2025-05-29,Car,D12,shopping,1,5.2,11:10,11:15,completed
+T0192,2025-05-29,Car,D17,shopping,3,22.2,12:35,12:40,completed
+T0193,2025-05-29,Bus 1,D04,social,1,20.6,12:40,12:41,completed
+T0194,2025-05-29,Bus 2,D09,day centre,7,7.2,13:45,14:00,completed
+T0195,2025-05-30,Bus 2,D07,shopping,5,12.2,08:15,08:24,completed
+T0196,2025-05-30,Car,D10,shopping,2,17.9,11:10,11:07,completed
+T0197,2025-05-30,Bus 1,D17,social,6,8.8,12:10,12:08,completed
+T0198,2025-05-30,Bus 2,D16,day centre,4,,13:00,,cancelled by us
+T0199,2025-05-30,Bus 1,D06,shopping,5,9.1,13:25,13:31,completed
+T0200,2025-05-30,Bus 1,D18,medical,3,13.3,14:30,14:40,completed
+T0201,2025-06-02,Bus 1,D08,social,1,6.8,10:45,10:43,completed
+T0202,2025-06-02,Car,D17,day centre,1,21.3,11:10,11:46,completed
+T0203,2025-06-02,Bus 1,D02,shopping,7,22.8,12:20,12:29,completed
+T0204,2025-06-02,Car,D03,medical,2,7.4,14:35,14:31,completed
+T0205,2025-06-02,Bus 1,D13,social,7,17.4,15:10,15:11,completed
+T0206,2025-06-03,Bus 2,D18,shopping,2,21.8,08:35,09:03,completed
+T0207,2025-06-03,Bus 2,D05,medical,4,4.8,10:20,10:21,completed
+T0208,2025-06-03,Bus 2,D12,day centre,5,7.2,12:20,12:21,completed
+T0209,2025-06-03,Bus 2,D06,medical,2,19.9,13:55,13:59,completed
+T0210,2025-06-04,Car,D09,social,1,16.9,08:15,08:20,completed
+T0211,2025-06-04,Bus 1,D01,medical,5,20.0,11:45,11:56,completed
+T0212,2025-06-04,Car,D02,day centre,1,4.3,14:40,14:45,completed
+T0213,2025-06-04,Bus 2,D06,medical,7,14.6,15:10,15:20,completed
+T0214,2025-06-05,Car,D06,shopping,1,5.5,10:15,10:34,completed
+T0215,2025-06-05,Car,D20,medical,2,8.9,11:40,11:36,completed
+T0216,2025-06-05,Bus 2,D14,social,6,6.3,13:55,14:10,completed
+T0217,2025-06-05,Car,D14,day centre,3,11.7,15:45,15:49,completed
+T0218,2025-06-06,Bus 2,D02,shopping,6,17.6,08:25,08:30,completed
+T0219,2025-06-06,Car,D05,day centre,1,12.8,09:45,09:46,completed
+T0220,2025-06-06,Bus 2,D11,medical,2,11.3,10:40,10:41,completed
+T0221,2025-06-06,Car,D14,day centre,3,7.1,11:45,12:00,completed
+T0222,2025-06-06,Bus 1,D10,medical,4,19.1,11:50,11:48,completed
+T0223,2025-06-09,Bus 1,D16,shopping,2,,10:15,,cancelled by client
+T0224,2025-06-09,Car,D22,shopping,2,13.7,11:00,11:01,completed
+T0225,2025-06-09,Bus 1,D06,shopping,5,17.1,11:50,11:47,completed
+T0226,2025-06-09,Car,D11,social,1,14.4,12:25,12:30,completed
+T0227,2025-06-09,Car,D05,medical,2,13.3,13:30,13:33,completed
+T0228,2025-06-09,Car,D21,social,2,11.0,16:00,16:02,completed
+T0229,2025-06-10,Bus 1,D16,day centre,6,13.3,10:35,10:46,completed
+T0230,2025-06-10,Bus 2,D05,medical,4,,13:50,,cancelled by client
+T0231,2025-06-10,Bus 1,D04,medical,6,18.5,14:00,14:01,completed
+T0232,2025-06-10,Bus 1,D17,shopping,5,11.0,15:35,15:40,completed
+T0233,2025-06-10,Car,D02,day centre,1,12.8,15:55,15:57,completed
+T0234,2025-06-11,Bus 2,D01,shopping,4,4.6,08:20,08:34,completed
+T0235,2025-06-11,Bus 1,D17,medical,7,3.6,11:25,11:26,completed
+T0236,2025-06-11,Bus 1,D11,medical,4,14.8,13:40,13:40,completed
+T0237,2025-06-11,Bus 2,D14,shopping,2,12.0,13:45,13:46,completed
+T0238,2025-06-11,Bus 2,D04,shopping,5,14.2,16:00,16:03,completed
+T0239,2025-06-11,Car,D09,medical,2,6.2,16:00,16:00,completed
+T0240,2025-06-12,Bus 1,D02,day centre,4,14.7,10:45,10:57,completed
+T0241,2025-06-12,Bus 2,D22,medical,2,22.0,10:55,11:09,completed
+T0242,2025-06-12,Bus 2,D01,medical,2,7.5,13:35,13:35,completed
+T0243,2025-06-12,Bus 1,D01,shopping,2,3.6,14:30,14:26,completed
+T0244,2025-06-13,Bus 2,D14,medical,3,18.8,08:15,08:15,completed
+T0245,2025-06-13,Car,D11,medical,2,4.2,08:50,08:55,completed
+T0246,2025-06-13,Car,D08,day centre,3,13.4,12:10,12:23,completed
+T0247,2025-06-13,Bus 2,D17,social,5,12.3,13:45,13:46,completed
+T0248,2025-06-13,Car,D04,medical,3,9.4,14:25,14:32,completed
+T0249,2025-06-16,Bus 2,D22,social,4,21.4,12:40,12:49,completed
+T0250,2025-06-16,Bus 2,D14,medical,4,20.5,13:40,13:39,completed
+T0251,2025-06-16,Bus 1,D09,shopping,7,8.3,13:50,13:51,completed
+T0252,2025-06-16,Car,D05,medical,3,,14:00,,cancelled by client
+T0253,2025-06-17,Bus 1,D12,medical,6,15.0,09:40,09:48,completed
+T0254,2025-06-17,Bus 2,D20,medical,6,20.5,10:05,10:09,completed
+T0255,2025-06-17,Bus 2,D21,medical,3,23.3,13:10,13:17,completed
+T0256,2025-06-17,Car,D18,social,3,4.4,13:20,13:20,completed
+T0257,2025-06-17,Car,D20,medical,3,15.0,14:40,15:12,completed
+T0258,2025-06-18,Bus 1,D08,day centre,2,15.5,08:25,08:31,completed
+T0259,2025-06-18,Bus 1,D14,medical,2,4.7,09:40,09:36,completed
+T0260,2025-06-18,Bus 1,D17,medical,7,5.2,12:20,12:31,completed
+T0261,2025-06-18,Bus 2,D17,shopping,7,16.0,13:30,13:41,completed
+T0262,2025-06-18,Car,D18,social,3,6.6,13:55,14:02,completed
+T0263,2025-06-19,Bus 1,D05,shopping,4,11.6,08:35,08:46,completed
+T0264,2025-06-19,Bus 2,D01,medical,6,13.8,09:40,09:46,completed
+T0265,2025-06-19,Car,D13,medical,3,11.8,11:40,11:42,completed
+T0266,2025-06-19,Bus 1,D16,shopping,5,8.8,12:30,12:36,completed
+T0267,2025-06-19,Bus 2,D12,social,3,9.4,13:35,13:36,completed
+T0268,2025-06-20,Car,D12,medical,3,5.1,08:00,08:27,completed
+T0269,2025-06-20,Car,D15,shopping,2,,09:35,,cancelled by client
+T0270,2025-06-20,Bus 2,D20,medical,5,5.8,10:20,10:16,completed
+T0271,2025-06-20,Bus 1,D16,shopping,1,12.8,13:30,13:35,completed
+T0272,2025-06-20,Bus 1,D11,medical,5,16.9,14:55,15:03,completed
+T0273,2025-06-23,Bus 1,D17,day centre,3,13.5,08:15,08:31,completed
+T0274,2025-06-23,Bus 2,D15,social,1,6.4,08:55,08:56,completed
+T0275,2025-06-23,Bus 1,D12,shopping,2,6.0,10:45,10:51,completed
+T0276,2025-06-23,Bus 1,D10,medical,6,11.0,11:40,11:50,completed
+T0277,2025-06-23,Bus 1,D20,social,6,22.7,14:25,14:25,completed
+T0278,2025-06-24,Bus 1,D02,day centre,1,18.8,09:50,10:04,completed
+T0279,2025-06-24,Bus 1,D12,shopping,1,,10:55,,cancelled by client
+T0280,2025-06-24,Bus 1,D05,day centre,1,12.3,12:45,12:54,completed
+T0281,2025-06-24,Bus 2,D11,social,4,18.2,13:45,14:10,completed
+T0282,2025-06-25,Bus 1,D02,shopping,4,7.9,11:15,11:20,completed
+T0283,2025-06-25,Bus 2,D17,shopping,4,8.0,11:25,11:40,completed
+T0284,2025-06-25,Bus 2,D11,shopping,7,20.4,14:00,14:15,completed
+T0285,2025-06-25,Bus 1,D15,shopping,5,11.0,14:45,14:45,completed
+T0286,2025-06-26,Bus 1,D21,medical,6,18.6,09:30,09:37,completed
+T0287,2025-06-26,Bus 2,D12,medical,2,3.8,11:45,11:48,completed
+T0288,2025-06-26,Bus 2,D02,shopping,2,4.8,13:20,13:25,completed
+T0289,2025-06-26,Car,D07,medical,2,19.8,14:40,14:37,completed
+T0290,2025-06-27,Bus 2,D18,medical,7,17.8,08:40,09:03,completed
+T0291,2025-06-27,Bus 1,D20,social,4,3.7,12:40,12:51,completed
+T0292,2025-06-27,Bus 2,D15,medical,5,10.0,12:55,12:58,completed
+T0293,2025-06-27,Bus 2,D02,shopping,2,15.0,15:30,15:31,completed
+T0294,2025-06-27,Bus 1,D22,social,5,6.2,15:55,16:04,completed
+T0295,2025-06-30,Bus 2,D21,shopping,6,21.9,08:35,08:35,completed
+T0296,2025-06-30,Car,D17,medical,1,18.2,11:40,11:41,completed
+T0297,2025-06-30,Car,D03,medical,2,13.9,13:25,13:34,completed
+T0298,2025-06-30,Bus 2,D08,shopping,6,22.2,14:20,14:30,completed
+T0299,2025-07-01,Bus 1,D01,social,2,11.1,08:45,08:49,completed
+T0300,2025-07-01,Bus 2,D09,day centre,7,7.8,08:45,09:10,completed
+T0301,2025-07-01,Bus 2,D09,shopping,1,,11:15,,cancelled by client
+T0302,2025-07-01,Bus 1,D20,medical,3,6.9,12:05,12:15,completed
+T0303,2025-07-01,Car,D08,shopping,3,,13:35,,cancelled by client
+T0304,2025-07-02,Bus 2,D08,medical,6,21.7,08:30,08:33,completed
+T0305,2025-07-02,Car,D13,day centre,2,5.7,11:55,12:01,completed
+T0306,2025-07-02,Bus 2,D21,shopping,6,4.4,12:20,12:27,completed
+T0307,2025-07-02,Bus 2,D11,social,4,12.9,14:10,14:38,completed
+T0308,2025-07-02,Car,D14,medical,3,9.7,15:20,15:26,completed
+T0309,2025-07-03,Car,D11,shopping,3,18.6,08:50,08:58,completed
+T0310,2025-07-03,Car,D05,medical,1,7.2,09:45,09:44,completed
+T0311,2025-07-03,Bus 1,D13,medical,6,18.5,11:15,11:15,completed
+T0312,2025-07-03,Car,D04,day centre,3,11.4,12:00,12:09,completed
+T0313,2025-07-03,Car,D08,day centre,2,,13:25,,cancelled by client
+T0314,2025-07-03,Bus 1,D15,social,4,11.8,15:15,15:15,completed
+T0315,2025-07-04,Bus 1,D05,shopping,5,14.5,10:45,10:49,completed
+T0316,2025-07-04,Car,D19,day centre,2,17.1,12:05,12:03,completed
+T0317,2025-07-04,Bus 1,D16,medical,4,21.4,12:55,12:56,completed
+T0318,2025-07-04,Bus 1,D01,shopping,2,11.2,13:50,13:55,completed
+T0319,2025-07-04,Bus 1,D12,medical,7,15.9,14:45,14:44,completed
+T0320,2025-07-07,Bus 1,D22,medical,6,10.4,09:00,09:01,completed
+T0321,2025-07-07,Bus 1,D22,shopping,4,,11:50,,cancelled by us
+T0322,2025-07-07,Bus 2,D19,medical,1,14.0,13:55,13:54,completed
+T0323,2025-07-07,Bus 1,D17,medical,6,20.6,15:15,15:18,completed
+T0324,2025-07-07,Bus 2,D21,medical,7,5.7,15:45,15:44,completed
+T0325,2025-07-08,Bus 2,D21,medical,2,12.5,10:50,10:50,completed
+T0326,2025-07-08,Bus 1,D20,medical,2,11.6,11:00,11:02,completed
+T0327,2025-07-08,Car,D03,social,1,11.4,13:20,13:17,completed
+T0328,2025-07-08,Bus 1,D15,medical,4,9.6,13:20,13:18,completed
+T0329,2025-07-08,Bus 2,D09,medical,5,,14:05,,cancelled by client
+T0330,2025-07-09,Car,D12,medical,3,,08:30,,cancelled by us
+T0331,2025-07-09,Car,D10,shopping,1,3.8,12:25,12:25,completed
+T0332,2025-07-09,Car,D17,medical,2,11.4,14:20,14:21,completed
+T0333,2025-07-09,Bus 2,D14,shopping,7,,14:40,,cancelled by client
+T0334,2025-07-10,Car,D21,medical,1,19.6,10:20,10:24,completed
+T0335,2025-07-10,Car,D22,day centre,1,,11:50,,cancelled by us
+T0336,2025-07-10,Bus 2,D12,medical,7,14.9,12:50,12:58,completed
+T0337,2025-07-10,Bus 1,D13,social,1,,13:50,,cancelled by client
+T0338,2025-07-10,Car,D02,day centre,2,6.9,15:10,15:07,completed
+T0339,2025-07-11,Bus 1,D04,shopping,5,22.6,10:35,10:36,completed
+T0340,2025-07-11,Car,D22,medical,3,7.2,11:00,10:57,completed
+T0341,2025-07-11,Car,D16,day centre,1,17.9,12:00,12:13,completed
+T0342,2025-07-11,Bus 1,D12,day centre,4,8.0,12:20,12:17,completed
+T0343,2025-07-11,Bus 1,D21,day centre,4,11.2,14:05,14:03,completed
+T0344,2025-07-14,Car,D01,medical,1,,08:05,,cancelled by client
+T0345,2025-07-14,Bus 2,D05,medical,5,9.1,08:10,08:11,completed
+T0346,2025-07-14,Car,D13,social,3,15.2,09:50,09:53,completed
+T0347,2025-07-14,Bus 1,D13,medical,4,19.3,13:10,13:07,completed
+T0348,2025-07-14,Bus 1,D15,day centre,4,15.8,15:55,15:56,completed
+T0349,2025-07-15,Bus 2,D06,day centre,5,20.9,10:05,10:05,completed
+T0350,2025-07-15,Car,D02,shopping,2,20.8,12:10,12:13,completed
+T0351,2025-07-15,Car,D14,medical,3,15.7,14:40,14:44,completed
+T0352,2025-07-15,Bus 1,D16,day centre,3,12.3,14:50,14:50,completed
+T0353,2025-07-16,Bus 2,D11,day centre,1,8.5,09:05,09:05,completed
+T0354,2025-07-16,Bus 1,D14,medical,5,16.1,11:05,11:06,completed
+T0355,2025-07-16,Car,D05,medical,1,14.5,12:50,12:50,completed
+T0356,2025-07-16,Bus 2,D05,medical,6,4.7,13:55,13:51,completed
+T0357,2025-07-16,Bus 2,D05,medical,1,8.6,15:30,15:30,completed
+T0358,2025-07-16,Bus 1,D20,medical,2,5.6,15:35,15:38,completed
+T0359,2025-07-17,Bus 2,D02,shopping,3,23.9,09:20,09:20,completed
+T0360,2025-07-17,Car,D15,shopping,1,16.6,09:30,09:27,completed
+T0361,2025-07-17,Bus 1,D10,medical,1,12.3,09:45,09:52,completed
+T0362,2025-07-17,Car,D03,shopping,1,10.7,13:50,13:52,completed
+T0363,2025-07-17,Bus 1,D08,medical,2,3.9,13:55,14:01,completed
+T0364,2025-07-17,Bus 2,D01,medical,5,,14:55,,cancelled by client
+T0365,2025-07-18,Bus 1,D02,medical,3,18.5,08:35,08:44,completed
+T0366,2025-07-18,Bus 2,D16,shopping,2,16.7,09:45,09:41,completed
+T0367,2025-07-18,Bus 1,D09,medical,1,20.7,12:20,12:18,completed
+T0368,2025-07-18,Bus 2,D22,day centre,1,13.0,12:45,12:45,completed
+T0369,2025-07-18,Car,D22,medical,1,16.3,14:15,14:23,completed
+T0370,2025-07-21,Bus 2,D11,shopping,2,,09:00,,cancelled by us
+T0371,2025-07-21,Car,D01,shopping,2,21.7,09:15,09:11,completed
+T0372,2025-07-21,Bus 2,D02,day centre,2,,13:50,,cancelled by us
+T0373,2025-07-21,Car,D03,medical,1,18.0,14:00,14:00,completed
+T0374,2025-07-21,Bus 1,D11,medical,3,20.2,14:40,14:38,completed
+T0375,2025-07-22,Bus 2,D09,day centre,1,,09:05,,cancelled by us
+T0376,2025-07-22,Car,D12,shopping,1,12.3,09:20,09:20,completed
+T0377,2025-07-22,Bus 2,D09,medical,4,,12:00,,cancelled by us
+T0378,2025-07-22,Bus 2,D19,social,1,,13:30,,cancelled by us
+T0379,2025-07-22,Car,D06,shopping,3,3.6,13:40,13:37,completed
+T0380,2025-07-23,Car,D18,medical,2,22.9,08:05,08:05,completed
+T0381,2025-07-23,Car,D19,day centre,1,11.3,11:10,11:17,completed
+T0382,2025-07-23,Bus 1,D22,medical,6,22.0,11:35,11:35,completed
+T0383,2025-07-23,Bus 1,D01,medical,2,23.5,14:25,14:26,completed
+T0384,2025-07-24,Bus 2,D09,medical,3,,08:35,,cancelled by us
+T0385,2025-07-24,Bus 2,D02,shopping,7,,10:30,,cancelled by us
+T0386,2025-07-24,Car,D11,medical,3,6.3,11:05,11:33,completed
+T0387,2025-07-24,Bus 2,D22,shopping,5,,12:45,,cancelled by us
+T0388,2025-07-24,Bus 1,D14,shopping,1,6.6,13:40,13:50,completed
+T0389,2025-07-25,Bus 1,D02,day centre,6,14.6,08:30,08:30,completed
+T0390,2025-07-25,Car,D02,day centre,2,5.4,11:55,11:56,completed
+T0391,2025-07-25,Bus 1,D16,social,7,7.0,12:30,12:43,completed
+T0392,2025-07-25,Bus 1,D01,social,4,6.8,14:00,14:09,completed
+T0393,2025-07-25,Bus 2,D15,social,3,,15:10,,cancelled by us
+T0394,2025-07-28,Car,D17,social,2,7.7,09:25,09:24,completed
+T0395,2025-07-28,Bus 1,D06,medical,2,15.2,10:55,10:53,completed
+T0396,2025-07-28,Car,D13,medical,1,17.1,11:05,11:11,completed
+T0397,2025-07-28,Bus 1,D17,medical,1,,14:40,,cancelled by client
+T0398,2025-07-28,Bus 2,D20,day centre,5,20.8,15:05,15:12,completed
+T0399,2025-07-29,Car,D15,medical,1,,09:10,,cancelled by client
+T0400,2025-07-29,Bus 1,D17,day centre,1,17.2,09:25,09:33,completed
+T0401,2025-07-29,Bus 1,D16,medical,1,18.2,11:55,11:58,completed
+T0402,2025-07-29,Car,D04,medical,2,22.3,12:40,12:55,completed
+T0403,2025-07-29,Car,D04,medical,3,15.6,14:30,14:29,completed
+T0404,2025-07-29,Bus 2,D21,shopping,7,15.1,15:40,15:50,completed
+T0405,2025-07-30,Bus 1,D02,day centre,2,5.2,08:15,08:24,completed
+T0406,2025-07-30,Bus 2,D09,medical,5,7.9,09:00,09:05,completed
+T0407,2025-07-30,Car,D17,shopping,3,6.5,12:35,12:34,completed
+T0408,2025-07-30,Car,D17,medical,3,14.7,13:45,13:58,completed
+T0409,2025-07-30,Bus 1,D03,social,4,6.2,14:15,14:22,completed
+T0410,2025-07-31,Bus 2,D11,shopping,6,9.6,13:00,13:08,completed
+T0411,2025-07-31,Car,D04,shopping,3,17.8,13:45,13:46,completed
+T0412,2025-07-31,Bus 1,D22,medical,6,19.6,13:45,13:46,completed
+T0413,2025-07-31,Bus 2,D14,shopping,7,4.2,15:50,15:50,completed
+T0414,2025-08-01,Car,D22,social,2,9.5,08:30,08:45,completed
+T0415,2025-08-01,Bus 1,D21,shopping,1,22.4,11:40,11:49,completed
+T0416,2025-08-01,Bus 2,D11,shopping,4,7.0,11:45,11:47,completed
+T0417,2025-08-01,Car,D12,day centre,1,13.6,14:40,14:50,completed
+T0418,2025-08-01,Bus 1,D03,medical,4,22.6,16:00,16:05,completed
+T0419,2025-08-04,Bus 2,D18,social,5,18.4,09:20,09:29,completed
+T0420,2025-08-04,Bus 1,D14,medical,4,19.3,12:00,12:09,completed
+T0421,2025-08-04,Car,D01,medical,3,18.1,12:15,12:16,completed
+T0422,2025-08-04,Bus 1,D21,shopping,4,18.5,14:10,14:08,completed
+T0423,2025-08-05,Bus 2,D05,medical,4,17.6,09:30,09:42,completed
+T0424,2025-08-05,Bus 1,D01,day centre,3,7.4,09:40,09:36,completed
+T0425,2025-08-05,Car,D14,day centre,1,7.6,11:50,11:57,completed
+T0426,2025-08-05,Bus 1,D21,shopping,2,10.9,11:55,11:59,completed
+T0427,2025-08-05,Bus 2,D05,medical,1,20.9,13:55,14:09,completed
+T0428,2025-08-06,Bus 2,D03,medical,4,9.8,09:55,09:56,completed
+T0429,2025-08-06,Car,D15,social,1,12.8,11:00,11:03,completed
+T0430,2025-08-06,Bus 2,D22,medical,2,14.1,13:20,13:21,completed
+T0431,2025-08-06,Bus 1,D06,social,6,5.7,14:50,14:57,completed
+T0432,2025-08-06,Car,D12,social,1,10.9,15:00,14:56,completed
+T0433,2025-08-07,Bus 2,D10,medical,6,12.6,08:10,08:10,completed
+T0434,2025-08-07,Bus 2,D11,medical,5,18.8,10:45,10:45,completed
+T0435,2025-08-07,Bus 1,D18,shopping,2,10.5,10:50,10:52,completed
+T0436,2025-08-07,Bus 1,D16,medical,3,20.4,11:45,11:48,completed
+T0437,2025-08-07,Car,D10,medical,3,11.6,14:10,14:06,completed
+T0438,2025-08-08,Bus 2,D05,shopping,1,14.1,08:55,09:01,completed
+T0439,2025-08-08,Bus 1,D19,social,5,,09:20,,cancelled by us
+T0440,2025-08-08,Car,D03,medical,2,6.3,11:10,11:08,completed
+T0441,2025-08-08,Bus 2,D08,social,6,10.6,14:10,14:11,completed
+T0442,2025-08-08,Bus 2,D09,social,1,,15:05,,cancelled by client
+T0443,2025-08-11,Bus 1,D08,medical,5,22.1,08:45,08:47,completed
+T0444,2025-08-11,Bus 2,D15,shopping,7,21.1,08:55,09:07,completed
+T0445,2025-08-11,Car,D09,social,3,11.1,10:20,10:22,completed
+T0446,2025-08-11,Bus 1,D04,social,3,20.6,10:30,10:39,completed
+T0447,2025-08-11,Bus 1,D20,medical,3,22.1,11:55,11:54,completed
+T0448,2025-08-11,Bus 2,D19,medical,3,18.3,13:30,13:35,completed
+T0449,2025-08-12,Bus 1,D22,medical,4,17.1,08:55,08:54,completed
+T0450,2025-08-12,Car,D15,medical,3,21.0,10:05,10:05,completed
+T0451,2025-08-12,Car,D10,shopping,3,5.4,11:20,11:16,completed
+T0452,2025-08-12,Car,D15,shopping,2,7.7,13:25,13:34,completed
+T0453,2025-08-12,Car,D09,medical,1,4.9,15:15,15:40,completed
+T0454,2025-08-13,Car,D06,medical,2,7.2,08:00,07:58,completed
+T0455,2025-08-13,Car,D10,shopping,1,19.7,09:40,09:54,completed
+T0456,2025-08-13,Bus 1,D17,day centre,6,19.2,10:30,10:27,completed
+T0457,2025-08-13,Bus 1,D13,medical,2,8.4,12:35,12:32,completed
+T0458,2025-08-13,Car,D22,medical,3,18.0,14:30,14:37,completed
+T0459,2025-08-14,Car,D11,social,3,11.0,09:50,09:54,completed
+T0460,2025-08-14,Bus 2,D21,medical,2,18.3,11:15,11:24,completed
+T0461,2025-08-14,Bus 2,D13,medical,4,9.7,12:45,12:53,completed
+T0462,2025-08-14,Bus 2,D10,shopping,2,21.2,14:00,14:07,completed
+T0463,2025-08-14,Bus 1,D06,day centre,6,7.1,14:10,14:11,completed
+T0464,2025-08-15,Car,D19,day centre,1,5.4,10:00,10:01,completed
+T0465,2025-08-15,Car,D03,shopping,3,3.5,13:10,13:23,completed
+T0466,2025-08-15,Bus 1,D05,medical,5,13.3,13:10,13:10,completed
+T0467,2025-08-15,Bus 2,D02,shopping,6,7.7,14:30,14:43,completed
+T0468,2025-08-15,Car,D16,medical,1,17.7,15:25,15:35,completed
+T0469,2025-08-18,Bus 1,D11,medical,7,20.2,08:00,08:01,completed
+T0470,2025-08-18,Bus 1,D05,medical,5,13.6,12:20,12:16,completed
+T0471,2025-08-18,Bus 1,D20,medical,3,3.6,13:20,13:24,completed
+T0472,2025-08-18,Car,D02,day centre,1,17.0,14:50,14:47,completed
+T0473,2025-08-18,Bus 1,D18,shopping,2,17.7,14:55,15:09,completed
+T0474,2025-08-19,Car,D12,medical,2,17.3,12:10,12:24,completed
+T0475,2025-08-19,Bus 2,D04,day centre,3,,12:55,,cancelled by client
+T0476,2025-08-19,Bus 2,D20,social,2,23.5,15:20,15:23,completed
+T0477,2025-08-19,Car,D03,medical,2,8.3,15:30,15:34,completed
+T0478,2025-08-20,Car,D08,day centre,3,17.9,08:45,08:44,completed
+T0479,2025-08-20,Bus 2,D21,day centre,1,,11:30,,cancelled by us
+T0480,2025-08-20,Bus 1,D02,shopping,2,5.2,13:15,13:16,completed
+T0481,2025-08-20,Bus 2,D01,shopping,5,9.7,14:05,14:03,completed
+T0482,2025-08-21,Car,D06,day centre,3,10.5,08:50,08:54,completed
+T0483,2025-08-21,Bus 1,D13,day centre,7,12.2,09:30,09:34,completed
+T0484,2025-08-21,Bus 1,D11,medical,2,18.4,11:55,11:57,completed
+T0485,2025-08-21,Car,D19,day centre,3,12.5,12:00,12:01,completed
+T0486,2025-08-21,Car,D13,shopping,3,12.0,14:30,14:38,completed
+T0487,2025-08-22,Car,D20,medical,3,12.1,09:45,09:46,completed
+T0488,2025-08-22,Bus 2,D15,medical,7,13.8,10:50,10:51,completed
+T0489,2025-08-22,Car,D11,day centre,2,6.0,13:45,13:43,completed
+T0490,2025-08-22,Bus 2,D05,medical,4,10.0,15:45,15:52,completed
+T0491,2025-08-22,Car,D19,day centre,1,15.1,15:55,16:10,completed
+T0492,2025-08-26,Bus 1,D16,shopping,5,,08:35,,cancelled by client
+T0493,2025-08-26,Car,D21,shopping,2,14.2,11:10,11:13,completed
+T0494,2025-08-26,Car,D06,social,1,9.7,15:55,15:56,completed
+T0495,2025-08-26,Bus 2,D09,shopping,4,16.6,16:00,16:01,completed
+T0496,2025-08-27,Bus 1,D01,medical,6,22.2,09:10,09:11,completed
+T0497,2025-08-27,Car,D11,medical,1,10.2,11:00,11:01,completed
+T0498,2025-08-27,Bus 2,D18,shopping,5,19.9,11:05,11:11,completed
+T0499,2025-08-27,Bus 1,D20,shopping,2,8.2,14:50,14:58,completed
+T0500,2025-08-28,Bus 2,D19,medical,3,7.4,09:05,09:11,completed
+T0501,2025-08-28,Bus 1,D12,medical,6,21.4,09:55,09:54,completed
+T0502,2025-08-28,Car,D15,social,3,19.4,11:50,11:46,completed
+T0503,2025-08-28,Car,D13,medical,3,21.7,14:40,14:42,completed
+T0504,2025-08-28,Bus 1,D10,day centre,5,3.9,14:50,14:50,completed
+T0505,2025-08-29,Bus 2,D21,day centre,3,,09:00,,cancelled by client
+T0506,2025-08-29,Car,D08,medical,3,22.7,12:05,12:08,completed
+T0507,2025-08-29,Car,D06,day centre,2,9.5,13:15,13:23,completed
+T0508,2025-08-29,Bus 2,D19,day centre,2,9.7,15:45,15:49,completed
+T0509,2025-08-29,Bus 1,D03,day centre,4,6.3,15:50,15:53,completed
+T0510,2025-09-01,Bus 2,D13,social,1,6.0,10:10,10:10,completed
+T0511,2025-09-01,Bus 1,D18,medical,7,15.8,10:30,10:33,completed
+T0512,2025-09-01,Bus 2,D05,medical,5,13.6,12:20,12:19,completed
+T0513,2025-09-01,Bus 2,D01,medical,4,12.7,14:05,14:08,completed
+T0514,2025-09-01,Car,D05,medical,1,14.8,14:50,15:02,completed
+T0515,2025-09-02,Bus 2,D09,day centre,7,7.9,09:10,09:07,completed
+T0516,2025-09-02,Bus 1,D10,social,1,11.3,09:55,09:56,completed
+T0517,2025-09-02,Bus 1,D21,medical,6,5.9,10:55,11:05,completed
+T0518,2025-09-02,Bus 1,D06,shopping,6,14.5,11:55,12:00,completed
+T0519,2025-09-02,Bus 2,D13,medical,3,14.0,15:30,15:39,completed
+T0520,2025-09-03,Bus 2,D18,shopping,1,13.4,09:25,09:34,completed
+T0521,2025-09-03,Bus 1,D02,shopping,4,6.3,10:00,10:05,completed
+T0522,2025-09-03,Car,D05,day centre,1,,13:10,,cancelled by us
+T0523,2025-09-03,Bus 1,D09,shopping,2,12.0,15:10,15:30,completed
+T0524,2025-09-03,Car,D01,medical,3,14.5,15:15,15:11,completed
+T0525,2025-09-04,Car,D15,social,2,4.9,08:15,08:21,completed
+T0526,2025-09-04,Bus 2,D06,shopping,6,15.4,08:20,08:50,completed
+T0527,2025-09-04,Car,D16,medical,3,11.8,12:20,12:25,completed
+T0528,2025-09-04,Bus 1,D20,medical,1,8.0,12:25,12:23,completed
+T0529,2025-09-04,Car,D18,medical,2,21.5,14:05,14:06,completed
+T0530,2025-09-05,Car,D06,shopping,1,5.9,08:55,08:55,completed
+T0531,2025-09-05,Bus 1,D01,medical,1,,10:30,,cancelled by client
+T0532,2025-09-05,Car,D19,day centre,1,18.6,12:40,12:43,completed
+T0533,2025-09-05,Bus 1,D21,social,7,18.1,14:45,14:53,completed
+T0534,2025-09-05,Car,D04,day centre,3,5.8,15:25,15:38,completed
+T0535,2025-09-05,Bus 2,D06,day centre,6,16.1,15:45,15:49,completed
+T0536,2025-09-08,Bus 2,D16,medical,4,20.6,10:05,10:10,completed
+T0537,2025-09-08,Car,D21,social,3,,11:30,,cancelled by client
+T0538,2025-09-08,Bus 2,D15,medical,6,7.9,11:35,11:39,completed
+T0539,2025-09-08,Bus 2,D04,medical,1,20.6,12:55,12:51,completed
+T0540,2025-09-08,Bus 1,D12,medical,5,20.1,14:40,14:36,completed
+T0541,2025-09-09,Bus 2,D15,medical,2,22.3,10:00,10:08,completed
+T0542,2025-09-09,Bus 1,D19,shopping,5,20.4,10:30,10:32,completed
+T0543,2025-09-09,Bus 2,D01,medical,5,5.0,11:10,11:20,completed
+T0544,2025-09-09,Bus 1,D16,medical,2,10.6,11:25,11:27,completed
+T0545,2025-09-09,Car,D05,medical,1,19.3,13:40,13:36,completed
+T0546,2025-09-09,Bus 2,D05,medical,7,9.3,15:20,15:21,completed
+T0547,2025-09-10,Bus 2,D18,shopping,1,5.1,09:20,09:27,completed
+T0548,2025-09-10,Bus 2,D18,social,6,13.6,12:00,12:09,completed
+T0549,2025-09-10,Bus 1,D02,shopping,2,19.6,12:10,12:10,completed
+T0550,2025-09-10,Bus 2,D01,medical,5,23.9,13:05,13:05,completed
+T0551,2025-09-10,Bus 1,D21,medical,3,14.4,14:15,14:22,completed
+T0552,2025-09-11,Bus 2,D15,medical,4,8.5,10:00,10:09,completed
+T0553,2025-09-11,Car,D18,day centre,2,20.7,11:35,11:42,completed
+T0554,2025-09-11,Bus 2,D13,medical,1,,11:55,,cancelled by client
+T0555,2025-09-11,Car,D10,medical,1,14.3,12:35,12:44,completed
+T0556,2025-09-11,Car,D01,medical,3,10.7,15:05,15:06,completed
+T0557,2025-09-11,Bus 2,D18,day centre,4,19.9,15:10,15:20,completed
+T0558,2025-09-12,Bus 2,D12,shopping,2,4.7,08:00,08:00,completed
+T0559,2025-09-12,Bus 1,D02,shopping,2,22.5,08:15,08:21,completed
+T0560,2025-09-12,Bus 2,D18,social,1,5.4,10:05,10:14,completed
+T0561,2025-09-12,Bus 1,D02,shopping,6,,11:35,,cancelled by client
+T0562,2025-09-12,Bus 2,D11,social,6,16.9,11:55,11:59,completed
+T0563,2025-09-15,Car,D15,medical,3,6.3,08:45,08:42,completed
+T0564,2025-09-15,Bus 2,D08,medical,5,17.8,10:45,10:42,completed
+T0565,2025-09-15,Bus 2,D02,social,7,19.4,12:10,12:08,completed
+T0566,2025-09-15,Bus 1,D09,medical,3,19.6,14:30,14:39,completed
+T0567,2025-09-15,Car,D04,medical,2,,14:45,,cancelled by client
+T0568,2025-09-16,Bus 2,D04,day centre,7,9.8,08:10,08:18,completed
+T0569,2025-09-16,Car,D10,day centre,2,22.0,09:20,09:28,completed
+T0570,2025-09-16,Bus 2,D10,medical,1,21.7,10:40,11:10,completed
+T0571,2025-09-16,Bus 2,D03,day centre,1,23.7,12:40,12:44,completed
+T0572,2025-09-16,Bus 1,D22,medical,5,4.8,12:50,12:48,completed
+T0573,2025-09-16,Car,D01,medical,3,,12:55,,cancelled by client
+T0574,2025-09-17,Bus 2,D10,medical,3,6.9,10:30,10:34,completed
+T0575,2025-09-17,Bus 1,D06,medical,2,15.6,11:55,11:58,completed
+T0576,2025-09-17,Bus 2,D01,medical,5,8.3,12:00,12:10,completed
+T0577,2025-09-17,Bus 1,D10,shopping,1,7.1,13:45,13:48,completed
+T0578,2025-09-17,Bus 1,D05,medical,7,10.7,15:05,15:05,completed
+T0579,2025-09-18,Bus 2,D11,social,2,,08:25,,cancelled by client
+T0580,2025-09-18,Bus 2,D06,medical,5,18.5,11:15,11:21,completed
+T0581,2025-09-18,Car,D04,day centre,3,16.0,14:50,14:59,completed
+T0582,2025-09-18,Bus 1,D11,medical,4,16.5,15:45,15:51,completed
+T0583,2025-09-18,Bus 2,D21,medical,7,17.3,15:45,15:45,completed
+T0584,2025-09-19,Bus 2,D10,shopping,1,,08:00,,cancelled by client
+T0585,2025-09-19,Car,D05,day centre,1,18.0,11:45,11:46,completed
+T0586,2025-09-19,Bus 2,D13,medical,6,5.7,11:55,12:05,completed
+T0587,2025-09-19,Car,D01,day centre,2,20.3,13:35,13:38,completed
+T0588,2025-09-19,Bus 2,D09,shopping,7,21.3,15:45,15:45,completed
+T0589,2025-09-22,Car,D12,shopping,1,6.6,08:25,08:25,completed
+T0590,2025-09-22,Bus 2,D01,medical,1,7.9,10:10,10:07,completed
+T0591,2025-09-22,Car,D11,medical,1,17.3,10:45,10:57,completed
+T0592,2025-09-22,Car,D03,day centre,2,13.2,11:40,11:46,completed
+T0593,2025-09-22,Bus 2,D11,social,3,13.3,13:15,13:14,completed
+T0594,2025-09-23,Bus 2,D22,medical,2,,08:05,,cancelled by client
+T0595,2025-09-23,Bus 1,D15,medical,3,,09:05,,cancelled by client
+T0596,2025-09-23,Car,D10,medical,1,,09:45,,cancelled by client
+T0597,2025-09-23,Bus 1,D14,shopping,7,6.9,10:20,10:31,completed
+T0598,2025-09-23,Bus 1,D08,medical,2,13.3,14:20,14:34,completed
+T0599,2025-09-24,Bus 1,D14,shopping,2,13.9,11:55,12:04,completed
+T0600,2025-09-24,Car,D04,social,1,3.6,14:15,14:24,completed
+T0601,2025-09-24,Car,D20,social,2,12.3,15:30,15:42,completed
+T0602,2025-09-24,Bus 1,D15,social,6,19.6,15:40,15:47,completed
+T0603,2025-09-25,Bus 1,D20,medical,2,21.7,08:30,08:31,completed
+T0604,2025-09-25,Car,D22,day centre,2,5.0,10:45,10:47,completed
+T0605,2025-09-25,Car,D02,day centre,3,,12:45,,cancelled by client
+T0606,2025-09-25,Bus 2,D11,medical,7,7.4,13:10,13:19,completed
+T0607,2025-09-26,Bus 1,D02,day centre,3,6.4,09:00,08:58,completed
+T0608,2025-09-26,Car,D14,medical,1,15.9,09:30,09:32,completed
+T0609,2025-09-26,Bus 1,D09,medical,6,20.4,10:30,10:26,completed
+T0610,2025-09-26,Bus 2,D03,social,7,16.5,10:50,10:46,completed
+T0611,2025-09-26,Car,D20,social,1,5.3,12:35,12:35,completed
+T0612,2025-09-26,Car,D16,shopping,3,12.5,14:55,14:56,completed
+T0613,2025-09-29,Bus 2,D06,social,5,8.2,08:10,08:33,completed
+T0614,2025-09-29,Bus 2,D16,day centre,6,20.7,09:15,09:15,completed
+T0615,2025-09-29,Bus 2,D10,medical,4,11.6,10:20,10:28,completed
+T0616,2025-09-29,Bus 1,D15,social,6,13.1,12:55,12:58,completed
+T0617,2025-09-29,Car,D05,medical,1,8.7,15:05,15:06,completed
+T0618,2025-09-30,Car,D22,medical,3,6.2,11:10,11:18,completed
+T0619,2025-09-30,Bus 1,D13,medical,3,,11:10,,cancelled by client
+T0620,2025-09-30,Bus 2,D17,medical,7,10.2,14:45,15:07,completed
+T0621,2025-09-30,Bus 1,D18,social,7,11.2,15:05,15:01,completed
