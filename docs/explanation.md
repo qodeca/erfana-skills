@@ -107,7 +107,7 @@ The hooks are a safety net that comes with the plugin. They work in any project 
 
 The last two only act while an interview is open. While the interview is open, it ends every message with a hidden marker – a **sentinel** – and the guard checks for it. With no marker in the reply, the guard does nothing. The status commands use a sentinel the other way round: their output carries a marker that tells `verify-completion` the brief is not a success claim.
 
-`post-compact-reminder` also names the run's state file while an `erfana:autopilot` run is active. Today this output does not reach Claude: Claude Code writes the output of a `PostCompact` hook to its debug log, not to the model's context, and Qwen Code discards it. So after a compaction, run `/erfana:autopilot resume` (on Qwen Code, `/autopilot resume`) to pick the run up again.
+`post-compact-reminder` also names the run's state file while an `erfana:autopilot` run is active. Today this output does not reach Claude: Claude Code writes the output of a `PostCompact` hook to its debug log, not to the model's context, and Qwen Code discards it. So after a compaction, run `/erfana:autopilot resume` to pick the run up again.
 
 ### What fail open means
 
@@ -133,10 +133,10 @@ This works because Qwen Code converts the plugin on your machine when you instal
 
 What you notice as a Qwen Code user:
 
-- **Slash commands have no prefix.** You type `/lens-review`, not `/erfana:lens-review`. If a name clashes with a Qwen Code built-in command, the erfana command becomes `/erfana.<name>`.
+- **Commands have no prefix, skills do.** You type `/lens-review`, not `/erfana:lens-review`, but `/erfana:issue`, not `/issue`. If a command's name clashes with a Qwen Code built-in command, the erfana command becomes `/erfana.<name>`.
 - **Updates come from releases.** Qwen Code installs the latest tagged GitHub release, so a fix reaches you when it is released, not when it is merged.
 - **Some limits are not applied.** The tool pre-approvals that skills and commands declare are not read on Qwen Code, and a few agent settings are dropped during the conversion.
-- **The compaction reminder has no effect.** The hook runs, but Qwen Code discards its output. On Claude Code the output also stays out of the model's context, so on both hosts you resume a compacted autopilot run yourself (`/autopilot resume` here).
+- **The compaction reminder has no effect.** The hook runs, but Qwen Code discards its output. On Claude Code the output also stays out of the model's context, so on both hosts you resume a compacted autopilot run yourself (`/erfana:autopilot resume`).
 - **Skills may load less reliably.** Qwen Code can be slower to recognise that a request matches a skill. Naming the skill or the kind of work directly helps.
 
 The hooks themselves need nothing extra on Qwen Code. Both hosts read the same `hooks/hooks.json`, and both read a hook's exit code the same way, so the same scripts block and allow the same things.
