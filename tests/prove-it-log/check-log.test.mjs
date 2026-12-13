@@ -13,7 +13,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const SCRIPT = fileURLToPath(new URL('../../skills/prove-it/scripts/check-log.mjs', import.meta.url))
-const CWD = '/work/app'
+let CWD = '/work/app'
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-log-'))
 test.after(() => fs.rmSync(dir, { recursive: true, force: true }))
 let n = 0
@@ -201,4 +201,17 @@ test('claude: a command left in the background proves nothing yet; a subagent is
   const log = write('claude', [['Bash', { command: 'npm test' }, 'started', { result: { backgroundTaskId: 'b1' } }], ['Agent', { prompt: 'x' }, 'wrote 999 rows']])
   assert.match(run(log, [['proven', '`npm test` is green']]).out, /result not seen/)
   assert.match(run(log, [['proven', 'src "wrote 999 rows"']]).out, /quote not seen/)
+})
+test('windows: Git Bash paths and drive paths name the same folder', { skip: process.platform !== 'win32' }, () => {
+  CWD = 'C:\\work\\app'
+  try {
+    for (const host of ['claude', 'qwen']) {
+      const here = ['Bash', { command: 'cd /c/work/app && npm test' }, 'pass 10']; const row = [['proven', '`npm test` printed "pass 10"']]
+      const good = run(write(host, [here]), row)
+      assert.equal(good.code, 0, good.out); assert.doesNotMatch(good.out, /outside the project/)
+      assert.match(run(write(host, [here, ['Edit', { file_path: 'c:\\work\\app\\src\\a.js', new_string: 'b' }, 'ok']]), row).out, /out of date: .*src\/a\.js/)
+      assert.match(run(write(host, [here, ['Bash', { command: 'cp b.js /c/work/app/src/a.js' }]]), row).out, /May be out of date/)
+      assert.match(run(write(host, [['Bash', { command: 'cd /d/copy && npm test' }, 'pass 10']]), row).out, /outside the project/)
+    }
+  } finally { CWD = '/work/app' }
 })
