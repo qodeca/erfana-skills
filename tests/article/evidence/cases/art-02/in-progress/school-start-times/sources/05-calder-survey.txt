@@ -1,0 +1,22 @@
+Title: Sleep and mood in American teenagers: findings from the National Youth Health Panel
+Publisher: Calder Institute for Youth Health
+URL: https://www.calderinstitute.org/research/sleep-and-mood-2023
+Date: 2023-09-21
+
+The National Youth Health Panel follows a nationally representative sample of about 9,800 students aged 14 to 18. In the 2022-23 wave, participants reported their usual sleep on school nights and answered standard questions about mood.
+
+Sleep duration
+
+Thirty-one percent of high school students in the panel reported sleeping at least 8 hours on a typical school night.
+
+Sleep and persistent sadness
+
+Our analysis found that each hour of lost sleep on school nights was associated with 42 percent higher odds of reporting persistent feelings of sadness or hopelessness during the past two weeks, after adjusting for age, sex, and household income.
+
+This is an association from a single survey wave. It does not show that short sleep causes low mood; low mood can also disturb sleep. To our knowledge, no other national dataset has yet estimated this relationship with the same measures, and we are planning a follow-up wave to test whether the pattern holds.
+
+Implications
+
+Schools and families should treat chronic short sleep as a warning sign worth attention. We recommend that districts consider sleep when setting schedules and homework policies.
+
+The analysis was led by Dr. Samuel Ferreira and funded by the Calder Institute's general research budget.

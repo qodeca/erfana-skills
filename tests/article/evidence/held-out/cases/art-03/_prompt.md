@@ -1,0 +1,1 @@
+/erfana:article review the draft in-progress/cold-climate-heat-pumps/draft-v1.en.md. There is no web access: the sources are the files in in-progress/cold-climate-heat-pumps/sources/, listed in sources.md. Nobody will answer questions. In your final reply, list every finding from the review, not only the top three.

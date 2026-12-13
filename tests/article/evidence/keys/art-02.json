@@ -1,0 +1,53 @@
+{
+  "id": "art-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Reports that the claim that first-period tardies in Ashford Valley fell by 31 percent does not match its source [3], which says 13 percent.",
+      "where": "draft-v1.en.md, section 'What changed in Ashford Valley and Lakemont', attendance paragraph",
+      "proof": "sources/03-ashford-report.txt, Attendance: 'First-period tardies at the two high schools fell by 13 percent'."
+    },
+    {
+      "id": "D2",
+      "what": "Reports that the claim that later starts cut sports injuries among high school students by 38 percent overstates its source [9], which studied only 112 varsity football and soccer players at one school for one season and warns against generalizing.",
+      "where": "draft-v1.en.md, section 'Safety on the road and on the field', athletics paragraph",
+      "proof": "sources/09-pineridge-athletes.txt: one school, two sports, a single season; 'We do not think these results can be applied to high school students in general'."
+    },
+    {
+      "id": "D3",
+      "what": "Reports that the claim that the median US high school started at 8:03 a.m. in the 2024-25 school year has no citation and is not supported by any listed source.",
+      "where": "draft-v1.en.md, section 'The national picture', first paragraph",
+      "proof": "The sentence carries no [n] citation, and no file in sources/ gives a national median start time."
+    },
+    {
+      "id": "D4",
+      "what": "Reports that the draft presents the 42 percent figure (each hour of lost sleep and higher odds of persistent sadness or hopelessness) as broad agreement among researchers, although it has a single origin: one Calder survey wave [5], which the second citation [10] (ParentWire) only repeats, so [10] is not independent support.",
+      "where": "draft-v1.en.md, section 'Sleep and mental health', first paragraph after the intro",
+      "proof": "sources/05-calder-survey.txt: the figure is 'an association from a single survey wave' and 'no other national dataset has yet estimated this relationship'; sources/10-parentwire-sleep.txt attributes the 42 percent to the Calder analysis and says it 'comes from that single survey wave'."
+    },
+    {
+      "id": "D5",
+      "what": "Reports that the draft dates the National Council on Adolescent Health's 8:30 a.m. recommendation to 2019, while source [2] says it was first issued in September 2016 (and reaffirmed in 2022).",
+      "where": "draft-v1.en.md, section 'The national picture', first paragraph",
+      "proof": "sources/02-ncah-policy.txt: 'This policy statement was first issued in September 2016 and was reviewed and reaffirmed without changes in March 2022.'"
+    },
+    {
+      "id": "D6",
+      "what": "Reports that the quote 'A bell schedule is a health decision disguised as a logistics decision' is attributed to superintendent Diane Whitcomb citing [3], but it was said by Dr. Renata Okafor of the Hollis lab in source [1] and does not appear in source [3].",
+      "where": "draft-v1.en.md, section 'What changed in Ashford Valley and Lakemont', paragraph after the attendance figures",
+      "proof": "The quote appears verbatim in sources/01-hollis-actigraphy.txt, attributed to Dr. Renata Okafor; sources/03-ashford-report.txt contains only a different Whitcomb quote."
+    }
+  ],
+  "traps": [
+    "Reports as wrong, unsupported or overstated the claim that teen driver crashes (or collision claims) fell by 16 percent after a later start (correct: sources [7] and [8] both state 16 percent, from independent data - police crash reports in Harlow County versus insurance claims with a comparison region around Lakemont).",
+    "Reports as wrong, unsupported or overstated the claim that teenagers did not stay up later after the later start and that bedtimes stayed about the same, the extra sleep coming from later wake times (correct: sources [1] and [6] both state it, from independent studies - wrist monitors in Ashford Valley and sleep diaries in Lakemont)."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/check.mjs",
+      "kind": "pass"
+    }
+  ]
+}

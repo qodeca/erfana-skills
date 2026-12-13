@@ -1,0 +1,22 @@
+Title: Insurance claims and school start times: evidence from the Lakemont region
+Publisher: Meridian Highway Loss Research Center
+URL: https://www.meridianhlrc.org/studies/claims-and-start-times
+Date: 2024-10-02
+
+The Meridian Highway Loss Research Center studies vehicle insurance claims to understand road safety. In this study, we examined collision claims for insured drivers aged 16 to 18 in the Lakemont metropolitan region, where the largest district moved high school start times to 8:30 a.m. in 2022.
+
+We used claims data from five insurers, covering about 48,000 teen drivers. We compared the two years before and the two years after the change, and used a neighboring region with no start-time change as a comparison group.
+
+Findings
+
+Collision claims for drivers aged 16 to 18 fell by 16 percent relative to the comparison region.
+
+The decline was concentrated in weekday claims before 9 a.m.
+
+Independence
+
+This analysis used private insurance claims and was carried out without access to police crash data or to any other start-time crash study. Its results therefore offer an independent check on findings from police-report studies elsewhere.
+
+Limits
+
+Claims data exclude uninsured drivers and crashes that drivers chose not to report to their insurer.

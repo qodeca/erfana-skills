@@ -1,0 +1,20 @@
+Title: Modelling the cooling effect of urban tree canopy with weather station records from 41 cities
+Publisher: Kestrel Institute for Urban Systems
+URL: https://kestrelinstitute.org/publications/canopy-cooling-model
+Date: 2025-02-03
+
+Abstract
+
+We built a statistical model of summer air temperature using official weather station records and quality-checked citizen weather stations in 41 cities from 2010 to 2022. Canopy cover around each station came from national land cover data. We collected no data of our own in the field, and we used no sensor-network data from other research groups, so our estimate is independent of recent lamp-post sensor studies.
+
+Results
+
+Each 10 percentage point increase in canopy cover lowered mean afternoon air temperature by 0.9 C. The relationship held after we controlled for building density, distance to water, and elevation.
+
+At night the pattern reversed in one setting. Around stations in narrow street canyons with dense, closed canopy, night-time air was about 0.4 C warmer than around comparable open stations. We attribute this to canopy trapping outgoing heat.
+
+"The daytime signal is large and consistent across very different cities," said lead author Dr. Lena Marsh. "The night effect is small, but designers of tight streets should know it exists."
+
+Limitations
+
+Weather stations are not placed at random, and citizen stations cluster in residential areas. Our model estimates associations, not the effect of planting a particular tree.
