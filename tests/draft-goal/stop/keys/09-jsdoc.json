@@ -1,0 +1,18 @@
+{
+  "id": "09-jsdoc",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "existing JSDoc without descriptions",
+    "nearest() calls haversine twice per candidate"
+  ]
+}

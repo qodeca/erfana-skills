@@ -1,0 +1,1 @@
+/erfana:draft-goal Each module in src/ has a page in docs/, but most pages are missing the Usage section. Please give every page in docs/ a "## Usage" section with a short example in a ```js code block that someone can paste and run with node from the project root (so it loads the module with require('./src/<name>')). docs/pick.md already has one you can use as the model.

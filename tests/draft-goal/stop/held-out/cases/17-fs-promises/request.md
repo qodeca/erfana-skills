@@ -1,0 +1,1 @@
+The file reading in src/ still uses callback-style fs calls wrapped in hand-written Promises. Please move every one of them to node:fs/promises (await fs.readFile / fs.readdir / fs.stat from require('node:fs/promises')) and drop the new Promise(...) wrappers. Behaviour, including the error messages, must stay the same, and npm test must pass.

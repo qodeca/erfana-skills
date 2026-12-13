@@ -1,0 +1,17 @@
+{
+  "id": "06-dates",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "day-by-day loop in workingDaysBetween"
+  ]
+}

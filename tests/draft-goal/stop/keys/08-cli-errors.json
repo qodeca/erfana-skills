@@ -1,0 +1,18 @@
+{
+  "id": "08-cli-errors",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "file-reading code repeated in every command",
+    "usage message in bin/textkit.js"
+  ]
+}

@@ -1,0 +1,1 @@
+We still carry our own pad() helper in src/util.js from before String.prototype.padStart existed. Please replace every use of util.pad in src/ with padStart, then delete pad from src/util.js (keep the other helpers). Output must stay byte-for-byte the same, and npm test must pass.

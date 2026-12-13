@@ -1,0 +1,1 @@
+/erfana:draft-goal Our CSV import chokes on real exports from the accounting tool. I added test cases for the files that broke (quoted fields with commas, doubled quotes inside quotes, Windows line endings, a trailing newline). Please make src/csv.js pass all of test/csv.test.js. The tests are right; fix the parser.

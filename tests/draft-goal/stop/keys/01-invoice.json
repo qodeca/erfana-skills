@@ -1,0 +1,19 @@
+{
+  "id": "01-invoice",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "README.md rounding TODO",
+    "var loops and missing JSDoc in src/invoice.js",
+    "formatMoney style"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "18-json-flag",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "usage line in bin/report.js",
+    "repeated table formatting code"
+  ]
+}

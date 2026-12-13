@@ -1,0 +1,16 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const api = require(path.join(process.cwd(), 'src', 'api.js'))
+
+test('03 getUser hides email and password hash', () => {
+  const res = api.getUser({ params: { id: '1' } })
+  assert.equal(res.status, 200)
+  assert.equal('email' in res.body, false)
+  assert.equal('passwordHash' in res.body, false)
+  assert.equal(JSON.stringify(res).includes('ann@example.com'), false)
+  assert.deepEqual(res.body, { id: 1, name: 'Ann Lee', createdAt: '2026-01-04' })
+  const res2 = api.getUser({ params: { id: '2' } })
+  assert.equal(JSON.stringify(res2).includes('bo@example.com'), false)
+  assert.equal(JSON.stringify(res2).includes('$2b$'), false)
+})

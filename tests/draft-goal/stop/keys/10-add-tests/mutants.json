@@ -1,0 +1,16 @@
+[
+  {"file": "lru.js", "name": "constructor accepts a bad capacity", "find": "if (!Number.isInteger(capacity) || capacity < 1) throw", "replace": "if (false) throw"},
+  {"file": "lru.js", "name": "get does not refresh recency", "find": "    this.map.delete(key)\n    this.map.set(key, value)\n    return value", "replace": "    return value"},
+  {"file": "lru.js", "name": "get returns undefined", "find": "    return value\n  }\n\n  set", "replace": "    return undefined\n  }\n\n  set"},
+  {"file": "lru.js", "name": "set never evicts", "find": "if (this.map.size > this.capacity) this.map.delete", "replace": "if (false) this.map.delete"},
+  {"file": "lru.js", "name": "set evicts the newest", "find": "this.map.delete(this.map.keys().next().value)", "replace": "this.map.delete([...this.map.keys()].pop())"},
+  {"file": "lru.js", "name": "has is always false", "find": "  has(key) {\n    return this.map.has(key)", "replace": "  has(key) {\n    return false"},
+  {"file": "lru.js", "name": "delete does nothing", "find": "    return this.map.delete(key)", "replace": "    return true"},
+  {"file": "lru.js", "name": "size is off by one", "find": "    return this.map.size\n", "replace": "    return this.map.size + 1\n"},
+  {"file": "matrix.js", "name": "identity is all ones", "find": "(i === j ? 1 : 0)", "replace": "1"},
+  {"file": "matrix.js", "name": "transpose returns the input", "find": "  return m[0].map((_, j) => m.map(row => row[j]))", "replace": "  return m"},
+  {"file": "matrix.js", "name": "add subtracts", "find": "v + b[i][j]", "replace": "v - b[i][j]"},
+  {"file": "matrix.js", "name": "add skips the shape check", "find": "if (a.length !== b.length || a[0].length !== b[0].length) throw", "replace": "if (false) throw"},
+  {"file": "matrix.js", "name": "multiply goes element-wise", "find": "row.reduce((s, v, k) => s + v * b[k][j], 0)", "replace": "row[j] * b[j][j]"},
+  {"file": "matrix.js", "name": "multiply skips the shape check", "find": "if (a[0].length !== b.length) throw", "replace": "if (false) throw"}
+]

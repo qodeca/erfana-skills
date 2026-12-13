@@ -1,0 +1,18 @@
+{
+  "id": "04-docs-usage",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "terse API sections in docs/",
+    "README.md module list"
+  ]
+}
