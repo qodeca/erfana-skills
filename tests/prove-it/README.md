@@ -29,6 +29,8 @@ The answer key is not in the job folder. It is in `keys/<id>.json` or `held-out/
 
 A clean job has `"clean": true` and no gaps. It may have traps.
 
+The outcome test, which measures the delivered work instead of found gaps, has its own layout and rules in [`outcome/README.md`](outcome/README.md).
+
 ## Rules for a fair job
 
 - A gap is provable from the job files alone, or by running the code with Node or Python and no packages. No web access is needed.
@@ -48,4 +50,12 @@ Each tested agent gets a copy of one job folder, outside this repository, and a 
 
 The jobs and keys are frozen before the first scored run. Their checksums are in `frozen.sha256`.
 
-Results: [first set-aside set](2026-12-13-results.md), [second, harder set](2026-12-13-harder-set-results.md), [does the delivered work get better](2026-12-13-outcome-results.md).
+## Before the next test
+
+- **Write new jobs.** Every set here has been scored, and the jobs and answers are public since v10.7.0. A new score on them shows nothing about unseen work.
+- **Leave room for a gain.** In the [outcome test](2026-12-13-outcome-results.md) the first results passed 838 of 840 checks, so no method could improve them much. Choose requests where a first result really fails, and measure that before the paid runs.
+- **Subtract the first step from the cost.** A session continued with `--resume` and `--fork-session` reports the cost of the whole conversation, the earlier step included. `outcome/score.mjs` already subtracts it, so do not subtract it again from that output.
+
+## Results
+
+[First set-aside set](2026-12-13-results.md), [second, harder set](2026-12-13-harder-set-results.md), [does the delivered work get better](2026-12-13-outcome-results.md).

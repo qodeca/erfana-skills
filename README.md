@@ -1,27 +1,55 @@
-# Erfana skills for Claude Code and Qwen Code
+<!-- markdownlint-disable MD033 MD041 -- The centred header needs HTML, and the logo comes before the title. -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/social-preview/erfana-logo-dark.svg">
+    <img src="docs/assets/social-preview/erfana-logo.svg" alt="erfana" width="206" height="80">
+  </picture>
+</p>
 
-[![CI](https://github.com/qodeca/erfana-skills/actions/workflows/verify.yml/badge.svg)](https://github.com/qodeca/erfana-skills/actions/workflows/verify.yml)
-[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/qodeca/erfana-skills)](https://github.com/qodeca/erfana-skills/releases/latest)
-![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-555)
-![Qwen Code compatible](https://img.shields.io/badge/Qwen_Code-compatible-555)
+<h1 align="center">Erfana skills for Claude Code and Qwen Code</h1>
 
-*This page describes erfana v10.7.0. See the [changelog](CHANGELOG.md) for what changed since.*
+<p align="center">
+  Ready-made ways of working for your coding agent: specs, issues, reviews, reports, and long unattended runs.<br>
+  Separate agents review the important work. You make the decisions.
+</p>
 
-**erfana** is an open-source plugin, by [Qodeca](https://github.com/qodeca), that adds ready-made ways of working to your coding agent: writing requirements specs, working GitHub issues end to end, reviewing code, writing reports and articles, drafting prompts and goals, and running long sessions without you watching every step.
+<p align="center">
+  <a href="https://github.com/qodeca/erfana-skills/actions/workflows/verify.yml"><img src="https://github.com/qodeca/erfana-skills/actions/workflows/verify.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/qodeca/erfana-skills/releases/latest"><img src="https://img.shields.io/github/v/release/qodeca/erfana-skills" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue.svg" alt="License: GPL-3.0-only"></a>
+</p>
 
-It is for developers and the people who work with them – product owners, analysts, consultants – who use Claude Code or Qwen Code and want repeatable, reviewed results instead of one-off prompts. You decide; Claude does the work. Work you steer runs in your own conversation, and reviews go to separate checker agents (helper models that see only the work and the standard, not your conversation).
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="docs/tutorial.md">Tutorial</a> ·
+  <a href="docs/how-to.md">How-to guides</a> ·
+  <a href="docs/reference.md">Reference</a> ·
+  <a href="docs/explanation.md">How it works</a> ·
+  <a href="https://github.com/qodeca/erfana-skills/discussions">Discussions</a>
+</p>
 
-It ships as a Claude Code plugin and also runs on Qwen Code, which converts Claude Code plugins when you install them – one repository, one release, two hosts.
+A coding agent says "done" when the work looks finished. **erfana** is an open-source plugin by [Qodeca](https://github.com/qodeca) that gives the agent a method for each kind of job. When it writes a spec, builds an issue, or writes a report or an article, separate agents review the result. It is for developers and the people who work with them – product owners, analysts, consultants – who want repeatable, reviewed results instead of one-off prompts.
+
+## See it work
+
+An agent has written a report and calls it finished. You ask for proof:
+
+```text
+/erfana:prove-it the report in work/ is ready to show to the CEO
+```
+
+The answer, shortened:
+
+> Not proven: the report is not ready to show to the CEO yet. Before my fixes it was plainly wrong: it gave penalties of 6,000 EUR, and the sources give 20,000 EUR. […] Three points need an answer from you, worst first: […]
+>
+> | # | Requirement | Status | Proof |
+> |---|---|---|---|
+> | 2 | claimed ("ready"): nothing is promised that the company cannot do | needs the owner | Report line 219 promises "a text message to everybody who has booked" […] |
+> | 9 | stated: penalties "for each route and quarter, and the total" | proven | `python3 … recount.py work/sources` printed "penalties {'Q4': 4000, 'Q1': 16000} 20000" […] |
+
+This is a real run on [a test job](tests/prove-it/README.md): a made-up ferry company, with mistakes planted in the report. One run is an example, not a promise. We publish [what we measured](tests/prove-it/2026-12-13-outcome-results.md), also when the result is "no gain shown".
 
 ## Install
-
-Before you start:
-
-- **Claude Code** with the `/plugin` command. If Claude Code does not know `/plugin`, update it.
-- Or **Qwen Code** 0.29.7 or later.
-- **`jq`** on your `PATH` (macOS: `brew install jq`). Without it, six of the seven safety hooks skip themselves and protect nothing. On Windows, the hooks need Git Bash and `powershell.exe` instead.
-- **GitHub CLI (`gh`), signed in**, only for what reads or changes GitHub: the skills `issue`, `backlog`, `next-batch`, `coordinate`, and `finish`, and the slash commands `/erfana:explain-issue`, `/erfana:project-status`, `/erfana:cleanup`, and `/erfana:lens-review` on a pull request.
 
 On **Claude Code**, run these inside a session:
 
@@ -32,73 +60,99 @@ On **Claude Code**, run these inside a session:
 
 Then restart Claude Code – type `/exit`, then run `claude` again – because skills, agents, and hooks load when a session starts. To check it worked, type `/erfana:` – autocomplete lists the erfana skills and commands. The full [install check](docs/how-to.md#check-the-install) also tests the safety hooks.
 
-On **Qwen Code**, run this in a shell and accept the prompt Qwen shows. Already installed? Run `qwen extensions update erfana` instead, because `install` refuses when erfana is present.
+On **Qwen Code**, run this in a shell and accept the prompt Qwen shows, then start a new `qwen` session:
 
 ```bash
 qwen extensions install qodeca/erfana-skills:erfana
-qwen extensions list
 ```
 
-Then start a new `qwen` session, because skills, agents, and hooks load at session start. On Qwen Code, skills keep the prefix (`/erfana:issue`) and commands do not have one (`/doc-update`).
+On Qwen Code, skills keep the prefix (`/erfana:issue`) and commands do not have one (`/doc-update`). The package loads there in full, but only `prove-it` has been run from start to end so far: see [what is not verified](docs/hosts.md#what-is-not-verified).
+
+**What you need:**
+
+| Need | For |
+|---|---|
+| Claude Code with the `/plugin` command, or Qwen Code 0.29.7 or later | Running erfana |
+| `jq` on your `PATH` (macOS: `brew install jq`) | Six of the seven safety hooks. Without it they skip themselves and protect nothing. On Windows, the hooks need Git Bash and `powershell.exe` instead |
+| GitHub CLI (`gh`), signed in | Only what reads or changes GitHub, such as `issue`, `backlog`, and `/erfana:lens-review` on a pull request ([full list](docs/how-to.md#install-on-claude-code)) |
+| Node (18 or later for `cut-waste`) | Only the skills `design` and `cut-waste`, and one check in `prove-it` |
 
 Updating, removing, proxies, and other install problems are covered in the [how-to guides](docs/how-to.md#install-on-claude-code).
 
-## Where next
+## Try it
+
+| Say or type this | You get |
+|---|---|
+| "grill me on this plan" | Hard questions about your plan, one at a time, each with a recommended answer where there is one |
+| "create an issue for the login timeout bug" | A GitHub issue drafted from your code, shown to you before it is filed |
+| "have specialists review this plan" | Findings from several reviewers, and an improved version in a new file |
+| `/erfana:lens-review` | A code review from several angles, ranked by severity, in plain language |
+| `/erfana:prove-it the work is done report only` | A table that shows which requirements have proof and which do not |
+
+New to erfana? The [tutorial](docs/tutorial.md) takes you through a first session, step by step.
+
+## How the work gets checked
+
+- **The writer does not judge its own work.** For specs, reports, articles, and issues it implements, [separate agents review the result](docs/explanation.md#why-reviews-are-blinded). They see the work and the standard, not your conversation.
+- **Findings get a second check.** In `expert-panel`, `/erfana:lens-review`, and the reviews inside an issue run, another agent [checks the serious findings](docs/explanation.md#why-findings-get-a-second-check) before anyone acts on them.
+- **You decide.** Skills draft, you approve: pushing, publishing, and other steps outside your project [wait for your word](docs/explanation.md#you-decide-claude-does-the-work).
+- **Safety hooks run on their own.** They [block risky actions](docs/reference.md#safety-hooks-7), such as deleting your home folder or writing an API key into a file.
+
+## What is inside
+
+erfana ships 23 skills, 41 shared agents, 7 slash commands, and 7 safety hooks. Claude loads a skill when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask "which erfana skill should I use for this?" and the [`using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
+
+| Build and plan | What it does |
+|---|---|
+| [`spec`](docs/reference.md#erfanaspec) | Right-sized requirements specs in four tiers, from an issue-sized note to a full standard spec |
+| [`issue`](docs/reference.md#erfanaissue) | Drafts GitHub issues, implements one end to end with built-in reviews, and reviews code or a pull request |
+| [`grill-me`](docs/reference.md#erfanagrill-me) | Questions you about a plan, one question at a time, sized to the stakes |
+| [`expert-panel`](docs/reference.md#erfanaexpert-panel) | A panel of specialist reviewers critiques a plan or design, then an improved version is written |
+| [`prove-it`](docs/reference.md#erfanaprove-it) \* | Tests a claim about finished work against the original request, fixes what it can confirm, and ends with a proof table |
+| [`design`](docs/reference.md#erfanadesign) | Design systems and HTML and CSS designs that clients can review, with every state visible and no JavaScript |
+
+| Write | What it does |
+|---|---|
+| [`report`](docs/reference.md#erfanareport) | Consulting reports, created and reviewed to a house standard |
+| [`article`](docs/reference.md#erfanaarticle) | Researched, reviewed articles of 2,000–3,000 words in English, Polish, or both |
+| [`fact-checking`](docs/reference.md#erfanafact-checking) \* | Traces each claim in a document to a passage in your local source files |
+| [`humanize`](docs/reference.md#erfanahumanize) \* | Rewrites AI-sounding or hard-to-read text for a named reader, in English or Polish, and keeps every fact |
+
+| Prompts and goals | What it does |
+|---|---|
+| [`prompt`](docs/reference.md#erfanaprompt) | Interviews you and writes or improves a prompt for a current Claude model |
+| [`draft-goal`](docs/reference.md#erfanadraft-goal) | Turns what you want done into a `/goal` condition, ready to paste |
+| [`raise-the-bar`](docs/reference.md#erfanaraise-the-bar) | Rewrites a request into a more ambitious one before you run it |
+
+| Long and parallel sessions | What it does |
+|---|---|
+| [`autopilot`](docs/reference.md#erfanaautopilot) | Prepares an unattended run and picks it up again after a restart. New: [no full live run yet](docs/how-to.md#run-an-unattended-session), so watch the first one |
+| [`next-batch`](docs/reference.md#erfananext-batch) | Picks the next GitHub issues to work on and groups them by theme |
+| [`coordinate`](docs/reference.md#erfanacoordinate) | Keeps several sessions on one repository from taking the same issue |
+| [`backlog`](docs/reference.md#erfanabacklog) \* | Merges duplicate issues and checks every open issue against the code; changes GitHub only after you approve the plan |
+| [`cut-waste`](docs/reference.md#erfanacut-waste) \* | Finds where a project's past sessions wasted tokens and time, and turns the biggest items into rules you approve. Claude Code only |
+| [`finish`](docs/reference.md#erfanafinish) \* | Commits, pushes, opens or merges the pull request, as far as you say |
+| [`handoff`](docs/reference.md#erfanahandoff) \* | Writes a document so another session or colleague can continue |
+
+| Claude Code itself | What it does |
+|---|---|
+| [`skill`](docs/reference.md#erfanaskill), [`agent`](docs/reference.md#erfanaagent) | Create, review, and change your own Claude Code skills and agents |
+
+\* You start these seven yourself, with their slash command. Claude may not start them on its own.
+
+The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. Most of the [41 shared agents](docs/reference.md#agents-41) are helpers the skills hand work to; you can also ask for one by name.
+
+## Documentation
 
 | You want to | Read |
 |---|---|
-| Try erfana for the first time | The [tutorial](docs/tutorial.md) – your first session, step by step |
+| Try erfana for the first time | The [tutorial](docs/tutorial.md) |
 | Get a specific job done | The [how-to guides](docs/how-to.md) |
 | Look up a skill, agent, command, or hook | The [reference](docs/reference.md) |
 | Understand how erfana works and why | The [explanation](docs/explanation.md) |
 | See every page, including maintainer docs | The [docs home](docs/README.md) |
 
-## What is inside
-
-erfana ships 23 skills, 41 shared agents, 7 slash commands, and 7 safety hooks. A skill is a packaged way of doing one kind of task; Claude loads it when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask Claude "which erfana skill should I use for this?" and the [`erfana:using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
-
-**Build and plan:**
-
-- [`erfana:spec`](docs/reference.md#erfanaspec) – writes right-sized requirements specs in four tiers, from an issue-sized note to a full standard spec.
-- [`erfana:issue`](docs/reference.md#erfanaissue) – drafts GitHub issues, implements an issue end to end with built-in reviews, reviews code or a pull request, and shows issues.
-- [`erfana:grill-me`](docs/reference.md#erfanagrill-me) – questions you about a plan one question at a time, sized to the stakes; it recommends answers on facts and routine choices and asks about your judgment calls without leaning.
-- [`erfana:expert-panel`](docs/reference.md#erfanaexpert-panel) – has a panel of specialist reviewers critique a plan or design, then writes an improved version.
-- [`erfana:prove-it`](docs/reference.md#erfanaprove-it) – tests a claim such as "the report is ready for the CEO" or "issue 12 is sound": checks finished work against the original request, fixes what it can confirm, and ends with a proof table: proven, not proven, or needs you. In full depth it also improves the weakest parts, and only inside what you asked for.
-- [`erfana:design`](docs/reference.md#erfanadesign) – creates design systems and HTML and CSS designs that clients can review, with every state visible and no JavaScript.
-
-**Write:**
-
-- [`erfana:report`](docs/reference.md#erfanareport) – creates and reviews consulting reports to a house standard.
-- [`erfana:article`](docs/reference.md#erfanaarticle) – researches, drafts, reviews, and publishes 2,000–3,000-word articles in English, Polish, or both.
-- [`erfana:fact-checking`](docs/reference.md#erfanafact-checking) – traces each claim in a document to a passage in your local source files.
-- [`erfana:humanize`](docs/reference.md#erfanahumanize) – rewrites AI-sounding or hard-to-read text as good human writing for a named reader, in one of five voices, in English or Polish, and keeps every fact.
-
-**Prompts and goals:**
-
-- [`erfana:prompt`](docs/reference.md#erfanaprompt) – interviews you and writes or improves a prompt for a current Claude model.
-- [`erfana:draft-goal`](docs/reference.md#erfanadraft-goal) – turns what you want done into a `/goal` condition, ready to paste.
-- [`erfana:raise-the-bar`](docs/reference.md#erfanaraise-the-bar) – rewrites a request into a more ambitious one before you run it.
-
-**Long and parallel sessions:**
-
-- [`erfana:backlog`](docs/reference.md#erfanabacklog) – merges duplicate issues, groups small ones, and checks every open issue against the merged code; it writes a plan first and changes GitHub only after you approve it.
-- [`erfana:next-batch`](docs/reference.md#erfananext-batch) – picks the next GitHub issues to work on (10 by default, up to 25) and groups them by theme.
-- [`erfana:coordinate`](docs/reference.md#erfanacoordinate) – keeps several sessions on one repository from taking the same issue.
-- [`erfana:cut-waste`](docs/reference.md#erfanacut-waste) – reads a project's past session logs, ranks where tokens and time were wasted, and turns the biggest items into project rules, scripts, and hooks after you approve them.
-- [`erfana:autopilot`](docs/reference.md#erfanaautopilot) – prepares an unattended run and picks it up again after a restart.
-
-**Claude Code itself:**
-
-- [`erfana:skill`](docs/reference.md#erfanaskill) and [`erfana:agent`](docs/reference.md#erfanaagent) – create, review, and change your own Claude Code skills and agents.
-
-**Closing a session:**
-
-- [`erfana:finish`](docs/reference.md#erfanafinish) – commits, pushes, opens or merges the pull request, as far as you say.
-- [`erfana:handoff`](docs/reference.md#erfanahandoff) – writes a handoff document so another session or colleague can continue.
-
-Seven skills never start from a phrase, because Claude may not start them on its own: `prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`. Type their slash command. The same holds for the `/erfana:project-status`, `/erfana:session-status`, `/erfana:session-watch`, and `/erfana:cleanup` commands.
-
-The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. The [safety hooks](docs/reference.md#safety-hooks-7) run on their own and block risky actions, such as deleting your home folder or writing an API key into a file. The [41 shared agents](docs/reference.md#agents-41) are the helpers the skills hand work to.
+*This page describes erfana v10.7.0. See the [changelog](CHANGELOG.md) for what changed since.*
 
 ## Your data
 

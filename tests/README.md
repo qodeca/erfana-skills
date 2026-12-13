@@ -1,6 +1,6 @@
 # tests/
 
-Scratch space for skill outputs and gate fixtures produced while testing the erfana plugin locally.
+Gate fixtures, golden cases, and run records of the erfana plugin, plus scratch space for local test runs.
 
 ## Layout
 
@@ -8,7 +8,7 @@ Scratch space for skill outputs and gate fixtures produced while testing the erf
 tests/
 ├── cut-waste/           – session-log scanner fixtures run by Gate 21
 ├── design/              – checker fixtures replayed by Gate 20
-├── gate-02-fixtures/    – frontmatter-detector fixtures replayed by Gate 2
+├── gate-02-*/           – frontmatter-detector fixtures replayed by Gate 2 (three folders)
 ├── hooks/               – verify-completion + guard fixtures replayed by Gate 16
 ├── <skill>/             – golden cases (`cases.md`) where the skill has them, fixtures, and dated run records for one skill, for example `issue/`, `backlog/`, `skill/`
 ├── prove-it-log/        – log-checker fixtures run by Gate 22
@@ -20,7 +20,7 @@ tests/
 
 - One subfolder per skill or gate. Drop your run outputs anywhere underneath.
 - Naming inside a subfolder is freeform – use `YYYY-MM-DD-<slug>/` if you want to keep parallel runs side by side.
-- Treat the entire tree as ephemeral. Anything here can be deleted at any time.
+- Keep what is committed: gate fixtures, golden cases, run records (a dated `YYYY-MM-DD-*.md` summary), and everything in `prove-it/`, whose jobs are locked by `frozen.sha256`. Raw output of a run that is not committed can be deleted at any time.
 
 ## Git policy
 
@@ -29,4 +29,4 @@ Nothing here is locally ignored – every artifact you produce is visible to `gi
 ## Not for
 
 - Automated test suites of the plugin's behaviour – there are none (verification is done via `scripts/run-all-gates.sh` against source; the fixtures below are inputs to those gates, not a test suite of their own).
-- Anything that should be reviewed in a PR – gate fixtures are the exception: `tests/cut-waste/`, `tests/design/`, `tests/gate-02-fixtures/`, and `tests/hooks/` are read by CI and must be committed.
+- Raw output of a run. Commit a dated summary instead. Gate fixtures are the opposite case: `tests/cut-waste/`, `tests/design/`, every `tests/gate-02-*/` folder, `tests/hooks/`, and `tests/prove-it-log/` are read by CI and must be committed.

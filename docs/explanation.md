@@ -12,17 +12,17 @@ The plugin is four kinds of parts in one folder:
 
 | Part | Where it lives | Count today |
 |---|---|---|
-| Skills | `skills/<name>/SKILL.md` | 20 |
+| Skills | `skills/<name>/SKILL.md` | 23 |
 | Agents | `agents/<name>.md` | 41 |
 | Slash commands | `commands/<name>.md` | 7 |
-| Safety hooks | `hooks/`, wired in `hooks/hooks.json` | 6 |
+| Safety hooks | `hooks/`, wired in `hooks/hooks.json` | 7 |
 
 Claude Code finds each part by itself: it reads every skill folder, every agent file, every command file, and the hook wiring when a session starts. There is no build step and no list to keep in sync. Because parts load at session start, a new install or an update takes effect after you restart Claude Code or run `/reload-plugins`.
 
 Three design rules shape the rest of this page:
 
 - **One skill, one job.** Each skill covers one kind of work, such as GitHub issues or specs. A request that spans two skills – a spec and then the issues that implement it – runs them one after the other, starting with the one that produces the source material.
-- **Every skill stands alone.** A skill carries its own reference notes and templates in its own folder. Nothing is shared between skills, so changing one cannot break another.
+- **Every skill stands alone.** A skill carries its own reference notes and templates in its own folder. There is no shared bundle. A few skills link to a note in another skill's folder, and a check in the repository fails when such a link breaks.
 - **No skill starts another skill or a slash command.** When a skill wants you to run something next, it prints the command and stops, so you see what is about to run before it runs. The one skill that only picks other skills, `erfana:using-erfana`, works the same way: it names the skill to use and leaves the work to that skill.
 
 The skills fall into a few groups: six that manage a whole piece of work from start to finish (`agent`, `article`, `issue`, `report`, `skill`, `spec`), one that stress-tests a plan by questioning you (`grill-me`), one that checks a document against its sources (`fact-checking`), one that checks finished work against its request (`prove-it`), three that help you write prompts and goals (`prompt`, `draft-goal`, `raise-the-bar`), six for long or parallel sessions, the issue list behind them, and the waste they leave (`autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog`, `cut-waste`), two that close a session (`finish`, `handoff`), one that rewrites AI-sounding text as good human writing (`humanize`), and the router `using-erfana`. Each one is described in the [skills reference](reference.md#skills-23).
@@ -38,13 +38,13 @@ The four kinds of parts do different jobs, and knowing which is which tells you 
 | Slash command | A one-shot prompt you start by typing its name. | You; three of the seven can also be started by Claude. |
 | Hook | A small script that runs at a fixed moment, such as before a shell command. | Claude Code itself, every time that moment comes. |
 
-**Skills** are the main way you use erfana. Each skill lists **trigger phrases** – the kind of thing you would say when you need it, such as "create an issue" or "grill me". When your request matches, Claude loads the skill and follows it. You can also start any skill by name, for example `/erfana:issue`. Three skills never start on their own because they act outside the conversation: `fact-checking` edits your document, `finish` pushes code, and `handoff` ends a session's work. For those, you type the command yourself.
+**Skills** are the main way you use erfana. Each skill lists **trigger phrases** – the kind of thing you would say when you need it, such as "create an issue" or "grill me". When your request matches, Claude loads the skill and follows it. You can also start any skill by name, for example `/erfana:issue`. Seven skills never start on their own, because they edit documents or finished work, push code, change issues in bulk, change project rules, or end a session: `prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`. For those, you type the command yourself.
 
-**Agents** do the focused parts of a skill's work. An agent runs in its own context: it sees only what the skill hands it, does its task, and returns a result. That separation is what makes [blinded reviews](#why-reviews-are-blinded) possible. It also means an agent cannot ask you a question – Claude Code does not give agents the question tool – so every erfana agent returns its questions to the main conversation, and the skill asks you there. About half of the agents belong to one skill and start with that skill's name, such as `spec-validator` or `article-reviewer`. Twenty-one have general names, such as `code-reviewer`; if another plugin ships an agent with the same name, which one runs is not predictable, so prefer the prefixed names when you call an agent directly. [SECURITY.md](../SECURITY.md#known-limitations) explains the risk.
+**Agents** do the focused parts of a skill's work. An agent runs in its own context: it sees only what the skill hands it, does its task, and returns a result. That separation is what makes [blinded reviews](#why-reviews-are-blinded) possible. It also means an agent cannot ask you a question – Claude Code does not give agents the question tool – so every erfana agent returns its questions to the main conversation, and the skill asks you there. About a third of the agents belong to one skill and start with that skill's name, such as `spec-validator` or `article-reviewer`. Twenty-one have general names, such as `code-reviewer`; if another plugin ships an agent with the same name, which one runs is not predictable, so prefer the prefixed names when you call an agent directly. [SECURITY.md](../SECURITY.md#known-limitations) explains the risk.
 
 **Slash commands** are for quick, single-step jobs: a project status brief, a plain-language explanation of a GitHub issue, a documentation refresh, a task list timer, a project cleanup, or a multi-reviewer code review. `/erfana:project-status`, `/erfana:session-status`, `/erfana:session-watch`, and `/erfana:cleanup` run only when you type them; the other three can also be started by Claude. See the [slash commands reference](reference.md#slash-commands-7).
 
-**Hooks** run without being asked. Four of them form a general safety net that works in any project; the other two only back up erfana's interviews. They are explained in [Safety hooks and why they fail open](#safety-hooks-and-why-they-fail-open).
+**Hooks** run without being asked. Four of them form a general safety net that works in any project. The other three each back up one part of erfana: two guard its interviews, and one guards a `prove-it` check. They are explained in [Safety hooks and why they fail open](#safety-hooks-and-why-they-fail-open).
 
 If you already have a personal or project skill with the same name as an erfana skill, Claude Code uses yours first: project skills, then personal skills, then plugin skills. The `/erfana:` prefix always reaches the plugin's copy, which is why these docs write every skill and command with it.
 
@@ -74,7 +74,7 @@ Other skills use the same idea in their own way. `erfana:issue` **fans out** its
 
 A blinded reviewer has the opposite weakness to a writer: asked to look for problems, it reports some that are not there. Anthropic's [Claude Code best practices](https://code.claude.com/docs/en/best-practices) say it in one line: "A reviewer that's asked to find problems will always find something." Acting on every finding adds code and changes nobody needed.
 
-So three places in erfana put a second agent, `finding-verifier`, between "a reviewer found it" and "someone acts on it": `erfana:expert-panel`, `/erfana:lens-review`, and the reviews inside `erfana:issue`. It gets the findings and the target, not the reviewer's reasoning, and rules each finding confirmed, rejected, not proven, or needs external check, with the text that shows it. A finding that rests on a public fact outside the target, such as a library's documented behaviour, is looked up by the main session, which then rules it; the checker itself never searches the web. "Not proven" never counts as confirmed, and it runs once – the reviewers do not argue back. `erfana:backlog` uses the same agent the other way round: before it closes an issue as done, each "this is done" claim has to be confirmed.
+So three places in erfana put a second agent, `finding-verifier`, between "a reviewer found it" and "someone acts on it": `erfana:expert-panel`, `/erfana:lens-review`, and the reviews inside `erfana:issue`. It gets the findings and the target, not the reviewer's reasoning, and rules each one it gets confirmed, rejected, not proven, or needs external check, with the text that shows it. A finding that rests on a public fact outside the target, such as a library's documented behaviour, is looked up by the main session, which then rules it; the checker itself never searches the web. `/erfana:lens-review` and `erfana:issue` send only the serious findings, so minor ones reach you without this check. "Not proven" never counts as confirmed, and it runs once – the reviewers do not argue back. `erfana:backlog` uses the same agent the other way round: before it closes an issue as done, each "this is done" claim has to be confirmed.
 
 A rejected finding is never hidden. It is listed with the reason, so you can overrule the ruling; where it is listed depends on the skill or command.
 
@@ -84,7 +84,7 @@ erfana is built for a person who makes the calls and wants Claude to carry out e
 
 You see this in several places:
 
-- **Implementing an issue runs on its own, with three stops.** `erfana:issue` designs, builds, reviews, and fixes without asking you to approve each step, and settles technical choices by best practice. It asks you only to clarify requirements, to accept the result in a **UAT** step, and to confirm the final git actions. It commits nothing before you accept, and writes nothing to GitHub without your approval of that exact change.
+- **Implementing an issue runs on its own and asks only for your decisions.** `erfana:issue` designs, builds, reviews, and fixes without asking you to approve each step, and settles technical choices by best practice. It asks you only to clarify requirements, to accept the result in a **UAT** step, to confirm the final git actions, and to step in when reviewers hit a contradiction they cannot resolve or a check still fails after three attempts. It commits nothing before you accept, and writes nothing to GitHub without your approval of that exact change.
 - **Outward actions need your word.** Pushing, opening or merging a pull request, publishing, deleting, and messaging people happen only when you asked for them. `erfana:finish` does those things, so it runs only when you type `/erfana:finish`.
 - **Unattended runs keep an owner queue.** `erfana:autopilot` sets up a run that keeps going without asking. When it reaches something only you can decide, it adds it to the **owner queue** in its state file, `.local/autopilot.md` – what is needed, why, the recommended answer, and what waits on it – and moves on to other work. When only queue items remain, a goal autopilot wrote stops and lists them; a goal you set yourself has no such exit and may keep looping. Your answers are recorded under **owner decisions**, so a recommendation you turned down stays turned down.
 - **Claude never starts a goal for you.** A **/goal** keeps Claude working turn after turn until a condition is met. `erfana:autopilot` and `erfana:draft-goal` write the condition and print the `/goal` line; you paste it. Starting it yourself means you have read what the run will do.
@@ -142,7 +142,7 @@ What you notice as a Qwen Code user:
 
 The hooks themselves need nothing extra on Qwen Code. Both hosts read the same `hooks/hooks.json`, and both read a hook's exit code the same way, so the same scripts block and allow the same things.
 
-One limit is worth knowing: the checks that exist prove that Qwen Code installs and converts erfana correctly. No erfana skill has yet been run from start to finish inside a Qwen Code session. The full list of what works, what degrades, and what is not verified is in [docs/hosts.md](hosts.md).
+One limit is worth knowing: the checks that exist prove that Qwen Code installs and converts erfana correctly. They do not prove that a skill then runs to its end. The full list of what works, what degrades, and what is not verified is in [docs/hosts.md](hosts.md).
 
 ## Glossary
 
@@ -156,7 +156,7 @@ One limit is worth knowing: the checks that exist prove that Qwen Code installs 
 | Fail open | A safety check that lets the action through when the check itself cannot run. |
 | Fan out | Start several agents at once on parts of a task, then combine what they return. |
 | Frontmatter | The settings block between `---` lines at the top of a skill, agent, or command file. |
-| Gate | One of the 13 automatic checks the erfana maintainers run on the plugin before a release. |
+| Gate | One of the automatic checks the erfana maintainers run on the plugin before a release. |
 | `gh` | The GitHub CLI, the command-line tool erfana uses to read and change GitHub issues and pull requests. |
 | /goal | A Claude Code command that keeps Claude working, turn after turn, until a condition you wrote is met. |
 | Goal evaluator | The small model that reads the conversation after each turn and decides whether a `/goal` is met. |

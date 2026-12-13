@@ -27,3 +27,9 @@
 *.md    text eol=lf
 *.toml  text eol=lf
 *.cff   text eol=lf
+
+# GitHub's language bar should show the plugin's own code. Test jobs and sample
+# designs are data, so they are left out of the count.
+tests/**                   linguist-vendored
+skills/design/examples/**  linguist-documentation
+docs/assets/**             linguist-documentation

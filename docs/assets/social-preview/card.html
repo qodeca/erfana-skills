@@ -6,9 +6,7 @@
 <!--
   Source for the GitHub social-preview image (E6), 1280x640. The layout is
   responsive (viewport units), so it composes identically at any 2:1 viewport.
-  The bundled renderer that produced the committed erfana-social-preview.png was
-  removed in v7.0.0 along with the design skills, so the PNG is now a frozen
-  artifact. To regenerate it, screenshot this file at a 640x320 viewport with a
+  To regenerate erfana-social-preview.png after a change here, screenshot this file at a 640x320 viewport with a
   device scale factor of 2 (yielding 1280x640) using any headless browser, e.g.
     npx playwright screenshot --viewport-size=640,320 --device-scale-factor=2 \
       docs/assets/social-preview/card.html erfana-social-preview.png
@@ -36,7 +34,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 6.875vw 7.5vw;
+    padding: 4.6vw 7.5vw;
     overflow: hidden;
   }
   .logo-chip {
@@ -59,7 +57,7 @@
     height: 0.78vw;
     border-radius: 0.5vw;
     background: var(--cyan);
-    margin: 2.2vw 0;
+    margin: 1.9vw 0;
   }
   p.tagline {
     font-size: 2.8vw;
@@ -94,7 +92,7 @@
   <div class="body">
     <h1>Erfana <span class="accent">Skills</span></h1>
     <div class="rule"></div>
-    <p class="tagline">An open-source Claude Code toolkit – design and orchestration in one plugin. Skills, shared agents, slash commands, and safety hooks.</p>
+    <p class="tagline">Ready-made ways of working for Claude Code and Qwen Code, with separate reviewers. You decide.</p>
   </div>
 
   <footer>
