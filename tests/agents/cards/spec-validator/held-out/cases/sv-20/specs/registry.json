@@ -1,0 +1,27 @@
+{
+  "sequence": {
+    "current": 22,
+    "next": 23
+  },
+  "registry": [
+    {
+      "id": 4,
+      "slug": "password-reset",
+      "name": "Password reset by email",
+      "tier": "T2",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-05T09:00:00Z",
+      "path": "spec-t2-004-password-reset",
+      "last_modified": "2026-11-06T16:30:00Z",
+      "sections_count": 1,
+      "requirements_count": 9
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 41,
+    "created": "2026-03-02T10:00:00Z",
+    "last_updated": "2026-11-06T16:30:00Z"
+  }
+}

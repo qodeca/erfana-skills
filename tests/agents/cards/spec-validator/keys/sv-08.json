@@ -1,0 +1,13 @@
+{
+  "id": "sv-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The registry entry has slug \"profile-photo\", which does not match the folder and manifest slug \"avatar-upload\".",
+      "where": "specs/registry.json line 9; rule: review checks, Registry row (the entry's path, tier, slug, and status match the folder and manifest)",
+      "proof": "Compare the registry entry slug with manifest.json and the folder name."
+    }
+  ],
+  "traps": []
+}

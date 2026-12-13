@@ -1,0 +1,13 @@
+{
+  "id": "sv-21",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "019-NFR-002 has no metric: its metric is \"TBD\".",
+      "where": "specs/spec-t3-019-saved-searches/requirements/02-requirements.md line 21; rule: review checks, Requirements row for T3 (each NFR has a metric); writing-requirements.md (a metric of TBD is an open question); severity medium",
+      "proof": "Read the 019-NFR-002 row."
+    }
+  ],
+  "traps": []
+}

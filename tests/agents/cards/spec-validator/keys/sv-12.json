@@ -1,0 +1,13 @@
+{
+  "id": "sv-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "manifest.json statistics.total_requirements is 15, but the files hold 14 requirements (11 FR, 3 NFR) and the index lists 14.",
+      "where": "specs/spec-t3-015-notification-preferences/manifest.json line 148; rule: review checks, Manifest row (statistics match the files); severity medium",
+      "proof": "Count the FR and NFR rows in 02-requirements.md and the keys of requirements_index."
+    }
+  ],
+  "traps": []
+}

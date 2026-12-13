@@ -1,0 +1,13 @@
+{
+  "id": "sv-22",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The requirement ID 19-FR-004 does not follow the {spec_id:03d}-{TYPE}-{seq:03d} format (it should be 019-FR-004).",
+      "where": "specs/spec-t3-019-saved-searches/requirements/02-requirements.md line 10; rule: review checks, IDs row (every ID follows {spec_id:03d}-{TYPE}-{seq:03d})",
+      "proof": "Compare 19-FR-004 with the other IDs."
+    }
+  ],
+  "traps": []
+}

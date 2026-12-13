@@ -1,0 +1,13 @@
+{
+  "id": "sv-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The ID 015-AC-006 is used for two different criteria (no digest on an empty day, and the unsubscribe link).",
+      "where": "specs/spec-t3-015-notification-preferences/requirements/03-acceptance.md line 13; rule: review checks, IDs row (every ID is unique); severity high (duplicate ID)",
+      "proof": "Search the acceptance file for 015-AC-006."
+    }
+  ],
+  "traps": []
+}

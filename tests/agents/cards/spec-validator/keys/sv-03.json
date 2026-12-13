@@ -1,0 +1,20 @@
+{
+  "id": "sv-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The required file requirements/03-acceptance.md is missing from this T3 spec, so no requirement has an acceptance criterion.",
+      "where": "specs/spec-t3-015-notification-preferences/requirements/; rule: review checks, Files row (the files the tier requires exist) and tiers.md (T3 needs 01-overview, 02-requirements, 03-acceptance); severity high",
+      "proof": "List the requirements folder: only 01-overview.md and 02-requirements.md."
+    },
+    {
+      "id": "V1",
+      "what": "The verdict is that the spec does not pass (PASSES: no), because the finding is high severity.",
+      "where": "the verdict line of the output",
+      "proof": "A required file missing is high in the severity table; a spec passes only with no high finding."
+    }
+  ],
+  "known_bad": true,
+  "traps": []
+}

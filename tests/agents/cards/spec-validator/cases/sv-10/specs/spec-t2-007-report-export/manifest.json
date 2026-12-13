@@ -1,0 +1,49 @@
+{
+  "spec_id": 7,
+  "slug": "report-export",
+  "tier": "T2",
+  "version": "0.1.0",
+  "created": "2026-11-08T09:00:00Z",
+  "updated": "2026-11-09T16:30:00Z",
+  "application": {
+    "name": "Export reports to CSV and XLSX",
+    "domain": null
+  },
+  "scope": {
+    "type": "feature",
+    "name": "Export reports to CSV and XLSX"
+  },
+  "sections": [
+    {
+      "id": "01",
+      "file": "spec.md",
+      "title": "Spec",
+      "exists": true,
+      "word_count": 472,
+      "last_updated": "2026-11-09T16:30:00Z",
+      "validation_score": null
+    }
+  ],
+  "validation": {
+    "overall_score": null,
+    "passed": null,
+    "last_validated": null,
+    "threshold": 50
+  },
+  "change_history": [
+    {
+      "date": "2026-11-08T09:00:00Z",
+      "operation": "INIT",
+      "target": "manifest",
+      "description": "Spec initialized",
+      "by": "system"
+    },
+    {
+      "date": "2026-11-09T16:30:00Z",
+      "operation": "UPDATE",
+      "target": "manifest",
+      "description": "Requirements and acceptance criteria drafted",
+      "by": "user"
+    }
+  ]
+}

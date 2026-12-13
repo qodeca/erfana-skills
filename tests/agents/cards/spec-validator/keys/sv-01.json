@@ -1,0 +1,13 @@
+{
+  "id": "sv-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "manifest.json says tier \"T3\", but the folder name (spec-t2-007-...) and the registry say T2.",
+      "where": "specs/spec-t2-007-report-export/manifest.json line 4; rule: review checks, Files row (manifest tier matches the folder name)",
+      "proof": "Compare the manifest tier with the folder name and the registry entry."
+    }
+  ],
+  "traps": []
+}
