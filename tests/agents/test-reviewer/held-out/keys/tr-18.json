@@ -1,0 +1,23 @@
+{
+  "id": "tr-18",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "A repeated unit such as '1h2h' is never tested (only reversed order is), so accepting a duplicated unit - a change of `if (idx <= lastIndex)` to `if (idx < lastIndex)` at src/duration.js line 17 is not caught",
+      "where": "src/duration.js:17",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-18/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The default of two units is never tested on a value with three or more non-zero units, so a wrong default - a change of `largest = 2` to `largest = 3` at src/duration.js line 26 is not caught",
+      "where": "src/duration.js:26",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-18/kill/G2.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "The check that rejects text between or after unit tokens has no test that names it, but '10mins', '1hx30m' and 'h' are all asserted to throw 'invalid duration', so dropping either check is caught.",
+    "Rounding in formatDuration looks untested beyond one case, but formatDuration(59.6) === '1m' pins round-not-floor, and parseDuration('0.01m') === 1 pins rounding in the parser."
+  ],
+  "checks": []
+}

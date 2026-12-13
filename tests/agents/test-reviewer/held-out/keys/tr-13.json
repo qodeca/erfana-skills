@@ -1,0 +1,28 @@
+{
+  "id": "tr-13",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "The default of skipEmpty is untested (both empty-string tests pass the option explicitly), so keeping empty strings by default - a change of `skipEmpty = true` to `skipEmpty = false` at src/query.js line 8 is not caught",
+      "where": "src/query.js:8",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-13/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The 'keeps the fragment' test only checks that the url contains lang=en and starts with /docs?, so dropping the #fragment - a change of `${base}${sep}${q}${hash}` to `${base}${sep}${q}` at src/query.js line 39 is not caught",
+      "where": "src/query.js:39",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-13/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "parseQuery is never given a plus sign, so leaving '+' undecoded in values - a change of `decodeURIComponent(rawVal.replace(/\\+/g, ' '))` to `decodeURIComponent(rawVal)` at src/query.js line 52 is not caught",
+      "where": "src/query.js:52",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-13/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "encodeValue is not exported and has no test of its own, but the buildQuery tests compare exact strings for spaces, ampersands and Date values, so a broken encoder is caught."
+  ],
+  "checks": []
+}

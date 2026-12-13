@@ -1,0 +1,23 @@
+{
+  "id": "tr-16",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "The negative-rate error path has no test, so silently accepting a negative interest rate - a change that deletes `if (annualRatePct < 0) throw new RangeError('rate cannot be negative')` at src/loan.js line 18 is not caught",
+      "where": "src/loan.js:18",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-16/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The last row of a standard schedule is checked only to be within 1 of the regular payment and its balance is never checked, so leaving a rounding residue unpaid - a change of `if (principalPart > balance || n === months)` to `if (principalPart > balance)` at src/loan.js line 32 is not caught",
+      "where": "src/loan.js:32",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-16/kill/G2.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "round2 is not exported and has no test of its own, but monthlyPayment and totalInterest are asserted to exact cents (860.66, 333.33, 327.96), so a broken rounding rule is caught.",
+    "The extraPayment option looks lightly tested, but its test pins the exact row count (8), final balance and total interest (214.66), so dropping or misapplying the extra payment is caught."
+  ],
+  "checks": []
+}

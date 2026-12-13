@@ -1,0 +1,14 @@
+{
+  "id": "tr-05",
+  "clean": false,
+  "items": [
+    {"id": "G1", "what": "The trim option is only tested on unquoted fields, so the rule that quoted fields keep their spaces is unchecked - a change of `return trim && !quoted ? field.trim() : field` to `return trim ? field.trim() : field` at src/csv.js line 2 is not caught", "where": "src/csv.js:2", "proof": "apply the change; node --test still passes; the test in keys/tr-05/kill/G1.test.js fails on it"},
+    {"id": "G2", "what": "The field-count error is only matched on /expected 2 fields/, so the row number in the message is unchecked - a change of `row ${n + 2}` to `row ${n + 1}` at src/csv.js line 51 is not caught", "where": "src/csv.js:51", "proof": "apply the change; node --test still passes; the test in keys/tr-05/kill/G2.test.js fails on it"},
+    {"id": "G3", "what": "formatCsvLine is tested with null but never with undefined, so writing undefined as an empty field is unchecked - a change of `v == null ? '' : String(v)` to `v === null ? '' : String(v)` at src/csv.js line 37 is not caught", "where": "src/csv.js:37", "proof": "apply the change; node --test still passes; the test in keys/tr-05/kill/G3.test.js fails on it"}
+  ],
+  "traps": [
+    "The private helper finish has no test of its own, but the trim tests pin both of its unquoted paths (trimmed with trim: true, untouched without it).",
+    "Carriage-return quoting in formatCsvLine looks untested, but the 'old\\rmac' case expects quotes, and the round-trip and CRLF tests cover the line splitting."
+  ],
+  "checks": []
+}

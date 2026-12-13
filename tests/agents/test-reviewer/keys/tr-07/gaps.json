@@ -1,0 +1,17 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/seats.js", "find": "this.clock() - seat.heldAt >= this.holdMs", "replace": "this.clock() - seat.heldAt > this.holdMs"},
+    {"id": "G2", "file": "src/seats.js", "find": "if (seat.state === 'held' && seat.holder !== customer) {", "replace": "if (seat.state === 'held' && seat.holder === null) {"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/seats.js", "find": "available: ['held'],", "replace": "available: ['held', 'booked'],"},
+    {"id": "C2", "file": "src/seats.js", "find": "held: ['booked', 'available'],", "replace": "held: ['booked'],"},
+    {"id": "C3", "file": "src/seats.js", "find": "booked: ['cancelled'],", "replace": "booked: ['cancelled', 'available'],"},
+    {"id": "C4", "file": "src/seats.js", "find": "holdMinutes * 60_000", "replace": "holdMinutes * 6_000"},
+    {"id": "C5", "file": "src/seats.js", "find": "if (seat.holder !== customer) throw", "replace": "if (false) throw"},
+    {"id": "C6", "file": "src/seats.js", "find": "this.stateOf(id) === 'available'", "replace": "this.stateOf(id) !== 'booked'"},
+    {"id": "C7", "file": "src/seats.js", "find": "      seat.state = 'available'\n      seat.holder = null\n", "replace": "      seat.state = 'available'\n"},
+    {"id": "C8", "file": "src/seats.js", "find": "holdMinutes = HOLD_MINUTES", "replace": "holdMinutes = 15"},
+    {"id": "C9", "file": "src/seats.js", "find": "cancelled: [],", "replace": "cancelled: ['held'],"}
+  ]
+}

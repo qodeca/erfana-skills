@@ -1,0 +1,22 @@
+{
+  "id": "tr-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "Hold expiry is tested at 9 and 11 minutes, never at exactly the 10-minute hold time - a change of `this.clock() - seat.heldAt >= this.holdMs` to `this.clock() - seat.heldAt > this.holdMs` at src/seats.js line 25 is not caught",
+      "where": "src/seats.js:25",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-07/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "No test has a second customer try to book a seat held by someone else, so the holder check in book() is unchecked - a change of `if (seat.state === 'held' && seat.holder !== customer) {` to `if (seat.state === 'held' && seat.holder === null) {` (or dropping the check) at src/seats.js line 47 is not caught",
+      "where": "src/seats.js:47",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-07/kill/G2.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "The private methods #expire and #move have no direct tests, but the lapse tests (state, holder reset, re-hold by another customer) and the 'cannot go from X to Y' tests pin them."
+  ],
+  "checks": []
+}

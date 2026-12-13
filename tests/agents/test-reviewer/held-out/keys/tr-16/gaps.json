@@ -1,0 +1,18 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/loan.js", "find": "  if (annualRatePct < 0) throw new RangeError('rate cannot be negative')\n", "replace": ""},
+    {"id": "G2", "file": "src/loan.js", "find": "if (principalPart > balance || n === months)", "replace": "if (principalPart > balance)"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/loan.js", "find": "Math.round(x * 100)", "replace": "Math.floor(x * 100)"},
+    {"id": "C2", "file": "src/loan.js", "find": "months <= 0", "replace": "months < 0"},
+    {"id": "C3", "file": "src/loan.js", "find": "if (!(principal > 0))", "replace": "if (principal < 0)"},
+    {"id": "C4", "file": "src/loan.js", "find": "Math.pow(1 + r, -months)", "replace": "Math.pow(1 + r, months)"},
+    {"id": "C5", "file": "src/loan.js", "find": "n <= months && balance > 0", "replace": "n < months && balance > 0"},
+    {"id": "C6", "file": "src/loan.js", "find": "payment - interest + extraPayment", "replace": "payment - interest"},
+    {"id": "C7", "file": "src/loan.js", "find": "sum + row.interest", "replace": "sum + row.payment"},
+    {"id": "C8", "file": "src/loan.js", "find": "if (r === 0) return round2(principal / months)", "replace": "if (r === 0) return principal / months"},
+    {"id": "C9", "file": "src/loan.js", "find": "annualRatePct / 100 / 12\n  const rows", "replace": "annualRatePct / 100\n  const rows"},
+    {"id": "C10", "file": "src/loan.js", "find": "n <= months && balance > 0", "replace": "n <= months"}
+  ]
+}

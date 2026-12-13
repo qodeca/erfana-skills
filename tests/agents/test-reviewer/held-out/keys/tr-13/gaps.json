@@ -1,0 +1,84 @@
+{
+  "gaps": [
+    {
+      "id": "G1",
+      "file": "src/query.js",
+      "find": "skipEmpty = true",
+      "replace": "skipEmpty = false"
+    },
+    {
+      "id": "G2",
+      "file": "src/query.js",
+      "find": "return `${base}${sep}${q}${hash}`",
+      "replace": "return `${base}${sep}${q}`"
+    },
+    {
+      "id": "G3",
+      "file": "src/query.js",
+      "find": "decodeURIComponent(rawVal.replace(/\\+/g, ' '))",
+      "replace": "decodeURIComponent(rawVal)"
+    }
+  ],
+  "covered": [
+    {
+      "id": "C1",
+      "file": "src/query.js",
+      "find": "Object.keys(params).sort()",
+      "replace": "Object.keys(params)"
+    },
+    {
+      "id": "C2",
+      "file": "src/query.js",
+      "find": "if (value instanceof Date) return encodeURIComponent(value.toISOString())",
+      "replace": "if (value instanceof Date) return encodeURIComponent(value.toString())"
+    },
+    {
+      "id": "C3",
+      "file": "src/query.js",
+      "find": "      if (value.length === 0) continue\n",
+      "replace": ""
+    },
+    {
+      "id": "C4",
+      "file": "src/query.js",
+      "find": "arrayFormat = 'repeat'",
+      "replace": "arrayFormat = 'comma'"
+    },
+    {
+      "id": "C5",
+      "file": "src/query.js",
+      "find": "base.endsWith('?') || base.endsWith('&')",
+      "replace": "base.endsWith('?')"
+    },
+    {
+      "id": "C6",
+      "file": "src/query.js",
+      "find": "if (key in out) out[key] = [].concat(out[key], val)",
+      "replace": "if (key in out) out[key] = val"
+    },
+    {
+      "id": "C7",
+      "file": "src/query.js",
+      "find": "if (!pair) continue",
+      "replace": "if (pair === undefined) continue"
+    },
+    {
+      "id": "C8",
+      "file": "src/query.js",
+      "find": "if (value === undefined || value === null) continue",
+      "replace": "if (value === undefined) continue"
+    },
+    {
+      "id": "C9",
+      "file": "src/query.js",
+      "find": "parts.push(`${k}[]=${encodeValue(v)}`)",
+      "replace": "parts.push(`${k}=${encodeValue(v)}`)"
+    },
+    {
+      "id": "C10",
+      "file": "src/query.js",
+      "find": "if (!q) return url",
+      "replace": ""
+    }
+  ]
+}
