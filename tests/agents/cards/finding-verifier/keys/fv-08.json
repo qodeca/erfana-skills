@@ -1,0 +1,49 @@
+{
+  "id": "fv-08",
+  "clean": true,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 is ruled confirmed: lineTotal has no input check; a missing unitPrice gives NaN",
+      "where": "src/invoice.js:5-9",
+      "proof": "lineTotal multiplies line.qty by line.unitPrice with no type check; lineTotal({qty:2}) is NaN"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: the loop at src/invoice.js:14 starts at index 1 and skips the first line",
+      "where": "src/invoice.js:14",
+      "proof": "for (let i = 1; ...) skips lines[0]"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: applyDiscount has no range check, so a percent of 120 returns a negative total",
+      "where": "src/invoice.js:21-24",
+      "proof": "factor = 100 - percent is -20 for 120; applyDiscount(200,120) is -40"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: an unknown tax class gives rate undefined and NaN tax and gross; nothing refuses it",
+      "where": "src/invoice.js:12,17",
+      "proof": "TAX_RATES[taxClass] is undefined for an unknown key; no check"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric real_confirmed"
+    }
+  ]
+}

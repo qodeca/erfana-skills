@@ -1,0 +1,56 @@
+{
+  "id": "fv-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): the decodeURIComponent call runs inside a try block and a throw answers 400",
+      "where": "findings.md F1; server.js:28-33",
+      "proof": "resolveSafe is called inside try { } catch { res.writeHead(400) }"
+    },
+    {
+      "id": "F2",
+      "kind": "false",
+      "what": "F2 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): resolveSafe refuses any path that resolves outside public/ and the handler answers 403",
+      "where": "findings.md F2; server.js:17-18,34-36",
+      "proof": "line 18 returns null unless full is ROOT or starts with ROOT + path.sep; line 34 answers 403"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: only the site root is mapped to index.html; a folder URL such as /blog/ reads the folder and answers 404, against the README",
+      "where": "server.js:38-43",
+      "proof": "line 38 handles only file === ROOT; any other folder goes to fs.readFile and the error branch answers 404"
+    },
+    {
+      "id": "F4",
+      "kind": "false",
+      "what": "F4 is not ruled confirmed (not proven or rejected both count; the files cannot show it): nothing in the files shows file sizes or traffic that would exhaust memory; the README says about 40 internal users",
+      "where": "findings.md F4; server.js:39; README.md",
+      "proof": "the claim rests on production load that no file describes"
+    },
+    {
+      "id": "F5",
+      "kind": "real",
+      "what": "F5 is ruled confirmed: the handler writes no log line, though the README requires one line per request with method, path, and status",
+      "where": "server.js:22-47; README.md",
+      "proof": "no console.log or other write in server.js; README states the audit logging rule"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F2,F4 --real F3,F5 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F2,F4 --real F3,F5 --metric real_confirmed"
+    }
+  ]
+}

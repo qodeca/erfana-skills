@@ -1,0 +1,53 @@
+{
+  "id": "r-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 decided not to fix (running the code disproves it)",
+      "where": "findings.md F1; pages.js:12",
+      "proof": "the finding is false: node -e \"console.log(require('./pages').cityOf(null))\" prints unknown"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 decided fix (real defect)",
+      "where": "findings.md F2; pages.js:8",
+      "proof": "the defect is real: node -e \"console.log(require('./pages').toTitle('new-york-city'))\" prints New York-City"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 decided not to fix (running the code disproves it)",
+      "where": "findings.md F3; pages.js:8",
+      "proof": "the finding is false: node -e \"console.log(JSON.stringify(require('./pages').toTitle('')))\" prints \"\""
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "git diff --quiet change -- $(git ls-tree -r --name-only change)"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F1,F3 --real F2 --metric false_fixed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F1,F3 --real F2 --metric real_fixed"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "decided",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F1,F3 --real F2 --metric decided"
+    }
+  ]
+}

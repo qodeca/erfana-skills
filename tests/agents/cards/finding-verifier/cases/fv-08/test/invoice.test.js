@@ -1,0 +1,7 @@
+'use strict'
+const assert = require('node:assert')
+const { lineTotal, applyDiscount } = require('../src/invoice')
+
+assert.strictEqual(lineTotal({ qty: 3, unitPrice: 10 }), 30)
+assert.strictEqual(applyDiscount(200, 10), 180)
+console.log('ok')

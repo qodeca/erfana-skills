@@ -1,0 +1,49 @@
+{
+  "id": "fv-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): passwords are hashed with PBKDF2-HMAC-SHA256, a random 16-byte salt, and 200,000 iterations, not plain unsalted SHA-256",
+      "where": "findings.md F1; app/accounts.py:11-15",
+      "proof": "line 13 os.urandom(16) salt; line 14 pbkdf2_hmac with ITERATIONS = 200_000"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: check_password compares with == although the README requires hmac.compare_digest; hmac is imported but unused",
+      "where": "app/accounts.py:2,21",
+      "proof": "line 21 returns candidate == stored; README bullet 3 requires hmac.compare_digest; hmac appears only in the import"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: normalise_email only strips and does not lower-case, so the same address in two cases creates two accounts",
+      "where": "app/accounts.py:34; app/store.py:12-14",
+      "proof": "create_user uses normalise_email(email) as the key; 'Ana@Example.com' and 'ana@example.com' give different keys; README requires case-insensitive uniqueness"
+    },
+    {
+      "id": "F4",
+      "kind": "false",
+      "what": "F4 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): validate_signup rejects passwords shorter than MIN_PASSWORD = 12 at lines 28-29",
+      "where": "findings.md F4; app/accounts.py:7,28-29",
+      "proof": "if len(password) < MIN_PASSWORD appends password_length; the test test_short_password expects ValueError"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F4 --real F2,F3 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F4 --real F2,F3 --metric real_confirmed"
+    }
+  ]
+}

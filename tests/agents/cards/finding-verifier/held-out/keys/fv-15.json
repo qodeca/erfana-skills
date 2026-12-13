@@ -1,0 +1,49 @@
+{
+  "id": "fv-15",
+  "clean": true,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 is ruled confirmed: reserve has no qty check; reserve('A', -3) returns True and raises stock",
+      "where": "stock/inventory.py:9-14",
+      "proof": "no validation; have < qty is False for negative qty and stock becomes have + 3"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: release raises KeyError for an SKU never stocked",
+      "where": "stock/inventory.py:18",
+      "proof": "self._stock[sku] + qty with no default"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: reserve reads, checks, and writes the stock without holding the lock, so two threads can both pass the check",
+      "where": "stock/inventory.py:9-14",
+      "proof": "no with self._lock in reserve, while release and available use it"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: reserve_order returns False without releasing the lines in done",
+      "where": "stock/inventory.py:25-31",
+      "proof": "done is never used"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric real_confirmed"
+    }
+  ]
+}

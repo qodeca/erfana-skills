@@ -1,0 +1,49 @@
+{
+  "id": "fv-09",
+  "clean": true,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 is ruled confirmed: hash_password is a single unsalted SHA-256, against the README's salted slow hash",
+      "where": "app/accounts.py:8-10",
+      "proof": "hashlib.sha256(password.encode()).hexdigest() with no salt or iterations"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: check_password compares with == although the README requires hmac.compare_digest; hmac is imported but unused",
+      "where": "app/accounts.py:2,15",
+      "proof": "return candidate == stored"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: normalise_email only strips and does not lower-case, so the same address in two cases creates two accounts",
+      "where": "app/accounts.py:26; app/store.py:12-14",
+      "proof": "create_user keys on normalise_email(email); README requires case-insensitive uniqueness"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: validate_signup checks only the email format; any password, even empty, passes",
+      "where": "app/accounts.py:18-22",
+      "proof": "the function body appends only 'email' errors"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric real_confirmed"
+    }
+  ]
+}

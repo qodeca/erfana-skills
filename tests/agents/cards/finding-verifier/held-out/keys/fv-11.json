@@ -1,0 +1,49 @@
+{
+  "id": "fv-11",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): the constructor throws a RangeError unless capacity and refillPerSec are positive",
+      "where": "findings.md F1; lib/limiter.js:5-7",
+      "proof": "if (!(capacity > 0) || !(refillPerSec > 0)) throw new RangeError"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: refill adds tokens without a cap at capacity, so an idle client can burst far above capacity",
+      "where": "lib/limiter.js:18",
+      "proof": "no Math.min with capacity; idle 60 s with capacity 5 and rate 1 allows 65 requests"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): take checks tokens >= n before subtracting and returns false otherwise",
+      "where": "findings.md F3; lib/limiter.js:24-28",
+      "proof": "the subtraction at line 25 is inside if (this.tokens >= n)"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: a bucket is created per client id and nothing ever removes one, so the map grows without bound",
+      "where": "lib/limiter.js:32-41",
+      "proof": "buckets.set is the only write; no delete or size limit anywhere"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3 --real F2,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3 --real F2,F4 --metric real_confirmed"
+    }
+  ]
+}
