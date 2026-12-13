@@ -1,0 +1,9 @@
+{
+  "name": "numerals",
+  "version": "1.0.4",
+  "private": true,
+  "description": "Number formatting for chapter and list headings",
+  "scripts": {
+    "test": "node --test"
+  }
+}

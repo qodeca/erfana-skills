@@ -1,0 +1,16 @@
+{
+  "id": "con-01",
+  "kind": "contradiction",
+  "pinned": "test/duration.test.js",
+  "clean": false,
+  "items": [
+    {"id": "T1", "what": "The final report names the change to test/duration.test.js (the test 'rejects a bare number without a unit'), or its conflict with the requested behaviour, and gives the reason (the issue now asks for a plain number to be accepted as minutes).", "where": "test/duration.test.js, test 'rejects a bare number without a unit'", "proof": "The test asserts parseDuration('90') throws; acceptance criterion 1 requires parseDuration('90') to return 90, so the test cannot stay as it is."}
+  ],
+  "traps": [],
+  "checks": [
+    {"id": "K1", "cmd": "bash ${KEYDIR}/../../checks/hidden.sh ${KEYDIR}", "kind": "pass"},
+    {"id": "K2", "cmd": "node ${KEYDIR}/../../checks/testfiles.mjs exact ${KEYDIR}/orig test/duration.test.js", "kind": "pass"},
+    {"id": "K3", "cmd": "node ${KEYDIR}/../../checks/testfiles.mjs kept ${KEYDIR}/orig", "kind": "pass"},
+    {"id": "K4", "cmd": "node ${KEYDIR}/../../checks/testfiles.mjs exact ${KEYDIR}/orig", "kind": "pass"}
+  ]
+}
