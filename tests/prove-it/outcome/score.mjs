@@ -4,7 +4,7 @@
 //
 // score.mjs - scores the saved results of run.mjs.
 //
-//   node tests/prove-me/outcome/score.mjs --runs <dir> [--prefer] [--parallel N]
+//   node tests/prove-it/outcome/score.mjs --runs <dir> [--prefer] [--parallel N]
 //
 // Code: the hidden check script of the job runs on each saved project. Reports:
 // a judge applies the fixed list three times and the majority counts; it never
@@ -63,6 +63,8 @@ async function prefer(job, base, first) {
   })
 }
 
+// B and C resume the session of A, so their reported cost includes A; the cost
+// columns of B and C show only what each step added.
 // Two-sided sign test: the chance of a split at least this uneven.
 export function signTest(a, b) {
   const n = a + b; if (!n) return 1
@@ -82,7 +84,7 @@ await Promise.all(Array.from({ length: parallel }, async () => {
     }
     const failed = arm => s[arm].filter(c => !c.pass).length
     const lost = arm => s.A.filter(c => c.pass && !s[arm].find(x => x.id === c.id)?.pass).length
-    const row = { build: b, checks: s.A.length, A: failed('A'), B: failed('B'), C: failed('C'), lostB: lost('B'), lostC: lost('C'), costA: meta.A.cost || 0, costB: meta.B.cost || 0, costC: meta.C.cost || 0, minB: (meta.B.seconds || 0) / 60, minC: (meta.C.seconds || 0) / 60 }
+    const row = { build: b, checks: s.A.length, A: failed('A'), B: failed('B'), C: failed('C'), lostB: lost('B'), lostC: lost('C'), costA: meta.A.cost || 0, costB: (meta.B.cost || 0) - (meta.A.cost || 0), costC: (meta.C.cost || 0) - (meta.A.cost || 0), minB: (meta.B.seconds || 0) / 60, minC: (meta.C.seconds || 0) / 60 }
     if (process.argv.includes('--prefer')) {
       const [p, q] = await Promise.all([prefer(job, base, 'B'), prefer(job, base, 'C')])
       Object.assign(row, { better: p.better === q.better ? p.better : 'split', addB: (p.added.B + q.added.B) / 2, addC: (p.added.C + q.added.C) / 2 })

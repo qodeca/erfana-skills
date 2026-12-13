@@ -4,7 +4,7 @@
 //
 // score.mjs - scores run records against the answer keys.
 //
-//   node tests/prove-me/score.mjs --runs <dir> [--quiet]
+//   node tests/prove-it/score.mjs --runs <dir> [--quiet]
 //
 // A judge model matches each reported gap to a key entry, a trap, or nothing.
 // It sees the key and the reported gaps, never the arm. This script does all

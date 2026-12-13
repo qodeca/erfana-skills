@@ -48,4 +48,4 @@ Each tested agent gets a copy of one job folder, outside this repository, and a 
 
 The jobs and keys are frozen before the first scored run. Their checksums are in `frozen.sha256`.
 
-Results: [first set-aside set](2026-12-13-results.md), [second, harder set](2026-12-13-harder-set-results.md).
+Results: [first set-aside set](2026-12-13-results.md), [second, harder set](2026-12-13-harder-set-results.md), [does the delivered work get better](2026-12-13-outcome-results.md).

@@ -5,7 +5,7 @@
 // run.mjs - builds a job from its request, then goes on from that same point
 // with a simple check (B) and with the prove-it skill (C). Costs model tokens.
 //
-//   node tests/prove-me/outcome/run.mjs --start <dir of start folders> --out <dir> \
+//   node tests/prove-it/outcome/run.mjs --start <dir of start folders> --out <dir> \
 //        [--jobs id,id] [--repeat N] [--parallel N] [--dry-run]
 //
 // Saves the project after each step in <out>/<job>.<n>/{A,B,C}. The plugin copy

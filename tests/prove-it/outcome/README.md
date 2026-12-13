@@ -1,6 +1,6 @@
 # Outcome test
 
-Measures what the user receives: a first result, the same result after a plain "check your work", and after `/erfana:prove-it full`. The design and the rule are in [the plan](../2026-12-13-outcome-plan.md).
+Measures what the user receives: a first result, the same result after a plain "check your work", and after `/erfana:prove-it full`. The design and the rule are in [the plan](../2026-12-13-outcome-plan.md), and the scores in [the results](../2026-12-13-outcome-results.md): no gain shown.
 
 | Path | Content |
 |---|---|

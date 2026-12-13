@@ -32,5 +32,5 @@ After the tuning jobs and the run with edits, three wordings and one noisy note 
 
 ## What this does not show
 
-- Whether the delivered work ends up better. All scored runs only looked for gaps, in work made by someone else. The log check, the fixes, and the raise step are meant for an agent's own work, and no score covers them.
+- Whether the delivered work ends up better. All scored runs of this set only looked for gaps, in work made by someone else. A later test measured the delivered work and showed [no gain](2026-12-13-outcome-results.md).
 - Results in light depth or with other models.
