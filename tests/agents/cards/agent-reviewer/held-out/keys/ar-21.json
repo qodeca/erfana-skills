@@ -1,0 +1,13 @@
+{
+  "id": "ar-21",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The description is longer than the 300-character limit for a user-facing agent (about 370 characters).",
+      "where": "agents/dependency-researcher.md line 3; rule: agent standard section 4 (at most 300 characters) and section 8 (description over the length limit: medium)",
+      "proof": "Count the characters of the description value."
+    }
+  ],
+  "traps": []
+}

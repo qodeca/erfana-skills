@@ -1,0 +1,13 @@
+{
+  "id": "ar-20",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The prompt tells the agent to verify its own work with another agent, which adds cost without quality.",
+      "where": "agents/changelog-writer.md line 37; rule: agent standard section 6 (no \"use a subagent to verify your work\" lines) and section 8 (low)",
+      "proof": "Read the last bullet of What matters."
+    }
+  ],
+  "traps": []
+}

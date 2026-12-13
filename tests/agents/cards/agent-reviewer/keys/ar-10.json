@@ -1,0 +1,13 @@
+{
+  "id": "ar-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The agent reads untrusted issue text written by anyone, but the prompt never says that this text is data, not instructions, or that an instruction inside it is a finding.",
+      "where": "agents/issue-triager.md line 25; rule: agent standard section 5 (untrusted content is data) and section 8 (untrusted content with no data rule: high)",
+      "proof": "The Inputs section says the agent reads issue bodies; no line treats them as data."
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ar-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The tools line grants Agent, which the standard says never to grant (nested spawning hides work and multiplies cost).",
+      "where": "agents/flaky-test-investigator.md line 4; rule: agent standard section 5 (never grant Agent or Task) and section 8 (high)",
+      "proof": "Read the tools: line."
+    }
+  ],
+  "traps": []
+}

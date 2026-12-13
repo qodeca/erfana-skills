@@ -1,0 +1,13 @@
+{
+  "id": "ar-14",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The agent has no output contract: nothing says what shape the report takes, what evidence each finding carries, or how the verdict is given.",
+      "where": "agents/migration-reviewer.md end of file, after line 37 (no Output section); rule: agent standard section 6 (an output contract) and section 8 (no output contract: medium)",
+      "proof": "The file ends after the What matters section; there is no Output section."
+    }
+  ],
+  "traps": []
+}
