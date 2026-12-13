@@ -28,7 +28,23 @@ For every release:
     ```
 
     Expect `BLOCKED: AWS access key detected (AKIA...)` and exit code 2. Use the shipped fixture rather than a hand-typed key: the AWS rule matches `AKIA` plus 16 uppercase letters or digits, so a readable placeholder such as `AKIA_EXAMPLE_KEY` does not match and the hook rightly allows it – a silent pass that proves nothing.
-    This is still the loader, not the executor: it does not prove a skill behaves correctly inside a session. See [`docs/hosts.md`](../../../docs/hosts.md).
+
+    **Claude Code install check.** Install the published version in a throwaway profile, so your own install stays untouched. Run the block as one command, because the variable must not be lost between calls:
+
+    ```bash
+    (
+      d="$(mktemp -d)"
+      export CLAUDE_CONFIG_DIR="$d"
+      claude plugin marketplace add https://github.com/qodeca/erfana-skills.git &&
+        claude plugin install erfana@erfana-skills &&
+        claude plugin list | grep -A 3 'erfana@'
+      rm -rf "$d"
+    )
+    ```
+
+    Expect the new version and `enabled`.
+
+    Both checks prove the loader, not the executor: they do not prove a skill behaves correctly inside a session. See [`docs/hosts.md`](../../../docs/hosts.md).
 
 Auto-update is **opt-in** for this third-party marketplace (only Anthropic's own marketplaces auto-update by default). Users who enabled it – per-marketplace in `/plugin`, or org-wide via `"autoUpdate": true` in managed settings – get the update on next session start. Manual fallback, as two separate in-session commands: `/plugin marketplace update erfana-skills`, then `/plugin update erfana@erfana-skills`. From a shell: `claude plugin marketplace update erfana-skills && claude plugin update erfana@erfana-skills`.
 

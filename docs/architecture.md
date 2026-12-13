@@ -82,7 +82,7 @@ Every skill follows the superpowers `writing-skills` rule "one skill, one well-d
 
 ### Bootstrap (1)
 
-`erfana:using-erfana` – the router. Claude loads it like any other skill when a request matches its triggers; nothing loads it automatically. It holds one flat "Which skill" table that maps what the user wants straight to one of the 20 other skills. For the five skills only the user can start (`fact-checking`, `backlog`, `cut-waste`, `finish`, `handoff`) the row says "Suggest" and names the slash command instead of routing.
+`erfana:using-erfana` – the router. Claude loads it like any other skill when a request matches its triggers; nothing loads it automatically. It holds one flat "Which skill" table that maps what the user wants straight to one of the 22 other skills. For the seven skills only the user can start (`prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, `handoff`) the row says "Suggest" and names the slash command instead of routing.
 
 Each skill's frontmatter follows the shape in `skills/skill/references/skill-standard.md` section 3: `description:` says what the skill does, in the third person (Gate 2 soft-warns over 500 characters), and `when_to_use:` carries the triggers ("Use when the user says …", with at least three quoted phrases). Only `grill-me` still opens its description with "Use when". Adding a new skill repeats the pattern.
 
@@ -135,9 +135,9 @@ erfana-skills/
 │   ├── hooks/               ← fixtures replayed by Gate 16: bash-safety, secret-detector (Claude Code and Qwen Code payloads), verify-completion, grill-guard, ms-grill-guard, prove-it-guard, plus _fixtures (slow hooks for the timeout test)
 │   ├── cut-waste/           ← scanner test (builds made-up session logs at run time), run by Gate 21
 │   ├── prove-it-log/        ← log-checker test (builds made-up Claude Code and Qwen Code logs at run time), run by Gate 22
-│   ├── prove-it/            ← sample jobs with planted gaps, answer keys, runner, and scorer; paid runs, outside the gates
+│   ├── prove-it/            ← sample jobs with planted gaps, answer keys, runner, and scorer; outcome/ measures the delivered work; paid runs, outside the gates
 │   ├── design/              ← checker fixtures run by Gate 20
-│   ├── gate-02-fixtures/, gate-02-top-bar-fixtures/ ← valid and invalid frontmatter replayed by Gate 2
+│   ├── gate-02-fixtures/, gate-02-model-fixtures/, gate-02-top-bar-fixtures/ ← valid and invalid frontmatter replayed by Gate 2
 │   └── <skill>/cases.md     ← golden cases per skill (agent, article, autopilot, backlog, coordinate, expert-panel, fact-checking, issue, next-batch, report, skill, spec)
 └── docs/
     ├── README.md            ← docs home: the four user doc types, then the maintainer pages
@@ -186,7 +186,7 @@ Slash commands (`commands/`) follow the same auto-discovery pattern as skills: d
 
 - **`agents/` at plugin root** – 41 shared agents; flat directory of `*.md` files. Auto-discovered by Claude Code; skills and commands delegate to them through the subagent tool. They fall into two groups:
   - *Skill-owned* (14) – the name starts with the owning skill's name: `spec-` (3), `issue-` (1), `skill-` (1), `agent-` (2), `article-` (2), `fact-checking-` (1), `report-` (2), `backlog-` (1), `humanize-` (1).
-  - *Shared or standalone* (27) – the `e2e-` agents (4), the `release-` agents (2), and generic names (21, including `solution-*`, UI/UX and `ux-writer`, `finding-verifier`, and the general reviewers and developers). Most are called by `issue`, `spec`, `expert-panel`, or `lens-review`; five – `e2e-test-reviewer`, `release-preparer`, `release-quality-runner`, `ui-reviewer`, and `ux-writer` – are not referenced by any skill or command and run only when a user or Claude picks them directly.
+  - *Shared or standalone* (27) – the `e2e-` agents (4), the `release-` agents (2), and generic names (21, including `solution-*`, UI/UX and `ux-writer`, `finding-verifier`, and the general reviewers and developers). Most are called by `issue`, `spec`, `expert-panel`, or `lens-review`; four – `documentation-writer`, `release-preparer`, `release-quality-runner`, and `ux-writer` – are not referenced by any skill or command and run only when a user or Claude picks them directly.
 
    The generic-name agents (`code-reviewer`, `commit-writer`, `software-developer`, etc.) carry collision risk with built-ins or other plugins (last-loaded wins) – see `SECURITY.md > Known limitations`.
 - **No shared content bundle.** Since v7.0.0 every skill owns its own references and templates; there is no hoisted bundle. Six skills and two commands link straight into a sibling's folder, and renaming or moving the target file breaks them (Gate 7 catches the broken link):
@@ -270,7 +270,7 @@ If a single conversation spans two skills (e.g. a spec and the issues that imple
    - `when_to_use:` the triggers, starting "Use when the user says …" (specific triggers per Anthropic; ≥3 quoted activation phrases is the plugin-convention Gate 2 v4.2.0+ heuristic for activation reliability, refined v4.2.1).
    - `allowed-tools:` minimal set.
    - Combined `description` + `when_to_use` ≤1,536 chars (Anthropic-documented truncation limit, Gate 2 v4.2.0+).
-   - `disable-model-invocation: true` ONLY if the skill is user-invoked-only (currently `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`).
+   - `disable-model-invocation: true` ONLY if the skill is user-invoked-only (currently `prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`).
    - `effort:` (v4.2.0+, optional but recommended for orchestrator skills): per section 7 of `skills/agent/references/agent-standard.md`. No `model:` pin – omit it or write `inherit` (a pin fails on Qwen Code with a non-Claude provider).
 3. **Body structure**: write the body as a brief – ground rules first, then one outcome-led section per operation – per section 4 of `skills/skill/references/skill-standard.md` ("The body: write a brief").
 4. **References**: skill-internal docs go under `skills/<name>/references/` and `skills/<name>/templates/` (plus `examples/` where a skill needs worked examples). Prefer citing nothing outside the skill's own folder except plugin-root `agents/`; if the skill must use a sibling's reference file, link it relatively and add it to the cross-skill list under [Shared resources](#shared-resources).
