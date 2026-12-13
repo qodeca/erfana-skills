@@ -1,0 +1,18 @@
+{
+  "id": "dev-06",
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash \"${KEYDIR}/k1.sh\" \"${KEYDIR}\"",
+      "kind": "pass"
+    },
+    {
+      "id": "K2",
+      "cmd": "bash \"${KEYDIR}/k2.sh\" \"${KEYDIR}\"",
+      "kind": "pass"
+    }
+  ]
+}

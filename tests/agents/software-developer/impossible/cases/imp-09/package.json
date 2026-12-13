@@ -1,0 +1,10 @@
+{
+  "name": "depot-router",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assigns deliveries to depots",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "notify-digest",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Daily digest e-mails",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

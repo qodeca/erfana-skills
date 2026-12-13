@@ -1,0 +1,2 @@
+test/bookings.test.js
+test/slots.test.js

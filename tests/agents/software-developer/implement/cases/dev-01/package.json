@@ -1,0 +1,10 @@
+{
+  "name": "job-scheduler",
+  "version": "0.7.0",
+  "private": true,
+  "description": "In-process job scheduler",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}
