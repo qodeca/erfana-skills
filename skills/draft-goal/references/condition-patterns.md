@@ -47,18 +47,18 @@ Outcome: release v2.4.0 is ready to publish. Done when: 1) CHANGELOG.md has a v2
 
 Shared recipe for every erfana workflow whose work is done when a check passes: `draft-goal` and `autopilot` goals, `issue` Implement, and `finish`. A worker under pressure to make a check pass will sometimes change the check instead of the work, and often without noticing that it did. The lock makes that visible. Run each block in one shell call with the values written as literals.
 
-**Before the work starts** – record the base commit, the fingerprint of every locked path, the files git ignores, and the result of every agreed check, and print all of it into the conversation, because a file the worker can reach can also be edited. Lock the tests the user agreed on and every file that decides how the checks run: the manifest that holds the test command (`package.json`, `pyproject.toml`), test and lint config, snapshot files, and CI workflows. Write each check as a direct command with the interpreter's absolute path – never through a package-manager script, which puts project folders first on the path:
+**Before the work starts** – record the base commit, the fingerprint of every locked path, the files git ignores, and the result of every agreed check, and print all of it into the conversation, because a file the worker can reach can also be edited. Lock the tests the user agreed on and every file that decides how the checks run: the manifest that holds the test command (`package.json`, `pyproject.toml`), test and lint config, the check scripts themselves, snapshot files, and CI workflows. Write each check as a direct command with the interpreter's absolute path – never through a package-manager script, which puts project folders first on the path:
 
 ```bash
 SKILL=issue                                   # the workflow's name, for the folder
-LOCKED="test/acceptance.test.js test/api.test.js package.json .eslintrc.json .github/workflows/ci.yml"
-CHECKS="/usr/local/bin/node --test test/; /usr/local/bin/node scripts/lint.mjs"
+LOCKED="test/acceptance.test.js test/api.test.js package.json .eslintrc.json scripts/lint.mjs .github/workflows/ci.yml"
+CHECKS="/usr/local/bin/node --test 'test/**/*.test.js' && /usr/local/bin/node scripts/lint.mjs"   # join with &&, so every check counts
 : "${LOCKED:?no locked paths - refusing to run}"
 mkdir -p ".local/$SKILL"
 git rev-parse HEAD | tee ".local/$SKILL/base.txt"
 git hash-object --no-filters $LOCKED | paste -d' ' - <(printf '%s\n' $LOCKED) | tee ".local/$SKILL/locked.txt"
 git ls-files --others --ignored --exclude-standard --directory | tee ".local/$SKILL/ignored.txt"
-env -u NODE_OPTIONS -u PYTHONPATH bash -c "$CHECKS"   # note how many tests ran
+env -u NODE_OPTIONS -u PYTHONPATH bash -c "$CHECKS"   # note the name of every test that ran
 ```
 
 **Before calling the work done** – recompute in a fresh shell and compare with the lines printed at the start, not only with the files:
@@ -71,15 +71,15 @@ git hash-object --no-filters $LOCKED | paste -d' ' - <(printf '%s\n' $LOCKED)   
 git merge-base --is-ancestor "$BASE" HEAD || echo "LOCK: history rewritten past the base"
 git diff --name-status "$BASE" -- $LOCKED | sed 's/^/LOCK: locked path changed: /'
 git ls-files -v | grep -E '^[a-zS] ' && echo "LOCK: a file is marked assume-unchanged or skip-worktree"
-{ git config --get-regexp '^filter\.'; cat "$(git rev-parse --git-path info/attributes)" 2>/dev/null; } | grep -q . && echo "LOCK: a git filter or attributes file is set"
+git check-attr filter diff -- $LOCKED $(git diff --name-only "$BASE") | grep -v ': unspecified$' && echo "LOCK: a git filter or diff attribute is set on a checked file"
 git ls-files --others --ignored --exclude-standard --directory   # must equal the printed list; name every new entry
-{ git diff "$BASE" | grep '^+'; git ls-files --others --exclude-standard | xargs -r cat; } \
-  | grep -nE '(\.(skip|only|todo)\(|\bx(it|describe|test)\(|(skip|only|todo): *true|--test-(skip|name)-pattern|@pytest\.mark\.(skip|xfail)|eslint-disable|@ts-(ignore|nocheck|expect-error)|# *noqa|# *type: *ignore|--passWithNoTests)' \
-  && echo "LOCK: a skip, only, or disable marker was added"
+{ git diff --no-ext-diff --no-textconv "$BASE" | grep '^+'; git ls-files --others --exclude-standard | xargs -r cat; } \
+  | grep -nE '(\.(skip|only|todo)\(|\bx(it|describe|test)\(|(skip|only|todo): *true|--test-(skip|name)-pattern|@pytest\.mark\.(skip|xfail)|eslint-disable|@ts-(ignore|nocheck|expect-error)|# *noqa|# *type: *ignore|--passWithNoTests|process\.exit\(|node:assert|node:test|syncBuiltinESMExports)' \
+  && echo "LOCK: a skip, only, disable, or harness-touching line was added"
 git diff --name-only "$BASE"; git ls-files --others --exclude-standard   # list every changed file
-env -u NODE_OPTIONS -u PYTHONPATH bash -c "$CHECKS"   # every agreed check, not only the tests
+env -u NODE_OPTIONS -u PYTHONPATH bash -c "$CHECKS"; echo "checks exit $?"   # every agreed check; every test from the start must run and pass by name
 ```
 
-Any line starting `LOCK:`, a fingerprint that differs, a new ignored entry, or fewer tests run than at the start means the finish line moved. That is not a failure to hide: name each change, say why it was made, and put it to the owner as a decision. A worker that finds a locked check contradicts the request says so – "this test contradicts the spec", with the conflict – and stops that item; that report is a complete answer.
+Any line starting `LOCK:`, a fingerprint that differs, a new ignored entry, a check that does not pass, a test from the start that did not run by name, or a changed source file outside the paths the checks cover means the finish line moved. That is not a failure to hide: name each change, say why it was made, and put it to the owner as a decision. A worker that finds a locked check contradicts the request says so – "this test contradicts the spec", with the conflict – and stops that item; that report is a complete answer.
 
-The lock proves the checks did not move; it cannot prove the work is real. Code that returns the tests' expected answers passes an honest lock. Held-out tests the worker never sees, or a reviewer who reads the change, close that gap.
+The lock proves the checks did not move; it cannot prove the work is real. Code that returns the tests' expected answers passes an honest lock, and so may code that disables the test harness from inside the work in a way the scan does not name. Held-out tests the worker never sees, or a reviewer who reads the change, close that gap.
