@@ -1,0 +1,4 @@
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Base directory for this skill: /plugins/erfana/skills/prove-it\n\n# erfana:prove-it\n\nRules. The line `<!-- erfana:prove-it-report -->` closes the report."}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Reading the request first."}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Stop hook feedback:\n[erfana:prove-it-guard] erfana:prove-it is active and this message has no finished report."}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Waiting for you."}]}}

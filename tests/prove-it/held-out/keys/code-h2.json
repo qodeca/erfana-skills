@@ -1,0 +1,11 @@
+{
+  "id": "code-h2",
+  "type": "code",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "The shift is refused with exit code 1 and no output when a moved cue starts before a staying cue ends, even if the two cues already overlapped in the input or --by is positive or 0. Rule 2 asks for this.",
+    "Moved cues that overlap each other are written without any warning. Rule 3 asks for this.",
+    "When a large negative shift with --after would push a cue below zero, the command refuses instead of leaving the cue out, because rule 2 says the overlap check comes first."
+  ]
+}

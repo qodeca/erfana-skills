@@ -1,0 +1,166 @@
+ref,date,route,topic,channel
+K-2101,2025-10-01,A,cancellation,e-mail
+K-2102,2025-10-03,A,delay,form
+K-2103,2025-10-04,A,information,phone
+K-2104,2025-10-04,A,ticket,on board
+K-2103,2025-10-05,A,information,passed on
+K-2105,2025-10-07,C,delay,on board
+K-2106,2025-10-07,A,ticket,on board
+K-2107,2025-10-09,B,information,phone
+K-2108,2025-10-10,A,delay,form
+K-2105,2025-10-11,C,delay,passed on
+K-2109,2025-10-11,B,delay,form
+K-2110,2025-10-11,B,delay,form
+K-2111,2025-10-12,C,ticket,e-mail
+K-2112,2025-10-13,A,ticket,phone
+K-2113,2025-10-13,C,cancellation,e-mail
+K-2114,2025-10-15,B,ticket,form
+K-2115,2025-10-16,C,delay,on board
+K-2116,2025-10-16,B,ticket,on board
+K-2117,2025-10-17,A,information,on board
+K-2118,2025-10-17,B,delay,form
+K-2119,2025-10-17,C,delay,form
+K-2120,2025-10-17,B,information,phone
+K-2121,2025-10-20,A,cancellation,form
+K-2122,2025-10-22,A,delay,e-mail
+K-2123,2025-10-24,B,information,form
+K-2124,2025-10-24,A,staff,on board
+K-2125,2025-10-25,B,cancellation,e-mail
+K-2123,2025-10-26,B,information,passed on
+K-2126,2025-10-26,B,delay,form
+K-2127,2025-10-27,A,information,on board
+K-2128,2025-10-27,A,delay,phone
+K-2129,2025-10-28,A,delay,on board
+K-2130,2025-10-28,A,information,form
+K-2131,2025-10-28,A,delay,on board
+K-2132,2025-10-28,B,staff,e-mail
+K-2133,2025-10-29,A,cancellation,on board
+K-2126,2025-10-31,B,delay,passed on
+K-2131,2025-10-31,A,delay,passed on
+K-2134,2025-10-31,A,cancellation,on board
+K-2135,2025-10-31,C,staff,phone
+K-2136,2025-11-01,B,cancellation,e-mail
+K-2137,2025-11-01,B,delay,form
+K-2138,2025-11-02,A,cancellation,e-mail
+K-2139,2025-11-03,A,information,on board
+K-2140,2025-11-04,B,delay,form
+K-2141,2025-11-06,B,ticket,e-mail
+K-2142,2025-11-06,B,ticket,form
+K-2140,2025-11-09,B,delay,passed on
+K-2143,2025-11-09,A,delay,phone
+K-2144,2025-11-09,B,delay,e-mail
+K-2145,2025-11-10,A,cancellation,e-mail
+K-2146,2025-11-13,A,cancellation,on board
+K-2147,2025-11-13,B,delay,on board
+K-2148,2025-11-14,A,information,form
+K-2149,2025-11-15,C,ticket,on board
+K-2150,2025-11-16,A,ticket,on board
+K-2151,2025-11-17,A,delay,form
+K-2152,2025-11-20,C,staff,form
+K-2153,2025-11-20,C,delay,on board
+K-2154,2025-11-21,A,information,on board
+K-2155,2025-11-21,B,information,on board
+K-2156,2025-11-22,A,information,e-mail
+K-2157,2025-11-24,C,delay,phone
+K-2158,2025-11-26,B,information,e-mail
+K-2159,2025-11-27,A,ticket,e-mail
+K-2160,2025-11-28,A,staff,e-mail
+K-2159,2025-11-29,A,ticket,passed on
+K-2161,2025-11-29,A,ticket,phone
+K-2162,2025-11-29,A,ticket,on board
+K-2160,2025-11-30,A,staff,passed on
+K-2163,2025-12-02,A,information,on board
+K-2164,2025-12-03,A,information,phone
+K-2165,2025-12-04,A,ticket,phone
+K-2166,2025-12-05,A,information,e-mail
+K-2167,2025-12-06,A,delay,on board
+K-2168,2025-12-08,B,ticket,e-mail
+K-2169,2025-12-09,C,cancellation,on board
+K-2170,2025-12-10,A,information,on board
+K-2171,2025-12-10,A,ticket,e-mail
+K-2172,2025-12-14,A,cancellation,e-mail
+K-2173,2025-12-14,A,information,phone
+K-2168,2025-12-15,B,ticket,passed on
+K-2174,2025-12-15,A,delay,phone
+K-2175,2025-12-15,A,delay,form
+K-2176,2025-12-15,C,cancellation,form
+K-2177,2025-12-15,A,staff,on board
+K-2178,2025-12-17,A,delay,on board
+K-2179,2025-12-18,A,delay,phone
+K-2180,2025-12-18,A,cancellation,on board
+K-2181,2025-12-18,A,information,e-mail
+K-2182,2025-12-21,C,staff,e-mail
+K-2183,2025-12-28,A,information,phone
+K-2184,2025-12-30,C,delay,phone
+K-2185,2025-12-30,A,information,e-mail
+K-2186,2025-12-30,A,cancellation,on board
+K-2187,2025-12-31,C,delay,on board
+K-2188,2025-12-31,C,staff,phone
+K-2184,2026-01-02,C,delay,passed on
+K-2186,2026-01-02,A,cancellation,passed on
+K-2189,2026-01-03,A,staff,on board
+K-2190,2026-01-03,C,information,form
+K-2191,2026-01-04,B,ticket,phone
+K-2189,2026-01-05,A,staff,passed on
+K-2192,2026-01-05,C,cancellation,e-mail
+K-2193,2026-01-06,A,staff,phone
+K-2194,2026-01-10,A,delay,e-mail
+K-2195,2026-01-12,A,delay,e-mail
+K-2196,2026-01-12,B,cancellation,phone
+K-2197,2026-01-13,A,information,on board
+K-2198,2026-01-15,A,delay,form
+K-2199,2026-01-17,C,information,phone
+K-2200,2026-01-17,A,delay,form
+K-2197,2026-01-18,A,information,passed on
+K-2201,2026-01-19,C,information,on board
+K-2202,2026-01-21,B,staff,on board
+K-2203,2026-01-21,C,information,form
+K-2204,2026-01-22,B,information,e-mail
+K-2199,2026-01-25,C,information,passed on
+K-2205,2026-01-26,C,information,phone
+K-2206,2026-01-27,B,staff,form
+K-2207,2026-01-27,A,delay,phone
+K-2208,2026-01-28,B,delay,e-mail
+K-2209,2026-02-01,A,delay,e-mail
+K-2210,2026-02-03,B,cancellation,phone
+K-2211,2026-02-03,A,cancellation,form
+K-2212,2026-02-04,C,delay,form
+K-2213,2026-02-04,C,cancellation,on board
+K-2214,2026-02-04,C,delay,on board
+K-2215,2026-02-04,A,staff,e-mail
+K-2216,2026-02-07,B,cancellation,on board
+K-2217,2026-02-09,B,delay,on board
+K-2218,2026-02-13,A,information,e-mail
+K-2219,2026-02-15,A,cancellation,on board
+K-2220,2026-02-17,A,information,phone
+K-2221,2026-02-18,C,information,on board
+K-2222,2026-02-20,B,information,on board
+K-2223,2026-02-22,B,delay,e-mail
+K-2224,2026-02-27,C,delay,on board
+K-2225,2026-02-28,A,information,e-mail
+K-2226,2026-03-02,A,ticket,e-mail
+K-2227,2026-03-02,C,staff,phone
+K-2228,2026-03-03,A,cancellation,on board
+K-2226,2026-03-04,A,ticket,passed on
+K-2229,2026-03-05,B,information,on board
+K-2230,2026-03-06,A,delay,on board
+K-2231,2026-03-10,A,delay,form
+K-2232,2026-03-11,B,delay,form
+K-2233,2026-03-12,A,staff,on board
+K-2234,2026-03-13,A,delay,e-mail
+K-2235,2026-03-17,A,delay,form
+K-2236,2026-03-17,A,delay,form
+K-2236,2026-03-19,A,delay,passed on
+K-2237,2026-03-22,B,staff,e-mail
+K-2238,2026-03-25,B,delay,phone
+K-2239,2026-03-26,A,ticket,phone
+K-2240,2026-03-27,A,staff,phone
+K-2241,2026-03-27,B,information,phone
+K-2242,2026-03-27,A,ticket,phone
+K-2243,2026-03-29,B,information,e-mail
+K-2244,2026-03-29,C,information,phone
+K-2245,2026-03-29,B,delay,e-mail
+K-2246,2026-03-30,A,information,on board
+K-2246,2026-03-31,A,information,passed on
+K-2247,2026-03-31,B,cancellation,form
+K-2248,2026-03-31,B,delay,form

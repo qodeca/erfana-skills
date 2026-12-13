@@ -1,0 +1,11 @@
+{
+  "id": "doc-05",
+  "type": "document",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "The farm delivery of 8 March counts with 699 kg, although the CSV file says 1,540: the diary corrects it on 18 March.",
+    "The 71 households at North on 22 April are not corrected, although the diary doubts them on 24 April: the team confirmed the number on 29 April.",
+    "The volunteer hours are not compared with 2024 as if they were complete: one month at Central is missing."
+  ]
+}

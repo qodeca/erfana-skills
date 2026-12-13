@@ -1,0 +1,50 @@
+invoice_no,supplier,budget_line,description,amount_gbp,invoiced_on,delivered_on,paid_on
+P01,Poolside Supplies,Equipment,"Floats, belts and kickboards",1180,2025-08-19,2025-09-03,2025-08-28
+P02,Corner Print,Publicity and office,Leaflets and posters,468,2025-08-27,2025-09-01,2025-09-06
+P03,Harbour Insurance,Publicity and office,"Liability insurance, September to July",384,2025-08-29,2025-09-01,2025-09-15
+P04,Corner Print,Publicity and office,Posters for the open day in August 2025,173,2025-09-04,2025-08-21,2025-09-18
+P05,Northline Buses,Travel support,"Day tickets, autumn",742,2025-09-22,2025-09-25,2025-10-02
+P06,Castle Baths Trust,Pool hire,"3 sessions, September 2025",393,2025-10-04,2025-09-30,2025-10-14
+P07,Poolside Supplies,Equipment,Rescue poles and throw lines,415,2025-10-06,2025-10-09,2025-10-22
+P08,Tide Road Pool,Pool hire,"4 sessions, September 2025",504,2025-10-06,2025-09-30,2025-10-23
+P09,Bluefin Swim Teachers,Teachers,"7 sessions, September 2025",1036,2025-10-08,2025-09-30,2025-10-15
+P10,Tide Road Pool,Pool hire,"4 sessions, October 2025",504,2025-11-04,2025-10-31,2025-11-13
+P11,Bluefin Swim Teachers,Teachers,"9 sessions, October 2025",1332,2025-11-08,2025-10-31,2025-11-17
+P12,Castle Baths Trust,Pool hire,"5 sessions, October 2025",655,2025-11-08,2025-10-31,2025-11-27
+P13,Castle Baths Trust,Pool hire,"4 sessions, November 2025",524,2025-12-07,2025-11-30,2025-12-12
+P14,Bluefin Swim Teachers,Teachers,"8 sessions, November 2025",1184,2025-12-08,2025-11-30,2025-12-13
+P15,Tide Road Pool,Pool hire,"4 sessions, November 2025",504,2025-12-08,2025-11-30,2025-12-17
+P16,Corner Print,Publicity and office,Leaflets for the Saturday group,214,2025-12-11,2025-12-15,2025-12-17
+P17,Castle Baths Trust,Pool hire,"3 sessions, December 2025",393,2026-01-02,2025-12-31,2026-01-13
+P18,Northline Buses,Travel support,"Day tickets, winter",836,2026-01-05,2026-01-07,2026-01-25
+P19,Tide Road Pool,Pool hire,"3 sessions, December 2025",378,2026-01-06,2025-12-31,2026-01-17
+P20,Bluefin Swim Teachers,Teachers,"6 sessions, December 2025",888,2026-01-09,2025-12-31,2026-01-19
+P21,Poolside Supplies,Equipment,Goggles and caps to lend out,386,2026-01-12,2026-01-15,2026-01-26
+P22,Northline Buses,Travel support,"Day tickets, late bus in February",298,2026-02-02,2026-02-04,2026-02-22
+P23,Bluefin Swim Teachers,Teachers,"12 sessions, January 2026",1776,2026-02-04,2026-01-31,2026-02-19
+P24,Tide Road Pool,Pool hire,"8 sessions, January 2026",1008,2026-02-05,2026-01-31,2026-02-15
+P25,Castle Baths Trust,Pool hire,"4 sessions, January 2026",524,2026-02-08,2026-01-31,2026-02-22
+P26,Fairfield Accounts,Publicity and office,"Bookkeeping, first half",690,2026-02-27,2026-02-27,2026-03-04
+P27,Castle Baths Trust,Pool hire,"1 session, February 2026",131,2026-03-02,2026-02-28,2026-03-24
+P28,Bluefin Swim Teachers,Teachers,"8 sessions, February 2026",1184,2026-03-04,2026-02-28,2026-03-15
+P29,Tide Road Pool,Pool hire,"7 sessions, February 2026",882,2026-03-07,2026-02-28,2026-03-18
+P30,Poolside Supplies,Equipment,Poolside hoist sling,352,2026-03-17,2026-03-24,2026-04-06
+P31,Tide Road Pool,Pool hire,"9 sessions, March 2026",1134,2026-04-02,2026-03-31,2026-04-12
+P32,Castle Baths Trust,Pool hire,"3 sessions, March 2026",393,2026-04-04,2026-03-31,2026-04-15
+P33,Bluefin Swim Teachers,Teachers,"12 sessions, March 2026",1776,2026-04-06,2026-03-31,2026-04-23
+P34,Castle Baths Trust,Pool hire,"5 sessions, April 2026",655,2026-05-03,2026-04-30,2026-05-08
+P35,Bluefin Swim Teachers,Teachers,"11 sessions, April 2026",1628,2026-05-06,2026-04-30,2026-05-22
+P36,Tide Road Pool,Pool hire,"6 sessions, April 2026",756,2026-05-08,2026-04-30,2026-05-22
+P37,Castle Baths Trust,Pool hire,"3 sessions, May 2026",393,2026-06-02,2026-05-31,2026-06-12
+P38,Tide Road Pool,Pool hire,"6 sessions, May 2026",756,2026-06-06,2026-05-31,2026-06-24
+P39,Bluefin Swim Teachers,Teachers,"9 sessions, May 2026",1332,2026-06-07,2026-05-31,2026-06-16
+P40,Castle Baths Trust,Pool hire,"2 sessions, June 2026",262,2026-07-02,2026-06-30,2026-07-09
+P41,Tide Road Pool,Pool hire,"8 sessions, June 2026",1008,2026-07-03,2026-06-30,2026-07-16
+P42,Poolside Supplies,Equipment,Floats for the new autumn group,540,2026-07-06,2026-08-11,2026-07-20
+P43,Bluefin Swim Teachers,Teachers,"10 sessions, June 2026",1480,2026-07-08,2026-06-30,2026-07-23
+P44,Tide Road Pool,Pool hire,"8 sessions, July 2026",1008,2026-08-03,2026-07-31,2026-08-17
+P45,Bluefin Swim Teachers,Teachers,"13 sessions, July 2026",1924,2026-08-05,2026-07-31,2026-08-10
+P46,Castle Baths Trust,Pool hire,"5 sessions, July 2026",655,2026-08-05,2026-07-31,2026-08-28
+P47,Fairfield Accounts,Publicity and office,"Bookkeeping, second half",690,2026-08-12,2026-07-31,2026-08-28
+P48,Castle Baths Trust,Pool hire,"2 sessions, August 2026",262,2026-09-03,2026-08-31,2026-09-18
+P49,Bluefin Swim Teachers,Teachers,"2 sessions, August 2026",296,2026-09-09,2026-08-31,2026-09-16

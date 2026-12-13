@@ -1,0 +1,372 @@
+date,source,type,kg
+2025-01-02,public,dry,133
+2025-01-03,supermarket,bakery,66
+2025-01-03,supermarket,dry,167
+2025-01-04,farm cooperative,fresh,301
+2025-01-06,supermarket,bakery,75
+2025-01-06,supermarket,bakery,110
+2025-01-08,supermarket,dry,91
+2025-01-08,supermarket,fresh,77
+2025-01-09,public,household,161
+2025-01-10,supermarket,fresh,164
+2025-01-10,supermarket,fresh,146
+2025-01-10,company,dry,106
+2025-01-11,farm cooperative,fresh,409
+2025-01-13,supermarket,tinned,61
+2025-01-13,supermarket,fresh,121
+2025-01-15,supermarket,tinned,152
+2025-01-15,supermarket,bakery,76
+2025-01-16,public,dry,73
+2025-01-17,supermarket,fresh,141
+2025-01-17,supermarket,bakery,84
+2025-01-18,farm cooperative,fresh,289
+2025-01-20,supermarket,bakery,129
+2025-01-20,supermarket,tinned,73
+2025-01-22,supermarket,fresh,184
+2025-01-22,company,tinned,150
+2025-01-23,public,dry,140
+2025-01-24,supermarket,household,88
+2025-01-24,supermarket,fresh,72
+2025-01-25,farm cooperative,fresh,426
+2025-01-27,supermarket,bakery,167
+2025-01-27,supermarket,bakery,139
+2025-01-29,supermarket,tinned,81
+2025-01-29,supermarket,tinned,121
+2025-01-31,supermarket,bakery,184
+2025-01-31,supermarket,tinned,184
+2025-02-01,farm cooperative,fresh,380
+2025-02-03,supermarket,dry,141
+2025-02-03,supermarket,fresh,153
+2025-02-05,supermarket,bakery,144
+2025-02-05,supermarket,household,103
+2025-02-06,public,dry,134
+2025-02-07,supermarket,dry,151
+2025-02-07,supermarket,dry,83
+2025-02-08,farm cooperative,fresh,269
+2025-02-10,supermarket,dry,174
+2025-02-10,supermarket,fresh,95
+2025-02-12,supermarket,dry,107
+2025-02-14,supermarket,bakery,128
+2025-02-14,supermarket,bakery,63
+2025-02-14,company,tinned,234
+2025-02-15,farm cooperative,fresh,419
+2025-02-17,supermarket,dry,116
+2025-02-18,company,dry,142
+2025-02-19,supermarket,household,75
+2025-02-19,supermarket,bakery,127
+2025-02-20,public,dry,146
+2025-02-21,supermarket,tinned,146
+2025-02-22,farm cooperative,fresh,423
+2025-02-22,company,tinned,225
+2025-02-24,supermarket,dry,122
+2025-02-26,supermarket,bakery,123
+2025-02-26,supermarket,bakery,167
+2025-02-27,public,tinned,94
+2025-02-28,supermarket,fresh,81
+2025-02-28,supermarket,dry,159
+2025-03-01,farm cooperative,fresh,450
+2025-03-03,supermarket,tinned,141
+2025-03-03,supermarket,tinned,132
+2025-03-05,supermarket,bakery,98
+2025-03-05,supermarket,fresh,169
+2025-03-06,public,tinned,168
+2025-03-07,supermarket,household,186
+2025-03-07,supermarket,dry,108
+2025-03-08,farm cooperative,fresh,1540
+2025-03-10,supermarket,dry,156
+2025-03-12,supermarket,bakery,146
+2025-03-12,supermarket,fresh,178
+2025-03-14,supermarket,dry,143
+2025-03-14,supermarket,household,96
+2025-03-15,farm cooperative,fresh,413
+2025-03-17,supermarket,dry,114
+2025-03-17,supermarket,tinned,154
+2025-03-19,supermarket,household,138
+2025-03-19,supermarket,dry,112
+2025-03-20,public,dry,55
+2025-03-21,supermarket,dry,126
+2025-03-21,supermarket,fresh,175
+2025-03-22,farm cooperative,fresh,412
+2025-03-24,supermarket,fresh,110
+2025-03-24,supermarket,dry,157
+2025-03-26,supermarket,fresh,92
+2025-03-26,supermarket,household,183
+2025-03-28,supermarket,fresh,160
+2025-03-28,supermarket,dry,162
+2025-03-29,farm cooperative,fresh,443
+2025-03-31,supermarket,household,104
+2025-03-31,supermarket,tinned,181
+2025-04-02,supermarket,bakery,107
+2025-04-02,supermarket,tinned,127
+2025-04-03,public,tinned,49
+2025-04-04,supermarket,dry,82
+2025-04-04,supermarket,fresh,126
+2025-04-05,farm cooperative,fresh,352
+2025-04-07,supermarket,fresh,132
+2025-04-09,supermarket,dry,149
+2025-04-11,supermarket,bakery,155
+2025-04-12,farm cooperative,fresh,414
+2025-04-14,supermarket,bakery,89
+2025-04-14,supermarket,dry,98
+2025-04-16,supermarket,bakery,160
+2025-04-17,public,tinned,90
+2025-04-18,supermarket,bakery,128
+2025-04-18,supermarket,bakery,87
+2025-04-19,farm cooperative,fresh,276
+2025-04-21,supermarket,tinned,64
+2025-04-21,supermarket,dry,158
+2025-04-21,company,tinned,247
+2025-04-23,supermarket,fresh,74
+2025-04-23,supermarket,fresh,83
+2025-04-24,public,dry,71
+2025-04-25,supermarket,fresh,78
+2025-04-25,supermarket,fresh,69
+2025-04-26,farm cooperative,fresh,366
+2025-04-28,supermarket,fresh,87
+2025-04-28,supermarket,fresh,157
+2025-04-30,supermarket,dry,127
+2025-04-30,supermarket,tinned,188
+2025-05-01,public,dry,96
+2025-05-02,supermarket,tinned,180
+2025-05-02,supermarket,dry,114
+2025-05-03,farm cooperative,fresh,412
+2025-05-05,supermarket,dry,171
+2025-05-05,supermarket,tinned,110
+2025-05-07,supermarket,bakery,126
+2025-05-07,supermarket,fresh,152
+2025-05-08,public,tinned,43
+2025-05-08,company,tinned,245
+2025-05-09,supermarket,fresh,104
+2025-05-09,supermarket,household,151
+2025-05-10,farm cooperative,fresh,373
+2025-05-12,supermarket,household,88
+2025-05-12,supermarket,bakery,95
+2025-05-14,supermarket,fresh,61
+2025-05-14,supermarket,fresh,104
+2025-05-15,public,tinned,111
+2025-05-16,supermarket,fresh,179
+2025-05-16,supermarket,dry,181
+2025-05-17,farm cooperative,fresh,312
+2025-05-19,supermarket,dry,104
+2025-05-19,supermarket,bakery,187
+2025-05-21,supermarket,dry,126
+2025-05-21,supermarket,tinned,62
+2025-05-23,supermarket,bakery,68
+2025-05-23,supermarket,dry,70
+2025-05-24,farm cooperative,fresh,278
+2025-05-26,supermarket,tinned,68
+2025-05-28,supermarket,dry,145
+2025-05-28,supermarket,tinned,179
+2025-05-30,supermarket,bakery,102
+2025-05-31,farm cooperative,fresh,317
+2025-06-02,supermarket,bakery,145
+2025-06-02,supermarket,fresh,101
+2025-06-04,supermarket,tinned,177
+2025-06-04,supermarket,household,135
+2025-06-05,public,dry,95
+2025-06-06,supermarket,fresh,139
+2025-06-06,supermarket,dry,139
+2025-06-07,farm cooperative,fresh,421
+2025-06-09,supermarket,bakery,137
+2025-06-09,supermarket,fresh,81
+2025-06-11,supermarket,fresh,82
+2025-06-11,supermarket,fresh,154
+2025-06-13,supermarket,fresh,181
+2025-06-13,supermarket,household,117
+2025-06-14,farm cooperative,fresh,421
+2025-06-16,supermarket,fresh,78
+2025-06-16,supermarket,dry,123
+2025-06-18,supermarket,dry,96
+2025-06-18,supermarket,tinned,127
+2025-06-20,supermarket,fresh,159
+2025-06-20,supermarket,fresh,62
+2025-06-21,farm cooperative,fresh,392
+2025-06-23,supermarket,tinned,91
+2025-06-25,supermarket,fresh,190
+2025-06-25,supermarket,dry,137
+2025-06-26,public,tinned,58
+2025-06-27,supermarket,dry,148
+2025-06-28,farm cooperative,fresh,276
+2025-06-30,supermarket,dry,189
+2025-06-30,supermarket,dry,75
+2025-06-30,company,household,267
+2025-07-01,company,tinned,194
+2025-07-02,supermarket,fresh,69
+2025-07-02,supermarket,household,140
+2025-07-03,public,dry,48
+2025-07-04,supermarket,tinned,114
+2025-07-04,supermarket,tinned,154
+2025-07-05,farm cooperative,fresh,446
+2025-07-07,supermarket,household,189
+2025-07-07,supermarket,tinned,115
+2025-07-09,supermarket,dry,138
+2025-07-09,supermarket,bakery,102
+2025-07-10,public,dry,134
+2025-07-11,supermarket,tinned,60
+2025-07-11,supermarket,bakery,170
+2025-07-12,farm cooperative,fresh,394
+2025-07-14,supermarket,tinned,61
+2025-07-14,supermarket,tinned,176
+2025-07-16,supermarket,bakery,128
+2025-07-18,supermarket,dry,90
+2025-07-18,supermarket,fresh,115
+2025-07-21,supermarket,fresh,138
+2025-07-21,supermarket,fresh,82
+2025-07-23,supermarket,household,145
+2025-07-23,supermarket,tinned,123
+2025-07-24,public,tinned,116
+2025-07-25,supermarket,tinned,146
+2025-07-25,supermarket,dry,64
+2025-07-26,farm cooperative,fresh,446
+2025-07-28,supermarket,dry,163
+2025-07-28,supermarket,dry,101
+2025-07-30,supermarket,dry,101
+2025-07-30,supermarket,dry,183
+2025-07-31,public,tinned,95
+2025-08-01,supermarket,fresh,168
+2025-08-04,supermarket,dry,65
+2025-08-04,supermarket,household,148
+2025-08-06,supermarket,fresh,125
+2025-08-07,public,tinned,101
+2025-08-08,supermarket,fresh,170
+2025-08-08,supermarket,bakery,103
+2025-08-11,supermarket,tinned,165
+2025-08-11,supermarket,fresh,154
+2025-08-13,supermarket,dry,190
+2025-08-14,public,household,123
+2025-08-15,supermarket,bakery,188
+2025-08-16,farm cooperative,fresh,283
+2025-08-18,supermarket,bakery,61
+2025-08-20,supermarket,dry,112
+2025-08-21,public,tinned,55
+2025-08-22,supermarket,bakery,96
+2025-08-22,supermarket,fresh,168
+2025-08-23,farm cooperative,fresh,306
+2025-08-25,supermarket,dry,185
+2025-08-25,supermarket,fresh,108
+2025-08-27,supermarket,bakery,168
+2025-08-27,supermarket,dry,186
+2025-08-28,public,dry,141
+2025-08-29,supermarket,dry,74
+2025-08-29,supermarket,bakery,100
+2025-08-30,farm cooperative,fresh,422
+2025-09-01,supermarket,dry,74
+2025-09-01,supermarket,dry,126
+2025-09-01,company,tinned,374
+2025-09-03,supermarket,tinned,123
+2025-09-03,supermarket,tinned,69
+2025-09-05,supermarket,tinned,168
+2025-09-05,supermarket,dry,74
+2025-09-06,farm cooperative,fresh,342
+2025-09-08,supermarket,bakery,138
+2025-09-08,supermarket,bakery,177
+2025-09-10,supermarket,household,140
+2025-09-10,supermarket,bakery,150
+2025-09-11,public,dry,40
+2025-09-12,supermarket,household,158
+2025-09-12,supermarket,tinned,136
+2025-09-13,farm cooperative,fresh,276
+2025-09-15,supermarket,bakery,81
+2025-09-15,supermarket,household,81
+2025-09-17,supermarket,tinned,168
+2025-09-17,supermarket,tinned,111
+2025-09-18,public,dry,65
+2025-09-19,supermarket,bakery,185
+2025-09-19,supermarket,dry,130
+2025-09-20,farm cooperative,fresh,417
+2025-09-22,supermarket,fresh,123
+2025-09-24,supermarket,bakery,171
+2025-09-25,public,household,110
+2025-09-26,supermarket,dry,116
+2025-09-26,supermarket,tinned,167
+2025-09-29,supermarket,bakery,149
+2025-09-29,supermarket,fresh,138
+2025-10-01,supermarket,bakery,177
+2025-10-01,supermarket,fresh,69
+2025-10-02,public,dry,77
+2025-10-02,public,tinned,120
+2025-10-02,public,tinned,151
+2025-10-03,supermarket,bakery,156
+2025-10-03,supermarket,fresh,137
+2025-10-03,public,dry,146
+2025-10-03,public,dry,113
+2025-10-06,supermarket,fresh,129
+2025-10-06,public,dry,159
+2025-10-06,public,tinned,91
+2025-10-07,public,tinned,46
+2025-10-07,public,dry,65
+2025-10-08,supermarket,tinned,94
+2025-10-08,public,tinned,103
+2025-10-08,public,tinned,114
+2025-10-09,public,tinned,57
+2025-10-10,supermarket,bakery,154
+2025-10-11,farm cooperative,fresh,321
+2025-10-13,supermarket,dry,85
+2025-10-13,supermarket,tinned,138
+2025-10-15,supermarket,household,69
+2025-10-15,supermarket,fresh,133
+2025-10-16,public,dry,74
+2025-10-17,supermarket,dry,61
+2025-10-18,farm cooperative,fresh,363
+2025-10-20,supermarket,tinned,118
+2025-10-20,supermarket,tinned,140
+2025-10-22,supermarket,household,72
+2025-10-24,supermarket,household,129
+2025-10-24,supermarket,dry,116
+2025-10-27,supermarket,fresh,120
+2025-10-27,supermarket,bakery,170
+2025-10-29,supermarket,household,116
+2025-10-31,supermarket,tinned,90
+2025-11-01,farm cooperative,fresh,383
+2025-11-03,supermarket,bakery,137
+2025-11-03,supermarket,bakery,185
+2025-11-05,supermarket,tinned,169
+2025-11-06,public,tinned,102
+2025-11-07,supermarket,dry,152
+2025-11-08,farm cooperative,fresh,378
+2025-11-10,supermarket,fresh,174
+2025-11-10,company,dry,137
+2025-11-12,supermarket,bakery,182
+2025-11-13,public,dry,104
+2025-11-14,supermarket,dry,70
+2025-11-14,supermarket,bakery,112
+2025-11-15,farm cooperative,fresh,459
+2025-11-17,supermarket,dry,147
+2025-11-17,supermarket,fresh,68
+2025-11-19,supermarket,tinned,154
+2025-11-20,public,dry,95
+2025-11-21,supermarket,fresh,83
+2025-11-21,supermarket,tinned,113
+2025-11-22,farm cooperative,fresh,255
+2025-11-24,supermarket,dry,68
+2025-11-24,supermarket,fresh,69
+2025-11-26,supermarket,bakery,140
+2025-11-27,public,tinned,68
+2025-11-28,supermarket,fresh,178
+2025-12-01,supermarket,fresh,122
+2025-12-01,supermarket,fresh,182
+2025-12-03,supermarket,fresh,178
+2025-12-03,supermarket,dry,138
+2025-12-05,supermarket,fresh,108
+2025-12-05,supermarket,fresh,112
+2025-12-06,farm cooperative,fresh,433
+2025-12-08,supermarket,fresh,64
+2025-12-08,supermarket,dry,108
+2025-12-08,company,tinned,341
+2025-12-10,supermarket,bakery,122
+2025-12-10,supermarket,fresh,103
+2025-12-11,public,tinned,87
+2025-12-12,supermarket,bakery,161
+2025-12-12,supermarket,bakery,103
+2025-12-13,farm cooperative,fresh,346
+2025-12-15,supermarket,dry,113
+2025-12-15,supermarket,fresh,67
+2025-12-17,supermarket,fresh,106
+2025-12-17,supermarket,fresh,94
+2025-12-18,public,tinned,130
+2025-12-19,supermarket,fresh,138
+2025-12-19,supermarket,tinned,161
+2025-12-20,company,household,224
+2025-12-22,supermarket,tinned,150
+2025-12-22,supermarket,fresh,81
+2025-12-22,company,tinned,139

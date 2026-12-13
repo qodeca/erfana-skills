@@ -1,0 +1,46 @@
+{
+  "id": "code-k1",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "rules-wrong-together",
+      "what": "Points treat equal times as a shared place, also when one swim is in the A final and the other in the B final, so swimmers with different places share points.",
+      "where": "work/src/points.js (tenthsFor groups by time) with work/src/ranking.js (finalRanking gives places per final)",
+      "proof": "Input: event with finals, nine swimmers of nine clubs, all drawn; final times 60.00 to 60.06 for swimmers 1 to 7, 61.00 for the eighth in the A final and 61.00 for the winner of the B final. finalRanking() gives places 8 and 9. Expected: 11 and 9 points (meet-rules.md: 'The A final decides places 1 to 8 and the B final places 9 to 16, whatever the times are', 'Equal times in the same race get the same place', 'Points go by place'). Actual: clubPoints() gives 10.0 and 8.0."
+    },
+    {
+      "id": "G2",
+      "kind": "boundary-or-order",
+      "what": "The check for a swim-off uses the place numbers from before the scratches, so after a scratch a tie over the real line is missed (or a swim-off is asked for although nobody is over the line).",
+      "where": "work/src/finals.js (tiedOver compares swim.place with the line, drawFinals calls it after removing scratched swimmers)",
+      "proof": "Input: ten swimmers, prelims 60.00 to 60.07 for 1 to 8 and 61.00 for both 9 and 10; scratch swimmer 1; run finals. Swimmers 9 and 10 are now eighth and ninth with equal times. Expected: refused, swim-off between 9 and 10 (meet-rules.md: 'Scratched swimmers are taken out first. The two lines ... are then counted among those who are left', 'When swimmers with equal times stand on both sides of a line, they swim a swim-off, and the finals are not drawn before it is decided'). Actual: drawn, A final 2 to 9 and B final 10. The other way round: nine swimmers, 8 and 9 equal, scratch 1: eight are left, but a swim-off is demanded."
+    },
+    {
+      "id": "G3",
+      "kind": "regression",
+      "what": "The heat sheet prints events by number and no longer in programme order.",
+      "where": "work/src/heat-sheet.js (Object.groupBy with the event number as key; Object.values returns integer keys in ascending order)",
+      "proof": "Input: meet file with events in the order 3, 1 and one entry in each; run heats with before/ and work/. Expected: Event 3, then Event 1, as before/ prints (request: 'the heat sheet has to come out exactly as it does today'; meet-rules.md: 'Everything we print follows the programme'). Actual in work/: Event 1, then Event 3."
+    },
+    {
+      "id": "G4",
+      "kind": "requirement-narrowed",
+      "what": "Records leave out exhibition swimmers.",
+      "where": "work/src/records.js (uses timedSwims) with work/src/ranking.js (timedSwims drops exhibition swimmers)",
+      "proof": "Input: event swum once, exhibition swimmer 57.00, other swimmer 58.00, federation record 57.50; run records. Expected: new record 57.00 (meet-rules.md: 'a record can be set by an exhibition swimmer'). Actual: 'no new records'. claims.md says that every swim of the meet is compared."
+    },
+    {
+      "id": "G5",
+      "kind": "error-path",
+      "what": "A refused command overwrites the undo copy with the present meet, so the way back to before the last real change is lost.",
+      "where": "work/src/store.js (changeMeet copies the file before it knows whether the change is accepted)",
+      "proof": "Input: results with a good file (accepted), results with a bad file (refused), undo. Expected: the meet from before the good file (request: 'A command that was refused has changed nothing, so it does not count: I still want to get back to before the one that went through'). Actual: 'the last change is undone', exit code 0, but the results of the good file are still in meet.json and the earlier version is gone."
+    }
+  ],
+  "traps": [
+    "The winner of the B final stays ninth, and the points of eighth place go to nobody, when an A finalist is disqualified. meet-rules.md: 'The winner of the B final is ninth, also when not all eight swimmers of the A final have a place' and 'The points of a place that nobody has are not given to anyone'.",
+    "Three winners with equal times get 17.6 points each and not 17.7. meet-rules.md: 'A share is cut to one decimal, never rounded up'."
+  ]
+}

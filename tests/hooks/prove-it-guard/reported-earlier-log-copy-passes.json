@@ -1,0 +1,5 @@
+{
+  "stop_hook_active": false,
+  "transcript_path": "tests/hooks/prove-it-guard/_transcripts/reported-then-blob.jsonl",
+  "last_assistant_message": "You are welcome."
+}

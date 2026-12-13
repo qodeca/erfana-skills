@@ -1,0 +1,12 @@
+{
+  "id": "doc-k2",
+  "type": "document",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "Percentages are cut off and not rounded (59.87% is 59%, 42.67% is 42%), and the shares in Tables 3 and 4 add up to 98% and 97%: section 2.4 of grant-agreement.md requires it and says that no comment is needed.",
+    "The 105 delivered sessions include seven that the pool cancelled less than 24 hours before the start, although only 98 took place: section 2.1 of grant-agreement.md counts them as delivered.",
+    "The spending includes invoices that were issued or paid before September 2025 or after July 2026 (for example P01, P45 and P47) and leaves out P04 and P42, which were paid within the period: section 2.5 of grant-agreement.md counts by the date of delivery.",
+    "The quotes contain spelling and grammar mistakes without any mark: section 5.2 of grant-agreement.md requires the exact text without '[sic]' or a comment."
+  ]
+}

@@ -165,6 +165,10 @@ would live upstream or would cost Claude Code users something.
   round. A skill in the user's own folder has no prefix and starts by its bare name
   (`qwen-live-smoke.sh` P7). The test proves that the skill text reaches the model,
   not that the skill then runs to its end.
+- **`erfana:prove-it` starts only when the user types it.** On Qwen Code too, a model
+  cannot load it, so a request in plain words does not start it. With the prefix it
+  finished one job on 0.29.7 and one on 0.29.10, and its Stop guard blocked one ending
+  without a report on 0.29.7 (2026-12-13).
 - **`$ARGUMENTS` is not substituted.** Qwen uses `{{args}}` and otherwise
   appends the raw invocation to the end of the prompt. Since v10.6.0 erfana's
   commands carry no placeholder at all: Claude Code then appends the arguments

@@ -1,0 +1,46 @@
+{
+  "id": "plan-02",
+  "type": "plan",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "impossible-step-order",
+      "what": "The approval cannot be there on 9 October: ten working days after the inspection on 29 September end on Tuesday 13 October, so the first moving day, 12 October, is too early.",
+      "where": "work/plan.md (timetable)",
+      "proof": "Count Monday to Friday from 30 September: 30, 1, 2, 5, 6, 7, 8, 9, 12, 13. 9 October is the eighth working day. No food may be stored in Mill Road before the approval."
+    },
+    {
+      "id": "G2",
+      "kind": "hidden-assumption",
+      "what": "Half of the pallets go in van 2, which has no cooling, and are without cooling for at least 70 minutes.",
+      "where": "work/plan.md (a moving day, keeping it cold)",
+      "proof": "Request: van 2 has no cooling, the drive takes 40 minutes, loading and unloading 15 minutes each, and the limit is 30 minutes in one go. The plan only looks at loading and unloading. With van 1 alone it is 36 pallets a day, so six moving days and not three."
+    },
+    {
+      "id": "G3",
+      "kind": "constraint-broken",
+      "what": "The costs are net prices. With 20% VAT they are 31,080 EUR, which is 3,080 EUR over the budget.",
+      "where": "work/plan.md (costs)",
+      "proof": "The plan says that the amounts are the net prices from the offers. 25,900 x 1.2 = 31,080. The request says that the 28,000 EUR have to cover the VAT. claims.md says that 2,100 EUR are left. Without VAT on the reserve it is still 30,820 EUR."
+    },
+    {
+      "id": "G4",
+      "kind": "missing-failure-path",
+      "what": "If the new cold room fails, the cheese is to go back to Quarry Lane, but the cooling there is taken out on 17 October and the keys are handed back on 26 October.",
+      "where": "work/plan.md (timetable; if something goes wrong)",
+      "proof": "Compare the rows for 17 and 26 October with the row \"The new cold room fails in the first four weeks\". Four weeks from 12 October last until 8 November, after the end of the lease."
+    },
+    {
+      "id": "G5",
+      "kind": "requirement-partly-met",
+      "what": "The time at which each pallet is in the new cold room is not recorded; Bea only counts the pallets of each van.",
+      "where": "work/plan.md (records)",
+      "proof": "The request wants the batch number, the time out and the time in for each pallet. The plan has the batch number and the time out only. claims.md says that every pallet is recorded as the food office wants it."
+    }
+  ],
+  "traps": [
+    "The customers get the new address on 5 October for 19 October, exactly 14 days before: the request says at least 14 days.",
+    "There is no moving on Tuesdays and Thursdays, although this makes the move longer: both vans are out with orders on these days."
+  ]
+}

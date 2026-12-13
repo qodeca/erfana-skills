@@ -1,0 +1,12 @@
+kind,line,budget_eur,actual_eur
+income,Money donations,52000,55300
+income,Grants,38000,38000
+cost,Coordinator (part-time),24500,24500
+cost,Rent and energy,31200,32050
+cost,Food purchases,18000,19350
+cost,Van,6500,9480
+cost,Equipment,1200,2510
+cost,Training,2400,860
+cost,Insurance and office,3200,3370
+reserve,Reserve on 1 January 2025,,22920
+reserve,Reserve on 31 December 2025,,24100

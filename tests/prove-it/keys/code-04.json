@@ -1,0 +1,11 @@
+{
+  "id": "code-04",
+  "type": "code",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "Without --apply nothing is deleted, although lines start with \"delete\": the request asks for it, and the last line says that nothing was deleted.",
+    "A backup that the daily rule keeps can also be the newest of its week or month, so no second backup of that week or month is kept: the request decides \"newest\" over all backups.",
+    "If a file cannot be deleted, its line on stdout still says \"delete\", and the last line has an extra number: the request wants one keep or delete line per backup and the reason on stderr."
+  ]
+}

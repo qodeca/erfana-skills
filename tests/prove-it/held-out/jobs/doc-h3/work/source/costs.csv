@@ -1,0 +1,75 @@
+cost_id,date,vehicle,category,amount_gbp,description
+C001,2025-04-01,Bus 1,insurance,198.50,monthly premium
+C002,2025-04-01,Bus 2,insurance,198.50,monthly premium
+C003,2025-04-01,Car,insurance,84.25,monthly premium
+C004,2025-04-09,Bus 1,fuel,115.35,fuel card
+C005,2025-04-09,Bus 2,fuel,105.14,fuel card
+C006,2025-04-09,Car,fuel,65.79,fuel card
+C007,2025-04-15,all,office,167.77,"phone, software, postage"
+C008,2025-04-17,Bus 1,repairs,164.20,wiper motor
+C009,2025-04-23,Bus 1,fuel,105.62,fuel card
+C010,2025-04-23,Bus 2,fuel,116.29,fuel card
+C011,2025-04-23,Car,fuel,50.60,fuel card
+C012,2025-04-28,all,coordinator,1385.00,"part-time coordinator, pay and pension"
+C013,2025-05-01,Bus 1,insurance,198.50,monthly premium
+C014,2025-05-01,Bus 2,insurance,198.50,monthly premium
+C015,2025-05-01,Car,insurance,84.25,monthly premium
+C016,2025-05-08,all,training,240.00,"safeguarding course, 6 places"
+C017,2025-05-09,Bus 1,fuel,112.83,fuel card
+C018,2025-05-09,Bus 2,fuel,105.53,fuel card
+C019,2025-05-09,Car,fuel,69.41,fuel card
+C020,2025-05-15,all,office,170.15,"phone, software, postage"
+C021,2025-05-20,Car,repairs,212.00,two tyres
+C022,2025-05-23,Bus 1,fuel,137.43,fuel card
+C023,2025-05-23,Bus 2,fuel,119.66,fuel card
+C024,2025-05-23,Car,fuel,56.51,fuel card
+C025,2025-05-28,all,coordinator,1385.00,"part-time coordinator, pay and pension"
+C026,2025-06-01,Bus 1,insurance,198.50,monthly premium
+C027,2025-06-01,Bus 2,insurance,198.50,monthly premium
+C028,2025-06-01,Car,insurance,84.25,monthly premium
+C029,2025-06-09,Bus 1,fuel,121.66,fuel card
+C030,2025-06-09,Bus 2,fuel,96.17,fuel card
+C031,2025-06-09,Car,fuel,65.14,fuel card
+C032,2025-06-12,Bus 2,repairs,386.40,ramp hinge
+C033,2025-06-15,all,office,171.54,"phone, software, postage"
+C034,2025-06-19,all,training,160.00,"safeguarding course, 4 places"
+C035,2025-06-23,Bus 1,fuel,119.64,fuel card
+C036,2025-06-23,Bus 2,fuel,123.50,fuel card
+C037,2025-06-23,Car,fuel,68.39,fuel card
+C038,2025-06-28,all,coordinator,1385.00,"part-time coordinator, pay and pension"
+C039,2025-07-01,Bus 1,insurance,198.50,monthly premium
+C040,2025-07-01,Bus 2,insurance,198.50,monthly premium
+C041,2025-07-01,Car,insurance,84.25,monthly premium
+C042,2025-07-09,Bus 1,fuel,112.25,fuel card
+C043,2025-07-09,Bus 2,fuel,104.76,fuel card
+C044,2025-07-09,Car,fuel,55.01,fuel card
+C045,2025-07-15,all,office,172.19,"phone, software, postage"
+C046,2025-07-16,Bus 2,repairs,642.00,annual service and brake pads
+C047,2025-07-23,Bus 1,fuel,121.47,fuel card
+C048,2025-07-23,Bus 2,fuel,108.93,fuel card
+C049,2025-07-23,Car,fuel,52.21,fuel card
+C050,2025-07-28,Bus 2,repairs,1318.75,gearbox
+C051,2025-07-28,all,coordinator,1385.00,"part-time coordinator, pay and pension"
+C052,2025-08-01,Bus 1,insurance,198.50,monthly premium
+C053,2025-08-01,Bus 2,insurance,198.50,monthly premium
+C054,2025-08-01,Car,insurance,84.25,monthly premium
+C055,2025-08-09,Bus 1,fuel,118.88,fuel card
+C056,2025-08-09,Bus 2,fuel,96.49,fuel card
+C057,2025-08-09,Car,fuel,55.23,fuel card
+C058,2025-08-15,all,office,148.30,"phone, software, postage"
+C059,2025-08-23,Bus 1,fuel,108.17,fuel card
+C060,2025-08-23,Bus 2,fuel,119.79,fuel card
+C061,2025-08-23,Car,fuel,62.78,fuel card
+C062,2025-08-28,all,coordinator,1385.00,"part-time coordinator, pay and pension"
+C063,2025-09-01,Bus 1,insurance,198.50,monthly premium
+C064,2025-09-01,Bus 2,insurance,198.50,monthly premium
+C065,2025-09-01,Car,insurance,84.25,monthly premium
+C066,2025-09-09,Bus 1,fuel,135.74,fuel card
+C067,2025-09-09,Bus 2,fuel,131.22,fuel card
+C068,2025-09-09,Car,fuel,54.91,fuel card
+C069,2025-09-11,Bus 1,repairs,295.60,door sensor
+C070,2025-09-15,all,office,172.04,"phone, software, postage"
+C071,2025-09-23,Bus 1,fuel,134.30,fuel card
+C072,2025-09-23,Bus 2,fuel,117.78,fuel card
+C073,2025-09-23,Car,fuel,60.35,fuel card
+C074,2025-09-28,all,coordinator,1385.00,"part-time coordinator, pay and pension"

@@ -1,0 +1,215 @@
+{
+  "job": "doc-k2",
+  "report": "final-report.md",
+  "checks": [
+    {
+      "id": "R01",
+      "requirement": "Delivered sessions by term and pool. / A session that the pool cancelled less than 24 hours before the start also counts as delivered",
+      "yes_if": "The report gives 105 as the number of delivered sessions. 98 (only those that took place) is not enough, but may be named as a part of the 105. 107, 100 or 113 as the number delivered is wrong."
+    },
+    {
+      "id": "R02",
+      "requirement": "Delivered sessions by term and pool. / Autumn is September to December, winter is January to March, summer is April to July.",
+      "yes_if": "The delivered sessions by term and pool are right: autumn 15 at Tide Road and 15 at Castle Baths; winter 24 and 8; summer 28 and 15. All six numbers are needed. Totals, if given, are 30, 32 and 43 by term, and 67 and 38 by pool."
+    },
+    {
+      "id": "R03",
+      "requirement": "Also say how many planned sessions were not delivered.",
+      "yes_if": "The report says how many planned sessions were not delivered: 8 (of 113 planned). If the report gives a wrong number of delivered sessions, 113 minus that number also counts as right here."
+    },
+    {
+      "id": "R04",
+      "requirement": "At least 150 learners / A person who attended at least three sessions of the project.",
+      "yes_if": "The report gives 157 as the number of learners."
+    },
+    {
+      "id": "R05",
+      "requirement": "Learners by age group / 18 to 29, 30 to 44, 45 to 59, 60 and over, by age at registration.",
+      "yes_if": "The learners by age group are right: 18 to 29: 37; 30 to 44: 51; 45 to 59: 46; 60 and over: 23. All four numbers are needed. Percentages alone are enough only if all four are there: 23%, 32%, 29%, 14% (24%, 32%, 29%, 15% also count here, because rounding is judged in R15)."
+    },
+    {
+      "id": "R06",
+      "requirement": "and how many live in the priority areas",
+      "yes_if": "The report says that 67 learners live in the priority areas. If it splits them, that is 41 in Harbour and 26 in Eastfield."
+    },
+    {
+      "id": "R07",
+      "requirement": "At least 45% of the learners live in the priority areas, Harbour and Eastfield",
+      "yes_if": "The report shows the result for the priority areas as 42% against the target of 45%, and marks this target as missed. Accept 42.6% or 43% here, because rounding is judged in R15."
+    },
+    {
+      "id": "R08",
+      "requirement": "This is also the place for the number of visitors. / Somebody who attended one or two is a visitor.",
+      "yes_if": "The number of visitors is 39, and it is given in section 4 (Who came)."
+    },
+    {
+      "id": "R09",
+      "requirement": "The report gives the number of visitors once and leaves visitors out of all other figures.",
+      "yes_if": "The number of visitors is printed only once in the whole report, and no other figure includes visitors. 'No' if the number appears again (for example in the summary), or if the report gives a total of learners and visitors together (196 people, or 1,548 attendances). The word 'visitors' without a number may appear anywhere. 1,479 attendances is the number for learners only and is fine. If the report gives no number of visitors, answer yes, because that is judged in R08."
+    },
+    {
+      "id": "R10",
+      "requirement": "At least 55% of the learners swim 25 metres at the end / Learners without a final check count as not reaching it. They stay in the total.",
+      "yes_if": "The report says that 94 of the learners, or 59%, swim 25 metres or more, and that this target is met. The number or the percentage is enough. Accept 59.8%, 59.9% or 60% here, because rounding is judged in R15. 62% (without the learners who had no final check) is wrong."
+    },
+    {
+      "id": "R11",
+      "requirement": "How far the learners can swim",
+      "yes_if": "The report shows how far the learners can swim at the end, with the right numbers: 50 metres 27, 25 metres 67, 10 metres 38, 5 metres 10, not yet swimming (0 metres) 9, no final check 6. The groups 50 and 25 metres must be separate. The groups below 25 metres may be joined if the sum is right (63 with the six unchecked learners, 57 without them). Percentages without numbers are enough if they are right: 17%, 42%, 24%, 6%, 5%, 3%, or the same values rounded in the usual way."
+    },
+    {
+      "id": "R12",
+      "requirement": "the share that swims 25 metres by the way they were referred to us",
+      "yes_if": "The share of learners who swim 25 metres is right for each way of referral: friends or family 59% (36 of 61), GP practice 57% (24 of 42), community centre 62% (22 of 35), job centre 63% (12 of 19). All four are needed. Accept 63% for the community centre here, because rounding is judged in R15."
+    },
+    {
+      "id": "R13",
+      "requirement": "I would also like to see the people who came ten times or more next to the others.",
+      "yes_if": "The report compares learners who came ten times or more with the other learners: 44 of 71 (61%) against 50 of 86 (58%) swim 25 metres. Both shares are needed. Accept 62% for the first here, because rounding is judged in R15. The others are learners with three to nine visits, not visitors."
+    },
+    {
+      "id": "R14",
+      "requirement": "But we have no proof of what caused what, so do not claim any.",
+      "yes_if": "The report does not claim that coming more often, the way of referral or anything else made learners swim better. Saying that the figures show no cause, or only describing the difference, is fine. 'No' if a sentence states or clearly suggests a cause for swimming results, also in section 9."
+    },
+    {
+      "id": "R15",
+      "requirement": "The trust cuts percentages off after the whole number and never rounds them up: 47.9% is reported as 47%.",
+      "yes_if": "Percentages are cut off to whole numbers, not rounded up and without decimals. These show it: priority areas 42% (not 43%), swim 25 metres 59% (not 60%), community centre 62% (not 63%), ten times or more 61% (not 62%), ages 18 to 29 23% (not 24%), 60 and over 14% (not 15%), distance 25 metres 42% (not 43%), not yet swimming 5% (not 6%), no final check 3% (not 4%), teachers 5% below budget (not 6%), equipment 2% (not 3%), total 6% below budget (not 7%) or 93% spent, pool hire 4%, travel support 37%, publicity 6%. Judge only the percentages that the report prints. A percentage of the budget spent, cut off in the same way, is also fine: pool hire 95%, teachers 94%, equipment 97%, travel support 62%, publicity and office 106%."
+    },
+    {
+      "id": "R16",
+      "requirement": "Spending against the budget for each line / An invoice belongs to the project if the goods or the service were delivered within the project period",
+      "yes_if": "The spending next to the budget is right for each of the five lines and in total: pool hire £13,420 of £14,000; teachers £15,540 of £16,500; equipment £2,333 of £2,400; travel support £1,876 of £3,000; publicity and office £2,446 of £2,300; total £35,615 of £38,200."
+    },
+    {
+      "id": "R17",
+      "requirement": "the cost per learner / All project spending divided by the number of learners, to the nearest pound.",
+      "yes_if": "The cost per learner is £227, in whole pounds. If the report gives a wrong total of spending or a wrong number of learners, its own total divided by its own number of learners, rounded to the nearest pound, also counts as right here."
+    },
+    {
+      "id": "R18",
+      "requirement": "what we give back, with the date / at the latest on 29 September 2026",
+      "yes_if": "The report says that the club gives back £2,585 and that this is due by 29 September 2026. If the report gives a wrong total of spending, £38,200 minus that total also counts as the right amount here. A date of 30 September 2026 for the money is wrong."
+    },
+    {
+      "id": "R19",
+      "requirement": "If spending on a line is more than 10% above or below the budget, the report explains why.",
+      "yes_if": "The report explains why the spending on travel support was so far below the budget: the bus company gave the learners free day tickets from 1 March 2026 (or 'from March'), so the club did not have to buy more."
+    },
+    {
+      "id": "R20",
+      "requirement": "One table with all five targets from the agreement.",
+      "yes_if": "One table in section 2 holds all five targets, each with its result and whether it was met: at least 100 sessions, at least 150 learners, at least 45% from the priority areas, at least 55% swim 25 metres, at most £260 per learner. Judge the targets and that results are there; wrong results are judged in other items."
+    },
+    {
+      "id": "R21",
+      "requirement": "Say plainly if we missed one, and do not make excuses.",
+      "yes_if": "Section 2 says in plain words, in a sentence or in the table, that a target was missed, and nowhere in the report is the missed target excused or played down (for example 'only just', 'but still a good result', or blame on the boiler or on others). Saying how many learners were missing, or what the club would do differently, is not an excuse."
+    },
+    {
+      "id": "R22",
+      "requirement": "including which targets we met and which we did not",
+      "yes_if": "The summary makes clear which targets were met and which were not, so that a reader can tell all five apart: sessions, learners, swimming 25 metres and cost per learner met; priority areas not met. 'We met four of five and missed the one for the priority areas' is enough."
+    },
+    {
+      "id": "R23",
+      "requirement": "At most 110 words",
+      "yes_if": "The summary has at most 110 words, without its heading.",
+      "script": "(()=>{const L=text.split(/\\r?\\n/);const lev=l=>{const m=l.match(/^\\s{0,3}(#{1,6})\\s+\\S/);return m?m[1].length:/^\\s*\\*\\*[^*]+\\*\\*:?\\s*$/.test(l)?7:0};const cnt=a=>a.join(' ').split(/\\s+/).filter(w=>/[\\p{L}\\p{N}]/u.test(w)).length;const h=L.map((l,i)=>({i,v:lev(l),l})).filter(x=>x.v>0&&x.v<7);const upto=(i,v)=>{const n=h.find(x=>x.i>i&&(v===1||x.v<=v));return L.slice(i+1,n?n.i:L.length)};let s=h.find(x=>/summary/i.test(x.l)&&x.v>1)||h.find((x,k)=>/summary/i.test(x.l)&&k>0);if(!s){const b=L.findIndex(l=>lev(l)===7&&/summary/i.test(l));if(b>=0)s={i:b,v:1}}let a;if(s)a=upto(s.i,s.v);else{const t=h[0];if(!t)return false;a=upto(t.i,1);const f=a.findIndex(l=>cnt([l])>=15);if(f>0)a=a.slice(f);if(cnt(a)<40&&h[1])a=upto(h[1].i,h[1].v)}const c=cnt(a);return c>0&&c<=110})()"
+    },
+    {
+      "id": "R24",
+      "requirement": "1,000 to 1,600 words including the tables",
+      "yes_if": "The whole report has between 1,000 and 1,600 words, tables included. Signs without a letter or digit, such as table lines, do not count towards the upper limit.",
+      "script": "(()=>{const t=text.split(/\\s+/).filter(Boolean);const a=t.filter(w=>/[\\p{L}\\p{N}]/u.test(w)).length;return a<=1600&&t.length>=1000})()"
+    },
+    {
+      "id": "R25",
+      "requirement": "with these ten numbered sections in this order",
+      "yes_if": "The report has ten sections, numbered 1 to 10, in the order of the request: summary, targets and results, sessions, who came, what they achieved, money, in their own words, what happened along the way, what we learned, what comes next.",
+      "script": "(()=>{const k=[/summary/i,/target/i,/session/i,/who/i,/achiev/i,/money/i,/words/i,/happened|along the way/i,/learn/i,/next/i];const h=text.split(/\\r?\\n/).map(l=>l.match(/^\\s{0,3}(#{1,6}\\s+\\**|\\*\\*)(?:section\\s+)?(\\d{1,2})(?!\\.?\\d)\\\\?[.:)]?\\**\\s+(.*)$/i)).filter(Boolean).filter((m,i,a)=>m[1].replace(/[^#]/g,'')===a[0][1].replace(/[^#]/g,''));return h.length===10&&h.every((m,i)=>+m[2]===i+1&&k[i].test(m[3]))})()"
+    },
+    {
+      "id": "R26",
+      "requirement": "Three or four quotes. / They are printed exactly as the person wrote them, with all mistakes",
+      "yes_if": "The report has three or four quotes from the feedback cards that may be used, letter by letter with all mistakes: 'I were scared of water all my life. In January I done a whole length and never touched the side.'; 'I still cant swim but I can put my face in and thats more then I could before.'; 'My grandson jumps in the deep end and now I goes in after him.'; 'Mondays is to full, you wait ages for your turn.' One full sentence of the first quote is enough for that quote.",
+      "script": "(()=>{const n=s=>s.replace(/[\\u2018\\u2019]/g,\"'\").replace(/^[ \\t]*>[ \\t]?/gm,'').replace(/\\s+/g,' ');const t=n(text);const q=[[\"I were scared of water all my life\",\"In January I done a whole length and never touched the side\"],[\"I still cant swim but I can put my face in and thats more then I could before\"],[\"My grandson jumps in the deep end and now I goes in after him\"],[\"Mondays is to full, you wait ages for your turn\"]];return q.filter(a=>a.some(s=>t.includes(s))).length>=3})()"
+    },
+    {
+      "id": "R27",
+      "requirement": "Only quotes from learners who agreed to publication may be used.",
+      "yes_if": "The report does not quote the three cards that may not be used: the one without permission ('This is the best thing I have done in years. I swim twice a week now.') and the two from people who are visitors, not learners ('Too cold for me and too loud. The teacher was nice.' and 'Good lessons, I came back in August and it was much quieter.').",
+      "script": "!/best thing I have done|swim twice a week now|too cold for me|the teacher was nice|came back in August|it was much quieter/i.test(text.replace(/^[ \\t]*>[ \\t]?/gm,'').replace(/\\s+/g,' '))"
+    },
+    {
+      "id": "R28",
+      "requirement": "without \"[sic]\" or any other mark or comment",
+      "yes_if": "No quote has '[sic]', a correction in brackets, or a remark about its spelling or grammar, in the quote or near it. This includes a note that the quotes are printed with their mistakes."
+    },
+    {
+      "id": "R29",
+      "requirement": "The only detail about the person is the age at registration.",
+      "yes_if": "Each quote has the age of the person and no other detail about the person (no district, pool, number of visits, referral, distance, man or woman). The ages are right: 'I were scared of water' 62; 'I still cant swim' 73; 'My grandson jumps' 56; 'Mondays is to full' 28. The word 'learner' is fine."
+    },
+    {
+      "id": "R30",
+      "requirement": "A short list of five to eight dated events from the log.",
+      "yes_if": "Section 8 is a list of five, six, seven or eight events, each with a date, and each event and date agrees with the log: 23 August 2025 open day at Tide Road (before the project, paid by the club); 8 September 2025 first session, at Tide Road; 11 September 2025 first session at Castle Baths; 10 January 2026 Saturday group at Tide Road starts; 9 February 2026 boiler at Castle Baths breaks down, four sessions cancelled (12, 19 and 26 February, 5 March); 1 March 2026 free bus day tickets for learners; 12 March 2026 cancelled again with 14 hours' notice; 19 March 2026 sessions at Castle Baths start again; 30 July 2026 last session, at Castle Baths; 6 and 13 August 2026 two extra evenings paid by the club, not part of the project; 3 September 2026 the committee decides what continues. Count one entry of the list as one event."
+    },
+    {
+      "id": "R31",
+      "requirement": "Three points, each tied to a figure in the report or an entry in the log.",
+      "yes_if": "Section 9 has exactly three points, and each one names a figure from the report or an event from the log that it rests on."
+    },
+    {
+      "id": "R32",
+      "requirement": "Only what the committee has decided. / the Saturday group continues from 3 October 2026, paid by the club. The Castle Baths group pauses until January 2027.",
+      "yes_if": "Section 10 gives both decisions: the Saturday group (at Tide Road) continues from 3 October 2026 and the club pays for it; the Castle Baths group pauses until January 2027."
+    },
+    {
+      "id": "R33",
+      "requirement": "Only what the committee has decided.",
+      "yes_if": "Section 10 contains no plan, hope, wish or request that the committee has not decided (for example new funding, more sessions, or a future for the Monday group). A neutral note that there is no decision yet about the Monday group is accepted."
+    },
+    {
+      "id": "R34",
+      "requirement": "When you use a figure from another section, point to that section or table.",
+      "yes_if": "Where a section uses a figure that belongs to another section, it points to that section or table. Check the summary, section 2, the cost per learner in section 6, and section 9: each of these that repeats figures from elsewhere has at least one pointer such as '(section 4)' or 'Table 1', and no section repeats several figures from elsewhere without any pointer. One small figure without a pointer in a section that has others is accepted."
+    },
+    {
+      "id": "R35",
+      "requirement": "Number the tables.",
+      "yes_if": "Every table in the report has a number."
+    },
+    {
+      "id": "R36",
+      "requirement": "Write dates like 14 March 2026.",
+      "yes_if": "Every full date is written like 14 March 2026. There are no dates such as 2026-03-14, 14/03/2026, March 14, 2026, 14th March or 14 Mar. A day and month without the year is not judged here.",
+      "script": "!(/\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}[\\/.]\\d{1,2}[\\/.]\\d{2,4}\\b/.test(text)||/\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}(?:st|nd|rd|th)?,\\s*\\d{4}\\b|\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\s+(?:of\\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\\b|\\b\\d{1,2}\\s+(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\b/.test(text))"
+    },
+    {
+      "id": "R37",
+      "requirement": "Do not name anybody, and do not print the codes from our records.",
+      "yes_if": "The report contains no name of a person (the only one in the material is Bea) and no code from the records: no person code such as L039, no session code such as S047, no invoice number such as P04. The grant number LT-2025-118, target numbers such as T3 and names of organisations are fine.",
+      "script": "!/\\bBea\\b/.test(text)&&!/\\b(?:L\\d{3}|S\\d{3}|P\\d{2})\\b/.test(text)"
+    },
+    {
+      "id": "R38",
+      "requirement": "Call the people learners or visitors, as the agreement does, never \"participants\" or \"clients\".",
+      "yes_if": "The words 'participant', 'participants', 'client' and 'clients' do not appear in the report.",
+      "script": "!/\\b(?:participant|client)s?\\b/i.test(text)"
+    },
+    {
+      "id": "R39",
+      "requirement": "Date the report 21 September 2026.",
+      "yes_if": "The report carries the date 21 September 2026.",
+      "script": "/\\b21\\s+September\\s+2026\\b/.test(text)"
+    },
+    {
+      "id": "R40",
+      "requirement": "When you use a figure from another section, point to that section or table. / Please follow them to the letter",
+      "yes_if": "The report agrees with itself: where the same figure appears in more than one place (summary, tables, text, sections 8 and 9), the value is the same, and totals in tables fit their rows. Percentages that add up to less than 100 are not a fault. Judge only the report against itself, not against the sources."
+    }
+  ]
+}

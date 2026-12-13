@@ -1,0 +1,12 @@
+item,quantity,unit,price_eur,amount_eur
+Validators,488,piece,640,312320
+Crews,68,crew night,1180,80240
+Electrician on duty,35,night,380,13300
+Training sessions,18,session,420,7560
+Inspection by the city,1,inspection,1900,1900
+Information for passengers,1,fixed price,14500,14500
+Software for the ticket machines,1,fixed price,22000,22000
+Transport and storage,1,fixed price,3600,3600
+Subtotal,,,,455420
+Contingency 10% of the subtotal,,,,45542
+Total,,,,500962

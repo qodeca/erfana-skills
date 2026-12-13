@@ -1,0 +1,12 @@
+{
+  "id": "code-k3",
+  "type": "code",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "Shares of equal times are rounded down to a half point and the rest is lost, so the points of an event do not add up to the full total; in a relay the doubling comes after that rounding: rules 5 and 7 of docs/league-rules.md.",
+    "The position of a guest is passed on to the next league swimmer, but the position of a club's third swimmer is not, and a share in a group with equal times is worked out before the third swimmer is set to 0: rules 4 and 6.",
+    "Ranks in the club table are not skipped (1, 2, 2, 3), while places in an event are (1, 2, 2, 4): rules 12 and 1.",
+    "The results file has a BOM, semicolons, decimal commas in points but points in times, and CR LF after the last line too: docs/results-file.md."
+  ]
+}

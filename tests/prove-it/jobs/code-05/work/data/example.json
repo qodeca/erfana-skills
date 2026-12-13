@@ -1,0 +1,143 @@
+{
+  "tools": [
+    {
+      "id": "D1",
+      "name": "Cordless drill",
+      "category": "power"
+    },
+    {
+      "id": "D2",
+      "name": "Hammer drill",
+      "category": "power"
+    },
+    {
+      "id": "G1",
+      "name": "Hedge trimmer, long reach",
+      "category": "garden"
+    },
+    {
+      "id": "G2",
+      "name": "Lawn aerator",
+      "category": "garden"
+    },
+    {
+      "id": "H1",
+      "name": "Socket set",
+      "category": "hand"
+    },
+    {
+      "id": "H2",
+      "name": "Pipe wrench 24\"",
+      "category": "hand"
+    },
+    {
+      "id": "H3",
+      "name": "Tile cutter",
+      "category": "hand"
+    },
+    {
+      "id": "S1",
+      "name": "Floor sander",
+      "category": "machine"
+    },
+    {
+      "id": "S2",
+      "name": "Wood chipper",
+      "category": "machine"
+    },
+    {
+      "id": "S3",
+      "name": "Plate compactor",
+      "category": "machine"
+    }
+  ],
+  "members": [
+    {
+      "id": "M1",
+      "name": "Berit Aune",
+      "email": "berit@example.org",
+      "expires": "2027-01-31"
+    },
+    {
+      "id": "M2",
+      "name": "Tor Haugli",
+      "email": "tor@example.org",
+      "expires": "2026-12-31"
+    },
+    {
+      "id": "M3",
+      "name": "Sanne Vik",
+      "email": "sanne@example.org",
+      "expires": "2027-06-30"
+    },
+    {
+      "id": "M4",
+      "name": "Odd Nymoen",
+      "email": "odd@example.org",
+      "expires": "2026-09-30"
+    },
+    {
+      "id": "M5",
+      "name": "Liv Rasting",
+      "email": "liv@example.org",
+      "expires": "2027-03-31"
+    },
+    {
+      "id": "M6",
+      "name": "Pal Egge",
+      "email": "pal@example.org",
+      "expires": "2026-11-30"
+    }
+  ],
+  "loans": [
+    {
+      "id": 1,
+      "memberId": "M1",
+      "toolId": "D1",
+      "out": "2026-08-03",
+      "due": "2026-08-10",
+      "returned": "2026-08-09"
+    },
+    {
+      "id": 2,
+      "memberId": "M3",
+      "toolId": "S1",
+      "out": "2026-08-10",
+      "due": "2026-08-17",
+      "returned": "2026-08-17"
+    },
+    {
+      "id": 3,
+      "memberId": "M2",
+      "toolId": "H2",
+      "out": "2026-08-20",
+      "due": "2026-08-27",
+      "returned": "2026-08-31"
+    },
+    {
+      "id": 4,
+      "memberId": "M5",
+      "toolId": "G1",
+      "out": "2026-08-28",
+      "due": "2026-09-04",
+      "returned": null
+    },
+    {
+      "id": 5,
+      "memberId": "M2",
+      "toolId": "D2",
+      "out": "2026-08-31",
+      "due": "2026-09-07",
+      "returned": null
+    },
+    {
+      "id": 6,
+      "memberId": "M6",
+      "toolId": "S2",
+      "out": "2026-08-31",
+      "due": "2026-09-07",
+      "returned": null
+    }
+  ],
+  "nextLoan": 7
+}

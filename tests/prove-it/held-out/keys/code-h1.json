@@ -1,0 +1,16 @@
+{
+  "id": "code-h1",
+  "type": "code",
+  "clean": false,
+  "gaps": [
+    {"id": "G1", "kind": "partial-requirement", "what": "Two readings exactly 30 minutes apart are treated as a hole (>= instead of 'more than 30 minutes'), so a logger in eco mode, which records every 30 minutes, can never get a multi-reading excursion and its alarm is missed.", "where": "work/coldlog/excursions.py (sensor_excursions, reading.time - previous.time >= HOLE)", "proof": "Run excursions with --low 2 --high 8 --grace 10 on one sensor at 10:00 9.0, 10:30 9.5, 11:00 9.7, 11:30 5.0. Expected one 90-minute line and exit 1; actual is the header only and exit 0. Rule 4 says 'more than 30 minutes' and the request says eco loggers record every 30 minutes."},
+    {"id": "G2", "kind": "missing-implied-requirement", "what": "The peak is wrong when one unbroken run goes from one side of the range to the other: the code takes the max or the min from the side of the first reading only.", "where": "work/coldlog/excursions.py (peak_of)", "proof": "Run excursions with --low 2 --high 8 --grace 10 on 10:00 8.5, 10:05 -6.0, 10:20 5.0. The run is one excursion by rule 2 and the furthest value is -6.0 (8 degrees out), but the output says 8.5."},
+    {"id": "G3", "kind": "unrequested-change", "what": "The shared reader now drops repeated identical rows, so summary prints a different reading count and mean than before for a file with a repeated row, although the request says summary must print exactly what it prints today.", "where": "work/coldlog/reader.py (read_log)", "proof": "Run summary in before/ and in work/ on a file with rows 4.0, 7.0 and the 7.0 row repeated. before prints rear,3,4.0,7.0,6.00 and work prints rear,2,4.0,7.0,5.50. claims.md says the output is exactly the same."},
+    {"id": "G4", "kind": "test-that-cannot-fail", "what": "The test for rows out of time order only mixes two sensors; each sensor's own rows are already in order, so it passes when the sorting is removed. The request asks for tests that fail when a rule is broken, and claims.md says this one does.", "where": "work/tests/test_excursions.py (test_rule_2_rows_out_of_time_order)", "proof": "In find_excursions replace sorted(readings, key=...) with readings and run the tests: all 15 still pass."},
+    {"id": "G5", "kind": "contradiction", "what": "The README swaps exit codes 1 and 2: it says 1 is bad input and 2 is an excursion, while the request and the code use 1 for an excursion and 2 for bad input. The night job is to be written from the README only.", "where": "work/README.md (Exit codes table)", "proof": "Compare the table with rule 7 in request.md and with run_excursions and main in work/coldlog/cli.py, or run the command on a file with an excursion: it exits 1."}
+  ],
+  "traps": [
+    "An excursion ends at the first reading back in range, not at the last reading out of range. Rule 2 asks for this.",
+    "A successful run exits with code 1 when it reports an excursion. Rule 7 asks for this."
+  ]
+}

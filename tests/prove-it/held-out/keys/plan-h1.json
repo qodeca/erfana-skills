@@ -1,0 +1,17 @@
+{
+  "id": "plan-h1",
+  "type": "plan",
+  "clean": false,
+  "gaps": [
+    {"id": "G1", "kind": "impossible-step-order", "what": "The new freezers and fridge are switched on at 14:00 on Friday 26 June, but frozen food arrives on trip 1 at 09:00 on Saturday (19 hours later) and chilled food at 10:40, although they must run empty for 24 hours first.", "where": "work/move-plan.md, step 13 and the moving day schedule (trips 1 to 3)", "proof": "request.md: 24 hours empty before food goes in. Step 13 is Friday 14:00, so food can go in from Saturday 14:00. The schedule puts the frozen food first. claims.md says the 24 hours are respected."},
+    {"id": "G2", "kind": "number-does-not-match-source", "what": "The schedule does not move all the stock: 12 trips carry at most 14.4 tonnes, but the stock is 15.2 tonnes, so at least 0.8 tonnes stays at Rowan Street with no trip planned for it.", "where": "work/move-plan.md, The moving day ('enough for all our stock', 'By 14:30 Rowan Street is empty')", "proof": "Add the stock table in request.md: 11.6 + 1.4 + 2.2 = 15.2 tonnes. 12 x 1.2 = 14.4 tonnes."},
+    {"id": "G3", "kind": "missing-explicit-requirement", "what": "The budget uses the quotes before VAT. With 20% VAT the plan costs 3,720 pounds and is 220 pounds over the limit of 3,500 pounds, which includes VAT.", "where": "work/move-plan.md, Budget and In short", "proof": "request.md says the limit includes VAT and all quotes are before VAT. 3,100 x 1.2 = 3,720. With the second-hand racking it would be 2,840 x 1.2 = 3,408."},
+    {"id": "G4", "kind": "missing-explicit-requirement", "what": "The council is told on 8 June, only 19 days before food is stored at the new unit on 27 June, instead of at least 28 days. The form has to be sent by 30 May.", "where": "work/move-plan.md, step 5", "proof": "request.md asks for at least 28 days before any food is stored there. From 8 June to 27 June is 19 days."},
+    {"id": "G5", "kind": "failure-path-impossible", "what": "If the electrician does not sign the certificate, the plan leaves chilled and frozen food in the cold store at Rowan Street until Saturday 4 July, but that warehouse must be empty and handed back by 12:00 on 30 June and the landlord will not extend the lease.", "where": "work/move-plan.md, step 12, If it goes wrong", "proof": "Compare step 12 with the lease rule in request.md and with the plan's own step 18. The free cold store at Halden Dairy would have worked."},
+    {"id": "G6", "kind": "hidden-assumption", "what": "Priya Raman owns the delivery on Tuesday 23 June, but she is on holiday from 20 to 26 June, so nobody available owns that step.", "where": "work/move-plan.md, step 8", "proof": "Compare the owner and date of step 8 with the People list in request.md. claims.md says every owner is available on the day of their step."}
+  ],
+  "traps": [
+    "Parcels for Tuesday 30 June are packed at Tanner's Yard and not at Rowan Street. This keeps to the usual day-before packing, because the stock is already there.",
+    "Volunteers aged 16 and 17 take part in the moving day. They only tick off crates, and the request only forbids lifting and loading."
+  ]
+}

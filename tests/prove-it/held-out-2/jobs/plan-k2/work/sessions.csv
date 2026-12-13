@@ -1,0 +1,21 @@
+session,date,weekday,start,trainer,team,carers
+1,2027-02-09,Tuesday,9:00,Ines,Orchard,5
+2,2027-02-10,Wednesday,9:00,Rafael,Orchard,5
+3,2027-02-11,Thursday,9:00,Ines,Orchard,5
+4,2027-03-04,Thursday,9:00,Ines,Harbour,6
+5,2027-03-04,Thursday,13:30,Rafael,Harbour,6
+6,2027-03-05,Friday,9:00,Rafael,Harbour,6
+7,2027-03-11,Thursday,9:00,Ines,Castle,7
+8,2027-03-11,Thursday,13:30,Rafael,Castle,7
+9,2027-03-12,Friday,9:00,Rafael,Castle,7
+10,2027-03-22,Monday,9:00,Ines,Castle,6
+11,2027-03-23,Tuesday,9:00,Ines,Mill,7
+12,2027-03-23,Tuesday,13:30,Rafael,Mill,7
+13,2027-03-25,Thursday,9:00,Ines,Mill,7
+14,2027-04-01,Thursday,9:00,Ines,South,7
+15,2027-04-01,Thursday,13:30,Rafael,South,7
+16,2027-04-02,Friday,9:00,Rafael,South,7
+17,2027-04-08,Thursday,9:00,Ines,North,8
+18,2027-04-08,Thursday,13:30,Rafael,North,8
+19,2027-04-09,Friday,9:00,Rafael,North,8
+20,2027-04-15,Thursday,9:00,Ines,Catch-up,up to 8

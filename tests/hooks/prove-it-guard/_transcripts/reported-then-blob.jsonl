@@ -1,0 +1,5 @@
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Base directory for this skill: /plugins/erfana/skills/prove-it\n\n# erfana:prove-it\n\nRules. The line `<!-- erfana:prove-it-report -->` closes the report."}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Reading the request first."}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"| # | Requirement | Status | Proof |\n|---|---|---|---|\n| 1 | a | proven | ran x, printed 3 |\n\n<!-- erfana:prove-it-report -->"}]}}
+{"type":"api-request-blob","message":{"role":"user","content":[{"type":"text","text":"Base directory for this skill: /plugins/erfana/skills/prove-it\n\n# erfana:prove-it\n\nRules. The line `<!-- erfana:prove-it-report -->` closes the report."}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Thanks."}]}}

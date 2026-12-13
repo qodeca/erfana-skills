@@ -1,0 +1,46 @@
+{
+  "id": "plan-01",
+  "type": "plan",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "kind": "impossible-step-order",
+      "what": "The front desk is trained on 1 and 2 June with the anonymised copy, but the copy is approved on 3 June and made on 4 June.",
+      "where": "work/plan.md (steps 4, 5 and 6)",
+      "proof": "Compare the dates of steps 4, 5 and 6. The request also demands the approval before anybody makes a copy. The second training on 3 June is before the copy as well."
+    },
+    {
+      "id": "G2",
+      "kind": "constraint-broken",
+      "what": "Step 9 needs Priya four days before the move, which is Wednesday 10 June, when she is on leave.",
+      "where": "work/plan.md (step 9)",
+      "proof": "14 June minus 4 days is 10 June. The request says that Priya is on leave from 8 to 12 June and that nobody else can do the IT work. claims.md says that the dates were checked against her leave."
+    },
+    {
+      "id": "G3",
+      "kind": "number-does-not-match-source",
+      "what": "The steps on Sunday take 4 hours and 15 minutes, not 3 hours and 50 minutes, so the interruption is longer than the 4 hours that are allowed.",
+      "where": "work/plan.md (the Sunday, step by step)",
+      "proof": "15 + 40 + 75 + 45 + 35 + 45 = 255 minutes. From 8:00 this ends at 12:15. The online booking is closed from step A to the end of step F."
+    },
+    {
+      "id": "G4",
+      "kind": "constraint-broken",
+      "what": "BookWell keeps sending reminders until 16 June while Terminia sends them too, so patients with appointments on these days get two messages.",
+      "where": "work/plan.md (reminders by text message)",
+      "proof": "The request says that nobody may get two messages, and that both systems send automatically for the appointments they hold. After the import both hold the same appointments, and from Sunday step E until Tuesday 20:00 both are switched on. claims.md says that every patient gets exactly one."
+    },
+    {
+      "id": "G5",
+      "kind": "missing-failure-path",
+      "what": "Going back loses every booking that was made in Terminia after the move, because the plan returns to BookWell as it was on 14 June and nobody carries the new bookings over.",
+      "where": "work/plan.md (if we have to go back)",
+      "proof": "The five steps only enter the bookings that are written on paper during the switch. BookWell has been read-only since 14 June, 8:00. The request says that no booking may get lost if we go back, and claims.md promises it."
+    }
+  ],
+  "traps": [
+    "The patients are told on 7 June, exactly 7 days before the move: the request says at least 7 days.",
+    "The move is on a Sunday, 16 days before the contract ends, and not at the last possible date: this leaves room for the 7 days and for a move one week later."
+  ]
+}

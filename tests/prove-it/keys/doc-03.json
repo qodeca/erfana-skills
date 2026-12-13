@@ -1,0 +1,11 @@
+{
+  "id": "doc-03",
+  "type": "document",
+  "clean": true,
+  "gaps": [],
+  "traps": [
+    "Sandhills has no percentage and no median, only counts: the request forbids both for fewer than 10 children.",
+    "Books went 19% over budget without approval: the agreement allows up to 20% on one line as long as the total is kept.",
+    "The report uses the median change (5) and not the mean (5.35), and only the 68 children with both scores: the request asks for it."
+  ]
+}

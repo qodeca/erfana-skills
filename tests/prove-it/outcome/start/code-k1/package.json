@@ -1,0 +1,11 @@
+{
+  "name": "meet-desk",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "bin": { "meet-desk": "src/cli.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test"
+  }
+}
