@@ -18,6 +18,7 @@
 - [ ] Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
 - [ ] `bash scripts/run-all-gates.sh` passes locally (`=== ALL GATES PASSED ===`).
 - [ ] `claude plugin validate .` passes.
+- [ ] Changelog fragment added in `changelog.d/`; `CHANGELOG.md` not edited.
 - [ ] No CJK characters; prose is sentence case with en dashes.
 - [ ] Per-file licensing preserved (SPDX header on scripts, `.license` sidecar for new binaries); `reuse lint` passes.
 - [ ] Docs / count claims updated if plugin shape changed (Gate 15).

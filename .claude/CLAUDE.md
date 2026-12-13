@@ -110,9 +110,10 @@ Succession + bus-factor: [`MAINTAINER.md`](../MAINTAINER.md). Forward-looking wo
 ### Pre-commit checklist
 
 1. **Checks pass locally** – `bash scripts/run-all-gates.sh`, `claude plugin validate .`, and `bash scripts/check-docs.sh --offline` (needs lychee, vale, and markdownlint-cli2) all report success. Run them again after committing: Gate 18 and `scripts/gen-skill-registry.sh` read git history, so a tree that passes before the commit can fail after it.
-2. **Feature branch in use** – `git branch --show-current` is neither `main` nor `develop`. Skill, agent and infra changes go through `feature/...` cut from `develop` and merge into `develop` via PR; `main` receives only release PRs (`develop` -> `main`) and emergency fixes.
+2. **Feature branch in use** – `git branch --show-current` is neither `main` nor `develop`. Skill, agent and infra changes go through `feature/...` cut from `develop` and merge into `develop` via PR; `main` receives only release PRs (`develop` -> `main`), [docs-only publishes](skills/releasing-erfana/SKILL.md#publish-docs-without-a-release), and emergency fixes.
 3. **Registry regenerated separately** – if the change touches anything under `skills/`, do NOT regenerate `docs/skill-registry.md` in the same PR (see the squash caveat under Critical commands). One exception: when a skill this PR changes already has today's date in its registry row, Gate 18 hard-fails the PR until you regenerate inside it. If that PR is then squash-merged the same day, open a registry-only PR into `develop` afterwards ([same-day rows](../docs/gates/18-skill-registry.md#limitations)).
 4. **Short subjects on skill changes** – keep the commit subject at 72 characters or fewer and the PR title at 65 or fewer, because the squash subject is the title plus a space and `(#NNN)`. The registry cuts a longer subject mid-word, and the docs spelling check then fails.
+5. **Changelog fragment added** – each feature PR adds one file to `changelog.d/` and never edits `CHANGELOG.md` ([format](../changelog.d/README.md)).
 
 ### Atomic commits
 

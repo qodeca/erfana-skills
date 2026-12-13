@@ -640,7 +640,8 @@ The file kinds and their rules are in `.xezar/docs/campaign-notes.md`.
 - `develop` is the integration branch; feature branches are `feature/<name>` from `develop`, and
   every pull request targets it. Feature pull requests squash-merge.
 - `main` is what the marketplace serves. A release is a pull request from `develop` into `main`,
-  merged with a merge commit, never a squash, and the branch is not deleted.
+  merged with a merge commit, never a squash, and the branch is not deleted. A docs-only change can
+  go the same way without a release (`releasing-erfana`, "Publish docs without a release").
 - The `main-protection` ruleset blocks deletion and force push, requires signed commits,
   code-owner review and the `gates` and `secret-scan` checks. `develop` has no protection.
 - Each commit stays within one of skill content, agent content or infrastructure (`commands/`
@@ -651,7 +652,7 @@ The file kinds and their rules are in `.xezar/docs/campaign-notes.md`.
 `bash scripts/run-all-gates.sh` (expect `=== ALL GATES PASSED ===`), then `claude plugin validate .
 --strict`, `reuse lint`, and the two secret scanners (gitleaks and trufflehog, commands in
 `CONTRIBUTING.md`). Optional: `bash scripts/qwen-smoke.sh`. CI (`.github/workflows/verify.yml`)
-runs the `gates`, `qwen-compat`, `powershell` and `secret-scan` jobs; `gates` and `secret-scan` are
+runs the `gates`, `docs`, `qwen-compat`, `powershell` and `secret-scan` jobs; `gates` and `secret-scan` are
 required on `main`. A weekly Qwen canary opens a `qwen-drift` issue on failure and never blocks a
 merge.
 
@@ -659,7 +660,7 @@ merge.
 
 | Gate | State |
 |---|---|
-| QA gate | On for behaviour a user sees: a changed skill, command or hook is run in a real Claude Code session (and Qwen Code for hooks), with the transcript or output as evidence. There are no automated behaviour tests or evals yet |
+| QA gate | On for behaviour a user sees: a changed skill, command or hook is run in a real Claude Code session (and Qwen Code for hooks), with the transcript or output as evidence. No behaviour test runs in CI. Most skills have golden cases in `tests/<skill>/cases.md`, run by hand, and `prove-it` has scored sample jobs in `tests/prove-it/` |
 | Design gate | Asleep. When woken, "UI in scope" means skill descriptions and trigger phrases, agent descriptions, command names and argument hints, the plugin and marketplace descriptions, output formats and hook block messages (inferred) |
 | Labels | GitHub defaults plus `dependencies`, `github-actions` and `qwen-drift`; the core label set is not set up yet |
 | Deploy, performance, localisation | Asleep: the plugin is installed from the marketplace, not deployed |
@@ -736,6 +737,7 @@ records the evidence and updates this row.
 ### Deviations from the core
 
 - No pipeline: no leader, campaigns, unattended mode or `.xezar/` paths.
+- The changelog fragments are folded in by the version-bump pull request, not by one of their own.
 - Release pull requests need the admin bypass, because the ruleset allows only squash merges.
 
 ### Known gaps to fix outside this file
@@ -743,10 +745,8 @@ records the evidence and updates this row.
 - The ruleset allows only squash merges while releases must be merge commits.
 - The PR template says `claude plugin validate .`; CI uses `--strict`.
 - `reuse lint` is outside `run-all-gates.sh`, so a local run can miss it.
-- Gate 15 says "eight checks"; `.claude/CLAUDE.md` lists seven.
-- `CONTRIBUTING.md` calls the repo "shell/JS-heavy"; no JavaScript was found.
 - `CITATION.cff` and the changelog date are not checked by any gate.
 - The CLA check is not wired in.
 - Direct commits land on `develop` without a pull request, because `develop` is unprotected.
-- No behaviour tests or evals for skills.
-- `changelog.d/` and its `README.md` must be added.
+- Behaviour tests for skills run by hand, not in CI, and not every skill has them.
+- No gate checks that `changelog.d/` was folded into the changelog at release.
