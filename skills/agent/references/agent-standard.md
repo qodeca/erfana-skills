@@ -24,6 +24,8 @@ An agent is a separate context with its own prompt and tools. That is worth havi
 - **A fresh pair of eyes** – a reviewer that should judge the work without the author's reasoning in view.
 - **Conflicting instructions** that cannot share one prompt.
 
+An agent that checks other work is a checker with its own error rate: say which class it is – exact, strong but incomplete, or soft – and measure its false-pass rate before many attempts lean on it ([checker classes](../../prove-it/references/checker-classes.md)).
+
 Delegation alone does not make an answer better, and protecting the caller's context is not a reason on its own: a fresh reviewer helps, a plain hand-off does not. Otherwise prefer the alternatives. A one-off task belongs in the main conversation. Work the user should see and steer step by step belongs in a skill. A fixed command with arguments is a slash command. Split agents by the context they need, not by job title: specialists that hand their output to each other in a chain usually work better as one loop. A large roster of similar specialists also makes automatic delegation less reliable.
 
 ## 2. Platform facts
