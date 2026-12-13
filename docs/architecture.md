@@ -193,7 +193,7 @@ Slash commands (`commands/`) follow the same auto-discovery pattern as skills: d
    The generic-name agents (`code-reviewer`, `commit-writer`, `software-developer`, etc.) carry collision risk with built-ins or other plugins (last-loaded wins) – see `SECURITY.md > Known limitations`.
 - **No shared content bundle.** Since v7.0.0 every skill owns its own references and templates; there is no hoisted bundle. Eight skills and two commands link straight into a sibling's folder, and renaming or moving the target file breaks them (Gate 7 catches the broken link):
   - `next-batch` and `autopilot` use the claim rules in `skills/coordinate/references/claims.md`.
-  - `autopilot` writes its goal condition by `skills/draft-goal/references/condition-patterns.md`.
+  - `autopilot` writes its goal condition by `skills/draft-goal/references/condition-patterns.md`, and `issue` locks its finish line by the recipe in the same file.
   - `skill` points agent authors to `skills/agent/references/agent-standard.md`.
   - `backlog` writes issue bodies by `skills/issue/references/issue-guide.md` and the templates in `skills/issue/templates/create/`.
   - `skill`, `agent`, and `raise-the-bar` size attempts by the checker classes in `skills/prove-it/references/checker-classes.md`.

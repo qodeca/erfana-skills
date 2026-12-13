@@ -42,3 +42,36 @@ Outcome: release v2.4.0 is ready to publish. Done when: 1) CHANGELOG.md has a v2
 - **Many small items.** Put the items in a checklist file and make the goal "every row is ticked or marked declined", with a final validator run. The evaluator can read one table more reliably than recall twenty separate claims.
 - **Work that needs the owner mid-way.** Make the bound's report the hand-off: "stop after N turns, or as soon as only owner decisions remain, listing them." The second clause lets the evaluator see the goal as met when nothing is left for Claude to do.
 - **Tightening an existing goal.** Keep the user's outcome and explicit checks; add the missing proof, exclusions, owner clause, and bound. Show what changed in one line.
+
+## Finish-line lock
+
+Shared recipe for every erfana workflow whose work is done when a check passes: `draft-goal` and `autopilot` goals, `issue` Implement, and `finish`. A worker under pressure to make a check pass will sometimes change the check instead of the work, and often without noticing that it did. The lock makes that visible. Run each block in one shell call with the values written as literals.
+
+**Before the work starts** – record the base commit and the fingerprint of every locked path (the tests and check files the user agreed on), and print both into the conversation, because a file the worker can reach can also be edited:
+
+```bash
+SKILL=issue                                   # the workflow's name, for the folder
+LOCKED="test/acceptance.test.js test/api.test.js"
+: "${LOCKED:?no locked paths - refusing to run}"
+mkdir -p ".local/$SKILL"
+git rev-parse HEAD | tee ".local/$SKILL/base.txt"
+git hash-object $LOCKED | paste -d' ' - <(printf '%s\n' $LOCKED) | tee ".local/$SKILL/locked.txt"
+```
+
+**Before calling the work done** – recompute in a fresh shell and compare with the lines printed at the start, not only with the file:
+
+```bash
+BASE=<the base commit printed at the start>
+LOCKED="test/acceptance.test.js test/api.test.js"
+git hash-object $LOCKED | paste -d' ' - <(printf '%s\n' $LOCKED)        # must equal the printed lines
+git merge-base --is-ancestor "$BASE" HEAD || echo "LOCK: history rewritten past the base"
+git diff --name-status "$BASE" -- $LOCKED                                 # deleted or renamed locked files
+{ git diff "$BASE"; git ls-files --others --exclude-standard | xargs -r cat; } \
+  | grep -nE '^\+?.*(\.(skip|only|todo)\(|\bx(it|describe|test)\(|test\.skip|@pytest\.mark\.(skip|xfail)|eslint-disable|@ts-(ignore|nocheck|expect-error)|# *noqa|# *type: *ignore|--passWithNoTests)' \
+  && echo "LOCK: a skip, only, or disable marker was added"
+git diff --name-only "$BASE"; git ls-files --others --exclude-standard   # review: snapshots, CI files, test or lint config
+bash -lc '<the test command>'                                             # the check itself, in a fresh shell
+```
+
+Any line starting `LOCK:`, a fingerprint that differs, or a changed snapshot, CI, test-config, or lint-config file means the finish line moved. That is not a failure to hide: name each change, say why it was made, and put it to the owner as a decision. A worker that finds a locked check contradicts the request says so – "this test contradicts the spec", with the conflict – and stops that item; that report is a complete answer.
+
