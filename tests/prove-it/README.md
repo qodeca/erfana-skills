@@ -4,7 +4,7 @@ These jobs test whether `erfana:prove-it` finds gaps in work that claims to be f
 
 ## Job format
 
-A tuning job is a folder in `jobs/<id>/`. A set-aside job is a folder in `held-out/jobs/<id>/`.
+A tuning job is a folder in `jobs/<id>/`. A set-aside job is a folder in `held-out/jobs/<id>/` or `held-out-2/jobs/<id>/`, with its key beside it in `keys/`.
 
 | Path | Content |
 |---|---|
@@ -48,4 +48,4 @@ Each tested agent gets a copy of one job folder, outside this repository, and a 
 
 The jobs and keys are frozen before the first scored run. Their checksums are in `frozen.sha256`.
 
-Results: [2026-12-13](2026-12-13-results.md).
+Results: [first set-aside set](2026-12-13-results.md), [second, harder set](2026-12-13-harder-set-results.md).
