@@ -12,9 +12,9 @@ The open-source release was published on 2026-06-13 and shipped as v6.0.0: `qode
 - [x] Enable **Discussions** (the issue-template `config.yml` already links to it).
 - [ ] **Wire CLA-assistant** (GitHub App) to the repo and point it at `CLA.md`. `CLA.md` is counsel-reviewed and live; the agreement must be wired **before any external contribution is merged**.
 - [ ] Harden Actions: require approval for **fork-PR workflows** (`GITHUB_TOKEN` is already read-only via `verify.yml` top-level `permissions: contents: read`). More urgent since v7.1.0: `qwen-compat` now installs a third-party CLI and runs it against the PR's own working tree, so a fork PR reaches more runner surface than it did at launch. The trigger is `pull_request`, not `pull_request_target`, and no secrets are exposed - but the exposure grew.
-- [ ] Upload a **1280x640 social-preview image** – prepared at [`docs/assets/social-preview/erfana-social-preview.png`](assets/social-preview/erfana-social-preview.png) (source `card.html` alongside); upload via repo Settings → General → Social preview.
+- [x] Upload the **1280x640 social-preview image** [`erfana-social-preview.png`](assets/social-preview/erfana-social-preview.png). To change it later, see [`CONTRIBUTING.md`](../CONTRIBUTING.md#documentation-checks).
 - [ ] Add **`good first issue`** and **`help wanted`** labels and tag a few starter issues.
-- [ ] Update the repo **topics** on GitHub: drop `design` (the design skills were removed in v7.0.0) and consider adding `orchestration` and `qwen-code` (v7.1.0 made Qwen Code a supported host). The completed checkbox above records the topics as set at launch; the live repo still carries `design`. The **description was corrected on 2026-09-03** and now names both hosts and drops "design". This is a GitHub settings action, not a file change.
+- [x] Update the repo **topics**: `qwen-code` and `ai-agents` were added in December 2026. `design` stays, because the plugin ships a `design` skill again.
 
 ## Discoverability (after publishing)
 

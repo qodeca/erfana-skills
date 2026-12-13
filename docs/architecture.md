@@ -124,6 +124,7 @@ erfana-skills/
 │   └── using-erfana/        ← bootstrap meta-router
 ├── hooks/                   ← seven safety hooks (.sh + .ps1 siblings) + dispatch.sh launcher + hooks.json wiring (v4.1+; cross-platform v4.2.20+; interview guards promoted to plugin root v7.1.0+)
 ├── commands/                ← slash commands (v4.1+: doc-update; v4.2.5+: project-status; v4.2.6+: session-status; v4.2.11+: lens-review; v4.2.14+: explain-issue; session-watch; cleanup)
+├── changelog.d/             ← one changelog fragment per PR; folded into CHANGELOG.md at release
 ├── scripts/
 │   ├── run-all-gates.sh     ← runs every gate; gates 1-11 run inline, gates 14-22 call the scripts below
 │   ├── gate-14-hooks.sh, gate-15-doc-claims.sh, gate-16-hook-fixtures.sh, gate-17-publication-readiness.sh, gate-18-skill-registry.sh, gate-19-reference.sh, gate-20-design-checker.sh, gate-21-cut-waste.sh, gate-22-prove-it-log.sh
@@ -154,6 +155,7 @@ erfana-skills/
     ├── publish-runbook.md   ← executed 2026-06-13; only the main-protection ruleset recipe remains
     ├── oss-launch-checklist.md ← remaining post-publication and data-protection obligations
     ├── release-notes-v6.0.0.md ← historical snapshot of the OSS release
+    ├── assets/social-preview/ ← README logo (light, dark), the GitHub preview image, and its source card.html
     └── gates/               ← 16 per-gate detail files; numbering is historical and non-contiguous (gates 5, 6, 8, 9, 12, 13 retired with the old design skills in v7.0.0)
 ```
 
@@ -281,10 +283,10 @@ If a single conversation spans two skills (e.g. a spec and the issues that imple
    - **Never** declare `temperature`, `top_p`, `top_k` (400 error on Claude Opus 4.7 and later per Anthropic's parameter-deprecation table) or fixed `thinking: {budget_tokens: N}` on Claude 5 models (Haiku 4.5 exempt) in agent code (Gate 2 + Section 13.3/13.4 BLOCKING).
 6. **Update `skills/using-erfana/SKILL.md`** – add a row to its "Which skill" table. For a `disable-model-invocation` skill the row says "Suggest `/erfana:<name>`", and the command also goes in the ground-rules list of user-invoked commands. Add a trigger phrase to its `when_to_use` if useful.
 7. **Update `README.md`** – add a row to the appropriate skills sub-table at the top.
-8. **Update `CHANGELOG.md`** – entry under the next release describing the addition.
+8. **Add a changelog fragment** in `changelog.d/` ([format](../changelog.d/README.md)); do not edit `CHANGELOG.md`.
 9. **Do not bump `version`** – the version bump belongs to the release procedure in [`.claude/skills/releasing-erfana/SKILL.md`](../.claude/skills/releasing-erfana/SKILL.md).
 10. **Run `bash scripts/run-all-gates.sh`** – Gate 2 lists the new skill (and any added agents) and enforces frontmatter invariants; Gate 7 hard-fails on broken citations; Gate 15 hard-fails until every prose skills-count claim matches the filesystem; Gate 19 hard-fails until you run `bash scripts/gen-reference.sh`.
-11. **Open a PR into `develop`** – CODEOWNERS auto-tags the code owner. Squash-merge it with `gh pr merge <num> --squash --delete-branch`; the admin bypass (`--admin --merge`) is only for the `develop` → `main` release PR.
+11. **Open a PR into `develop`** – CODEOWNERS auto-tags the code owner. Squash-merge it with `gh pr merge <num> --squash --delete-branch`; the admin bypass (`--admin --merge`) is only for PRs from `develop` into `main` (releases and docs-only publishes).
 12. **Regenerate the skill registry in a separate change** – once the skill PR is on `develop`, run `bash scripts/gen-skill-registry.sh` and land `docs/skill-registry.md` in a registry-only PR (nothing under `skills/`). Regenerating inside the skill PR records the pre-squash subject, and Gate 18 hard-fails the moment that PR is squashed; see the squash caveat in [`CLAUDE.md`](../.claude/CLAUDE.md).
 
 ## What this architecture deliberately does NOT include

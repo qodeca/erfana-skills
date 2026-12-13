@@ -17,6 +17,8 @@ Why fragments: every open pull request that edits the top of the changelog edits
 so the first merge makes every other pull request conflict. No two branches ever touch the same
 fragment file.
 
-Do not edit `../CHANGELOG.md` in a pull request; add a fragment here instead. At release time every
+Do not edit `../CHANGELOG.md` in a pull request; add a fragment here instead. Three kinds of pull
+request need no fragment: the version bump, which folds the fragments in; a registry-only change; and
+`develop` into `main`. At release time every
 fragment is folded into the new version's section and the files are deleted in the same commit, so
 a fragment is never left unfolded. This `README.md` is not a fragment.

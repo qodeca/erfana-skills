@@ -23,7 +23,7 @@ Until a backup maintainer is named:
 
 ## Dependabot PRs
 
-`.github/dependabot.yml` sets no `target-branch`, so Dependabot opens its PRs against `main`, which takes only release PRs and emergency fixes (fix tracked in [#127](https://github.com/qodeca/erfana-skills/issues/127)). Until that changes, handle each one in this order:
+`.github/dependabot.yml` sets no `target-branch`, so Dependabot opens its PRs against `main`, which takes no feature or dependency PRs (fix tracked in [#127](https://github.com/qodeca/erfana-skills/issues/127)). Until that changes, handle each one in this order:
 
 1. Retarget it to `develop`: `gh pr edit <N> --base develop`.
 2. Start a fresh CI run. Changing the base does not start `verify.yml` again. Close the PR and reopen it at once: reopening starts the checks. A `@dependabot rebase` comment is the other route, but on #118 it brought no new commit within five minutes.

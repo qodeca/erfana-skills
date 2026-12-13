@@ -64,6 +64,14 @@ bash scripts/gen-reference.sh          # rewrites docs/reference.md
 
 Gate 19 fails when the committed file differs from a fresh run.
 
+If you change `README.md`, also look at it the way GitHub shows it, in light and dark mode: push your branch and open the file there. The checks prove that its links and images exist, not that the page looks right.
+
+If you change `docs/assets/social-preview/card.html`, render `erfana-social-preview.png` again with the command in that file. A maintainer must then upload the picture in the repository settings (General → Social preview), because GitHub does not read it from the repository.
+
+### Changelog fragment
+
+Do not edit `CHANGELOG.md`. Add one file to [`changelog.d/`](changelog.d/README.md) that says what changed for users; the next release folds it into the changelog. Two open pull requests then never conflict over the same lines.
+
 ### Cross-host check
 
 erfana runs on two hosts – Claude Code, which loads it as a plugin, and Qwen Code, which converts the same repository at install time. There is no second package and no build step, so a change that is fine on one host can silently break the other. The rules that keep the two in step are enforced by gates, and [`docs/hosts.md`](docs/hosts.md) is the single source of truth for how the hosts differ – read it before touching hooks, agent frontmatter, or slash-command arguments.
@@ -108,6 +116,7 @@ If a scanner flags a known false positive, add a narrow allowlist (gitleaks: an 
 - [ ] Work is on a `feature/...` branch cut from `develop`, and the PR targets `develop` (not `main`).
 - [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`).
 - [ ] `bash scripts/run-all-gates.sh` passes locally.
+- [ ] A changelog fragment is added in `changelog.d/`, and `CHANGELOG.md` is not edited.
 - [ ] No secrets introduced – `gitleaks` and `trufflehog` are clean locally (CI's `secret-scan` job enforces both).
 - [ ] Prose uses **sentence case**, en dashes (not em dashes), and contains **no CJK characters** (a hard gate).
 - [ ] Per-file licensing is preserved: scripts carry an SPDX license header (`GPL-3.0-only`); new binary assets are covered by the `REUSE.toml` catch-all (add a `.license` sidecar only to *override* it, e.g. a CC0 or third-party asset – see [REUSE](https://reuse.software)). `reuse lint` should pass.

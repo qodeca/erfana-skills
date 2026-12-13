@@ -29,7 +29,7 @@ The names **"Erfana"** and **"Qodeca"**, the Qodeca and Erfana logos, and any as
 
 ## Logos and brand assets
 
-The repository ships no brand-asset bundle. The only mark it ships is the GitHub social-preview logo under `docs/assets/social-preview/`. Treat the Erfana and Qodeca marks as trademarks per the rules above – do not present them as your own brand.
+The repository ships no brand-asset bundle. The only mark it ships is the erfana logo (a light and a dark version, and the GitHub social-preview image made from it) under `docs/assets/social-preview/`. Treat the Erfana and Qodeca marks as trademarks per the rules above – do not present them as your own brand.
 
 ## Questions
 
