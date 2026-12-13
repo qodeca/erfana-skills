@@ -86,9 +86,9 @@ Check the result at QG-3: every listed path exists and the files cover every acc
 
 "Tests pass" should mean the tests the user agreed to, not tests the builder adjusted until they passed.
 
-- **Phase 5, before any code.** `test-writer` turns each acceptance criterion into a test, working from the issue and the plan only – not from code that does not exist yet. Lock those test files, and every test file that existed at the base, with the [finish-line lock](../../draft-goal/references/condition-patterns.md#finish-line-lock) (`SKILL=issue`), and print the fingerprints. Then brief `software-developer` with `locked_paths` set to those files and `base_ref` set to the base commit. There are no hidden tests by default: the builder sees every test it must pass.
+- **Phase 5, before any code.** `test-writer` turns each acceptance criterion into a test, working from the issue and the plan only – not from code that does not exist yet. Lock those test files, every test file that existed at the base, and every file that decides how the checks run (manifest, test and lint config, snapshots, CI), with the [finish-line lock](../../draft-goal/references/condition-patterns.md#finish-line-lock) (`SKILL=issue`), and print the fingerprints. Then brief `software-developer` with `locked_paths` set to those files and `base_ref` set to the base commit. There are no hidden tests by default: the builder sees every test it must pass.
 - **The honest exit.** When the builder reports that a locked test contradicts the issue or another criterion, that is a contradiction a reviewer cannot resolve (item 4 under "Who decides what"): ask the user, and change the test only on the user's answer.
-- **QG-9.** Recompute the lock in a fresh shell, run the test command there, and scan the whole change set against the base as the recipe says. QG-9 fails on a moved finish line that nobody named.
+- **QG-9.** Recompute the lock in a fresh shell, run every agreed check there (tests and lint at least), and scan the whole change set against the base as the recipe says. QG-9 fails on a moved finish line that nobody named.
 - **UAT.** Show every changed locked file with the builder's reason, next to the result the user tries, so a changed test is accepted knowingly or not at all.
 
 ### Values are literals, not shell variables
