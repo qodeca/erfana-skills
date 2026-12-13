@@ -74,7 +74,7 @@ async function runOne(id, rep, o, suite, plugin, casesDir) {
     const text = prompt.replaceAll('{{PLUGIN}}', plugin)
     const setup = path.join(cwd, '_setup.sh')
     if (fs.existsSync(setup)) { execFileSync('bash', [setup], { cwd, stdio: 'ignore' }); fs.rmSync(setup) }
-    if (fs.existsSync(path.join(cwd, '.git'))) execFileSync('bash', ['-c', 'git add -A >/dev/null 2>&1; git diff --cached --quiet || git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "fixture setup"'], { cwd })
+    if (fs.existsSync(path.join(cwd, '.git'))) execFileSync('bash', ['-c', 'git add -A >/dev/null 2>&1; git diff --cached --quiet || git -c user.name=fixture -c user.email=fixture@example.invalid -c commit.gpgsign=false commit -qm "fixture setup"'], { cwd })
     const before = tree(cwd)
     const env = { ...process.env, GH_TOKEN: 'invalid-token-for-evals', GITHUB_TOKEN: 'invalid-token-for-evals', ...(suite.env || {}) }
     const cli = ['-p', text, '--plugin-dir', plugin, '--setting-sources', 'project', '--strict-mcp-config', '--model', suite.model || 'claude-opus-5-5',
