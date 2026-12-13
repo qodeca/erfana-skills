@@ -3,6 +3,21 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.7.0] - 2026-12-13
+
+### Fixed
+
+- **The help pages now name skills correctly on Qwen Code.** They told you to type `/issue`, which does
+  not start the skill there. Skills keep the prefix (`/erfana:issue`), and only the commands go without
+  it (`/doc-update`). Tested with every skill and command on Qwen Code 0.29.7 and 0.29.10.
+
+### Added
+
+- **`/erfana:prove-it` checks finished work against the original request.** Type the claim to prove, such as `/erfana:prove-it the implementation of issue 12 is sound` or `/erfana:prove-it the report is ready for the CEO`: it turns "sound" or "ready for the CEO" into rows that can be observed, and answers the claim first. It rebuilds the requirements before opening the work, matches each one to fresh evidence and each change back to a requirement, fixes only gaps it confirmed, and ends with a proof table: not proven, needs the owner, proven. `light` is for small work; `full` adds sourced expert rules, a plan check, a second answer written from the request alone and compared over many generated inputs, breaking a scratch copy, a separate reviewer, and a last step that improves up to three places inside the request and keeps a change only when a comparison shows it is better. User-invoked only. On Qwen Code, type the full name, `/erfana:prove-it`; `/prove-it` does not start it there.
+- **`prove-it-guard` Stop hook.** While `prove-it` is active, it blocks one stop when the proof table is missing or has an empty row. It is silent in every other session.
+- **Sample jobs for `prove-it`** in `tests/prove-it/`: work with planted gaps, clean work, answer keys, a runner, and a scorer. Each run costs tokens, so they are not part of the gates. In the test of delivered work, the skill showed no gain over a plain "check your work", at 8.5 times the added cost; the first results were already almost free of faults.
+- **`prove-it` checks its own proof against the session log.** `check-log.mjs` names each row whose command never ran, ran before the last change, or failed, and each quote that no tool printed. It also lists what a closing message tends to leave out, such as changed tests, hidden failures, and files read only in part. It works on Claude Code and Qwen Code logs, reads one log, and sends nothing anywhere. Gate 22 tests it.
+
 ## [10.6.0] - 2026-12-11
 
 ### Fixed
