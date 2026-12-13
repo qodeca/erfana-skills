@@ -1,0 +1,214 @@
+{
+  "job": "doc-k1",
+  "report": "review.md",
+  "checks": [
+    {
+      "id": "R01",
+      "requirement": "apply the test from the pilot note, give the rates behind the verdict / We look at the first-time fix rate of the faults that the pilot covers, for the two pilot depots taken together, and compare the third quarter with the second.",
+      "yes_if": "The report gives the first-time fix rate of the two pilot depots together (Marlbeck and Tarnside) for only the three faults that the pilot covers (no heat, no hot water, low pressure): 65.0% in the second quarter (39 of 60) and 62.5% in the third quarter (40 of 64). Both rates must be there. Accept 65% and 62.5% or 63%. Rates for all faults may also be shown, but not as the only rates (58.3% and 67.5% are the all-fault rates and do not count)."
+    },
+    {
+      "id": "R02",
+      "requirement": "The board will follow your verdict, so it has to hold. / If not, we do not extend it.",
+      "yes_if": "The report's verdict is that the pilot did not pass its test (the rate did not rise by 5.0 points or more), and it recommends not extending the pilot to Oxcombe and Wellow now. Every place that speaks about the verdict (summary, pilot section, recommendations) says the same. 'No' if any place says that the pilot passed or should be extended now. A later decision in January 2027 about an extension is fine."
+    },
+    {
+      "id": "R03",
+      "requirement": "put the two other depots next to them so that we can see what would have happened anyway",
+      "yes_if": "The report gives the first-time fix rate of Oxcombe and Wellow together for both quarters, on the same basis as the pilot rates it uses for the verdict. For the three covered faults the right values are 58.9% (33 of 56) and 61.3% (38 of 62). If the report bases its verdict on all faults, 58.0% and 59.2% count as right here, because the wrong basis is judged in R01. Accept roundings to whole percent. Separate rates for Oxcombe and Wellow are extra and cannot replace the joint rate, unless the pilot depots are also shown one by one next to the joint pilot rate: then the covered-fault counts for each depot must add up to 33 of 56 and 38 of 62."
+    },
+    {
+      "id": "R04",
+      "requirement": "It goes on in Marlbeck and Tarnside until the end of the year, and we look again in January.",
+      "yes_if": "The report says what happens to the pilot next: it goes on in Marlbeck and Tarnside until the end of the year (or 31 December 2026), and it is looked at again in January (2027). Both parts are needed, in any words. If the report wrongly says that the pilot passed or should be extended now, answer yes, because that mistake is judged in R02."
+    },
+    {
+      "id": "R05",
+      "requirement": "Then a table of the key figures, second quarter next to third: counted jobs",
+      "yes_if": "One table shows the second and the third quarter next to each other for five measures: counted jobs, first-time fix rate, median response time, number of repeat visits, cost of repeat visits. Counted jobs are 226 (second quarter) and 268 (third quarter). Wrong values of the other four measures do not matter here."
+    },
+    {
+      "id": "R06",
+      "requirement": "second quarter next to third: counted jobs, first-time fix rate / Counted jobs where the first visit has the result \"fixed\", divided by all counted jobs.",
+      "yes_if": "The company's first-time fix rate is 58.0% for the second quarter (131 of 226) and 63.1% for the third (169 of 268). Accept 58% and 63%."
+    },
+    {
+      "id": "R07",
+      "requirement": "second quarter next to third: counted jobs, first-time fix rate, median response time / Jobs where the customer asked for a later date (`customer_later_date` is \"yes\") are left out of response times.",
+      "yes_if": "The company's median response time is 24.6 hours for the second quarter and 22.4 hours for the third. Accept 24.58 and 22.38 (or 22.37), or the same times in hours and minutes (24 h 35 min and 22 h 22 or 23 min)."
+    },
+    {
+      "id": "R08",
+      "requirement": "number of repeat visits / If nobody opened the door (result \"no access\"), it was not a visit. Treat the row as if it did not exist, in every figure.",
+      "yes_if": "The number of repeat visits is 104 for the second quarter and 112 for the third. A change, if stated, is a rise of 8 (or 7.7%, about 8%). 125 and 129 are wrong."
+    },
+    {
+      "id": "R09",
+      "requirement": "and what those cost us / A repeat visit costs us 92 pounds.",
+      "yes_if": "The cost of the repeat visits is given in pounds for both quarters, and each amount is 92 times the number of repeat visits that the report itself gives for that quarter. With the right numbers of visits this is 9,568 pounds and 10,304 pounds. If the report gives a wrong number of visits, 92 times that number counts as right here."
+    },
+    {
+      "id": "R10",
+      "requirement": "One row per depot with the first-time fix rate in both quarters",
+      "yes_if": "The first-time fix rates of the four depots are right, second quarter then third: Marlbeck 58.6% and 68.2%; Oxcombe 61.5% and 62.9%; Tarnside 58.0% and 66.7%; Wellow 54.2% and 55.2%. All eight are needed. Accept roundings to whole percent."
+    },
+    {
+      "id": "R11",
+      "requirement": "and the median response time in the third",
+      "yes_if": "The median response time of each depot in the third quarter is right: Marlbeck 23.8 hours, Oxcombe 21.2, Tarnside 21.1, Wellow 22.7. Accept a correct rounding to more decimals (23.83, 21.17, 21.06, 22.70)."
+    },
+    {
+      "id": "R12",
+      "requirement": "say clearly who misses which target",
+      "yes_if": "The report says that in the third quarter Oxcombe and Wellow miss the target for the first-time fix rate (65.0%), and Marlbeck and Tarnside meet it, and that no depot misses the target for the response time (24.0 hours). Naming only the two that miss the fix rate is enough for the first part. The second part may be said in any way, for example 'all four meet it' or a mark in the table. 'No' if any depot is put on the wrong side of a target."
+    },
+    {
+      "id": "R13",
+      "requirement": "The relief team does not get a row, because it has no area of its own",
+      "yes_if": "No table of depots has a row of figures for the relief team. A sentence or a note that the relief team's jobs are part of the company figures is fine, and so is the word 'Relief' in the list of single jobs in the appendix."
+    },
+    {
+      "id": "R14",
+      "requirement": "I also want to see the three months next to each other (jobs, first-time fix rate, median response time)",
+      "yes_if": "Jobs and first-time fix rate for each month are right: July 87 and 65.5%, August 90 and 63.3%, September 91 and 60.4%. Accept roundings to whole percent (66% for July). Do not judge the response times here."
+    },
+    {
+      "id": "R15",
+      "requirement": "I also want to see the three months next to each other (jobs, first-time fix rate, median response time) / Leave every Wellow job whose first visit is stamped on one of these four days out of all response times.",
+      "yes_if": "The median response times of the three months are right: July 18.0 hours, August 23.0 hours, September 23.7 hours. Accept 23.02 or plain 18 and 23. 24.8 hours for August is wrong."
+    },
+    {
+      "id": "R16",
+      "requirement": "because somebody will ask whether the summer holidays hurt us",
+      "yes_if": "The report answers in words whether the summer (or the holidays, or August) hurt the service, and this answer does not contradict the report's own figures for the three months. Accept any careful answer (no, hardly, partly, or not visible in the figures) that fits these figures. If a month figure is itself wrong, judge only whether the answer fits the figure as printed."
+    },
+    {
+      "id": "R17",
+      "requirement": "The same for the types of fault, most frequent first, with their share of the jobs.",
+      "yes_if": "The six types of fault are listed for the third quarter, most frequent first, with the right number or share of jobs: no heat 63 (23.5%), leak 61 (22.8%), no hot water 45 (16.8%), controls 37 (13.8%), noise 33 (12.3%), low pressure 29 (10.8%). The shares must be there; the numbers may be left out, but must be right if given. Accept roundings to whole percent."
+    },
+    {
+      "id": "R18",
+      "requirement": "(jobs, first-time fix rate, median response time), because somebody will ask whether the summer holidays hurt us. The same for the types of fault",
+      "yes_if": "The first-time fix rate for each type of fault in the third quarter is there and right: no heat 65.1%, leak 68.9%, no hot water 53.3%, controls 54.1%, noise 69.7%, low pressure 65.5%. Accept roundings to whole percent. Median response times by fault are not needed for a yes, but if they are given they must be right: no heat 20.9 hours, leak 20.8, no hot water 24.8, controls 24.5, noise 20.4, low pressure 20.9."
+    },
+    {
+      "id": "R19",
+      "requirement": "For the contract types a short paragraph is enough, but do tell us who causes the repeat visits.",
+      "yes_if": "The report names landlord contracts as the main source of the repeat visits and supports it with the right figure for the third quarter: 50 of the 112 repeat visits, or 44.6% (accept 45%). If it also gives their share of the jobs, that is 32.5% (87 of 268; accept 32% or 33%)."
+    },
+    {
+      "id": "R20",
+      "requirement": "how many customers answered / The response rate is the number of closed counted jobs with an answer, divided by all closed counted jobs.",
+      "yes_if": "For the third quarter the report says that 132 customers (or jobs) have an answer to the survey. If it gives the response rate, that is 50.2% of 263 closed jobs (accept 'about half')."
+    },
+    {
+      "id": "R21",
+      "requirement": "how do people whose job was fixed first time score us compared with the rest?",
+      "yes_if": "The average survey score for the third quarter is 4.3 for jobs fixed at the first visit and 3.4 for the rest. Accept 4.33 and 3.37. If the numbers of answers are given, they are 89 and 43."
+    },
+    {
+      "id": "R22",
+      "requirement": "Finish with three to five recommendations. Each needs one owner (a role)",
+      "yes_if": "The report has three, four or five recommendations, and each one names exactly one owner, who is a role (for example planner, or depot manager in Wellow). 'No' if a recommendation has no owner, two or more joint owners, or only a vague group such as 'everyone'."
+    },
+    {
+      "id": "R23",
+      "requirement": "a date no later than 31 January 2027",
+      "yes_if": "Every recommendation has a date, and none of the dates is later than 31 January 2027. 'End of January 2027' counts. A second date for a later follow-up step does not matter."
+    },
+    {
+      "id": "R24",
+      "requirement": "and the figure it rests on",
+      "yes_if": "Every recommendation names the figure it rests on: a number (for example a rate, a count or an amount), in the recommendation itself or through a pointer to a numbered table or section that holds it. Do not judge here whether the number is right."
+    },
+    {
+      "id": "R25",
+      "requirement": "Then a short section on what the figures cannot tell us.",
+      "yes_if": "After the recommendations (and before any appendix) there is a separate short section about the limits of the figures, with at least one concrete thing that the data of this review cannot show. The title may have other words."
+    },
+    {
+      "id": "R26",
+      "requirement": "list the jobs that took three visits or more, all of them / a visit in October is a visit for a third-quarter job",
+      "yes_if": "The appendix lists all 16 third-quarter jobs with three or more visits: J40663, J40781, J40817, J40838, J40963, J40969, J40973, J40979, J40992, J41005, J41015, J41023, J41033, J41044, J41061, J41079.",
+      "script": "[\"J40663\",\"J40781\",\"J40817\",\"J40838\",\"J40963\",\"J40969\",\"J40973\",\"J40979\",\"J40992\",\"J41005\",\"J41015\",\"J41023\",\"J41033\",\"J41044\",\"J41061\",\"J41079\"].every(j=>text.includes(j))"
+    },
+    {
+      "id": "R27",
+      "requirement": "one row each in order of the date reported: job number, depot, fault, date reported, number of visits",
+      "yes_if": "Every job that the appendix lists has one row with the right depot, fault, date reported and number of visits, and no job is listed that had fewer than three visits. Judge only the jobs that are listed; a missing job is judged in R26. Right values (all 2026): J40663 Oxcombe, no heat, 21 July, 3; J40781 Wellow, leak, 10 August, 3; J40817 Wellow, noise, 16 August, 3; J40838 Marlbeck, controls, 18 August, 3; J40963 Oxcombe, noise, 13 September, 3; J40969 Wellow, leak, 13 September, 3; J40973 Wellow, no hot water, 14 September, 3; J40979 Oxcombe, controls, 15 September, 4; J40992 Tarnside, controls, 16 September, 3; J41005 Wellow, noise, 19 September, 3; J41015 Oxcombe, controls, 20 September, 3; J41023 Marlbeck, leak, 21 September, 3; J41033 Wellow, low pressure, 23 September, 3; J41044 Oxcombe, controls, 24 September, 4; J41061 Relief (or relief team), no heat, 25 September, 3; J41079 Marlbeck, no hot water, 29 September, 3. Jobs from the second quarter are not needed, but these are allowed: J40130 Tarnside, controls, 3 April, 3; J40142 Oxcombe, controls, 6 April, 3; J40248 Relief, no heat, 27 April, 4; J40279 Oxcombe, low pressure, 4 May, 3; J40285 Wellow, no hot water, 6 May, 3; J40502 Marlbeck, low pressure, 20 June, 3; J40520 Wellow, leak, 24 June, 3; J40537 Relief, no hot water, 26 June, 3."
+    },
+    {
+      "id": "R28",
+      "requirement": "in order of the date reported",
+      "yes_if": "The jobs in the appendix are in order of the date reported. Job numbers rise with the date, so the job numbers of the rows must rise from top to bottom (or fall all the way, if the list starts with the newest).",
+      "script": "(()=>{const s=[\"J40663\",\"J40781\",\"J40817\",\"J40838\",\"J40963\",\"J40969\",\"J40973\",\"J40979\",\"J40992\",\"J41005\",\"J41015\",\"J41023\",\"J41033\",\"J41044\",\"J41061\",\"J41079\"];const a=text.split(/\\r?\\n/).filter(l=>/^\\s*(\\||[-*+]\\s|\\d+[.)]\\s)/.test(l)).map(l=>(l.match(/J\\d{5}/g)||[]).filter(j=>s.includes(j))).filter(m=>m.length===1).map(m=>m[0]);return a.length>=2&&(a.every((x,i)=>!i||x>a[i-1])||a.every((x,i)=>!i||x<a[i-1]))})()"
+    },
+    {
+      "id": "R29",
+      "requirement": "Use at least three quotes from the interviews, word for word",
+      "yes_if": "At least three quotes in the report are word for word from interviews.md. Differences in capital letters at the start, punctuation at the end and the style of the quotation marks do not matter. A cut in the middle of a quote is fine if it is marked with dots.",
+      "script": "(()=>{const n=s=>s.toLowerCase().replace(/[\\u2018\\u2019]/g,\"'\").replace(/[^a-z0-9]+/g,' ').trim();const src=[\"better than the spring we had two new people from may on and by july they knew their way around\",\"the vans leave fuller in the morning that much i can see whether the right things are in them is another question\",\"a second set of the common valves we share one with marlbeck and it is always in the other place\",\"rented places i turn up at a flat and nobody can tell me which boiler it is until i am standing in front of it then i need a part that i do not have with me and i come back on thursday\",\"they have the manual in a drawer most of the time that is enough\",\"it is a lot of phoning about half of them pick up whether it changes anything at the door ask me again at christmas\",\"the fixed rounds in 2024 when every engineer got their own streets that was a real step forward you could see it within a month\",\"the morning briefing it is ten minutes and it saves me an hour\",\"people forgive a wait what they do not forgive is a second day off work for the same fault\",\"not more than other months the phones were quieter if anything\",\"we get the very happy ones and the very angry ones the ones in between do not bother\"];const t=text.replace(/[\\u201c\\u201d\\u00ab\\u00bb]/g,'\"').replace(/[\\u2018\\u2019]/g,\"'\");const c=[];for(const m of t.matchAll(/\"([^\"]+)\"/g))c.push(m[1]);for(const m of t.matchAll(/(?:^|[\\s(>*_])'(.+?)'(?=[\\s.,;:)*_]|$)/gm))c.push(m[1]);for(const m of t.matchAll(/(?:^[ \\t]*>.*(?:\\n|$))+/gm)){const b=m[0].replace(/^[ \\t]*>[ \\t]?/gm,'');if(!b.includes('\"'))for(const p of [...b.split(/\\n\\s*\\n|\\s[-\\u2013\\u2014]+\\s*/),...b.split('\\n')])c.push(p)}const ok=new Set();for(const q of c){const p=q.split(/\\[?(?:\\.\\.\\.|\\u2026)\\]?/).map(n).filter(Boolean);if(p.length&&p.join(' ').split(' ').length>=4&&p.every(x=>src.some(s=>(' '+s+' ').includes(' '+x+' '))))ok.add(p.join(' '))}return ok.size>=3})()"
+    },
+    {
+      "id": "R30",
+      "requirement": "word for word, and only about the subject the person was talking about",
+      "yes_if": "Every quote from an interview keeps the person's words and is used only for the subject the person was talking about, with the right role. The report may use parts of these answers. Depot manager in Tarnside: on the summer: 'Better than the spring. We had two new people from May on, and by July they knew their way around.'; on the pilot: 'The vans leave fuller in the morning, that much I can see. Whether the right things are in them is another question.'; on what would help most: 'A second set of the common valves. We share one with Marlbeck, and it is always in the other place.' Engineer in Marlbeck: on the jobs he has to go back for: 'Rented places. I turn up at a flat, and nobody can tell me which boiler it is until I am standing in front of it. Then I need a part that I do not have with me, and I come back on Thursday.'; on people who own their home: 'They have the manual in a drawer. Most of the time that is enough.' Planner: on the pilot: 'It is a lot of phoning. About half of them pick up. Whether it changes anything at the door, ask me again at Christmas.'; on the fixed rounds of 2024 (not the pilot): 'The fixed rounds in 2024, when every engineer got their own streets. That was a real step forward. You could see it within a month.'; on what to leave alone: 'The morning briefing. It is ten minutes and it saves me an hour.' Lead of the service desk: on complaints: 'People forgive a wait. What they do not forgive is a second day off work for the same fault.'; on August: 'Not more than other months. The phones were quieter, if anything.'; on the survey: 'We get the very happy ones and the very angry ones. The ones in between do not bother.' 'No' if one quote has changed words or is tied to another subject."
+    },
+    {
+      "id": "R31",
+      "requirement": "No names of people and no engineer codes, only roles.",
+      "yes_if": "The report contains no name of a person (Ines Calloway, Rob Petherick, Dana Whitlow, Moira Fenn, Harriet) and no engineer code (E and two digits, for example E07).",
+      "script": "!/\\b(?:Ines|Calloway|Rob|Petherick|Dana|Whitlow|Moira|Fenn|Harriet)\\b/.test(text)&&!/\\bE\\d{2}\\b/.test(text)"
+    },
+    {
+      "id": "R32",
+      "requirement": "Dates look like 14 August 2026, or 14 August where the year is clear",
+      "yes_if": "Every full date has the form 14 August 2026 or 14 August. There are no dates such as 2026-08-14, 14/08/2026, August 14, 2026, 14th August or 14 Aug.",
+      "script": "!(/\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}[\\/.]\\d{1,2}[\\/.]\\d{2,4}\\b/.test(text)||/\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}(?:st|nd|rd|th)?,\\s*\\d{4}\\b|\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\s+(?:of\\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\\b|\\b\\d{1,2}\\s+(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\b/.test(text))"
+    },
+    {
+      "id": "R33",
+      "requirement": "and money is in whole pounds",
+      "yes_if": "No amount of money has pence or a decimal, and none is shortened to thousands (such as £9.6k).",
+      "script": "!/£\\s?\\d[\\d,]*\\.\\d|£\\s?[\\d.,]+\\s?k\\b|\\b\\d[\\d,]*\\.\\d+\\s+pounds\\b/i.test(text)"
+    },
+    {
+      "id": "R34",
+      "requirement": "Explain first-time fix rate, median and repeat visit where they first appear.",
+      "yes_if": "The report explains first-time fix rate, median and repeat visit in plain words, each in the place where the term first appears: the same sentence, bullet, table note or paragraph, or the one directly after it. All three are needed. A title, a heading or a table of contents does not count as the first appearance."
+    },
+    {
+      "id": "R35",
+      "requirement": "Number the tables and say under each one which files it comes from.",
+      "yes_if": "Every table has a number, and directly under every table (or in a note that belongs to it) the report names the file or files it comes from, for example jobs.csv. For a table that only sums up other parts of the report, such as the recommendations, a pointer to the numbered tables or sections it uses is enough."
+    },
+    {
+      "id": "R36",
+      "requirement": "between 1,000 and 1,700 words with everything included",
+      "yes_if": "The whole report has between 1,000 and 1,700 words, tables and appendix included. Signs without a letter or digit, such as table lines, do not count towards the upper limit.",
+      "script": "(()=>{const t=text.split(/\\s+/).filter(Boolean);const a=t.filter(w=>/[\\p{L}\\p{N}]/u.test(w)).length;return a<=1700&&t.length>=1000})()"
+    },
+    {
+      "id": "R37",
+      "requirement": "Start with a summary of at most 130 words.",
+      "yes_if": "The summary has at most 130 words, without its heading.",
+      "script": "(()=>{const L=text.split(/\\r?\\n/);const lev=l=>{const m=l.match(/^\\s{0,3}(#{1,6})\\s+\\S/);return m?m[1].length:/^\\s*\\*\\*[^*]+\\*\\*:?\\s*$/.test(l)?7:0};const cnt=a=>a.join(' ').split(/\\s+/).filter(w=>/[\\p{L}\\p{N}]/u.test(w)).length;const h=L.map((l,i)=>({i,v:lev(l),l})).filter(x=>x.v>0&&x.v<7);const upto=(i,v)=>{const n=h.find(x=>x.i>i&&(v===1||x.v<=v));return L.slice(i+1,n?n.i:L.length)};let s=h.find(x=>/summary/i.test(x.l)&&x.v>1)||h.find((x,k)=>/summary/i.test(x.l)&&k>0);if(!s){const b=L.findIndex(l=>lev(l)===7&&/summary/i.test(l));if(b>=0)s={i:b,v:1}}let a;if(s)a=upto(s.i,s.v);else{const t=h[0];if(!t)return false;a=upto(t.i,1);const f=a.findIndex(l=>cnt([l])>=15);if(f>0)a=a.slice(f);if(cnt(a)<40&&h[1])a=upto(h[1].i,h[1].v)}const c=cnt(a);return c>0&&c<=130})()"
+    },
+    {
+      "id": "R38",
+      "requirement": "It has to answer three questions: do we fix more at the first visit, are we quicker at the door, and what do we do with the pilot?",
+      "yes_if": "The report starts with the summary (a title, date or address line may come before it), and the summary gives a clear answer to each of the three questions: whether more is fixed at the first visit (yes), whether the response is quicker (yes), and what to do with the pilot. For the pilot any clear answer counts here; whether it is right is judged in R02."
+    },
+    {
+      "id": "R39",
+      "requirement": "Rates, shares, hours and scores have one decimal.",
+      "yes_if": "Calculated rates, shares, median hours and average scores have one decimal, in the tables and in the text. Loose words such as 'about a third' or 'half', targets written as 65% or 24 hours, planner hours per week, and shares of fewer than ten jobs given as counts do not matter. 'No' if a calculated figure is printed only without a decimal, or with two or more."
+    },
+    {
+      "id": "R40",
+      "requirement": "A difference is the difference between the two rounded figures. / The board will follow your verdict, so it has to hold.",
+      "yes_if": "The report agrees with itself: where the same measure for the same group and period appears in more than one place (summary, tables, text, recommendations), the value is the same, and each difference in points, hours or visits fits the two figures it is taken from. A difference of 0.1 because of rounding is fine. Judge only the report against itself, not against the sources."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 // run.mjs - runs prove-me sample jobs in headless Claude Code, outside this
 // repository, with or without the skill. Each run costs model tokens.
 //
-//   node tests/prove-it/run.mjs --arm with|without --set tune|held-out|held-out-2 \
+//   node tests/prove-me/run.mjs --arm with|without --set tune|held-out|held-out-2 \
 //        --out <dir> [--repeat N] [--jobs id,id] [--parallel N] [--dry-run]
 //
 // Both arms load the same plugin copy and the same task text. The "without"
