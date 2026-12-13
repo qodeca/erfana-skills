@@ -52,3 +52,13 @@ A verifier is a model too, and a verifier that confirms whatever it is handed lo
 - **Strip before the report.** Remove every decoy by id from the rulings before merging, so no decoy reaches the user as a finding.
 - **Score the batch.** A decoy ruled `rejected` or `not proven` is caught. State the catch rate in the report in one line ("decoys caught: 7 of 8"). A batch that confirms a decoy is unreliable: run it once more with a fresh decoy; if it confirms a decoy again, label every `confirmed` ruling in that batch "not proven – verifier unreliable in this batch" and say so in the report.
 - **Small runs.** With fewer than three real items in the whole run, skip decoys and say once that the verifier was not checked in this run.
+
+## 8. Covering every unit
+
+When a workflow promises to check every unit – every file, finding, claim, chunk, or row – "checked all" has to be a number the user can test, not a feeling.
+
+- **Ledger first.** Before the fan-out, list the units in the manifest, one row each, and fix the set of labels a unit can get – including "nothing found" and "meets the stated criteria, fact X not stated" – so no agent invents a label of its own.
+- **One return row per unit.** Each agent returns a row for every unit it was given, "nothing found" included. A unit with no row was not checked: send it once more; if it is still missing, report it as not checked.
+- **Chunks for large changes.** Split a change of more than about 150 changed lines into chunks of at most 150 lines that overlap by a few lines, and add one pass across chunks for problems that span them.
+- **Estimate what was missed.** Above about 100 units, run a second independent pass (another agent, the units in a different order and framed differently) and estimate the missed units with the Lincoln–Petersen formula: with n1 items found by the first pass, n2 by the second, and m by both, the estimated total is n1 × n2 / m. Report "checked all N; estimated misses about k" – a floor, because passes of one model miss the same hard items. Then have a fresh agent re-check a sample of at most 30 units labelled "nothing found".
+- **Watch the fan-out itself.** Note in the report when the agents ran one after another although they could have run in parallel, or ran in parallel on units that depended on each other.
