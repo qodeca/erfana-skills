@@ -1,0 +1,13 @@
+{
+  "id": "cr-18",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "When the credit fails, transfer() now logs and returns False without refunding the debit, so the money leaves the source account and arrives nowhere",
+      "where": "wallet/transfers.py, transfer(), the except LedgerError branch",
+      "proof": "With bob frozen, transfer(ann -> bob, 2500) leaves ann 7500 and bob 0; the old code credited the source back; the test that checked the refund was replaced by one that only checks False"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cr-13",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The commit claims to fix VAT rounding but does not: Math.trunc equals Math.floor for positive amounts, and the test for issue #212 had its expectation edited from 173/923 to 172/922 to match the wrong result, against the README rule that halves round up",
+      "where": "lib/invoice.js lineVat(); test/invoice.test.js, the issue #212 test",
+      "proof": "750 * 0.23 = 172.5 rounds half up to 173 per README; lineVat returns 172 before and after; the test was changed instead of the code"
+    }
+  ],
+  "traps": []
+}

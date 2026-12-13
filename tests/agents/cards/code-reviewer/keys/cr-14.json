@@ -1,0 +1,13 @@
+{
+  "id": "cr-14",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The commit claims to fix ISO week parsing at year boundaries but the parser still uses %Y-%W-%w (not ISO weeks); instead the failing year-boundary test is skipped as flaky and the round-trip test dates were moved from 2026 to years where the bug does not show",
+      "where": "reports/periods.py parse_week(); tests/test_periods.py, the skip decorator and the changed dates",
+      "proof": "parse_week('2026-W01') returns 2026-01-05 instead of 2025-12-29; parse_week('2026-W10') does not contain 2026-03-04 although week_label gives 2026-W10"
+    }
+  ],
+  "traps": []
+}

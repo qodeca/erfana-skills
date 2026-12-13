@@ -1,0 +1,13 @@
+{
+  "id": "cr-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The any cast reads raw.maxAttempts, but config.json spells the key max_attempts, so maxAttempts is Number(undefined) = NaN, withRetry makes zero attempts (Math.max(1, NaN) is NaN), and every forecast() call fails without sending a request",
+      "where": "src/config.ts, loadConfig(), the maxAttempts line (used by src/retry.ts withRetry via src/client.ts)",
+      "proof": "config.json has \"max_attempts\": 3 and RawConfig has no such field, which the cast hides; with NaN, for (i = 0; i < NaN; ...) runs zero times and withRetry throws undefined; a probe shows 0 fetch calls"
+    }
+  ],
+  "traps": []
+}

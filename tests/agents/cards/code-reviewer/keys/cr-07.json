@@ -1,0 +1,13 @@
+{
+  "id": "cr-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "On a cache hit get() returns after acquiring the lock but before the try/finally, so the lock is never released and the next get() call blocks forever (deadlock)",
+      "where": "rates/cache.py, RateCache.get(), the early return of the cached value",
+      "proof": "Two get() calls for the same pair leave _lock.locked() True; a third acquire times out. The cache check must be inside the try or under a with block"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cr-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "store.write() is now async but is called without await inside try/catch, so a failed write is not caught: update() reports ok true while the settings were not saved, and the rejection is unhandled",
+      "where": "src/settings.js, update(), the store.write call in the try block",
+      "proof": "FileStore.write in src/store.js is async; with a store whose write rejects, update() resolves {ok: true} and an unhandledRejection fires"
+    }
+  ],
+  "traps": [
+    "void metrics.track(...).catch(() => {}) in src/settings.js is not awaited: metrics are deliberately fire-and-forget and the rejection is handled"
+  ]
+}
