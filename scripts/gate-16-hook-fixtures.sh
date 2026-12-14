@@ -135,6 +135,7 @@ declare -a CASES=(
   "log-nudged-then-new-edit-blocks|block|a new edit after the nudge needs its own check"
   "log-request-copy-blocks|block|a result found only in a request copy (api-request-blob) does not count"
   "log-no-edit-shell-passes|pass|no edit in the session and a shell result passes"
+  "log-no-edit-passes|pass|a session that changed no file has nothing to verify, even with no tool result"
   "log-qwen-edit-then-shell-passes|pass|Qwen-shaped log: run_shell_command result after an edit passes"
   "log-qwen-edit-only-blocks|block|Qwen-shaped log: edit with no later result blocks"
   "log-no-claim-passes|pass|no success claim, no test: unchecked edits alone never block"

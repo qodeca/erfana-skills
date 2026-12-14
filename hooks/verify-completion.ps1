@@ -114,14 +114,16 @@ if (-not [string]::IsNullOrEmpty($transcript)) {
             } finally {
                 $reader.Dispose()
             }
-            if ($checked) { $logState = 'checked' } elseif ($nudged) { $logState = 'nudged' } else { $logState = 'unchecked' }
+            # A session that changed no file has nothing to verify.
+            if ($lastEdit -eq 0) { $logState = 'noedit' }
+            elseif ($checked) { $logState = 'checked' } elseif ($nudged) { $logState = 'nudged' } else { $logState = 'unchecked' }
         }
     } catch {
         $logState = ''
     }
 }
 
-if ($logState -eq 'checked' -or $logState -eq 'nudged') { exit 0 }
+if ($logState -eq 'checked' -or $logState -eq 'nudged' -or $logState -eq 'noedit') { exit 0 }
 if ($logState -eq 'unchecked') {
     Write-Output '{"decision":"block","reason":"[erfana:verify-completion] This message says the work is done, but the session log shows no check run since the last file change - no test, build, script, or other tool result after it. Run the check that proves the claim and report what it showed, or say plainly which part is not verified. This reminder is sent once."}'
     exit 0

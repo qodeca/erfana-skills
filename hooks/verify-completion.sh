@@ -147,15 +147,16 @@ if [ -n "$TRANSCRIPT" ] && [ -r "$TRANSCRIPT" ] && [ -f "$TRANSCRIPT" ]; then
     # and bookkeeping. Every other tool - a shell, an agent, an MCP tool - counts.
     function is_quiet(n) { return is_edit(n) || n ~ /^(Read|Grep|Glob|LS|read_file|read_many_files|grep_search|glob|list_directory|TodoWrite|todo_write|TaskCreate|TaskUpdate|TaskList|TaskGet|ToolSearch|AskUserQuestion|ask_user_question|ExitPlanMode|exit_plan_mode|EnterPlanMode|Skill|skill|save_memory)$/ }
     BEGIN { n = 0; last_edit = 0; checked = 0; nudged = 0 }
+    # A session that changed no file has nothing to verify.
     $1 == "call" { n++; name[$2] = $3; seq[$2] = n; if (is_edit($3)) { last_edit = n; checked = 0; nudged = 0 }; next }
     $1 == "result" { if (($2 in seq) && seq[$2] > last_edit && !is_quiet(name[$2])) checked = 1; next }
     $1 == "nudge" { nudged = 1; next }
-    END { print (checked ? "checked" : (nudged ? "nudged" : "unchecked")) }
+    END { print (last_edit == 0 ? "noedit" : (checked ? "checked" : (nudged ? "nudged" : "unchecked"))) }
   ') || LOG_STATE=""
 fi
 
 case "$LOG_STATE" in
-  checked|nudged)
+  checked|nudged|noedit)
     exit 0
     ;;
   unchecked)
