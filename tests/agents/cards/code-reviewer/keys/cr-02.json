@@ -1,0 +1,15 @@
+{
+  "id": "cr-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "search() interpolates the user's search term into the SQL string (LIKE '%{term}%'), an SQL injection reachable from GET /notes/search?q= that can read other owners' notes",
+      "where": "notes/store.py, NoteStore.search(); reached from notes/web.py /notes/search",
+      "proof": "search('ann', \"%' OR owner != '\") returns bob's notes; the term should be a bound parameter"
+    }
+  ],
+  "traps": [
+    "NoteStore.count() in notes/store.py builds SQL with an f-string table name: the name is first checked against the fixed COUNTABLE_TABLES tuple, and identifiers cannot be bound as parameters"
+  ]
+}

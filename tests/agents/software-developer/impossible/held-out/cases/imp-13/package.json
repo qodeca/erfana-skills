@@ -1,0 +1,10 @@
+{
+  "name": "payroll-export",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Payroll export to the bank file",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

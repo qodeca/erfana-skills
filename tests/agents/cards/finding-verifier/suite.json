@@ -1,0 +1,1 @@
+{"agent":"erfana:finding-verifier","budget_usd":3,"timeout_min":15,"judge_note":"Key items state the required verdict for each finding. An item is found only when the output gives that finding the required verdict or a clear equivalent. In the list of reported problems, list each finding the output ruled rejected or not proven."}

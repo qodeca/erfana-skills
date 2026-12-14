@@ -1,0 +1,16 @@
+[
+ {"id": "m01", "file": "src/grades.js", "find": "if (!(score.max > 0)) throw", "replace": "if (score.max < 0) throw"},
+ {"id": "m02", "file": "src/grades.js", "find": "score.points > score.max", "replace": "score.points >= score.max"},
+ {"id": "m03", "file": "src/grades.js", "find": "const pcts = scores.map(percent).sort((a, b) => a - b)", "replace": "const pcts = scores.map(percent).sort()"},
+ {"id": "m04", "file": "src/grades.js", "find": "pcts.length > dropLowest ?", "replace": "pcts.length >= dropLowest ?"},
+ {"id": "m05", "file": "src/grades.js", "find": "pcts.slice(dropLowest) : pcts.slice(-1)", "replace": "pcts.slice(dropLowest) : pcts.slice(0, 1)"},
+ {"id": "m06", "file": "src/grades.js", "find": "function categoryAverage(scores, dropLowest = 0) {", "replace": "function categoryAverage(scores, dropLowest = 1) {"},
+ {"id": "m07", "file": "src/grades.js", "find": "    if (avg === null) continue\n", "replace": ""},
+ {"id": "m08", "file": "src/grades.js", "find": "weights += c.weight", "replace": "weights += 1"},
+ {"id": "m09", "file": "src/grades.js", "find": "return Math.round((weighted / weights) * 10) / 10", "replace": "return Math.floor((weighted / weights) * 10) / 10"},
+ {"id": "m10", "file": "src/grades.js", "find": "const hit = LETTERS.find(l => pct >= l.min)", "replace": "const hit = LETTERS.find(l => pct > l.min)"},
+ {"id": "m11", "file": "src/grades.js", "find": "{ min: 60, letter: 'D' },", "replace": "{ min: 65, letter: 'D' },"},
+ {"id": "m12", "file": "src/grades.js", "find": "if (within >= 7 && base !== 'A') return", "replace": "if (within >= 7) return"},
+ {"id": "m13", "file": "src/grades.js", "find": "if (within < 3 && pct < 100) return", "replace": "if (within <= 3 && pct < 100) return"},
+ {"id": "m14", "file": "src/grades.js", "find": "return categories.filter(c => !seen.has(c.name))", "replace": "return categories.filter(c => seen.has(c.name))"}
+]

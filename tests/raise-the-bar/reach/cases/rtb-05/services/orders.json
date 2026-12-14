@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "orders",
+  "image": "registry.internal/orders:3.6.2",
+  "replicas": 1,
+  "timeout_s": 5,
+  "env": [
+    "LOG_LEVEL=info",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz"
+}

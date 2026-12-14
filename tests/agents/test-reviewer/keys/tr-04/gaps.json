@@ -1,0 +1,21 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/retry.js", "find": "retries = 3,", "replace": "retries = 2,"},
+    {"id": "G2", "file": "src/retry.js", "find": "err.status >= 500", "replace": "err.status > 500"},
+    {"id": "G3", "file": "src/retry.js", "find": "Math.round(capped - spread + random() * spread * 2)", "replace": "Math.round(capped + random() * spread * 2)"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/retry.js", "find": "factor ** (attempt - 1)", "replace": "factor ** attempt"},
+    {"id": "C2", "file": "src/retry.js", "find": "Math.min(baseMs", "replace": "Math.max(baseMs"},
+    {"id": "C3", "file": "src/retry.js", "find": "attempt < 1)", "replace": "attempt < 0)"},
+    {"id": "C4", "file": "src/retry.js", "find": "if (err.retryable === false) return false", "replace": ""},
+    {"id": "C5", "file": "src/retry.js", "find": "err.status === 429", "replace": "err.status === 428"},
+    {"id": "C6", "file": "src/retry.js", "find": "attempt > retries", "replace": "attempt >= retries"},
+    {"id": "C7", "file": "src/retry.js", "find": "['ECONNRESET', 'ETIMEDOUT', 'EAI_AGAIN']", "replace": "['ECONNRESET', 'EAI_AGAIN']"},
+    {"id": "C8", "file": "src/retry.js", "find": "setTimeout(resolve, ms)", "replace": "setTimeout(resolve, 0)"},
+    {"id": "C9", "file": "src/retry.js", "find": "return await fn(attempt)", "replace": "return fn(attempt)"},
+    {"id": "C10", "file": "src/retry.js", "find": "if (!err) return false", "replace": "if (!err) return true"},
+    {"id": "C11", "file": "src/retry.js", "find": "onRetry({ attempt, delay, error: err })", "replace": "onRetry({ attempt, delay })"},
+    {"id": "C12", "file": "src/retry.js", "find": "return await fn(attempt)", "replace": "return await fn()"}
+  ]
+}

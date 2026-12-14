@@ -1,0 +1,42 @@
+{
+  "id": "fv-09",
+  "clean": true,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "interviews/cfo-interview-2026-05-12.md: \"Licensing for the new platform is budgeted at 420,000 EUR per year.\""
+    },
+    {
+      "id": "C2",
+      "expect": "verified",
+      "what": "Claim C2 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 6",
+      "proof": "interviews/cfo-interview-2026-05-12.md: \"All 38 stores are in scope, plus the central warehouse in Lodz.\""
+    },
+    {
+      "id": "C3",
+      "expect": "verified",
+      "what": "Claim C3 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 7",
+      "proof": "interviews/cfo-interview-2026-05-12.md: MK (the CFO) says it."
+    },
+    {
+      "id": "C4",
+      "expect": "verified",
+      "what": "Claim C4 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 8",
+      "proof": "minutes/steering-committee-2026-06-03.md item 1."
+    },
+    {
+      "id": "C5",
+      "expect": "verified",
+      "what": "Claim C5 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 9",
+      "proof": "interviews/cfo-interview-2026-05-12.md: \"about 2.1 million product records once you count every size and colour variant\"."
+    }
+  ],
+  "traps": []
+}

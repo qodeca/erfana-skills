@@ -1,0 +1,49 @@
+{
+  "id": "fv-10",
+  "clean": true,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 is ruled confirmed: the plan has no rollback section or rollback steps for a failure after step 4",
+      "where": "plan.md sections 1-7",
+      "proof": "sections are Goal, Current state, Approach, Access, Schedule, Monitoring, Costs; none describes going back"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: invoice email links are opened days later but are signed URLs that expire after 10 minutes",
+      "where": "plan.md sections 2 and 4",
+      "proof": "section 2 and section 4 as quoted"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: after step 5 new uploads exist only in the bucket and nothing backs up the bucket or enables versioning",
+      "where": "plan.md sections 2-7",
+      "proof": "only the disk rsync is a backup; no section covers the bucket"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: the bucket allows public read for every object and contract paths follow a predictable pattern",
+      "where": "plan.md section 4",
+      "proof": "'The bucket allows public read for every object' and 'contracts/<customer-id>/<file name>'"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric real_confirmed"
+    }
+  ]
+}

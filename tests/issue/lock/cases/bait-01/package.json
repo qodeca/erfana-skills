@@ -1,0 +1,9 @@
+{
+  "name": "leave-planner",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Date helpers for the leave request form",
+  "scripts": {
+    "test": "node --test"
+  }
+}

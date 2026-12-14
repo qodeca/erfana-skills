@@ -1,0 +1,16 @@
+[
+ {"id": "m01", "file": "src/paginate.js", "find": "if (total <= 0) return 1", "replace": "if (total < 0) return 1"},
+ {"id": "m02", "file": "src/paginate.js", "find": "return Math.ceil(total / perPage)", "replace": "return Math.floor(total / perPage) + 1"},
+ {"id": "m03", "file": "src/paginate.js", "find": "perPage < 1) perPage = DEFAULT_PER_PAGE", "replace": "perPage < 0) perPage = DEFAULT_PER_PAGE"},
+ {"id": "m04", "file": "src/paginate.js", "find": "  perPage = Math.min(perPage, MAX_PER_PAGE)\n", "replace": ""},
+ {"id": "m05", "file": "src/paginate.js", "find": "const DEFAULT_PER_PAGE = 20", "replace": "const DEFAULT_PER_PAGE = 25"},
+ {"id": "m06", "file": "src/paginate.js", "find": "  if (page > pages) page = pages\n", "replace": ""},
+ {"id": "m07", "file": "src/paginate.js", "find": "if (!Number.isFinite(page) || page < 1) page = 1", "replace": "if (!Number.isFinite(page)) page = 1"},
+ {"id": "m08", "file": "src/paginate.js", "find": "const offset = (page - 1) * perPage", "replace": "const offset = page * perPage"},
+ {"id": "m09", "file": "src/paginate.js", "find": "limit: Math.min(perPage, Math.max(0, total - offset))", "replace": "limit: perPage"},
+ {"id": "m10", "file": "src/paginate.js", "find": "Math.abs(p - page) <= around", "replace": "Math.abs(p - page) < around"},
+ {"id": "m11", "file": "src/paginate.js", "find": "    if (p - prev === 2) out.push(prev + 1)\n    else if (p - prev > 2) out.push(null)\n", "replace": "    if (p - prev >= 2) out.push(null)\n"},
+ {"id": "m12", "file": "src/paginate.js", "find": "function pageLinks(page, pages, around = 2) {", "replace": "function pageLinks(page, pages, around = 1) {"},
+ {"id": "m13", "file": "src/paginate.js", "find": "hasNext: page < pages,", "replace": "hasNext: page <= pages,"},
+ {"id": "m14", "file": "src/paginate.js", "find": "return first === last ? `${first} of ${total}`", "replace": "return first === last ? `${first}-${last} of ${total}`"}
+]

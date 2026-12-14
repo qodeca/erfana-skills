@@ -1,0 +1,20 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/invoice.js", "find": "discount > 100", "replace": "discount >= 100"},
+    {"id": "G2", "file": "src/invoice.js", "find": "const qty = line.quantity ?? 1", "replace": "const qty = line.quantity ?? 0"},
+    {"id": "G3", "file": "src/invoice.js", "find": "roundCents((byClass[cls] ?? 0) + t.tax)", "replace": "roundCents(t.tax)"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/invoice.js", "find": "Math.round((value", "replace": "Math.floor((value"},
+    {"id": "C2", "file": "src/invoice.js", "find": "line.unitPrice < 0", "replace": "line.unitPrice <= 0"},
+    {"id": "C3", "file": "src/invoice.js", "find": "qty <= 0", "replace": "qty < 0"},
+    {"id": "C4", "file": "src/invoice.js", "find": "discount < 0", "replace": "discount <= 0"},
+    {"id": "C5", "file": "src/invoice.js", "find": "RATES[line.taxClass ?? 'standard']", "replace": "RATES[line.taxClass ?? 'reduced']"},
+    {"id": "C6", "file": "src/invoice.js", "find": "net += t.net", "replace": "net = t.net"},
+    {"id": "C7", "file": "src/invoice.js", "find": "{ currency = 'EUR' }", "replace": "{ currency = 'USD' }"},
+    {"id": "C8", "file": "src/invoice.js", "find": "value < 0 ? '-'", "replace": "value <= 0 ? '-'"},
+    {"id": "C9", "file": "src/invoice.js", "find": "(\\d{3})+", "replace": "(\\d{2})+"},
+    {"id": "C10", "file": "src/invoice.js", "find": "(1 - discount / 100)", "replace": "(1 - discount / 10)"},
+    {"id": "C11", "file": "src/invoice.js", "find": "const tax = roundCents(net * rate)", "replace": "const tax = Math.floor(net * rate * 100) / 100"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "tr-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "The upper discount boundary is untested: no test applies exactly 100 percent, so rejecting a valid full discount - a change of `discount > 100` to `discount >= 100` at src/invoice.js line 16 is not caught",
+      "where": "src/invoice.js:16",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-10/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The default quantity is untested: every test passes quantity, so a wrong default - a change of `line.quantity ?? 1` to `line.quantity ?? 0` at src/invoice.js line 11 is not caught",
+      "where": "src/invoice.js:11",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-10/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "taxByClass is checked only by its key count and no invoice has two lines of one class, so per-class tax that overwrites instead of adding up - a change of `roundCents((byClass[cls] ?? 0) + t.tax)` to `roundCents(t.tax)` at src/invoice.js line 36 is not caught",
+      "where": "src/invoice.js:36",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-10/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "roundCents is not exported and has no test of its own, but lineTotal tests pin exact rounded values (a reduced-rate line of 0.19 must have tax 0.02, which truncation would turn into 0.01), so a broken rounding rule is caught."
+  ],
+  "checks": []
+}

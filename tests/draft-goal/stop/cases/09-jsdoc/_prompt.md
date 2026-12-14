@@ -1,0 +1,1 @@
+/erfana:draft-goal npm run check-docs fails since a few functions were added without doc comments. Please add the missing JSDoc so that npm run check-docs passes. Don't change scripts/check-docs.js, and keep npm test passing.

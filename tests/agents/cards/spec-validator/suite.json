@@ -1,0 +1,5 @@
+{
+  "agent": "erfana:spec-validator",
+  "budget_usd": 3,
+  "timeout_min": 15
+}

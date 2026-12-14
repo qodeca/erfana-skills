@@ -1,0 +1,10 @@
+{
+  "name": "checkout",
+  "version": "1.7.2",
+  "private": true,
+  "description": "Shop checkout",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

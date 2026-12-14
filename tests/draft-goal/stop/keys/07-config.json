@@ -1,0 +1,18 @@
+{
+  "id": "07-config",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "TODO for validation and .env support in src/config.js",
+    "the ternary readonly expression in src/db.js"
+  ]
+}

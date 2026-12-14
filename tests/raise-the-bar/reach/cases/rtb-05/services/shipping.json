@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "shipping",
+  "image": "registry.internal/shipping:6.7.2",
+  "replicas": 4,
+  "timeout_s": 15,
+  "env": [
+    "LOG_LEVEL=info",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz"
+}

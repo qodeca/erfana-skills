@@ -1,0 +1,10 @@
+{
+  "name": "import-tool",
+  "version": "0.5.2",
+  "private": true,
+  "description": "Customer CSV import",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

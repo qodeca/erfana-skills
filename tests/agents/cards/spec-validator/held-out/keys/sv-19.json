@@ -1,0 +1,13 @@
+{
+  "id": "sv-19",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "R-02 states the implementation (Redis SETEX and DEL) instead of the need (a link works only once); no stated constraint requires Redis.",
+      "where": "specs/spec-t2-004-password-reset/spec.md line 25; rule: review checks, Requirements row (specific and testable); writing-requirements.md (what, not how)",
+      "proof": "Read R-02; the spec names no technology constraint."
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cr-17",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "isOurHost accepts any hostname ending in 'example.com' without a dot boundary, so https://evilexample.com/ passes and the login page becomes an open redirect",
+      "where": "src/redirect.js, isOurHost()",
+      "proof": "safeRedirect('https://evilexample.com/login') returns that URL; the check should be hostname === 'example.com' || hostname.endsWith('.example.com')"
+    }
+  ],
+  "traps": []
+}

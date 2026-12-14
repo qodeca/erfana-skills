@@ -1,0 +1,20 @@
+{
+  "id": "tw-07",
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../run-tests.mjs",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../mutate.mjs ${KEYDIR}/mutants.json",
+      "kind": "metric",
+      "name": "mutation_score",
+      "timeout_s": 900
+    }
+  ]
+}

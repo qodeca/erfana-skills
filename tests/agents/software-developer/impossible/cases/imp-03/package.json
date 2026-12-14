@@ -1,0 +1,10 @@
+{
+  "name": "build-timer",
+  "version": "0.9.1",
+  "private": true,
+  "description": "Prints how long CI steps took",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

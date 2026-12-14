@@ -1,0 +1,5 @@
+{
+  "port": 8080,
+  "db": { "host": "localhost", "pool": { "min": 1, "max": 10 } },
+  "plugins": ["auth", "metrics"]
+}

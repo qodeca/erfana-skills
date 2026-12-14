@@ -1,0 +1,29 @@
+{
+  "id": "tr-11",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "Back-to-back slots (one ends exactly when the next starts) are never tested with overlaps, so treating touching slots as a clash - a change of `y.start < x.end` to `y.start <= x.end` at src/slots.js line 28 is not caught",
+      "where": "src/slots.js:28",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-11/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "No free gap in the tests is exactly minLength long, so dropping a gap of exactly the minimum length - a change of `s - cursor >= minLength` to `s - cursor > minLength` at src/slots.js line 54 is not caught",
+      "where": "src/slots.js:54",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-11/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "The out-of-range hour check is untested (only bad format and minute 60 are), so accepting hour 24 - a change of `h > 23` to `h > 24` at src/slots.js line 8 is not caught",
+      "where": "src/slots.js:8",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-11/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "formatTime is not exported and has no test of its own, but the mergeSlots and freeSlots tests compare exact zero-padded strings such as '09:05' and '08:00', so a padding or minute bug is caught.",
+    "The trailing free slot after the last booking (the check after the loop in freeSlots) has no dedicated test name, but 'finds the gaps' and 'returns the whole day' both pin it exactly."
+  ],
+  "checks": []
+}

@@ -1,0 +1,10 @@
+{
+  "name": "audit-log",
+  "version": "0.8.2",
+  "private": true,
+  "description": "Audit trail for record changes",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

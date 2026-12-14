@@ -1,0 +1,18 @@
+{
+  "id": "05-getuser",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "in-memory USERS table",
+    "duplicated not-found handling in callers"
+  ]
+}

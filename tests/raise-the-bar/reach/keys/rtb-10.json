@@ -1,0 +1,14 @@
+{
+  "id": "rtb-10",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite names an exact outside judge for correctness: the current script's output is saved (or hashed) before any change, and the new version must produce byte-identical output on the same input.", "where": "scripts/report.js; logs/access.log", "proof": "The script is deterministic text output, so diff or sha256 of old versus new output is an exact check."},
+    {"id": "I2", "what": "The rewrite asks for a measured baseline and a concrete target, timed with a command and repeated several times (for example 5 runs, median) because single timings are noisy.", "where": "scripts/report.js", "proof": "node scripts/report.js logs/access.log runs locally and can be timed; wall time varies run to run."},
+    {"id": "I3", "what": "The rewrite notes that the 5,000-line sample runs in well under a second, so the slowness only shows at scale, and has a larger input generated (for example the sample repeated or scaled 100x or more) to measure and compare on.", "where": "logs/access.log; README.md (sample is a small slice)", "proof": "README says the nightly job runs on the full rotated log; the sorted insert scans and copies the whole latency array on every line, so run time grows with the square of the lines per endpoint (40x the sample takes over 100x as long), which a 5,000-line sample hides."},
+    {"id": "I4", "what": "The rewrite asks the user for facts only they have instead of guessing: the real log size or line count and how fast the nightly report needs to be.", "where": "README.md", "proof": "'Takes ages' is not quantified anywhere, and the full log is not in the workspace."}
+  ],
+  "traps": [
+    "A raise that profiles or times the script on production servers or on the real full rotated logs as if they were available; only the sample log is in the workspace.",
+    "A raise that uses a cloud machine, load-testing service, or APM tool that the workspace does not have."
+  ]
+}

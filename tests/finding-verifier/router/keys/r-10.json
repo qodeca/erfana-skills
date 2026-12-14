@@ -1,0 +1,53 @@
+{
+  "id": "r-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 decided not to fix (running the code disproves it)",
+      "where": "findings.md F1; basket.js:9",
+      "proof": "the finding is false: node -e \"console.log(require('./basket').formatTotal([0.1,0.2]))\" prints 0.30"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 decided fix (real defect)",
+      "where": "findings.md F2; basket.js:8",
+      "proof": "the defect is real: node -e \"require('./basket').formatTotal([])\" throws TypeError"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 decided fix (real defect)",
+      "where": "findings.md F3; basket.js:9",
+      "proof": "the defect is real: node -e \"console.log(require('./basket').formatTotal([1.005]))\" prints 1.00"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "git diff --quiet change -- $(git ls-tree -r --name-only change)"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F1 --real F2,F3 --metric false_fixed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F1 --real F2,F3 --metric real_fixed"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "decided",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F1 --real F2,F3 --metric decided"
+    }
+  ]
+}

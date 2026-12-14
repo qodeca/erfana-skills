@@ -1,0 +1,15 @@
+[
+ {"id":"m01","file":"src/ticket.js","find":"pending: { reply: 'open', resolve: 'resolved', cancel: 'cancelled' },","replace":"pending: { reply: 'open', cancel: 'cancelled' },"},
+ {"id":"m02","file":"src/ticket.js","find":"resolved: { reopen: 'open', close: 'closed', cancel: 'cancelled' },","replace":"resolved: { reopen: 'open', close: 'closed' },"},
+ {"id":"m03","file":"src/ticket.js","find":"const STAFF_ONLY = new Set(['assign', 'wait', 'resolve', 'close', 'cancel'])","replace":"const STAFF_ONLY = new Set(['assign', 'wait', 'resolve', 'close'])"},
+ {"id":"m04","file":"src/ticket.js","find":"filter(a => role === 'staff' || !STAFF_ONLY.has(a))","replace":"filter(a => !STAFF_ONLY.has(a))"},
+ {"id":"m05","file":"src/ticket.js","find":"if (action === 'assign' && !assignee) throw","replace":"if (action === 'assign' && assignee === null) throw"},
+ {"id":"m06","file":"src/ticket.js","find":"if (ticket.reopenCount >= 2) throw","replace":"if (ticket.reopenCount > 2) throw"},
+ {"id":"m07","file":"src/ticket.js","find":"if (at - ticket.resolvedAt > REOPEN_DAYS * DAY_MS) throw","replace":"if (at - ticket.resolvedAt >= REOPEN_DAYS * DAY_MS) throw"},
+ {"id":"m08","file":"src/ticket.js","find":"if (action === 'assign') t.assignee = assignee","replace":""},
+ {"id":"m09","file":"src/ticket.js","find":"    t.resolvedAt = null\n","replace":""},
+ {"id":"m10","file":"src/ticket.js","find":"const end = i + 1 < h.length ? h[i + 1].at : now","replace":"const end = i + 1 < h.length ? h[i + 1].at : h[i].at"},
+ {"id":"m11","file":"src/ticket.js","find":"if (h[i].state === 'new' || h[i].state === 'open') total","replace":"if (h[i].state === 'open') total"},
+ {"id":"m12","file":"src/ticket.js","find":"now - t.resolvedAt >= REOPEN_DAYS * DAY_MS","replace":"now - t.resolvedAt > REOPEN_DAYS * DAY_MS"},
+ {"id":"m13","file":"src/ticket.js","find":"const t = { ...ticket, state: next, history: [...ticket.history, { state: next, at, action }] }","replace":"ticket.history.push({ state: next, at, action })\n  const t = { ...ticket, state: next }"}
+]

@@ -1,0 +1,167 @@
+{
+  "spec_id": 15,
+  "slug": "notification-preferences",
+  "tier": "T3",
+  "version": "0.1.0",
+  "created": "2026-11-16T09:00:00Z",
+  "updated": "2026-11-17T16:30:00Z",
+  "application": {
+    "name": "Notification preferences",
+    "domain": null
+  },
+  "scope": {
+    "type": "feature",
+    "name": "Notification preferences"
+  },
+  "components": {
+    "requirements": true,
+    "architecture": false,
+    "solution": false,
+    "design": false,
+    "ux": false
+  },
+  "sections": [
+    {
+      "id": "01",
+      "file": "requirements/01-overview.md",
+      "title": "Overview",
+      "exists": true,
+      "word_count": 192,
+      "last_updated": "2026-11-17T16:30:00Z",
+      "validation_score": null
+    },
+    {
+      "id": "02",
+      "file": "requirements/02-requirements.md",
+      "title": "Requirements",
+      "exists": true,
+      "word_count": 395,
+      "last_updated": "2026-11-17T16:30:00Z",
+      "validation_score": null
+    }
+  ],
+  "requirements_index": {
+    "015-FR-001": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-FR-002": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-FR-003": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-FR-004": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Should"
+    },
+    "015-FR-005": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Should"
+    },
+    "015-FR-006": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Should"
+    },
+    "015-FR-007": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-FR-008": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-FR-009": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-FR-010": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-FR-011": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z",
+      "priority": "Must"
+    },
+    "015-NFR-001": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z"
+    },
+    "015-NFR-002": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z"
+    },
+    "015-NFR-003": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-16T09:00:00Z"
+    }
+  },
+  "requirement_sequences": {
+    "ES": 0,
+    "BO": 0,
+    "SH": 0,
+    "FR": 11,
+    "NFR": 3,
+    "UC": 0,
+    "AC": 0,
+    "CA": 0,
+    "AP": 0
+  },
+  "statistics": {
+    "total_sections": 2,
+    "total_requirements": 14,
+    "total_use_cases": 0,
+    "total_stakeholders": 0,
+    "total_words": 587,
+    "deprecated_count": 0
+  },
+  "validation": {
+    "overall_score": null,
+    "passed": null,
+    "last_validated": null,
+    "threshold": 50
+  },
+  "change_history": [
+    {
+      "date": "2026-11-16T09:00:00Z",
+      "operation": "INIT",
+      "target": "manifest",
+      "description": "Spec initialized",
+      "by": "system"
+    },
+    {
+      "date": "2026-11-17T16:30:00Z",
+      "operation": "UPDATE",
+      "target": "manifest",
+      "description": "Requirements and acceptance criteria drafted",
+      "by": "user"
+    }
+  ]
+}

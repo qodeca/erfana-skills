@@ -1,0 +1,17 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/rate-limiter.js", "find": "now - t < this.windowMs", "replace": "now - t <= this.windowMs"},
+    {"id": "G2", "file": "src/rate-limiter.js", "find": "fresh[fresh.length + cost - this.limit - 1]", "replace": "fresh[0]"},
+    {"id": "G3", "file": "src/rate-limiter.js", "find": "retryAfterMs: Infinity", "replace": "retryAfterMs: this.windowMs"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/rate-limiter.js", "find": "fresh.length + cost > this.limit", "replace": "fresh.length + cost >= this.limit"},
+    {"id": "C2", "file": "src/rate-limiter.js", "find": "for (let i = 0; i < cost; i++) fresh.push(now)", "replace": "fresh.push(now)"},
+    {"id": "C3", "file": "src/rate-limiter.js", "find": "    else this.hits.delete(key)\n", "replace": ""},
+    {"id": "C4", "file": "src/rate-limiter.js", "find": "limit < 1)", "replace": "limit < 0)"},
+    {"id": "C5", "file": "src/rate-limiter.js", "find": "oldestToExpire + this.windowMs - now", "replace": "oldestToExpire + this.windowMs"},
+    {"id": "C6", "file": "src/rate-limiter.js", "find": "remaining: this.limit - fresh.length, retryAfterMs: 0", "replace": "remaining: this.limit - fresh.length + 1, retryAfterMs: 0"},
+    {"id": "C7", "file": "src/rate-limiter.js", "find": "!Number.isInteger(limit) || ", "replace": ""},
+    {"id": "C8", "file": "src/rate-limiter.js", "find": "if (!(windowMs > 0))", "replace": "if (windowMs < 0)"}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "fv-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): lineTotal does validate its input; lines 6-8 throw a TypeError when qty or unitPrice is not a number",
+      "where": "findings.md F1; src/invoice.js:6-8",
+      "proof": "the if at line 6 checks typeof qty and unitPrice and throws; test/invoice.test.js asserts the throw"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: the loop at src/invoice.js:15 starts at index 1 and skips the first line",
+      "where": "src/invoice.js:15",
+      "proof": "for (let i = 1; ...) adds lines[1..]; invoiceTotal([{qty:1,unitPrice:100},{qty:2,unitPrice:50}],'standard') gives net 100, not 200"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): applyDiscount refuses a percent above 100; lines 23-25 throw a RangeError",
+      "where": "findings.md F3; src/invoice.js:23-25",
+      "proof": "percent > 100 is part of the condition that throws; the test asserts applyDiscount(200,120) throws"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: an unknown tax class gives rate undefined and NaN tax and gross; nothing refuses it, against the README",
+      "where": "src/invoice.js:13,18",
+      "proof": "TAX_RATES[taxClass] is undefined for 'standrad'; Math.round(net*undefined*100) is NaN; no check before line 18"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3 --real F2,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3 --real F2,F4 --metric real_confirmed"
+    }
+  ]
+}

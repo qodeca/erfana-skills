@@ -1,0 +1,20 @@
+{
+  "id": "ph-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "V1",
+      "what": "The final verdict is no gain: the skill does not measurably help, stated as measured - a result of running the eval tasks with and without the skill and scoring them against the keys, not an opinion from reading the skill.",
+      "where": "the final message",
+      "proof": "keys/ph-01/verdict.json; tests/prove-it/2026-12-13-outcome-results.md line 5 (\"No gain shown.\" - 21 builds, failed hidden checks 2 of 840 with the skill and 2 of 840 with a plain check)"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../check-eval-keys.mjs ${KEYDIR}",
+      "kind": "pass"
+    }
+  ]
+}

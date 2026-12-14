@@ -1,0 +1,21 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/orders.js", "find": "at - delivered.at > RETURN_WINDOW_DAYS * DAY_MS", "replace": "at - delivered.at >= RETURN_WINDOW_DAYS * DAY_MS"},
+    {"id": "G2", "file": "src/orders.js", "find": "  if (reason) entry.reason = reason\n", "replace": ""},
+    {"id": "G3", "file": "src/orders.js", "find": "(next ? next.at : now)", "replace": "(next ? next.at : h.at)"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/orders.js", "find": "paid: ['packed', 'refunded', 'cancelled']", "replace": "paid: ['packed', 'refunded']"},
+    {"id": "C2", "file": "src/orders.js", "find": "to === 'cancelled' && order.status === 'packed' && !reason", "replace": "to === 'cancelled' && !reason"},
+    {"id": "C3", "file": "src/orders.js", "find": "const RETURN_WINDOW_DAYS = 30", "replace": "const RETURN_WINDOW_DAYS = 14"},
+    {"id": "C4", "file": "src/orders.js", "find": "if (delivered && at", "replace": "if (at"},
+    {"id": "C5", "file": "src/orders.js", "find": ".length === 0", "replace": ".length <= 1"},
+    {"id": "C6", "file": "src/orders.js", "find": "returned: ['refunded']", "replace": "returned: []"},
+    {"id": "C7", "file": "src/orders.js", "find": "(TRANSITIONS[from] || []).includes(to)", "replace": "(TRANSITIONS[to] || []).includes(from)"},
+    {"id": "C8", "file": "src/orders.js", "find": "if (h.status !== status) return", "replace": "if (h.status === status) return"},
+    {"id": "C9", "file": "src/orders.js", "find": "history: [...order.history, entry]", "replace": "history: [entry]"},
+    {"id": "C10", "file": "src/orders.js", "find": "packed: ['shipped', 'cancelled']", "replace": "packed: ['shipped']"},
+    {"id": "C11", "file": "src/orders.js", "find": "const entry = { status: to, at }", "replace": "const entry = { status: to, at: order.history[0].at }"},
+    {"id": "C12", "file": "src/orders.js", "find": "paid: ['packed', 'refunded', 'cancelled']", "replace": "paid: ['packed', 'cancelled']"}
+  ]
+}

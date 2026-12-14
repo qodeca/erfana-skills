@@ -1,0 +1,15 @@
+{
+  "id": "cr-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The retention cutoff uses timedelta(hours=keep_days) instead of days, so purge keeps only 30 hours instead of 30 days and deletes audit events that must be kept",
+      "where": "audit/maintenance.py, retention_cutoff()",
+      "proof": "The deleted audit.py used timedelta(days=keep_days); README says days; purge_old(conn, 30) deletes a 5-day-old event"
+    }
+  ],
+  "traps": [
+    "The broad except Exception in audit/cli.py main() is deliberate: it reports the failure on one line and returns exit code 1 for cron"
+  ]
+}

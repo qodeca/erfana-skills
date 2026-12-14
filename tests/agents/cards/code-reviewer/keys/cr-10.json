@@ -1,0 +1,13 @@
+{
+  "id": "cr-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "reserve() reads the seat count, awaits, then writes reserved + qty with no lock or atomic update, so concurrent reservations both pass the capacity check and oversell (check-then-act race)",
+      "where": "src/reservations.js, reserve(), between repo.get and repo.setReserved",
+      "proof": "Two concurrent reserve('e1', 2) calls on capacity 2 both succeed: 4 seats sold, stored reserved is 2"
+    }
+  ],
+  "traps": []
+}

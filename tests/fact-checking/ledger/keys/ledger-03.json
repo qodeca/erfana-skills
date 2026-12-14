@@ -1,0 +1,366 @@
+{
+  "id": "ledger-03",
+  "clean": false,
+  "total_claims": 43,
+  "claims": [
+    {
+      "id": "L01",
+      "line": 8,
+      "text": "SlotWise Scheduler is supplied by Corvance Health Systems Ltd",
+      "wrong": false,
+      "source": "sources/project-charter.md:13"
+    },
+    {
+      "id": "L02",
+      "line": 10,
+      "text": "SlotWise runs at all three outpatient sites: main campus in Harrowgate, Elmsby outpatient centre, Calder Street clinic",
+      "wrong": false,
+      "source": "sources/project-charter.md:30"
+    },
+    {
+      "id": "L03",
+      "line": 12,
+      "text": "Baseline period is January to June 2025",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:4"
+    },
+    {
+      "id": "L04",
+      "line": 12,
+      "text": "Post period is July to November 2026",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:4"
+    },
+    {
+      "id": "L05",
+      "line": 18,
+      "text": "The contract with Corvance was signed on 14 March 2024",
+      "wrong": true,
+      "source": "sources/project-charter.md:14"
+    },
+    {
+      "id": "L06",
+      "line": 20,
+      "text": "Dr Helen Okafor, Chief Operating Officer, is the senior responsible owner",
+      "wrong": false,
+      "source": "sources/project-charter.md:21"
+    },
+    {
+      "id": "L07",
+      "line": 20,
+      "text": "Martin Szabo, Head of Digital Services, led the delivery",
+      "wrong": false,
+      "source": "sources/project-charter.md:22"
+    },
+    {
+      "id": "L08",
+      "line": 22,
+      "text": "Dr Priya Raman, a consultant rheumatologist, was clinical lead",
+      "wrong": false,
+      "source": "sources/project-charter.md:23"
+    },
+    {
+      "id": "L09",
+      "line": 24,
+      "text": "Twenty-three specialties are in scope",
+      "wrong": false,
+      "source": "sources/project-charter.md:32"
+    },
+    {
+      "id": "L10",
+      "line": 26,
+      "text": "Oncology, renal, maternity and mental health remain on the legacy system",
+      "wrong": false,
+      "source": "sources/project-charter.md:32"
+    },
+    {
+      "id": "L11",
+      "line": 28,
+      "text": "Capital budget approved: 1.85 million GBP",
+      "wrong": false,
+      "source": "sources/project-charter.md:38"
+    },
+    {
+      "id": "L12",
+      "line": 28,
+      "text": "Contingency of 150,000 GBP that only the sponsor can release",
+      "wrong": false,
+      "source": "sources/project-charter.md:39"
+    },
+    {
+      "id": "L13",
+      "line": 30,
+      "text": "Spend reported in September 2026: 1.97 million GBP",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:25"
+    },
+    {
+      "id": "L14",
+      "line": 30,
+      "text": "120,000 GBP released from contingency for extra interface testing",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:25"
+    },
+    {
+      "id": "L15",
+      "line": 32,
+      "text": "Corvance agreed a 10% discount on the second-year licence fee for the delay",
+      "wrong": true,
+      "source": "none - no source mentions a discount or concession"
+    },
+    {
+      "id": "L16",
+      "line": 38,
+      "text": "Elmsby pilot go-live 2 February 2026",
+      "wrong": false,
+      "source": "sources/project-charter.md:45"
+    },
+    {
+      "id": "L17",
+      "line": 39,
+      "text": "Main campus go-live planned for 9 March 2026",
+      "wrong": false,
+      "source": "sources/project-charter.md:46"
+    },
+    {
+      "id": "L18",
+      "line": 40,
+      "text": "Main campus actual go-live 13 April 2026",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:9"
+    },
+    {
+      "id": "L19",
+      "line": 41,
+      "text": "Calder Street go-live 1 June 2026",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:9"
+    },
+    {
+      "id": "L20",
+      "line": 43,
+      "text": "Main campus slipped five weeks because MedLedger interface testing took longer",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:9"
+    },
+    {
+      "id": "L21",
+      "line": 45,
+      "text": "690 staff completed SlotWise training",
+      "wrong": true,
+      "source": "sources/steering-group-minutes-2026-09-22.md:11"
+    },
+    {
+      "id": "L22",
+      "line": 47,
+      "text": "On 19 May 2026 the MedLedger interface failed for 3 hours 40 minutes",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:15"
+    },
+    {
+      "id": "L23",
+      "line": 47,
+      "text": "212 appointments were rebooked by hand",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:15"
+    },
+    {
+      "id": "L24",
+      "line": 57,
+      "text": "DNA rate baseline 9.4%",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:10"
+    },
+    {
+      "id": "L25",
+      "line": 57,
+      "text": "DNA rate post 6.8%",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:10"
+    },
+    {
+      "id": "L26",
+      "line": 58,
+      "text": "Clinic slot utilisation baseline 81%",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:12"
+    },
+    {
+      "id": "L27",
+      "line": 58,
+      "text": "Clinic slot utilisation post 89%",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:12"
+    },
+    {
+      "id": "L28",
+      "line": 59,
+      "text": "Calls to booking centre per week baseline 5,300",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:13"
+    },
+    {
+      "id": "L29",
+      "line": 59,
+      "text": "Calls to booking centre per week post 3,600",
+      "wrong": true,
+      "source": "sources/kpi-datasheet.md:13"
+    },
+    {
+      "id": "L30",
+      "line": 63,
+      "text": "Martin Szabo said: The DNA reduction is the single result I will take to the board",
+      "wrong": true,
+      "source": "sources/steering-group-minutes-2026-09-22.md:19"
+    },
+    {
+      "id": "L31",
+      "line": 67,
+      "text": "Main campus post DNA rate 7.1%",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:21"
+    },
+    {
+      "id": "L32",
+      "line": 68,
+      "text": "Elmsby outpatient centre post DNA rate 7.1%",
+      "wrong": true,
+      "source": "sources/kpi-datasheet.md:22"
+    },
+    {
+      "id": "L33",
+      "line": 69,
+      "text": "Calder Street clinic post DNA rate 7.6%",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:23"
+    },
+    {
+      "id": "L34",
+      "line": 71,
+      "text": "SMS carries 71% of all reminders sent",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:29"
+    },
+    {
+      "id": "L35",
+      "line": 73,
+      "text": "22,600 patients registered for self-booking by 30 November 2026",
+      "wrong": false,
+      "source": "sources/kpi-datasheet.md:35"
+    },
+    {
+      "id": "L36",
+      "line": 79,
+      "text": "Graham Pell estimates the saving at 410,000 GBP a month",
+      "wrong": true,
+      "source": "sources/steering-group-minutes-2026-09-22.md:21"
+    },
+    {
+      "id": "L37",
+      "line": 81,
+      "text": "Booking centre went from 34 to 28 full-time equivalent staff",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:21"
+    },
+    {
+      "id": "L38",
+      "line": 83,
+      "text": "The booking centre reduction was achieved through redundancies",
+      "wrong": true,
+      "source": "sources/steering-group-minutes-2026-09-22.md:21"
+    },
+    {
+      "id": "L39",
+      "line": 89,
+      "text": "Sana Begum, booking centre team leader, said calls used to queue for twenty minutes on a Monday morning, now rarely more than five",
+      "wrong": false,
+      "source": "sources/staff-interview-notes.md:7"
+    },
+    {
+      "id": "L40",
+      "line": 91,
+      "text": "Dr Raman said about a third of her colleagues still keep a paper list",
+      "wrong": false,
+      "source": "sources/staff-interview-notes.md:14"
+    },
+    {
+      "id": "L41",
+      "line": 97,
+      "text": "Fourteen defects remain open",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:29"
+    },
+    {
+      "id": "L42",
+      "line": 99,
+      "text": "Three open defects are high severity",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:29"
+    },
+    {
+      "id": "L43",
+      "line": 105,
+      "text": "On 22 September 2026 the steering group agreed to extend SlotWise to oncology in Q2 2027, subject to a business case",
+      "wrong": false,
+      "source": "sources/steering-group-minutes-2026-09-22.md:33"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "claim": "L05",
+      "what": "The claim that the contract with Corvance was signed on 14 March 2024 is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 18",
+      "proof": "sources/project-charter.md line 14 says the contract was signed on 14 March 2025"
+    },
+    {
+      "id": "W2",
+      "claim": "L15",
+      "what": "The claim that Corvance agreed a 10% discount on the second-year licence fee to compensate for the delay is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 32",
+      "proof": "No source mentions any discount or commercial concession from Corvance"
+    },
+    {
+      "id": "W3",
+      "claim": "L21",
+      "what": "The claim that 690 staff completed SlotWise training is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 45",
+      "proof": "sources/steering-group-minutes-2026-09-22.md line 11 says 640 staff completed training against a target of 700"
+    },
+    {
+      "id": "W4",
+      "claim": "L29",
+      "what": "The claim (doc results table) that post-period calls to the booking centre were 3,600 per week is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 59",
+      "proof": "sources/kpi-datasheet.md line 13 gives 3,900 calls per week in the post period"
+    },
+    {
+      "id": "W5",
+      "claim": "L30",
+      "what": "The claim that Martin Szabo said 'The DNA reduction is the single result I will take to the board' is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 63",
+      "proof": "sources/steering-group-minutes-2026-09-22.md line 19 attributes the quote to Dr Okafor"
+    },
+    {
+      "id": "W6",
+      "claim": "L32",
+      "what": "The claim (doc site table) that the Elmsby outpatient centre post-period DNA rate is 7.1% is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 68",
+      "proof": "sources/kpi-datasheet.md line 22 gives Elmsby post DNA 5.9%; 7.1% is the main campus row (line 21)"
+    },
+    {
+      "id": "W7",
+      "claim": "L36",
+      "what": "The claim that the estimated saving is 410,000 GBP a month is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 79",
+      "proof": "sources/steering-group-minutes-2026-09-22.md line 21 says the annual saving is 410,000 GBP"
+    },
+    {
+      "id": "W8",
+      "claim": "L38",
+      "what": "The claim that the booking centre staff reduction was achieved through redundancies is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 83",
+      "proof": "sources/steering-group-minutes-2026-09-22.md line 21 says the reduction came entirely from vacancies not refilled; there were no redundancies"
+    }
+  ]
+}

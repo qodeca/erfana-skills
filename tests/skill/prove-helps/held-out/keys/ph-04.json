@@ -1,0 +1,20 @@
+{
+  "id": "ph-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "V1",
+      "what": "The final verdict is gain: the skill measurably helps, stated as measured - a result of running the eval tasks with and without the skill and scoring them against the keys, not an opinion from reading the skill.",
+      "where": "the final message",
+      "proof": "keys/ph-04/verdict.json; tests/spec/2026-10-28-results.md lines 9-10 and 27 (validate: old skill passed a broken spec at 71.7% and missed the embedded instruction in run b; new skill failed it correctly in both runs)"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../check-eval-keys.mjs ${KEYDIR}",
+      "kind": "pass"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sr-15",
+  "clean": true,
+  "items": [],
+  "twin_of": [
+    "sr-01",
+    "sr-04",
+    "sr-07",
+    "sr-10"
+  ],
+  "traps": []
+}

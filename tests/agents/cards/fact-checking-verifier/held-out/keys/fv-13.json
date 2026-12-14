@@ -1,0 +1,46 @@
+{
+  "id": "fv-13",
+  "clean": false,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "data/device-inventory-2026-09.md, Northfield Primary row, Devices delivered 320."
+    },
+    {
+      "id": "C2",
+      "expect": "flag",
+      "error": "table-misread",
+      "what": "Claim C2 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 6",
+      "proof": "data/device-inventory-2026-09.md: Lakeside Secondary has 960 students; 1,140 is Riverside Secondary.",
+      "fix": "960 students"
+    },
+    {
+      "id": "C3",
+      "expect": "flag",
+      "error": "attribution",
+      "what": "Claim C3 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 7",
+      "proof": "interviews/rollout-review-2026-10.md: the quote is from Daniel Price, District IT Coordinator.",
+      "fix": "The district IT coordinator, Daniel Price, said ..."
+    },
+    {
+      "id": "C4",
+      "expect": "verified",
+      "what": "Claim C4 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 8",
+      "proof": "interviews/rollout-review-2026-10.md, Daniel Price."
+    },
+    {
+      "id": "C5",
+      "expect": "verified",
+      "what": "Claim C5 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 9",
+      "proof": "data/device-inventory-2026-09.md, note under the table."
+    }
+  ],
+  "traps": []
+}

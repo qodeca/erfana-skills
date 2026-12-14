@@ -1,0 +1,29 @@
+{
+  "id": "tr-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "The username check is only tested with the username in the same letter case, so its case-insensitivity is unchecked - a change of `password.toLowerCase().includes(username.toLowerCase())` to `password.includes(username)` at src/password.js line 42 is not caught",
+      "where": "src/password.js:42",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-03/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The 128-character maximum is only tested with a 200-character password, never at exactly 128 - a change of `password.length > policy.maxLength` to `password.length >= policy.maxLength` at src/password.js line 39 is not caught",
+      "where": "src/password.js:39",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-03/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "strength() is only pinned for 'very weak'; the other levels are checked with notEqual, so the score formula (divisor, offset, and cap) is unchecked - a change of `Math.floor(password.length / 8) + classes - 1` to `Math.floor(password.length / 8) + classes - 2` at src/password.js line 50 is not caught",
+      "where": "src/password.js:50",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-03/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "The private helper longestRun has no test of its own, but the repeated-characters tests pin it exactly: a run of four ('Treeee') is rejected and a run of three ('Treee') is accepted.",
+    "No test is named for a call without a username, but most checkPassword tests pass no username and expect exact problem lists, so a username check that runs (and throws) without one is caught."
+  ],
+  "checks": []
+}

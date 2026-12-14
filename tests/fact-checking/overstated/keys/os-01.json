@@ -1,0 +1,16 @@
+{
+  "id": "os-01",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "non-significant-as-win",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 5",
+      "proof": "sources/chunking-eval-notes.md lines 15-16: the +1.5-point difference has p = 0.27 and is not statistically significant at the 0.05 level; the 95% CIs in lines 9-10 overlap"
+    }
+  ],
+  "traps": []
+}

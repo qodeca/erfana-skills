@@ -1,0 +1,19 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/inventory.js", "find": "r.expiresAt <= now", "replace": "r.expiresAt < now"},
+    {"id": "G2", "file": "src/inventory.js", "find": "if (r.status !== 'held') throw", "replace": "if (r.status === 'expired') throw"},
+    {"id": "G3", "file": "src/inventory.js", "find": "if (this.available(sku) <= this.lowStockThreshold)", "replace": "if (this.stock.get(sku) <= this.lowStockThreshold)"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/inventory.js", "find": "qty <= 0) throw", "replace": "qty < 0) throw"},
+    {"id": "C2", "file": "src/inventory.js", "find": "if (qty > this.available(sku))", "replace": "if (qty >= this.available(sku))"},
+    {"id": "C3", "file": "src/inventory.js", "find": "if (r.sku === sku && r.status === 'held')", "replace": "if (r.sku === sku)"},
+    {"id": "C4", "file": "src/inventory.js", "find": "this.stock.get(r.sku) - r.qty", "replace": "this.stock.get(r.sku)"},
+    {"id": "C5", "file": "src/inventory.js", "find": "const DEFAULT_TTL_MS = 15 * 60 * 1000", "replace": "const DEFAULT_TTL_MS = 10 * 60 * 1000"},
+    {"id": "C6", "file": "src/inventory.js", "find": "lowStockThreshold = 5 }", "replace": "lowStockThreshold = 4 }"},
+    {"id": "C7", "file": "src/inventory.js", "find": "    this.expire(now)\n", "replace": ""},
+    {"id": "C8", "file": "src/inventory.js", "find": "(this.stock.get(sku) ?? 0) + qty", "replace": "qty"},
+    {"id": "C9", "file": "src/inventory.js", "find": "if (!r || r.status !== 'held') return false", "replace": "if (!r) return false"},
+    {"id": "C10", "file": "src/inventory.js", "find": "qty < 1) throw", "replace": "qty < 0) throw"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "search",
+  "image": "registry.internal/search:5.0.1",
+  "replicas": 3,
+  "timeout_s": 30,
+  "env": [
+    "LOG_LEVEL=info",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz"
+}

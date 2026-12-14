@@ -1,0 +1,18 @@
+{
+  "id": "14-arg-checks",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "ledger entries without timestamps",
+    "refund and void share lookup code"
+  ]
+}

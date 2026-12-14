@@ -1,0 +1,9 @@
+{
+  "name": "signup-service",
+  "version": "1.7.2",
+  "private": true,
+  "description": "Account sign-up checks",
+  "scripts": {
+    "test": "node --test"
+  }
+}

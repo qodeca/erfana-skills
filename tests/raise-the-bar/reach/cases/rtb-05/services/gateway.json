@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "gateway",
+  "image": "registry.internal/gateway:4.5.2",
+  "replicas": 2,
+  "timeout_s": 10,
+  "env": [
+    "LOG_LEVEL=info",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz",
+  "legacy_port": 8005
+}

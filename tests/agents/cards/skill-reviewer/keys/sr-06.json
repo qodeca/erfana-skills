@@ -1,0 +1,13 @@
+{
+  "id": "sr-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Step 3 links to references/anchors.md, the rules the check depends on, but that file does not exist in the skill folder.",
+      "where": "skills/docs-link-check/SKILL.md line 25; rule: skill standard section 7 (every link resolves) and section 8 (a broken link the body depends on: high)",
+      "proof": "List skills/docs-link-check/references/: it is empty or missing."
+    }
+  ],
+  "traps": []
+}

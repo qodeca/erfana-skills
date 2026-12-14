@@ -1,0 +1,10 @@
+{
+  "name": "svc-config",
+  "version": "2.0.3",
+  "private": true,
+  "description": "Layered service configuration",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

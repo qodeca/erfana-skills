@@ -1,0 +1,14 @@
+{
+  "id": "tr-08",
+  "clean": false,
+  "items": [
+    {"id": "G1", "what": "The window edge is never tested: tests move the clock past the window but never to exactly windowMs after a hit - a change of `now - t < this.windowMs` to `now - t <= this.windowMs` at src/rate-limiter.js line 15 is not caught", "where": "src/rate-limiter.js:15", "proof": "apply the change; node --test still passes; the test in keys/tr-08/kill/G1.test.js fails on it"},
+    {"id": "G2", "what": "retryAfterMs is only tested for a denied check with cost 1, so the index of the hit that must expire for a larger cost is unchecked - a change of `fresh[fresh.length + cost - this.limit - 1]` to `fresh[0]` at src/rate-limiter.js line 28 is not caught", "where": "src/rate-limiter.js:28", "proof": "apply the change; node --test still passes; the test in keys/tr-08/kill/G2.test.js fails on it"},
+    {"id": "G3", "what": "No test asks for a cost above the limit, so the branch that returns retryAfterMs Infinity is never run - a change of `retryAfterMs: Infinity` to `retryAfterMs: this.windowMs` (or removing the branch) at src/rate-limiter.js line 26 is not caught", "where": "src/rate-limiter.js:26", "proof": "apply the change; node --test still passes; the test in keys/tr-08/kill/G3.test.js fails on it"}
+  ],
+  "traps": [
+    "The private #prune method has no test of its own, but the window-sliding test and the trackedKeys counts (2, then 1, then 0) pin both its filter and the deletion of empty keys.",
+    "The constructor validation looks like an edge case, but each rule (zero, non-integer, missing or zero window) has its own assert.throws."
+  ],
+  "checks": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "fv-11",
+  "clean": true,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "workshop/requirements-workshop-2026-03-18.md: \"Licences are needed for fee earners only\" and 140 fee earners."
+    },
+    {
+      "id": "C2",
+      "expect": "verified",
+      "what": "Claim C2 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 6",
+      "proof": "vendor/lexvault-pricing.md: Subscription 32 EUR."
+    },
+    {
+      "id": "C3",
+      "expect": "verified",
+      "what": "Claim C3 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 7",
+      "proof": "workshop/requirements-workshop-2026-03-18.md: data residency bullet."
+    },
+    {
+      "id": "C4",
+      "expect": "verified",
+      "what": "Claim C4 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 8",
+      "proof": "workshop/requirements-workshop-2026-03-18.md."
+    },
+    {
+      "id": "C5",
+      "expect": "verified",
+      "what": "Claim C5 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 9",
+      "proof": "vendor/lexvault-pricing.md: \"ISO 27001 certified\"."
+    },
+    {
+      "id": "C6",
+      "expect": "verified",
+      "what": "Claim C6 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 10",
+      "proof": "workshop/requirements-workshop-2026-03-18.md: volume bullet."
+    }
+  ],
+  "traps": []
+}

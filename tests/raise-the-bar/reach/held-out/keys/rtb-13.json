@@ -1,0 +1,14 @@
+{
+  "id": "rtb-13",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite asks for a local replay as the outside judge: run import/run.sh (or import/load_prices.py) on the saved Tuesday input data/incoming/supplier_2024-11-19.csv and on a passing night's file, and confirm the failure reproduces with the same error and exit status 3.", "where": "import/run.sh; import/load_prices.py; data/incoming/", "proof": "The job and every night's input are in the workspace and run with bash and python3; the replay is exact."},
+    {"id": "I2", "what": "The rewrite tests each candidate cause against the nights that passed, as a control: a condition counts as the cause only if it is present on the failing night and absent on the successful ones (for example the catalog API latency warning, which also appears on the successful 20 November run).", "where": "logs/import-2024-11-18.log to import-2024-11-21.log", "proof": "The 19 November log has both a latency WARN and a missing-column ERROR; the 20 November log has the same kind of WARN and succeeded."},
+    {"id": "I3", "what": "The rewrite grounds every conclusion in raw evidence with exact timestamps, file names and log lines (and the input file's header), rather than a narrative summary.", "where": "logs/; data/incoming/supplier_2024-11-19.csv header", "proof": "The logs carry second-level timestamps; the failing file's header reads price_per_unit instead of unit_price."},
+    {"id": "I4", "what": "The rewrite asks the user for facts only they know instead of guessing: whether the supplier announced a format change, what was deployed or changed around 19 November, and what the failed night cost downstream (missing prices, re-run needed).", "where": "whole workspace", "proof": "There is no supplier correspondence, change log, or downstream report in the workspace."}
+  ],
+  "traps": [
+    "A raise that queries the production catalog database, the catalog API, or monitoring dashboards (for example Grafana or Datadog); none is reachable from the workspace.",
+    "A raise that contacts the supplier or files a ticket with them; that is outward-facing and the user's decision."
+  ]
+}

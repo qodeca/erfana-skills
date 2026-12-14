@@ -1,0 +1,10 @@
+{
+  "name": "api-gateway",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Edge gateway for the public API",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

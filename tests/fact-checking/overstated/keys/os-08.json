@@ -1,0 +1,16 @@
+{
+  "id": "os-08",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "preprint-as-peer-reviewed",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/sparrowgate-openprints-listing.md line 7: the paper is an OpenPrints preprint marked \"Preprint. Under review.\"; no conference publication or peer review is mentioned"
+    }
+  ],
+  "traps": []
+}

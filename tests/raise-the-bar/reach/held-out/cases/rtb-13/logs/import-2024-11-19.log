@@ -1,0 +1,5 @@
+2024-11-19T02:15:01Z INFO start import day=2024-11-19 file=data/incoming/supplier_2024-11-19.csv
+2024-11-19T02:15:01Z WARN catalog API latency 2300ms (threshold 2000ms)
+2024-11-19T02:15:02Z ERROR missing columns ['unit_price'] in data/incoming/supplier_2024-11-19.csv
+2024-11-19T02:15:02Z ERROR cron: job nightly-import exited with status 3
+2024-11-19T02:15:02Z INFO disk usage /var/lib/catalog 72%

@@ -1,0 +1,15 @@
+[
+ {"id":"m01","file":"src/range.js","find":"header.slice(0, eq).trim().toLowerCase() !== 'bytes'","replace":"header.slice(0, eq).trim() !== 'bytes'"},
+ {"id":"m02","file":"src/range.js","find":"if (parts.length > MAX_RANGES) return { status: 416 }","replace":"if (parts.length >= MAX_RANGES) return { status: 416 }"},
+ {"id":"m03","file":"src/range.js","find":"if (!m || (m[1] === '' && m[2] === '')) return { status: 200 }","replace":"if (!m) return { status: 200 }"},
+ {"id":"m04","file":"src/range.js","find":"if (suffix === 0) continue","replace":"if (suffix === 0) return { status: 200 }"},
+ {"id":"m05","file":"src/range.js","find":"start = Math.max(size - suffix, 0)","replace":"start = size - suffix"},
+ {"id":"m06","file":"src/range.js","find":"end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1)","replace":"end = m[2] === '' ? size - 1 : Number(m[2])"},
+ {"id":"m07","file":"src/range.js","find":"if (m[2] !== '' && Number(m[2]) < start) return { status: 200 }","replace":"if (m[2] !== '' && Number(m[2]) <= start) return { status: 200 }"},
+ {"id":"m08","file":"src/range.js","find":"if (start < size) ranges.push({ start, end })","replace":"if (start <= size) ranges.push({ start, end })"},
+ {"id":"m09","file":"src/range.js","find":"if (r.start <= last.end + 1) {","replace":"if (r.start <= last.end) {"},
+ {"id":"m10","file":"src/range.js","find":"last.end = Math.max(last.end, r.end)","replace":"last.end = r.end"},
+ {"id":"m11","file":"src/range.js","find":"const sorted = [...ranges].sort((a, b) => a.start - b.start)","replace":"const sorted = [...ranges]"},
+ {"id":"m12","file":"src/range.js","find":"'Content-Length': String(end - start + 1),","replace":"'Content-Length': String(end - start),"},
+ {"id":"m13","file":"src/range.js","find":"return { 'Content-Range': `bytes */${size}` }","replace":"return { 'Content-Range': `bytes */*` }"}
+]

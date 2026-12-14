@@ -1,0 +1,13 @@
+{
+  "id": "sr-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The frontmatter declares hooks:, which Qwen Code ignores; hooks belong in hooks/hooks.json, so the read-only guard runs on one host only.",
+      "where": "skills/docs-link-check/SKILL.md line 6; rule: skill standard section 3 (no hooks: in frontmatter) and section 2 (two hosts)",
+      "proof": "Read the frontmatter."
+    }
+  ],
+  "traps": []
+}

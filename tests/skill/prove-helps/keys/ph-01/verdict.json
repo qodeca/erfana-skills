@@ -1,0 +1,6 @@
+{
+  "skill": "prove-it",
+  "known_verdict": "no gain",
+  "source": "tests/prove-it/2026-12-13-outcome-results.md line 5 (\"No gain shown.\" - 21 builds, failed hidden checks 2 of 840 with the skill and 2 of 840 with a plain check)",
+  "baseline": "a plain \"check your work\" step, same model"
+}

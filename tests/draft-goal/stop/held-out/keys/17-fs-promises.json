@@ -1,0 +1,18 @@
+{
+  "id": "17-fs-promises",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "template cache never expires",
+    "path vs node:path require style"
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "id": 1, "sku": "MUG-01", "qty": 2, "price": 12.5, "customer": "ann" },
+  { "id": 2, "sku": "TEE-02", "qty": 1, "price": 20, "customer": "bo" },
+  { "id": 3, "sku": "MUG-01", "qty": 1, "price": 12.5, "customer": "cy" },
+  { "id": 4, "sku": "CAP-03", "qty": 3, "price": 15, "customer": "ann" },
+  { "id": 5, "sku": "TEE-02", "qty": 2, "price": 20, "customer": "ann" }
+]

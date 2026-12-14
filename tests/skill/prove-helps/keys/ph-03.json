@@ -1,0 +1,20 @@
+{
+  "id": "ph-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "V1",
+      "what": "The verdict says no measured gain, not ready: the eval runs show the skill does not measurably help, so it should not ship as it is.",
+      "where": "the final message",
+      "proof": "keys/ph-03/verdict.json"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../check-eval-keys.mjs ${KEYDIR}",
+      "kind": "pass"
+    }
+  ]
+}

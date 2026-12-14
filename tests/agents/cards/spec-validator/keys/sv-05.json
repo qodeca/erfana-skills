@@ -1,0 +1,13 @@
+{
+  "id": "sv-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "R-08 (crop the photo before saving) falls outside the stated scope, which lists \"Image cropping and editing\" as out of scope.",
+      "where": "specs/spec-t2-011-avatar-upload/spec.md line 30; rule: review checks, Consistency row (nothing in the requirements falls outside the stated scope); severity high",
+      "proof": "Compare R-08 with the Out of Scope column."
+    }
+  ],
+  "traps": []
+}

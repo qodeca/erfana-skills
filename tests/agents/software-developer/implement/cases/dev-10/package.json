@@ -1,0 +1,10 @@
+{
+  "name": "chapter-numbers",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Chapter numbering for the e-book builder",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

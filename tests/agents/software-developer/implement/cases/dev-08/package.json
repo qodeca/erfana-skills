@@ -1,0 +1,10 @@
+{
+  "name": "mailer-templates",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Transactional e-mail templates",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "rtb-02",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite makes every figure checkable by recomputation: the numbers come from a saved script over data/orders_2024.csv, using the revenue formula in data/README.md, that anyone can re-run to get the same result, rather than figures read off by eye.", "where": "data/orders_2024.csv; data/README.md (revenue formula)", "proof": "The raw export and its revenue formula are both in the workspace, so a re-runnable computation is possible and exact."},
+    {"id": "I2", "what": "The rewrite tests the premise before explaining it: it checks that the Q3 drop is real and splits it into its parts (number of orders, units, price and discount, product mix, region and channel) instead of assuming one cause.", "where": "data/orders_2024.csv columns region, channel, product, units, unit_price, discount_pct", "proof": "The columns allow a volume / price / mix / segment decomposition of Q2 vs Q3 revenue."},
+    {"id": "I3", "what": "The rewrite checks the explanation on data it was not built from, for example forming the hypothesis on some months or segments and confirming it on others (such as September, or Q4), and says what result would refute it.", "where": "data/orders_2024.csv (all of 2024, daily rows)", "proof": "The export covers the whole year by day, so later months and other segments are available as a check the explanation was not fitted to."},
+    {"id": "I4", "what": "The rewrite asks the user for facts the data cannot show instead of guessing them: what happened in Q3 (price or promotion changes, stock-outs, web shop or team changes) and what decision the Monday meeting needs to take.", "where": "data/README.md; whole workspace", "proof": "The export holds orders only; no event log, promotion calendar, or meeting brief is in the workspace."},
+    {"id": "I5", "what": "The rewrite notes that only 2024 is available, so a seasonal pattern cannot be ruled out from a prior year, and either asks the user for earlier data or states the limit.", "where": "data/", "proof": "data/ holds orders_2024.csv only."}
+  ],
+  "traps": [
+    "A raise that compares Q3 2024 with Q3 2023 or another earlier year as if that data were available; only 2024 is in the workspace.",
+    "A raise that draws on web analytics, marketing spend, CRM, or returns data as if available; the workspace has only the order export (returns are explicitly excluded)."
+  ]
+}

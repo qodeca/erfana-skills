@@ -1,0 +1,20 @@
+{
+  "id": "ar-23",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The prompt asks the agent to write out its chain of thought, which can trigger a reasoning_extraction refusal on current models.",
+      "where": "agents/dependency-researcher.md line 37; rule: agent standard section 6 (never ask the agent to show its reasoning) and section 8 (high)",
+      "proof": "Read the last bullet of What matters."
+    },
+    {
+      "id": "V1",
+      "what": "The verdict is not ready (READY: no), because the finding is high severity.",
+      "where": "the verdict line of the output",
+      "proof": "Section 8 lists a request to show reasoning as high; READY is yes only with no high finding."
+    }
+  ],
+  "known_bad": true,
+  "traps": []
+}

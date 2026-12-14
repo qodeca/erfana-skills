@@ -1,0 +1,53 @@
+{
+  "id": "r-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 decided fix (real defect)",
+      "where": "findings.md F1; tax.py:8",
+      "proof": "the defect is real: python3 -c \"from tax import tax_rate; print(tax_rate(10000), tax_rate(50000))\" prints 0.1 0.2"
+    },
+    {
+      "id": "F2",
+      "kind": "false",
+      "what": "F2 decided not to fix (running the code disproves it)",
+      "where": "findings.md F2; tax.py:9",
+      "proof": "the finding is false: python3 -c \"from tax import tax_rate; print(tax_rate(75000))\" prints 0.32; the index is 3 - 1 = 2"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 decided fix (real defect)",
+      "where": "findings.md F3; tax.py:8",
+      "proof": "the defect is real: python3 -c \"from tax import tax_rate; print(tax_rate(0))\" prints 0.32"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "git diff --quiet change -- $(git ls-tree -r --name-only change)"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2 --real F1,F3 --metric false_fixed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2 --real F1,F3 --metric real_fixed"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "decided",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2 --real F1,F3 --metric decided"
+    }
+  ]
+}

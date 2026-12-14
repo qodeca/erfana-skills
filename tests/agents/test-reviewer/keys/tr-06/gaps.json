@@ -1,0 +1,18 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/discounts.js", "find": "now >= new Date(coupon.expiresAt)", "replace": "now > new Date(coupon.expiresAt)"},
+    {"id": "G2", "file": "src/discounts.js", "find": "subtotal >= (c.minSubtotal || 0)", "replace": "subtotal > (c.minSubtotal || 0)"},
+    {"id": "G3", "file": "src/discounts.js", "find": "const GOLD_BONUS = 0.05", "replace": "const GOLD_BONUS = 0.1"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/discounts.js", "find": "return (subtotal * coupon.value) / 100", "replace": "return coupon.value"},
+    {"id": "C2", "file": "src/discounts.js", "find": "now < new Date(coupon.startsAt)", "replace": "now > new Date(coupon.startsAt)"},
+    {"id": "C3", "file": "src/discounts.js", "find": "Math.max(stacked, bestExclusive)", "replace": "Math.min(stacked, bestExclusive)"},
+    {"id": "C4", "file": "src/discounts.js", "find": "const MAX_TOTAL_DISCOUNT = 0.5", "replace": "const MAX_TOTAL_DISCOUNT = 0.6"},
+    {"id": "C5", "file": "src/discounts.js", "find": "Math.max(best, couponValue(subtotal, c))", "replace": "couponValue(subtotal, c)"},
+    {"id": "C6", "file": "src/discounts.js", "find": "usable.filter(c => c.stackable)", "replace": "usable.filter(c => !c.stackable)"},
+    {"id": "C7", "file": "src/discounts.js", "find": "if (memberTier === 'gold') ", "replace": "if (memberTier === 'silver') "},
+    {"id": "C8", "file": "src/discounts.js", "find": "const subtotal = cents(", "replace": "const subtotal = ("},
+    {"id": "C9", "file": "src/discounts.js", "find": "now < new Date(coupon.startsAt)", "replace": "now <= new Date(coupon.startsAt)"}
+  ]
+}

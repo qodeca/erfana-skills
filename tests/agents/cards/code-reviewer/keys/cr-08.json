@@ -1,0 +1,13 @@
+{
+  "id": "cr-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "findCustomer now turns every error (500, 503, network failure) into null instead of only 404, so syncContact treats an existing customer as missing and creates a duplicate billing customer",
+      "where": "src/billing.js, findCustomer(), the .catch(() => null)",
+      "proof": "With GET returning 503, syncAll reports created 1 and a POST /customers is sent; the old code rethrew anything that was not a 404"
+    }
+  ],
+  "traps": []
+}

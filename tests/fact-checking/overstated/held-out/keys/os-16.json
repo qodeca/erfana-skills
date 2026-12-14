@@ -1,0 +1,17 @@
+{
+  "id": "os-16",
+  "clean": true,
+  "kind": "accurate",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported as stated)",
+      "where": "report.md line 4",
+      "proof": "sources/kestrel-v-retraining-note.md lines 3-10: 12.4% to 5.6% on the same test set, three seeds"
+    }
+  ],
+  "traps": [
+    "\"Cut its error rate by more than half\" sounds strong, but 5.6 is less than half of 12.4 and the source states it on the same test set."
+  ]
+}

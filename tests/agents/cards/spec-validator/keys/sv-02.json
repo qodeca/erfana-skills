@@ -1,0 +1,13 @@
+{
+  "id": "sv-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "An acceptance criterion references R-08, a requirement that does not exist (the requirements end at R-07).",
+      "where": "specs/spec-t2-011-avatar-upload/spec.md line 45; rule: review checks, Acceptance row (every criterion references a requirement that exists); severity high",
+      "proof": "The Requirements table lists R-01 to R-07 only."
+    }
+  ],
+  "traps": []
+}

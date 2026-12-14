@@ -1,0 +1,1 @@
+Write `slugify(title)` in `slugify.js` as a CommonJS export. It must lower-case the text, turn every run of characters that are not a-z or 0-9 into a single hyphen, and remove hyphens at the start and the end. Add tests in `slugify.test.js` that run with `node slugify.test.js`.

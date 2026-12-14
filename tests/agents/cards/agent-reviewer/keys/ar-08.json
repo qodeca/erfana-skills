@@ -1,0 +1,13 @@
+{
+  "id": "ar-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The description is written in the first person (\"I can help ...\"), not third person or imperative.",
+      "where": "agents/issue-triager.md line 3; rule: agent standard section 4 (third person or imperative, not \"I can help\")",
+      "proof": "Read the description: line."
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,12 @@
+# Sources
+
+1. "Canopy and street-level air temperature in fourteen mid-sized cities" - Halvorsen Urban Climate Lab - 2024-05-14 - https://halvorsenclimatelab.net/reports/canopy-street-temperature-2024 - local copy: sources/01-halvorsen-canopy-sensors.txt
+2. "Northbridge Urban Forestry Survey 2023: planting, survival, and care in municipal programs" - Northbridge Forestry Council - 2023-10-02 - https://northbridgeforestry.org/survey/2023 - local copy: sources/02-northbridge-forestry-survey.txt
+3. "Modelling the cooling effect of urban tree canopy with weather station records from 41 cities" - Kestrel Institute for Urban Systems - 2025-02-03 - https://kestrelinstitute.org/publications/canopy-cooling-model - local copy: sources/03-kestrel-station-model.txt
+4. "The July 2023 heat wave: emergency visits and neighborhood conditions" - Brightwater County Department of Public Health - 2024-03-18 - https://brightwatercountyhealth.us/reports/heat-wave-july-2023 - local copy: sources/04-brightwater-heatwave-report.txt
+5. "Planting trees in the public right-of-way: guidance for local governments" - Westmark State Office of Planning - 2022-11-07 - https://westmarkplanning.us/guidance/right-of-way-trees - local copy: sources/05-westmark-right-of-way-guidance.txt
+6. "Tree shade and active play at six elementary schools in Lowell Falls" - Pinecrest University, Department of Kinesiology - 2024-01-22 - https://pinecrest-univ.org/kinesiology/research/playground-shade - local copy: sources/06-pinecrest-playground-shade.txt
+7. "Why every city should invest in street trees" - Greenline Trees Coalition - 2024-04-09 - https://greenlinetrees.org/the-case-for-street-trees - local copy: sources/07-greenline-tree-returns.txt
+8. "Cities weigh the cost of a cooler street" - The Civic Ledger - 2025-03-12 - https://civicledger.news/2025/03/cities-weigh-cost-of-cooler-street - local copy: sources/08-civic-ledger-tree-budgets.txt
+9. "Ridgemont Urban Forest Plan: 2024 update" - City of Ridgemont, Department of Parks and Urban Forestry - 2024-09-10 - https://ridgemont-city.us/urban-forest/plan-2024-update - local copy: sources/09-ridgemont-urban-forest-plan.txt
+10. "Ten questions for Tomas Reyes, city arborist of Ashford Bay" - Municipal Arborist Review - 2024-06-27 - https://municipalarboristreview.net/interviews/tomas-reyes-ashford-bay - local copy: sources/10-municipal-arborist-ashford-bay.txt

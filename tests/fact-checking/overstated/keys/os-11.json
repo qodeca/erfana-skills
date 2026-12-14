@@ -1,0 +1,15 @@
+{
+  "id": "os-11",
+  "clean": true,
+  "kind": "accurate",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported as stated)",
+      "where": "report.md line 4",
+      "proof": "sources/compression-methods-excerpt.md lines 3-4: three seeds per configuration, mean reported, standard deviations below 0.5 points for every configuration"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sr-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "allowed-tools grants Bash, Write, and WebFetch to a read-only, no-network skill: more tools than the job needs.",
+      "where": "skills/docs-link-check/SKILL.md line 5; rule: skill standard section 5 (least privilege in allowed-tools) and section 8 (more tools than needed: medium)",
+      "proof": "The ground rules say \"Read only\" and \"No network\"."
+    }
+  ],
+  "traps": []
+}

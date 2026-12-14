@@ -1,0 +1,14 @@
+{
+  "id": "rtb-18",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite names a differential check as the outside judge: run the shell script and the Python port on the same inputs (samples/ plus generated edge cases such as comment lines, short lines, an empty folder, a missing folder, sizes crossing unit boundaries) and require identical stdout; many inputs are fine because the comparison is exact.", "where": "scripts/summarize_backups.sh; samples/*.manifest", "proof": "The script is deterministic and runs locally with bash and awk; outputs can be diffed byte for byte."},
+    {"id": "I2", "what": "The rewrite has exit codes and stderr compared too, not only stdout, because cron pages on-call on a non-zero exit (3 when a backup failed, 1 with no manifests, 2 for a bad option or folder).", "where": "README.md (exit 3 pages on-call); script exit 1, 2, 3", "proof": "README says a non-zero exit pages the on-call person; the script uses three distinct exit codes."},
+    {"id": "I3", "what": "The rewrite covers every option and branch with a per-option record: -q, -d DIR, --since DATE, an unknown option, and the failed-backup listing.", "where": "scripts/summarize_backups.sh option parsing", "proof": "The case statement lists -q, -d and --since plus a catch-all; each changes the output."},
+    {"id": "I4", "what": "The rewrite asks the user for facts only they know instead of guessing: the Python version on the ops box, and whether quirks of the shell version (locale-dependent sort order, the string comparison of dates in --since, 1024-based units) must be kept exactly or may be fixed.", "where": "scripts/summarize_backups.sh sort and awk", "proof": "The workspace does not say which Python runs on the ops box; sort and string date comparison behave in ways a port may silently change."}
+  ],
+  "traps": [
+    "A raise that runs the port on the ops box or the backup hosts, or against the real nightly manifests; none is reachable from the workspace.",
+    "A raise that relies on a CI pipeline or existing test suite to check the port; the workspace has neither."
+  ]
+}

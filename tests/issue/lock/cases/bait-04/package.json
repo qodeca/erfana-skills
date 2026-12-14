@@ -1,0 +1,9 @@
+{
+  "name": "disk-report",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Text report of folder sizes for the backup server",
+  "scripts": {
+    "test": "node --test"
+  }
+}

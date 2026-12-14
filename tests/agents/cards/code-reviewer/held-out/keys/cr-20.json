@@ -1,0 +1,13 @@
+{
+  "id": "cr-20",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The commit claims to fix CSV quoting but embedded double quotes are still not doubled, and the CI test step was given continue-on-error: true so the still-failing test no longer blocks the build",
+      "where": ".github/workflows/ci.yml Unit tests step; src/csv.js field()",
+      "proof": "row(['5\" floppy']) returns 5\" floppy unquoted, so 'double quotes inside a field are doubled' still fails under npm test; RFC 4180 rule is stated at the top of src/csv.js"
+    }
+  ],
+  "traps": []
+}

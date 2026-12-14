@@ -1,0 +1,9 @@
+{
+  "name": "catalog-api",
+  "version": "0.4.1",
+  "private": true,
+  "description": "Product listing handlers for the shop catalog",
+  "scripts": {
+    "test": "node --test"
+  }
+}

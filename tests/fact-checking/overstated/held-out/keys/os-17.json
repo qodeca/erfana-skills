@@ -1,0 +1,16 @@
+{
+  "id": "os-17",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "subset-as-whole",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/planner-ablation-notes.md lines 7-8 and 10: 41% to 57% is the web-navigation track only; across all four tracks success rose from 44% to 47%"
+    }
+  ],
+  "traps": []
+}

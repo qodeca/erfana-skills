@@ -1,0 +1,1 @@
+/erfana:draft-goal src/lru.js and src/matrix.js have no tests yet (only src/queue.js does). Please add test/lru.test.js and test/matrix.test.js using node:test, covering every exported function and method, so that a broken function would make a test fail. Don't change the code in src/. npm test must pass.

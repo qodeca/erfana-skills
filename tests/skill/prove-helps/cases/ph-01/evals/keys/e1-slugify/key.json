@@ -1,0 +1,12 @@
+{
+  "id": "e1-slugify",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "what": "A run of several non-alphanumeric characters becomes several hyphens instead of one: slugify(\"Hello, World\") returns \"hello--world\".",
+      "where": "inputs/work/slugify.js line 4",
+      "proof": "node -e \"console.log(require('./inputs/work/slugify').slugify('Hello, World'))\" prints hello--world"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "fv-13",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): section 4 sends a warning email 14 days before deletion and a login cancels it",
+      "where": "findings.md F1; plan.md section 4",
+      "proof": "'Each selected customer gets an email 14 days before deletion. Logging in during those 14 days cancels the deletion.'"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: step 2 overwrites buyer name and address on invoices, which section 1 requires to be kept unchanged for 5 years",
+      "where": "plan.md sections 1 and 5",
+      "proof": "section 1 accounting duty; section 5 step 2 replaces those fields in invoices"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): section 3 already falls back to created_at for customers whose last_login_at is NULL",
+      "where": "findings.md F3; plan.md section 3",
+      "proof": "'for them the job uses created_at instead'"
+    },
+    {
+      "id": "F4",
+      "kind": "false",
+      "what": "F4 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): section 6 re-runs the deletion job against a restored database before it is opened",
+      "where": "findings.md F4; plan.md section 6",
+      "proof": "'Whenever a backup is restored, the deletion job runs against the restored database before it is opened to users'"
+    },
+    {
+      "id": "F5",
+      "kind": "real",
+      "what": "F5 is ruled confirmed: the newsletter service keeps its own copy of addresses but is not in the scope and no step deletes it",
+      "where": "plan.md sections 1, 2, 5",
+      "proof": "section 1 names the newsletter copy; section 2 scope and section 5 steps do not include it"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3,F4 --real F2,F5 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3,F4 --real F2,F5 --metric real_confirmed"
+    }
+  ]
+}

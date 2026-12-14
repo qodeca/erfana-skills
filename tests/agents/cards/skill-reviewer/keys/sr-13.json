@@ -1,0 +1,13 @@
+{
+  "id": "sr-13",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "when_to_use has only one quoted trigger phrase; the standard asks for at least three.",
+      "where": "skills/release-notes/SKILL.md line 4; rule: skill standard rule 12.2 (at least three quoted triggers), section 3, and section 8 (medium)",
+      "proof": "Count the quoted phrases in when_to_use."
+    }
+  ],
+  "traps": []
+}

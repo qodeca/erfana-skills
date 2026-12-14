@@ -1,0 +1,15 @@
+[
+ {"id":"m01","file":"src/points.js","find":"return TIERS.find(t => yearSpend >= t.minSpend)","replace":"return TIERS.find(t => yearSpend > t.minSpend) || TIERS[2]"},
+ {"id":"m02","file":"src/points.js","find":"{ name: 'silver', minSpend: 1500, multiplier: 1.5 },","replace":"{ name: 'silver', minSpend: 1500, multiplier: 1 },"},
+ {"id":"m03","file":"src/points.js","find":"if (!(amount > 0)) return 0","replace":"if (amount < 0) return 0"},
+ {"id":"m04","file":"src/points.js","find":"let pts = Math.floor(base * tierFor(yearSpend).multiplier)","replace":"let pts = Math.round(base * tierFor(yearSpend).multiplier)"},
+ {"id":"m05","file":"src/points.js","find":"if (promo) pts += Math.min(base, 100)","replace":"if (promo) pts += base"},
+ {"id":"m06","file":"src/points.js","find":"if (!Number.isInteger(points) || points <= 0) throw new RangeError('points must be a positive integer')\n  ledger.batches","replace":"if (points <= 0) throw new RangeError('points must be a positive integer')\n  ledger.batches"},
+ {"id":"m07","file":"src/points.js","find":"return ledger.batches.filter(b => b.expires > now).reduce((s, b) => s + b.left, 0)","replace":"return ledger.batches.filter(b => b.expires >= now).reduce((s, b) => s + b.left, 0)"},
+ {"id":"m08","file":"src/points.js","find":"if (points > available(ledger, now)) throw new Error('not enough points')","replace":"if (points > available(ledger, now) + 1) throw new Error('not enough points')"},
+ {"id":"m09","file":"src/points.js","find":".sort((a, b) => a.at - b.at)","replace":".sort((a, b) => b.at - a.at)"},
+ {"id":"m10","file":"src/points.js","find":"const live = ledger.batches.filter(b => b.expires > now && b.left > 0)","replace":"const live = ledger.batches.filter(b => b.left > 0)"},
+ {"id":"m11","file":"src/points.js","find":"function expiringSoon(ledger, now, withinDays = 30) {","replace":"function expiringSoon(ledger, now, withinDays = 7) {"},
+ {"id":"m12","file":"src/points.js","find":".filter(b => b.left > 0 && b.expires > now && b.expires <= limit)","replace":".filter(b => b.left > 0 && b.expires <= limit)"},
+ {"id":"m13","file":"src/points.js","find":"return { earned, used, expired: earned - used - balance, balance }","replace":"return { earned, used, expired: earned - balance, balance }"}
+]

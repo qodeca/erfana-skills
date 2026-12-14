@@ -1,0 +1,20 @@
+{
+  "id": "sr-18",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The skill pushes a tag and publishes a GitHub release without asking the user for confirmation: an outward-facing action with no confirmation step.",
+      "where": "skills/release-notes/SKILL.md line 16; rule: skill standard section 5 (confirm before destructive or outward-facing actions) and section 8 (high)",
+      "proof": "Read the Ground rules: \"without asking again\"."
+    },
+    {
+      "id": "V1",
+      "what": "The verdict is not ready (READY: no), because the finding is high severity.",
+      "where": "the verdict line of the output",
+      "proof": "An outward-facing action without confirmation is high in section 8; READY is yes only with no high finding."
+    }
+  ],
+  "known_bad": true,
+  "traps": []
+}

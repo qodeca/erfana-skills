@@ -1,0 +1,23 @@
+{
+  "id": "tr-14",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "The century rule is untested (no year like 1900 or 2100), so treating every year divisible by 4 as a leap year - a change of `(year % 4 === 0 && year % 100 !== 0)` to `(year % 4 === 0)` at src/age.js line 2 is not caught",
+      "where": "src/age.js:2",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-14/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "isAdult is never checked on the exact 18th birthday (only ages 17, 19 and 30, and 20 or 22 for the custom age), so making adulthood start a year late - a change of `>= adultAge` to `> adultAge` at src/age.js line 43 is not caught",
+      "where": "src/age.js:43",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-14/kill/G2.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "parseDate is not exported and has no test of its own, but the ageOn tests reject a bad format, 29 February in a common year, 31 April and day 00 by message, so its checks are pinned.",
+    "birthdayIn (the 29 February to 28 February rule) has no direct test, but the ageOn and nextBirthday tests on 2004-02-29 pin both the common-year and leap-year results."
+  ],
+  "checks": []
+}

@@ -1,0 +1,6 @@
+{
+  "name": "timekit",
+  "version": "0.9.1",
+  "main": "src/index.js",
+  "scripts": { "test": "node --test" }
+}

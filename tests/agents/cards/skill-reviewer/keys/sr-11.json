@@ -1,0 +1,13 @@
+{
+  "id": "sr-11",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "references/column-aliases.md is over the 500-line limit (527 lines).",
+      "where": "skills/csv-cleanup/references/column-aliases.md line 1; rule: skill standard section 7 (every file under 500 lines) and section 8 (a file over 500 lines: medium)",
+      "proof": "Count the lines of the file."
+    }
+  ],
+  "traps": []
+}

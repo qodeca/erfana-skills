@@ -1,0 +1,13 @@
+{
+  "id": "sv-20",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "R-06 (\"shall load quickly\") is vague, with no measurable target.",
+      "where": "specs/spec-t2-004-password-reset/spec.md line 29; rule: review checks, Requirements row (no vague words without a measurable target); severity medium",
+      "proof": "Read R-06."
+    }
+  ],
+  "traps": []
+}

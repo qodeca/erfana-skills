@@ -1,0 +1,10 @@
+{
+  "name": "invoice-fx",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Invoice currency conversion",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

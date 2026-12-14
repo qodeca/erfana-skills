@@ -1,0 +1,1 @@
+/erfana:draft-goal fetchUser in src/users.js is the old callback API and getUser is its promise replacement. Please move every caller of fetchUser over to getUser, then delete fetchUser from src/users.js. npm test must still pass afterwards.

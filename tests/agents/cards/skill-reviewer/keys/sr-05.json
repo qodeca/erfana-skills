@@ -1,0 +1,13 @@
+{
+  "id": "sr-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The skill adds a verify ritual on routine work (\"After every change, re-read the whole file and double-check every row\").",
+      "where": "skills/csv-cleanup/SKILL.md line 26; rule: skill standard rule 12.3 (no verify rituals), section 4, and section 8 (medium)",
+      "proof": "Read the Clean steps."
+    }
+  ],
+  "traps": []
+}

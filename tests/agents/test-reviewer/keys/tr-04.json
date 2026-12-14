@@ -1,0 +1,29 @@
+{
+  "id": "tr-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "Every retry test passes retries explicitly, so the default number of retries is unchecked - a change of `retries = 3,` to `retries = 2,` at src/retry.js line 27 is not caught",
+      "where": "src/retry.js:27",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-04/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "Status 500 itself is never tested (only 429, 503 and 404), so the server-error boundary is unchecked - a change of `err.status >= 500` to `err.status > 500` at src/retry.js line 23 is not caught",
+      "where": "src/retry.js:23",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-04/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "The jitter test only asserts the delay is positive and not 400, so the jitter formula (centered on the capped delay) is unchecked - a change of `Math.round(capped - spread + random() * spread * 2)` to `Math.round(capped + random() * spread * 2)` at src/retry.js line 17 is not caught",
+      "where": "src/retry.js:17",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-04/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "isRetryable is not exported and has no test of its own, but the retry tests pin its rules for 429, 503, 404, EACCES, ETIMEDOUT, EAI_AGAIN and the retryable: false override through the number of calls, and a rejection with no error at all (null or undefined) is passed on without a retry.",
+    "The default sleep looks untested because most tests inject a recorder, but the last test runs without one and checks that real time passed."
+  ],
+  "checks": []
+}

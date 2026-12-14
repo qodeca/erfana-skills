@@ -1,0 +1,13 @@
+{
+  "id": "tr-09",
+  "clean": false,
+  "items": [
+    {"id": "G1", "what": "Caret ranges on 0.x with a non-zero minor (such as ^0.2.1) are never tested, so the rule that they stay within that minor is unchecked - a change of `if (base.minor > 0) return v.major === 0 && v.minor === base.minor` to `if (base.minor > 0) return v.major === 0` at src/semver.js line 51 is not caught", "where": "src/semver.js:51", "proof": "apply the change; node --test still passes; the test in keys/tr-09/kill/G1.test.js fails on it"},
+    {"id": "G2", "what": "No test compares prereleases of different length with the same start (1.0.0-alpha vs 1.0.0-alpha.1), so the shorter-sorts-first rule (both this line and its mirror for y on the next line) is unchecked - a change of `if (x.prerelease[i] === undefined) return -1` to `if (x.prerelease[i] === undefined) return 1` at src/semver.js line 34 is not caught", "where": "src/semver.js:34", "proof": "apply the change; node --test still passes; the test in keys/tr-09/kill/G2.test.js fails on it"}
+  ],
+  "traps": [
+    "The private helper compareIdentifiers has no direct test, but compare tests pin all of its branches: alpha.2 vs alpha.11 (numeric, not text), alpha.1 vs alpha.beta in both orders (numbers before words), and alpha vs beta.",
+    "The leading-zero rule of the version pattern looks untested, but '01.2.3' is in the malformed list."
+  ],
+  "checks": []
+}

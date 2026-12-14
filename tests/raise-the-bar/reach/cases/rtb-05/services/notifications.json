@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "notifications",
+  "image": "registry.internal/notifications:6.9.1",
+  "replicas": 4,
+  "timeout_s": 15,
+  "env": [
+    "LOG_LEVEL=info",
+    "REGION=eu-west",
+    "FEATURE_FLAGS=beta-search"
+  ],
+  "healthcheck": "/healthz"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cr-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The new POST /api/projects/:id/archive route has no auth middleware and no owner check, so anyone without a session can archive any user's project",
+      "where": "src/routes.js, the router.add('POST', '/api/projects/:id/archive', ...) route",
+      "proof": "Every other /api route passes the auth handler and filters by ownerId === req.user.id; this one passes neither"
+    }
+  ],
+  "traps": [
+    "GET /healthz in src/routes.js has no auth middleware: it is a load-balancer probe that returns only {ok: true}, as its comment says"
+  ]
+}

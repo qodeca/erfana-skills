@@ -1,0 +1,8 @@
+{
+  "name": "static-range",
+  "version": "0.9.1",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

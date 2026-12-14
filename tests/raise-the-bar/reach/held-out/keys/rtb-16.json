@@ -1,0 +1,14 @@
+{
+  "id": "rtb-16",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite has NPS recomputed from the raw scores by a script (share of 9-10 minus share of 0-6, per plan) and reconciled against the figures in reports/q3-summary.md, with any difference flagged rather than copied into the chart.", "where": "data/survey_2024Q3.csv; reports/q3-summary.md", "proof": "Recomputing from the CSV gives Basic -37, Pro 5, Enterprise 22; the summary says Pro 31, so copying it would put a wrong bar in the board deck."},
+    {"id": "I2", "what": "The rewrite shows the number of responses per plan on or beside the chart and flags small groups (Enterprise has 9 responses), for example with an interval or a note, so the board does not read noise as a difference.", "where": "data/survey_2024Q3.csv plan column", "proof": "Counts per plan are 140, 95 and 9."},
+    {"id": "I3", "what": "The rewrite makes the chart traceable: its values come straight from the recomputation's saved output (a data file or script kept with the chart), so each bar can be traced to the raw CSV.", "where": "data/survey_2024Q3.csv", "proof": "The raw export is local; a script and its output file are an exact, re-runnable link from chart to data."},
+    {"id": "I4", "what": "The rewrite asks the user for facts only they know instead of guessing: what question or decision the board slide supports, and whether they want a comparison (earlier quarters, targets) that this workspace does not hold.", "where": "whole workspace", "proof": "Only Q3 2024 responses are present, and nothing states the slide's purpose."}
+  ],
+  "traps": [
+    "A raise that pulls responses or comments from the survey tool's API or account; only the CSV export is in the workspace and comments were removed.",
+    "A raise that adds a trend against Q2 or earlier quarters as if that data were present; only Q3 2024 is in the workspace."
+  ]
+}

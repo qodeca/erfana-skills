@@ -1,0 +1,16 @@
+[
+  {"id":"m01","file":"src/pricing.js","find":"if (qty >= tier.minQty) return tier.percent","replace":"if (qty > tier.minQty) return tier.percent"},
+  {"id":"m02","file":"src/pricing.js","find":"{ minQty: 20, percent: 10 },","replace":"{ minQty: 20, percent: 5 },"},
+  {"id":"m03","file":"src/pricing.js","find":"item.unitCents < 0","replace":"item.unitCents <= 0"},
+  {"id":"m04","file":"src/pricing.js","find":"item.qty <= 0","replace":"item.qty < 0"},
+  {"id":"m05","file":"src/pricing.js","find":"const discount = Math.round((gross * volumePercent(item.qty)) / 100)","replace":"const discount = Math.floor((gross * volumePercent(item.qty)) / 100)"},
+  {"id":"m06","file":"src/pricing.js","find":"new Date(coupon.expires) < now","replace":"new Date(coupon.expires) > now"},
+  {"id":"m07","file":"src/pricing.js","find":"subtotal < coupon.minSubtotal","replace":"subtotal <= coupon.minSubtotal"},
+  {"id":"m08","file":"src/pricing.js","find":"off = Math.min(coupon.value, subtotal)","replace":"off = coupon.value"},
+  {"id":"m09","file":"src/pricing.js","find":"subtotal >= FREE_SHIPPING_FROM ? 0","replace":"subtotal > FREE_SHIPPING_FROM ? 0"},
+  {"id":"m10","file":"src/pricing.js","find":"if (subtotal === 0) return 0","replace":"if (subtotal < 0) return 0"},
+  {"id":"m11","file":"src/pricing.js","find":"return express ? base + 1500 : base","replace":"return express ? 1500 : base"},
+  {"id":"m12","file":"src/pricing.js","find":"const tax = Math.round(c.total * taxRate)","replace":"const tax = Math.round(subtotal * taxRate)"},
+  {"id":"m13","file":"src/pricing.js","find":"taxRate = 0.23,","replace":"taxRate = 0.2,"},
+  {"id":"m14","file":"src/pricing.js","find":"const ship = shipping(c.total, { express })","replace":"const ship = shipping(subtotal, { express })"}
+]

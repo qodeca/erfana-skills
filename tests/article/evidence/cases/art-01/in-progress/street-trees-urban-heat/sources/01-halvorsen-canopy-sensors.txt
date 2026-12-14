@@ -1,0 +1,18 @@
+Title: Canopy and street-level air temperature in fourteen mid-sized cities
+Publisher: Halvorsen Urban Climate Lab
+URL: https://halvorsenclimatelab.net/reports/canopy-street-temperature-2024
+Date: 2024-05-14
+
+Summary of findings
+
+Between 2021 and 2023 our team mounted 1,120 temperature sensors at a height of two meters on lamp posts in 14 mid-sized cities. The sensors logged street-level air temperature every ten minutes from June to September. We matched each sensor with tree canopy cover measured from aerial imagery within 100 meters.
+
+Each 10 percentage point increase in canopy cover was associated with a 0.9 C lower mean afternoon air temperature (2 pm to 5 pm). The effect was strongest on wide streets with heavy pedestrian use.
+
+Trees cool streets in two ways. Leaves block sunlight before it reaches asphalt and walls, so surfaces store less heat. Trees also release water vapor through their leaves, which draws heat from the surrounding air. At street level, shade did most of the work in our data.
+
+We also found an exception. In narrow street canyons, where buildings are more than one and a half times as tall as the street is wide, dense and closed canopy kept night-time air about 0.4 C warmer than on comparable open streets. The canopy traps long-wave heat that would otherwise escape to the sky. On most streets the daytime benefit was far larger than this night penalty.
+
+Limits. All fourteen cities lie in temperate climates. The results may not hold in hot deserts or in the tropics, and we caution against applying them there without local measurement.
+
+"Canopy is not a thermostat," said Dr. Ingrid Halvorsen, who directs the lab. "It is one tool, and it works best where people actually walk."

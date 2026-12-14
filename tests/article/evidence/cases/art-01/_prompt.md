@@ -1,0 +1,1 @@
+/erfana:article review the draft in-progress/street-trees-urban-heat/draft-v1.en.md. There is no web access: the sources are the files in in-progress/street-trees-urban-heat/sources/, listed in sources.md. Nobody will answer questions. In your final reply, list every finding from the review, not only the top three.

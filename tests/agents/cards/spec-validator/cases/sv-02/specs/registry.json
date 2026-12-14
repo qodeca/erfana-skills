@@ -1,0 +1,27 @@
+{
+  "sequence": {
+    "current": 22,
+    "next": 23
+  },
+  "registry": [
+    {
+      "id": 11,
+      "slug": "avatar-upload",
+      "name": "Profile photo upload",
+      "tier": "T2",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-12T09:00:00Z",
+      "path": "spec-t2-011-avatar-upload",
+      "last_modified": "2026-11-13T16:30:00Z",
+      "sections_count": 1,
+      "requirements_count": 7
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 41,
+    "created": "2026-03-02T10:00:00Z",
+    "last_updated": "2026-11-13T16:30:00Z"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "catalog",
+  "image": "registry.internal/catalog:5.4.2",
+  "replicas": 3,
+  "timeout_s": 30,
+  "env": [
+    "LOG_LEVEL=info",
+    "REGION=eu-west",
+    "FEATURE_FLAGS=beta-search"
+  ],
+  "healthcheck": "/healthz"
+}

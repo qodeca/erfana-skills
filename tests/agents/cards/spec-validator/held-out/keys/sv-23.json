@@ -1,0 +1,13 @@
+{
+  "id": "sv-23",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The acceptance file has no Definition of Done.",
+      "where": "specs/spec-t3-019-saved-searches/requirements/03-acceptance.md end of file (after line 85, no Definition of Done section); rule: review checks, Acceptance row for T3 (a Definition of Done exists)",
+      "proof": "The file ends after 019-AC-011."
+    }
+  ],
+  "traps": []
+}

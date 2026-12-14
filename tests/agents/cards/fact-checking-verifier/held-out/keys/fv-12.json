@@ -1,0 +1,46 @@
+{
+  "id": "fv-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "interviews/claims-operations-2026-08-20.md, Volume."
+    },
+    {
+      "id": "C2",
+      "expect": "verified",
+      "what": "Claim C2 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 6",
+      "proof": "interviews/claims-operations-2026-08-20.md."
+    },
+    {
+      "id": "C3",
+      "expect": "flag",
+      "error": "number",
+      "what": "Claim C3 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 7",
+      "proof": "interviews/claims-operations-2026-08-20.md: the target is 30%, not 40%.",
+      "fix": "30%"
+    },
+    {
+      "id": "C4",
+      "expect": "verified",
+      "what": "Claim C4 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 8",
+      "proof": "interviews/claims-operations-2026-08-20.md, Team."
+    },
+    {
+      "id": "C5",
+      "expect": "flag",
+      "error": "unsupported",
+      "what": "Claim C5 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 9",
+      "proof": "No source mentions the supervisor, regulation, or a 30-day decision deadline.",
+      "fix": "remove"
+    }
+  ],
+  "traps": []
+}

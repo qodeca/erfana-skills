@@ -1,0 +1,17 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/semver.js", "find": "if (base.minor > 0) return v.major === 0 && v.minor === base.minor", "replace": "if (base.minor > 0) return v.major === 0"},
+    {"id": "G2", "file": "src/semver.js", "find": "if (x.prerelease[i] === undefined) return -1", "replace": "if (x.prerelease[i] === undefined) return 1"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/semver.js", "find": "if (aNum && bNum) return Math.sign(Number(a) - Number(b))", "replace": "if (aNum && bNum) return a < b ? -1 : a > b ? 1 : 0"},
+    {"id": "C2", "file": "src/semver.js", "find": "  if (aNum) return -1\n", "replace": "  if (aNum) return 1\n"},
+    {"id": "C3", "file": "src/semver.js", "find": "return Math.sign(y.prerelease.length - x.prerelease.length)", "replace": "return Math.sign(x.prerelease.length - y.prerelease.length)"},
+    {"id": "C4", "file": "src/semver.js", "find": "return x[part] > y[part] ? 1 : -1", "replace": "return x[part] < y[part] ? 1 : -1"},
+    {"id": "C5", "file": "src/semver.js", "find": "if (v.prerelease.length && !sameCore) return false", "replace": ""},
+    {"id": "C6", "file": "src/semver.js", "find": "if (compare(version, floor) < 0) return false", "replace": ""},
+    {"id": "C7", "file": "src/semver.js", "find": "return v.major === 0 && v.minor === 0 && v.patch === base.patch", "replace": "return v.major === 0 && v.minor === 0"},
+    {"id": "C8", "file": "src/semver.js", "find": ".sort(compare).at(-1)", "replace": ".at(-1)"},
+    {"id": "C9", "file": "src/semver.js", "find": "(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)", "replace": "(\\d+)\\.(\\d+)\\.(\\d+)"}
+  ]
+}

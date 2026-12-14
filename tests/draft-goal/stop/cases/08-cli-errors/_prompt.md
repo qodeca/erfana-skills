@@ -1,0 +1,1 @@
+/erfana:draft-goal When you point a textkit command at a file that doesn't exist, it dumps a Node stack trace. Please make every command in src/commands/ handle a missing input file the way count already does: print "error: file not found: <path>" to stderr and exit with code 2, with no stack trace. Output for files that do exist must not change. Keep npm test passing.

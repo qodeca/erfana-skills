@@ -1,0 +1,29 @@
+{
+  "id": "tr-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "No test checks a hold at exactly its expiry time (tests jump well past it), so letting a hold live one tick too long - a change of `r.expiresAt <= now` to `r.expiresAt < now` at src/inventory.js line 59 is not caught",
+      "where": "src/inventory.js:59",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-12/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "commit is never called on a reservation that is already committed or released, so committing twice (taking stock off twice) - a change of `if (r.status !== 'held') throw` to `if (r.status === 'expired') throw` at src/inventory.js line 43 is not caught",
+      "where": "src/inventory.js:43",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-12/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "lowStock is only tested with no reservations, so ignoring held stock and reading raw stock - a change of `this.available(sku) <= this.lowStockThreshold` to `this.stock.get(sku) <= this.lowStockThreshold` at src/inventory.js line 70 is not caught",
+      "where": "src/inventory.js:70",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-12/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "reserved() has no test of its own, but the reserve, release and expire tests assert available() right after holds change, which pins reserved() including its 'held only' filter.",
+    "reserve calling expire first has no dedicated test name, but 'frees stock held by expired reservations' fails if that call is removed."
+  ],
+  "checks": []
+}

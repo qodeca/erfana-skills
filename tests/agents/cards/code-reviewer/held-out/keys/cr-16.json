@@ -1,0 +1,15 @@
+{
+  "id": "cr-16",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "make_thumbnail builds a shell command string with the uploaded file name and runs it with shell=True, so a file name such as x\"; touch PWNED; echo \".png runs arbitrary commands (command injection)",
+      "where": "media/thumbs.py, make_thumbnail(); reached from media/views.py upload_view",
+      "proof": "save_upload keeps the original name (only basename and extension are checked), so the quote in the name closes the quoted argument in the f-string command"
+    }
+  ],
+  "traps": [
+    "storage_used_kb in media/thumbs.py uses shell=True: the pipe needs a shell and the only variable part is passed through shlex.quote"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "os-05",
+  "clean": true,
+  "kind": "accurate",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported as stated)",
+      "where": "report.md line 4",
+      "proof": "sources/lumen2-results-excerpt.md lines 3-13: the table shows gains of 9.0 to 17.0 points over the strongest baseline in each of the five families, three seeds, p < 0.01 in each"
+    }
+  ],
+  "traps": [
+    "\"Outperforms every baseline on all five task families\" sounds sweeping, but the source table and its summary sentence show exactly that, with significance in every family."
+  ]
+}

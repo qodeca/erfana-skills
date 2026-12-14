@@ -1,0 +1,13 @@
+{
+  "id": "sv-13",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "R-01 uses \"should\" on a Must-priority requirement, a contradiction between its wording and its priority.",
+      "where": "specs/spec-t2-004-password-reset/spec.md line 24; rule: review checks, Requirements row; writing-requirements.md (a \"should\" on a Must-priority requirement is a contradiction to resolve)",
+      "proof": "Read R-01: \"should\" with Priority Must."
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,27 @@
+{
+  "sequence": {
+    "current": 22,
+    "next": 23
+  },
+  "registry": [
+    {
+      "id": 19,
+      "slug": "saved-searches",
+      "name": "Saved searches for support agents",
+      "tier": "T3",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-20T09:00:00Z",
+      "path": "spec-t3-019-saved-searches",
+      "last_modified": "2026-11-21T16:30:00Z",
+      "sections_count": 3,
+      "requirements_count": 11
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 41,
+    "created": "2026-03-02T10:00:00Z",
+    "last_updated": "2026-11-21T16:30:00Z"
+  }
+}

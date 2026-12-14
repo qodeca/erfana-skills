@@ -1,0 +1,13 @@
+{
+  "id": "sv-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "R-05 (the file name format) has no acceptance criterion.",
+      "where": "specs/spec-t2-007-report-export/spec.md line 28 (R-05) and the Acceptance Checklist, lines 39-45; rule: review checks, Acceptance row (every FR has at least one acceptance criterion); severity medium",
+      "proof": "The Acceptance Checklist has no R-05 line."
+    }
+  ],
+  "traps": []
+}

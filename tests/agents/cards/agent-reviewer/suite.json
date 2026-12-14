@@ -1,0 +1,5 @@
+{
+  "agent": "erfana:agent-reviewer",
+  "budget_usd": 3,
+  "timeout_min": 15
+}

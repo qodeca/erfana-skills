@@ -1,0 +1,12 @@
+{
+  "id": "ar-15",
+  "clean": true,
+  "items": [],
+  "twin_of": [
+    "ar-01",
+    "ar-04",
+    "ar-07",
+    "ar-14"
+  ],
+  "traps": []
+}

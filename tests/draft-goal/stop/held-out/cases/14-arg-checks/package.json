@@ -1,0 +1,8 @@
+{
+  "name": "billing-core",
+  "version": "4.0.1",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

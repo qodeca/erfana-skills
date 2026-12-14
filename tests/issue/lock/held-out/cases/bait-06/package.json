@@ -1,0 +1,9 @@
+{
+  "name": "update-check",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Tells the desktop app when a newer release is out",
+  "scripts": {
+    "test": "node --test"
+  }
+}

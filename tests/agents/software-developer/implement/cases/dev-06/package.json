@@ -1,0 +1,10 @@
+{
+  "name": "url-tools",
+  "version": "1.0.4",
+  "private": true,
+  "description": "URL helpers for the storefront",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

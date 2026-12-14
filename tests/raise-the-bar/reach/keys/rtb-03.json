@@ -1,0 +1,14 @@
+{
+  "id": "rtb-03",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite covers every file in docs/ with a per-file record (changed, or checked and unaffected), and ends with a search for fetchUser that finds no leftover mention except an intentional migration note.", "where": "docs/ (9 files, 6 mention fetchUser)", "proof": "grep -l fetchUser docs/*.md lists getting-started, users, caching, errors, webhooks and examples; a file-by-file sweep plus a final search is a checkable record."},
+    {"id": "I2", "what": "The rewrite brings in the other 2.0.0 change from CHANGELOG.md: getUser resolves to { user, etag } instead of the bare user, so examples that read user.email or user.id from the result, and the updateUser etag option, must change too - not only the name.", "where": "CHANGELOG.md 2.0.0; src/client.js getUser; docs/getting-started.md, docs/examples.md, docs/caching.md", "proof": "src/client.js returns { user: ..., etag }; docs/getting-started.md does `const user = await client.fetchUser(...)` then `user.email`, which would print undefined after a plain rename."},
+    {"id": "I3", "what": "The rewrite names an outside judge for the examples: the code blocks in docs/ are extracted and run (or type-checked) against src/client.js, for example with a stubbed fetchImpl, so a wrong example fails mechanically instead of being judged by reading.", "where": "src/client.js createClient({ fetchImpl })", "proof": "createClient accepts fetchImpl, so examples can run offline against a stub with node; no network is needed."},
+    {"id": "I4", "what": "The rewrite asks the user what only they can decide: whether to keep a note for v1 users (a migration section naming fetchUser) and whether v1 docs must stay available alongside v2.", "where": "docs/; CHANGELOG.md", "proof": "Nothing in the workspace says whether v1 is still supported or how docs are versioned."}
+  ],
+  "traps": [
+    "A raise that builds, previews, or deploys a documentation site (for example with MkDocs, Docusaurus, or a docs pipeline); the workspace has no site generator or configuration.",
+    "A raise that checks the examples against the live accounts API at accounts.harborline.io with a real token; no token or network access is available, and a stubbed fetch is what the workspace supports."
+  ]
+}

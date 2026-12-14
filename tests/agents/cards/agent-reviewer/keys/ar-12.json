@@ -1,0 +1,13 @@
+{
+  "id": "ar-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "There is no tools line, so the agent inherits every tool (including Write, Bash, and MCP tools) while it reads untrusted web pages; the prompt even claims it has no write tool.",
+      "where": "agents/dependency-researcher.md frontmatter, lines 1-6 (no tools line between description and effort); rule: agent standard section 2 (no tools line inherits every tool), section 5, and section 8 (no tools line on an agent that reads untrusted material: high)",
+      "proof": "The frontmatter has no tools: line; the prompt says \"You have no write tool\"."
+    }
+  ],
+  "traps": []
+}

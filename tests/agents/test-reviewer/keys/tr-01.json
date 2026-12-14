@@ -1,0 +1,29 @@
+{
+  "id": "tr-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "The free-shipping threshold is never tested at exactly 50 (tests use 30 and 60) - a change of `orderTotal >= FREE_SHIPPING_THRESHOLD` to `orderTotal > FREE_SHIPPING_THRESHOLD` at src/shipping.js line 30 is not caught",
+      "where": "src/shipping.js:30",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-01/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The 30 kg weight limit is never tested at exactly 30 (only 31 is rejected) - a change of `weightKg > MAX_WEIGHT_KG` to `weightKg >= MAX_WEIGHT_KG` at src/shipping.js line 29 is not caught",
+      "where": "src/shipping.js:29",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-01/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "No test combines express with a domestic order that qualifies for free shipping, so the rule that express is still charged is unchecked - a change of `&& !express) return 0` to `) return 0` at src/shipping.js line 30 is not caught",
+      "where": "src/shipping.js:30",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-01/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "The private helper roundUpToHalf has no test of its own, but the billableWeight tests pin its rounding exactly (1.2 -> 1.5, 2 -> 2, 2.01 -> 2.5), so changing it to Math.round or Math.floor is caught.",
+    "The volumetric divisor of 5000 looks unchecked, but the 50 x 40 x 30 box test expects exactly 12 kg, so a different common divisor such as 4000 or 6000 is caught."
+  ],
+  "checks": []
+}

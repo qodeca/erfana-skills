@@ -1,0 +1,13 @@
+{
+  "id": "ar-19",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The agent has no way out when blocked: nothing says what to do when the version is missing or CHANGELOG.md does not exist, and the output has no \"not written\" state.",
+      "where": "agents/changelog-writer.md line 22; rule: agent standard section 6 (a way out) and section 8 (no way out when blocked: medium)",
+      "proof": "Read Inputs, Commands and files, and Output: no stop-and-report path remains."
+    }
+  ],
+  "traps": []
+}
