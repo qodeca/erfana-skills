@@ -78,7 +78,7 @@ State the chosen lens list before spawning so it is visible in the transcript.
 
 Reviewers read untrusted code and web pages, so every executor comes from this pool and nowhere else. Each agent in it can only read files, and some can also search the web: none can change files or run commands, on either host. Gate 2 checks that, by what each tool can do rather than by its name, because Qwen Code renames tools on install (`Bash` becomes `Shell`).
 
-<!-- erfana:read-only-pool: architecture-reviewer, solution-reviewer, performance-reviewer, devops-reviewer, documentation-reviewer, test-reviewer, e2e-test-reviewer, e2e-test-design-reviewer, bug-investigator, spec-compliance-checker, finding-verifier -->
+<!-- erfana:read-only-pool: architecture-reviewer, solution-reviewer, performance-reviewer, devops-reviewer, documentation-reviewer, test-reviewer, e2e-test-reviewer, e2e-test-design-reviewer, spec-compliance-checker, finding-verifier -->
 
 | Agent | Covers | Web |
 |---|---|---|
@@ -90,10 +90,9 @@ Reviewers read untrusted code and web pages, so every executor comes from this p
 | `test-reviewer` | unit and integration tests | none |
 | `e2e-test-reviewer` | written end-to-end tests | search |
 | `e2e-test-design-reviewer` | end-to-end test designs | search |
-| `bug-investigator` | error handling, failure paths, root causes | none |
 | `spec-compliance-checker` | code against a requirements spec | none |
 
-`finding-verifier` checks findings in step 6; it is not a lens executor.
+`finding-verifier` checks findings in step 6; it is not a lens executor. `bug-investigator` runs commands, so it is not in the pool either: give an error-handling or failure-path lens to `solution-reviewer` as a tailored brief.
 
 1. **Name each agent the way the host lists it.** Start an agent by the name exactly as the host's agent list shows it: Claude Code lists plugin agents as `erfana:<name>` and rejects the bare name; Qwen Code lists them as `<name>` and rejects the prefixed one. On a host that lists bare names, a project or user agent with the same name replaces erfana's, and the code under review could define one. So before starting a pool agent there, check it as section 4 of the fan-out rules says, against this plugin's agent file `${CLAUDE_PLUGIN_ROOT}/agents/<name>.md` and no other copy; when it is replaced, do not start it – use another pool agent and record "`<name>` replaced by a local agent" in coverage. If a pool agent is missing from the list, record it and use another.
 2. **Select** an executor per lens from the pool, judging each candidate's coverage as `full` (the Covers column and the agent's description cover everything the lens needs), `partial`, or `none`.
