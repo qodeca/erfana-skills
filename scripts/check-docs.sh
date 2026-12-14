@@ -46,9 +46,11 @@ need() {
 }
 
 echo "=== Docs 1 - links (lychee) ==="
+# Eval case folders (tests/*/cases/, held-out included) are model input with planted defects,
+# such as deliberately broken links, so they are skipped like tests/skill/fixtures.
 if need lychee; then
   md=()
-  while IFS= read -r f; do md+=("$f"); done < <(git ls-files -- '*.md' ':!skills/article/templates/*' ':!tests/skill/fixtures/*')
+  while IFS= read -r f; do md+=("$f"); done < <(git ls-files -- '*.md' ':!skills/article/templates/*' ':!tests/skill/fixtures/*' ':!tests/*/cases/*')
   if lychee --no-progress --config lychee.toml ${offline[@]+"${offline[@]}"} -- "${md[@]}"; then
     echo "  PASS: every link resolves"
   else
