@@ -129,7 +129,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const suite = JSON.parse(fs.readFileSync(path.join(o.suite, 'suite.json'), 'utf8'))
   const casesDir = path.join(o.suite, o.set === 'tune' ? 'cases' : 'held-out/cases')
   const ids = o.cases ? o.cases.split(',') : fs.readdirSync(casesDir).filter(d => !d.startsWith('.')).sort()
+  // a run whose record already exists is kept, so --repeat N only adds the missing repeats
   const queue = ids.flatMap(id => Array.from({ length: Number(o.repeat) }, (_, i) => [id, i + 1]))
+    .filter(([id, rep]) => !fs.existsSync(path.join(o.out, `${id}.${o.label}.${rep}.json`)))
   console.log(`${queue.length} paid runs planned: suite=${path.basename(o.suite)} label=${o.label} ref=${o.ref} set=${o.set}`)
   if (!o.dry) {
     fs.mkdirSync(o.out, { recursive: true })
