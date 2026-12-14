@@ -12,7 +12,7 @@ Thirteen phases, each closed by a quality gate (QG-0 … QG-12), plus three embe
 | 1 Team | The agents for this run are chosen (table below) | QG-1 |
 | 2 Requirements | Every acceptance criterion is understood and testable; the issue's verification step, out-of-scope list, and stop-and-ask points are recorded when it has them; genuine product ambiguities are asked, technical ones are not | QG-2 |
 | 3 Discovery | The files the change touches, their dependencies, and the patterns to follow (a read-only exploration with the brief below) | QG-3 |
-| 4 Design | A plan on disk that meets every criterion (`issue-solution-designer`, plan mode), reviewed by QG-4a and judged by QG-4b (`issue-review-judge`) | QG-4, QG-4a, QG-4b |
+| 4 Design | A plan on disk that meets every criterion (`issue-solution-designer`, plan mode, given the `plan_path` it writes to under `.local/issue/`), reviewed by QG-4a and judged by QG-4b (`issue-review-judge`) | QG-4, QG-4a, QG-4b |
 | 5 Build | Acceptance tests written from the plan and locked before any code (`test-writer`), then code and further tests (`software-developer`, `test-writer`, `e2e-test-writer` for UI flows); the detected typecheck and test commands exit 0 | QG-5 |
 | 6 Architecture | No critical structural problem (`architecture-reviewer`) | QG-6 |
 | 7 Security | The secret scan below finds nothing and the dependency audit reports no high or critical issue (`security-auditor` for the deeper review) | QG-7 – **never skipped** |
