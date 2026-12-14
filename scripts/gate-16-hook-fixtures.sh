@@ -419,6 +419,30 @@ fi
 run_pre_cases "$SECRET_HOOK_NAME" "$SECRET_FIXTURE_DIR" "${SECRET_CASES[@]}"
 run_pre_cases "$BASH_SAFETY_HOOK_NAME" "$BASH_SAFETY_FIXTURE_DIR" "${BASH_SAFETY_CASES[@]}"
 
+# post-compact-reminder: while an untracked autopilot state file is active it
+# prints the path and one fixed line, never the file's text (other tools wrote
+# it); a state file committed to the repository points nowhere.
+pcr_root="$(pwd)"
+pcr_repo="$(mktemp -d)"
+( cd "$pcr_repo" && git init -q && mkdir .local \
+    && printf 'Status: active\nERFANA-STATE-TEXT\n' > .local/autopilot.md )
+set +e
+pcr_untracked=$(cd "$pcr_repo" && bash "$pcr_root/$DISPATCH" post-compact-reminder < /dev/null 2>/dev/null)
+( cd "$pcr_repo" && git add -f .local/autopilot.md )
+pcr_tracked=$(cd "$pcr_repo" && bash "$pcr_root/$DISPATCH" post-compact-reminder < /dev/null 2>/dev/null)
+set -e
+rm -rf "$pcr_repo"
+if printf '%s' "$pcr_untracked" | grep -q 'AUTOPILOT RUN ACTIVE: .local/autopilot.md' \
+   && printf '%s' "$pcr_untracked" | grep -q 'Authorized by the owner and Run rules' \
+   && ! printf '%s' "$pcr_untracked$pcr_tracked" | grep -q 'ERFANA-STATE-TEXT' \
+   && ! printf '%s' "$pcr_tracked" | grep -q 'AUTOPILOT RUN ACTIVE'; then
+  echo "  PASS: post-compact-reminder points to an untracked active run by path only"
+else
+  echo "  FAIL: post-compact-reminder must print the path and fixed line for an untracked"
+  echo "        active state file, never its text, and nothing for a tracked one"
+  failures=$((failures + 1))
+fi
+
 # Back to the shipped default so section 1b measures what users actually get.
 unset ERFANA_HOOK_TIMEOUT
 

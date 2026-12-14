@@ -172,6 +172,30 @@ CLAUDE_TO_QWEN_TOOL = {
 # distinction for a reader; it does not drive a check.
 NO_QWEN_COUNTERPART = ["MultiEdit", "SlashCommand"]
 
+# --- Hook events -----------------------------------------------------------
+#
+# Where a hook's plain stdout goes, per event, for the events erfana registers.
+# `post-compact-reminder` runs on SessionStart with the `compact` matcher
+# because that is the one post-compaction channel the model sees on both hosts:
+#   - Claude Code adds SessionStart stdout to the context and fires it with
+#     source `compact` after a compaction; PostCompact output goes to the debug
+#     log only (Claude Code hooks reference).
+#   - Qwen 0.29.7 calls fireSessionStartHook("compact") after a compaction,
+#     matches the matcher against the source (matcherKind "sessionTrigger"),
+#     and turns plain stdout into additionalContext for the events in
+#     PLAIN_TEXT_CONTEXT_EVENTS (SessionStart, UserPromptSubmit,
+#     UserPromptExpansion, PreCompact), escaping < and > on the way.
+#     PostCompact output is not read back into the conversation.
+# A SessionStart matcher names sources, not tools; Gate 14 checks it against
+# SESSION_START_SOURCES instead of the tool vocabulary.
+
+HOOK_STDOUT_REACHES_MODEL = {
+    "SessionStart": {"claude-code": True, "qwen-code": True},
+    "PostCompact": {"claude-code": False, "qwen-code": False},
+}
+
+SESSION_START_SOURCES = {"startup", "resume", "clear", "compact"}
+
 # --- Agent frontmatter -----------------------------------------------------
 #
 # convertClaudeAgentConfig re-serialises each agents/*.md from this allowlist and

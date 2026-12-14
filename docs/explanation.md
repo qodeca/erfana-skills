@@ -100,7 +100,7 @@ The hooks are a safety net that comes with the plugin. They work in any project 
 |---|---|---|
 | `bash-safety` | Before every shell command | Blocks destructive commands, such as deleting your home folder or force-pushing to a protected branch. |
 | `secret-detector` | Before every file write or edit | Blocks writing an API key, token, or private key into a file; test fixtures and Markdown docs are skipped. |
-| `post-compact-reminder` | After **compaction** | Prints key working rules and the current git state to the debug log; Claude does not see it. |
+| `post-compact-reminder` | After **compaction** | Gives Claude key working rules and the current git state. |
 | `verify-completion` | When Claude is about to stop | Asks Claude once to show proof when it claims success without any. |
 | `grill-guard` | When Claude is about to stop | Blocks one stop while a `grill-me` interview is still open. |
 | `ms-grill-guard` | When Claude is about to stop | Does the same for the `skill` requirements interview. |
@@ -108,7 +108,7 @@ The hooks are a safety net that comes with the plugin. They work in any project 
 
 The two interview guards only act while an interview is open. While the interview is open, it ends every message with a hidden marker – a **sentinel** – and the guard checks for it. With no marker in the reply, the guard does nothing. `prove-it-guard` looks in the session log instead, to see whether you started `prove-it`; in every other session it does nothing. It checks that the proof table is filled in, not that it is true. The status commands use a sentinel the other way round: their output carries a marker that tells `verify-completion` the brief is not a success claim.
 
-`post-compact-reminder` also names the run's state file while an `erfana:autopilot` run is active. Today this output does not reach Claude: Claude Code writes the output of a `PostCompact` hook to its debug log, not to the model's context, and Qwen Code discards it. So after a compaction, run `/erfana:autopilot resume` to pick the run up again.
+`post-compact-reminder` also names the run's state file while an `erfana:autopilot` run is active, and asks Claude to re-read its owner authority and run rules. It prints the path only, never the file's text, and only for a state file git does not track. It runs as a `SessionStart` hook for compaction, the one channel whose output reaches the model on both Claude Code and Qwen Code.
 
 ### What fail open means
 

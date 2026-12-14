@@ -470,7 +470,7 @@ The run also keeps Claude Code's built-in task list short: after each item it ho
 
 ### 6. Resume after a restart or compaction
 
-After a compaction, a restart, or `/clear`, run `/erfana:autopilot resume`. erfana's `post-compact-reminder` hook prints a pointer to `.local/autopilot.md` after a compaction, but on both hosts that output does not reach the model, so do not wait for the run to carry on by itself. Compaction does not clear a goal: when the conversation shows the goal still running, resume carries on without asking. `/clear` does remove the goal. After it, resume prints a goal autopilot wrote again for you to paste, and for a goal you set yourself it asks whether it still runs.
+After a compaction, erfana's `post-compact-reminder` hook gives Claude the path of `.local/autopilot.md` and asks it to re-read the run's owner authority and run rules, so the run usually carries on by itself. After a restart or `/clear`, or if it does not, run `/erfana:autopilot resume`. Compaction does not clear a goal: when the conversation shows the goal still running, resume carries on without asking. `/clear` does remove the goal. After it, resume prints a goal autopilot wrote again for you to paste, and for a goal you set yourself it asks whether it still runs.
 
 ### 7. When the run stops on its own
 
@@ -676,10 +676,6 @@ The `bash-safety` hook blocks shell commands that can destroy data or systems, a
 ### A skill stops partway in a headless run
 
 In a headless run (`claude -p`) nobody can answer questions, so each skill stops at its first approval step and says what it needs: `erfana:spec` before writing, `erfana:report` before editing, `erfana:article` before moving a folder, `erfana:issue` Implement before creating a branch. Run these interactively.
-
-### The compaction reminder mentions a time tool you do not have
-
-After a compaction, the `post-compact-reminder` hook prints a line that asks Claude to call `mcp__time__get_current_time`. That tool exists only if you have a time MCP server installed. The line is harmless either way: Claude Code writes the reminder's output to its debug log, not to Claude's context, so Claude does not act on it.
 
 ### A `.local/` folder appears in your repository
 

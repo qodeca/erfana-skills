@@ -147,7 +147,7 @@ v9.1.0 adds four skills (`autopilot`, `next-batch`, `coordinate`, `expert-panel`
 v9.2.0 changes what `draft-goal`, `autopilot`, and `raise-the-bar` print (START and END marker lines, a hard length limit), lets `autopilot` adopt a `/goal` the user already set, and changes the `post-compact-reminder` text. Skill-behaviour changes and a hook change are staged-rollout triggers.
 
 1. **No rc soak and no live run of the new hand-off.** The evidence is the gate suite and the Qwen smoke test; no pilot group ran an `rc.N` tag.
-2. **The compaction pointer does not reach the model.** `post-compact-reminder` runs on `PostCompact`, whose output goes to the debug log and not to Claude's context, so the autopilot pointer it prints is not seen. Users resume with `/erfana:autopilot resume` by hand, as the docs now say. Moving the pointer to a `SessionStart` hook with the `compact` matcher is planned as a staged (rc) release.
+2. **The compaction pointer does not reach the model.** `post-compact-reminder` runs on `PostCompact`, whose output goes to the debug log and not to Claude's context, so the autopilot pointer it prints is not seen. Users resume with `/erfana:autopilot resume` by hand, as the docs now say. Moving the pointer to a `SessionStart` hook with the `compact` matcher is planned as a staged (rc) release; it is built on `feature/w2-c3`.
 
 **Staged rollout: not used.** v9.2.0 shipped as a routine release with no `rc.N` tag; the owner confirmed recording it here on 2026-10-29. This is the **eighteenth consecutive no-soak release**.
 
