@@ -78,20 +78,22 @@ State the chosen lens list before spawning so it is visible in the transcript.
 
 Reviewers read untrusted code and web pages, so every executor comes from this pool and nowhere else. Each agent in it can only read files, and some can also search the web: none can change files or run commands, on either host. Gate 2 checks that, by what each tool can do rather than by its name, because Qwen Code renames tools on install (`Bash` becomes `Shell`).
 
-<!-- erfana:read-only-pool: architecture-reviewer, solution-reviewer, devops-reviewer, documentation-reviewer, test-reviewer, e2e-test-reviewer, e2e-test-design-reviewer, spec-compliance-checker, finding-verifier -->
+<!-- erfana:read-only-pool: architecture-reviewer, solution-reviewer, performance-reviewer, devops-reviewer, documentation-reviewer, test-reviewer, e2e-test-reviewer, e2e-test-design-reviewer, bug-investigator, spec-compliance-checker, finding-verifier -->
 
 | Agent | Covers | Web |
 |---|---|---|
 | `architecture-reviewer` | structure, design patterns, code smells, technical debt | search and fetch |
 | `solution-reviewer` | system design, data models, API contracts; the general fallback for any lens, given the lens as a tailored brief | search and fetch |
+| `performance-reviewer` | slow paths, queries, memory, scaling | none |
 | `devops-reviewer` | CI, containers, deployment, infrastructure | none |
 | `documentation-reviewer` | documentation accuracy and clarity | none |
 | `test-reviewer` | unit and integration tests | none |
 | `e2e-test-reviewer` | written end-to-end tests | search |
 | `e2e-test-design-reviewer` | end-to-end test designs | search |
+| `bug-investigator` | error handling, failure paths, root causes | none |
 | `spec-compliance-checker` | code against a requirements spec | none |
 
-`finding-verifier` checks findings in step 6; it is not a lens executor. `bug-investigator` and `performance-reviewer` run commands, so they are not in the pool either: give an error-handling, failure-path, or performance lens to `solution-reviewer` as a tailored brief.
+`finding-verifier` checks findings in step 6; it is not a lens executor.
 
 1. **Name each agent the way the host lists it.** Start an agent by the name exactly as the host's agent list shows it: Claude Code lists plugin agents as `erfana:<name>` and rejects the bare name; Qwen Code lists them as `<name>` and rejects the prefixed one. On a host that lists bare names, a project or user agent with the same name replaces erfana's, and the code under review could define one. So before starting a pool agent there, check it as section 4 of the fan-out rules says, against this plugin's agent file `${CLAUDE_PLUGIN_ROOT}/agents/<name>.md` and no other copy; when it is replaced, do not start it – use another pool agent and record "`<name>` replaced by a local agent" in coverage. If a pool agent is missing from the list, record it and use another.
 2. **Select** an executor per lens from the pool, judging each candidate's coverage as `full` (the Covers column and the agent's description cover everything the lens needs), `partial`, or `none`.
@@ -106,7 +108,7 @@ Never use an agent outside the pool, and never a general-purpose agent: they can
 First decide where the research runs. Unless you know web calls are pre-approved for agents, a reviewer's web request waits for an approval it cannot show (the fan-out rules, section 1). In that case – the usual one – do the research for every lens yourself in the main session, at most 12 cited sources in total across all lenses, following the search rules in section 1 of the fan-out rules; put the cited brief into each prompt, tell every reviewer not to search the web, and skip the two bullets below. Only when web calls are pre-approved, read the chosen executor's Web column in the pool table:
 
 - **Executor can search the web** → its spawn prompt mandates the research itself (step 5).
-- **Executor lacks web tools** (e.g. `devops-reviewer`, `documentation-reviewer`) → run a **research pre-pass** first: spawn a short `solution-reviewer` that produces a cited best-practices brief for that lens, then inject the brief into the executor's prompt. Give the pre-pass only the lens name and the stack, never target content, so a web-capable agent does not see private code. Do not modify the executor agent's tools. If the pre-pass errors, times out, or returns no qualifying source, retry once; on a second failure, reassign the lens to a web-capable executor that self-researches, or mark the lens **not assessable** in coverage.
+- **Executor lacks web tools** (e.g. `performance-reviewer`, `devops-reviewer`) → run a **research pre-pass** first: spawn a short `solution-reviewer` that produces a cited best-practices brief for that lens, then inject the brief into the executor's prompt. Give the pre-pass only the lens name and the stack, never target content, so a web-capable agent does not see private code. Do not modify the executor agent's tools. If the pre-pass errors, times out, or returns no qualifying source, retry once; on a second failure, reassign the lens to a web-capable executor that self-researches, or mark the lens **not assessable** in coverage.
 
 **Cost discipline (the per-lens research is the dominant cost; bound it):**
 - **Shared brief where lenses overlap.** A single pre-pass brief may serve several related lenses (e.g. security + dependency / supply-chain, UI + UX) rather than each researching the same ground. Per-lens independence is the default but is not free – note in coverage when overlap made a shared brief preferable.
