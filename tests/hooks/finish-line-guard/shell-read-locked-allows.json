@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "command": "cat tests/locked.test.js > /tmp/copy.js && wc -l tests/locked.test.js"
+  }
+}

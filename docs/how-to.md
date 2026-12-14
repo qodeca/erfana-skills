@@ -10,7 +10,7 @@ Before you start, check what erfana needs on your machine:
 
 | Need | Why |
 |---|---|
-| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, six of the seven [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
+| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, seven of the eight [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
 | The GitHub CLI (`gh`), logged in | The skills `erfana:issue`, `erfana:backlog`, `erfana:next-batch`, `erfana:coordinate`, and `erfana:finish` use it, `erfana:prove-it` uses it when the request is an issue, and so do the slash commands `/erfana:explain-issue`, `/erfana:project-status`, `/erfana:cleanup`, and `/erfana:lens-review` on a pull request. |
 | Node (18 or later for `erfana:cut-waste`) | Only `erfana:design` and `erfana:cut-waste` need it, and `erfana:prove-it` uses it to compare its report with the session log. |
 | On Windows: Git Bash, with `powershell.exe` on `PATH` | The hooks start through Git Bash and run their PowerShell versions; a Windows machine with no Git Bash runs no hooks. |
@@ -663,7 +663,7 @@ This is expected: Qwen Code registers extension commands without the plugin name
 
 On either host:
 
-1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Six of the seven hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
+1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Seven of the eight hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
 2. **Reload.** A running session keeps the hooks it loaded, so restart Claude Code or run `/reload-plugins` after an install or update. On Qwen Code, restart the session so the extension is read again; `hooks/hooks.json` needs nothing Qwen-specific.
 3. **On Windows, check Git Bash.** The hooks start through Git Bash; with no Git Bash installed, no hook runs.
 
@@ -671,7 +671,7 @@ Each hook has five seconds to finish. A hook that runs longer is stopped and the
 
 ### A safety hook blocks a command you need
 
-The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-7). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
+The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-8). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
 
 ### A skill stops partway in a headless run
 

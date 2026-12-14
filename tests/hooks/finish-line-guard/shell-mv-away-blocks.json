@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "command": "mv tests/locked.test.js tests/locked.test.js.off"
+  }
+}

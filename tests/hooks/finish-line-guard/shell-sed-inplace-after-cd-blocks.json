@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "command": "cd tests && sed -i '' 's/expect(1)/expect(2)/' locked.test.js"
+  }
+}

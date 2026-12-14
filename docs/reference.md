@@ -307,7 +307,7 @@ tools listed here.
 | [`/erfana:session-status`](../commands/session-status.md) | none | you start it | Produces a short Pyramid-Principle brief of the current session for a Product Owner, PM or BA audience – what was worked on, what was accomplished, where it landed, and a recommended next step – sourced from the conversation with a light read-only git probe. Use after a compaction or when returning to a long-running tab. |
 | [`/erfana:session-watch`](../commands/session-watch.md) | none | you start it | Starts a 30-minute timer for this session that keeps the task list visible and current – it shows the session status and live progress and removes completed tasks. Use before leaving a long-running session so the list is right on return. |
 
-## Safety hooks (7)
+## Safety hooks (8)
 
 Hooks run on their own at fixed points; you never start them. Each one runs
 through `hooks/dispatch.sh`, which picks the `.sh` file on macOS and Linux and
@@ -316,6 +316,7 @@ the `.ps1` file on Windows.
 | Hook | Runs at | Tools it watches | What it does |
 |---|---|---|---|
 | [`bash-safety`](../hooks/bash-safety.sh) | PreToolUse | `Bash`, `run_shell_command` | Blocks shell commands that could destroy data or change your system, such as rm -rf on your home folder, a download piped into a shell, or sudo. |
+| [`finish-line-guard`](../hooks/finish-line-guard.sh) | PreToolUse | `Write`, `Edit`, `MultiEdit`, `NotebookEdit`, `write_file` | While a finish-line lock is set in .local/\<skill>.lock, refuses file writes and common shell writes to the locked tests and checks. |
 | [`grill-guard`](../hooks/grill-guard.sh) | Stop | all | Keeps an erfana:grill-me interview from ending while a question is still open. |
 | [`ms-grill-guard`](../hooks/ms-grill-guard.sh) | Stop | all | Keeps an erfana:skill requirements interview from ending while a question is still open. |
 | [`post-compact-reminder`](../hooks/post-compact-reminder.sh) | SessionStart | `compact` | After the conversation is compacted, gives Claude the working rules, the current git state, and – while an autopilot run is active – the path of its state file with a line to re-read its owner authority and run rules. |

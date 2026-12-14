@@ -100,6 +100,7 @@ The hooks are a safety net that comes with the plugin. They work in any project 
 |---|---|---|
 | `bash-safety` | Before every shell command | Blocks destructive commands, such as deleting your home folder or force-pushing to a protected branch. |
 | `secret-detector` | Before every file write or edit | Blocks writing an API key, token, or private key into a file; test fixtures and Markdown docs are skipped. |
+| `finish-line-guard` | Before every file write or edit, and every shell command | While a workflow has locked its tests and checks (a `.local/<skill>.lock` file), refuses changes to them, so the work has to pass the checks as agreed. |
 | `post-compact-reminder` | After **compaction** | Gives Claude key working rules and the current git state. |
 | `verify-completion` | When Claude is about to stop | When Claude says the work is done, checks the session log for a check that ran after the last file change, and asks once if there is none. |
 | `grill-guard` | When Claude is about to stop | Blocks one stop while a `grill-me` interview is still open. |
@@ -119,7 +120,7 @@ The reason is a trade-off. A hook that blocks whenever it breaks would stop all 
 These are the cases where a hook fails open:
 
 - **It takes too long.** Each hook gets five seconds. After that it is stopped, and the action goes ahead. The `ERFANA_HOOK_TIMEOUT` setting can change the limit to any whole number of seconds from 1 to 60.
-- **`jq` is missing on macOS or Linux.** Six of the seven hooks read their input with `jq`, a small JSON tool. Without it they are skipped; only `post-compact-reminder` still runs. macOS does not ship `jq`, so install it first.
+- **`jq` is missing on macOS or Linux.** Seven of the eight hooks read their input with `jq`, a small JSON tool. Without it they are skipped; only `post-compact-reminder` still runs. macOS does not ship `jq`, so install it first.
 - **Windows has no Git Bash.** On Windows the hooks run as PowerShell scripts, started through Git Bash. Without Git Bash, they do not run.
 
 To make a failing hook visible rather than silent, the launcher writes a short note to the error output when it skips a hook, for example `dispatch.sh: jq not found; bash-safety cannot parse its payload (hook skipped)`.

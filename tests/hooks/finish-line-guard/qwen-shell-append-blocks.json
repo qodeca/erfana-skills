@@ -1,0 +1,7 @@
+{
+  "tool_name": "run_shell_command",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "command": "printf x >> tests/locked.test.js"
+  }
+}
