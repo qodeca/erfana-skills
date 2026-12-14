@@ -55,7 +55,8 @@ function runChecks(key, keyDir, ws, stream) {
     const cmd = c.cmd.replaceAll('${KEYDIR}', keyDir)
     const p = spawnSync('bash', ['-c', cmd], { cwd: ws, encoding: 'utf8', env: { ...process.env, KEYDIR: keyDir, RUNSTREAM: stream }, timeout: (c.timeout_s || 300) * 1000 })
     if (c.kind === 'metric') {
-      const v = Number(String(p.stdout).trim().split('\n').at(-1))
+      const last = String(p.stdout).trim().split('\n').at(-1).trim()
+      const v = last === '' ? NaN : Number(last)
       res[c.id] = { kind: 'metric', name: c.name || c.id, value: Number.isFinite(v) ? v : null }
     } else res[c.id] = { kind: 'pass', pass: p.status === 0 }
   }
