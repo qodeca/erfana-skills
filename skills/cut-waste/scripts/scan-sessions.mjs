@@ -24,12 +24,18 @@ import { InputError, PLAIN_LABEL, emptyStat, loadPatterns, newMap, scanFile, tot
 export { loadPatterns, totalTokens, weightedTokens }
 
 const LOW_DATA_SESSIONS = 5
+// The habit record covers the user's last five sessions.
+const HABIT_WINDOW = 5
+const RESAMPLES = 2000
 const SESSION_ID = /^[A-Za-z0-9-]{1,64}$/
 const SINCE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2}))?$/
 const USAGE = `Usage: node scan-sessions.mjs (--project-dir <dir> | --cwd <path>)
   [--patterns <file.json>] [--since <ISO date or time with Z>] [--exclude <session id>]...
-  [--compare <previous.json>] [--out <file.json>] [--md <file.md>]
+  [--compare <previous.json>] [--target <metric>]... [--out <file.json>] [--md <file.md>]
+  [--habits <file.json>]
 --since keeps sessions that started at or after the given time.
+--target names a compared metric that a change targets; the other top signals are controls.
+--habits writes, per facts label, in how many of the last 5 sessions the user gave it.
 Exit codes: 0 scanned, 1 no logs, 2 bad input, 3 filters left no sessions, 4 read, write, or scan failure.
 `
 
@@ -47,22 +53,24 @@ export function defaultProjectDir(cwd) {
 }
 
 export function parseArgs(argv) {
-  const opts = { exclude: [] }
-  const takesValue = new Set(['--project-dir', '--cwd', '--patterns', '--since', '--exclude', '--compare', '--out', '--md'])
+  const opts = { exclude: [], target: [] }
+  const repeatable = new Set(['--exclude', '--target'])
+  const takesValue = new Set(['--project-dir', '--cwd', '--patterns', '--since', '--exclude', '--compare', '--target', '--out', '--md', '--habits'])
   const given = new Set()
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i]
     if (flag === '--help' || flag === '-h') return { help: true }
     if (!takesValue.has(flag)) throw new InputError(`unknown argument: ${String(flag).slice(0, 40)}`)
-    if (flag !== '--exclude' && given.has(flag)) throw new InputError(`${flag} was given twice`)
+    if (!repeatable.has(flag) && given.has(flag)) throw new InputError(`${flag} was given twice`)
     given.add(flag)
     const value = argv[i + 1]
     if (value === undefined || value.startsWith('--')) throw new InputError(`${flag} needs a value`)
     i++
-    if (flag === '--exclude') opts.exclude.push(value)
+    if (repeatable.has(flag)) opts[flag.slice(2)].push(value)
     else opts[flag.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = value
   }
   if (!opts.projectDir && !opts.cwd) throw new InputError('pass --project-dir or --cwd')
+  if (opts.target.length && !opts.compare) throw new InputError('--target needs --compare')
   // A time with no zone would be read as local time and shift the cut-off.
   if (opts.since !== undefined && (!SINCE.test(opts.since) || Number.isNaN(Date.parse(opts.since)))) {
     throw new InputError('--since needs a date (2026-11-19) or a UTC time with Z or an offset (2026-11-19T14:30Z)')
@@ -140,6 +148,8 @@ async function scanSession(dir, id, patterns) {
     goalUnmet: main.goalUnmet,
     ...counted,
     unparsedLines: unparsed,
+    // Facts come from the main log only: a subagent's prompt is not the user.
+    factsGiven: [...main.facts].sort(),
     tools,
     labels,
   }
@@ -176,44 +186,128 @@ const LABEL_FIELDS = [['count', 'runs'], ['weightedTokens', 'weighted tokens'], 
 
 const labelSet = report => new Set(report.patternLabels ?? report.sessions.flatMap(s => Object.keys(s.labels || {})))
 
-function averages(report, shared) {
-  const n = report.sessions.length || 1
-  const avg = {}
-  for (const k of PER_SESSION) avg[k] = report.sessions.reduce((a, s) => a + (s[k] || 0), 0) / n
-  avg.subagentRuns = report.sessions.reduce((a, s) => a + s.subagents.runs, 0) / n
-  avg.subagentWeightedTokens = report.sessions.reduce((a, s) => a + s.subagents.weightedTokens, 0) / n
-  for (const l of shared) for (const [, suffix] of LABEL_FIELDS) avg[`pattern: ${l} ${suffix}`] = 0
+// One value per session for every compared metric, so the comparison can
+// resample sessions rather than trust two averages.
+function perSession(report, shared) {
+  const keys = [...PER_SESSION, 'subagentRuns', 'subagentWeightedTokens']
+  for (const l of shared) for (const [, suffix] of LABEL_FIELDS) keys.push(`pattern: ${l} ${suffix}`)
+  const out = Object.fromEntries(keys.map(k => [k, []]))
   for (const s of report.sessions) {
-    for (const [l, v] of Object.entries(s.labels || {})) {
-      if (!shared.has(l)) continue
-      for (const [field, suffix] of LABEL_FIELDS) avg[`pattern: ${l} ${suffix}`] += (v[field] || 0) / n
+    for (const k of PER_SESSION) out[k].push(s[k] || 0)
+    out.subagentRuns.push(s.subagents.runs || 0)
+    out.subagentWeightedTokens.push(s.subagents.weightedTokens || 0)
+    for (const l of shared) {
+      const v = (s.labels || {})[l] || {}
+      for (const [field, suffix] of LABEL_FIELDS) out[`pattern: ${l} ${suffix}`].push(v[field] || 0)
     }
   }
-  return avg
+  return out
 }
 
-// Averages per session, with the session count on each side: with few sessions
-// on either side a change is noise, and the skill sets the bar for judging it.
-// A pattern label is compared only when both runs used it, so a renamed or
-// dropped label does not show as a measured drop.
-export function compare(previous, current) {
+const mean = xs => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
+
+// A fixed seed keeps the interval the same on every run of the same reports.
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// A 95% interval for the change in the per-session average, from resampling
+// whole sessions on each side. Null with fewer than two sessions on a side.
+export function bootstrap(before, after, resamples = RESAMPLES) {
+  if (before.length < 2 || after.length < 2) return null
+  const rand = seeded(1)
+  const draw = xs => { let t = 0; for (let i = 0; i < xs.length; i++) t += xs[Math.floor(rand() * xs.length)]; return t / xs.length }
+  const diffs = []
+  for (let i = 0; i < resamples; i++) diffs.push(draw(after) - draw(before))
+  diffs.sort((a, b) => a - b)
+  return [diffs[Math.floor(0.025 * (resamples - 1))], diffs[Math.ceil(0.975 * (resamples - 1))]]
+}
+
+// The metric each ranked signal is compared on. Owner questions are judged by
+// their count, since their minutes include the user's own time.
+const SIGNAL_METRIC = {
+  'subagent runs': 'subagentWeightedTokens',
+  're-reads with no edit between': 'repeatReadWeighted',
+  'command reruns with no edit between': 'repeatCommandWeighted',
+  'owner question rounds (minutes include user time)': 'askRounds',
+  'goal checks not met': 'goalUnmet',
+  'context compactions': 'compactions',
+  'repeated tool errors': 'repeatErrors',
+}
+
+// The top five of each ranked table of the earlier run, as metric names. Top
+// signals tend to fall on their own (regression to the mean), so the untargeted
+// ones show how much a targeted signal would have fallen with no change at all.
+function topMetrics(report) {
+  const signals = Array.isArray(report.signals) ? report.signals : []
+  const ok = s => s && typeof s.signal === 'string' && [s.weightedTokens, s.minutes, s.count].every(Number.isFinite)
+  const list = signals.filter(ok)
+  const metricOf = (s, suffix) => SIGNAL_METRIC[s.signal] ?? (s.signal.startsWith('pattern: ') ? `${s.signal} ${suffix}` : null)
+  const top = (xs, by) => [...xs].sort((a, b) => b[by] - a[by]).slice(0, 5)
+  return new Set([
+    ...top(list.filter(s => s.weightedTokens > 0), 'weightedTokens').map(s => metricOf(s, 'weighted tokens')),
+    ...top(list.filter(s => s.minutes > 0), 'minutes').map(s => metricOf(s, 'minutes')),
+    ...top(list.filter(s => !s.weightedTokens && !s.minutes && s.count > 0), 'count').map(s => metricOf(s, 'runs')),
+  ].filter(Boolean))
+}
+
+const median = xs => { const a = [...xs].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2 }
+
+// Averages per session, with the session count on each side and a 95% interval
+// for each change: an interval that covers zero is "within noise". A pattern
+// label is compared only when both runs used it, so a renamed or dropped label
+// does not show as a measured drop. A targeted metric is credited only when it
+// fell beyond noise and by more than the median change of the controls – the
+// untargeted top signals of the earlier run.
+export function compare(previous, current, targets = []) {
   const before = labelSet(previous)
   const after = labelSet(current)
   const shared = new Set([...before].filter(l => after.has(l)))
-  const a = averages(previous, shared)
-  const b = averages(current, shared)
+  const a = perSession(previous, shared)
+  const b = perSession(current, shared)
+  const unknown = targets.filter(t => !(t in b))
+  if (unknown.length) throw new InputError(`--target names no compared metric: ${unknown.join(', ')}; use a metric name from the comparison without "per session"`)
+  const top = topMetrics(previous)
+  const rel = (x, y) => (x === 0 ? null : (y - x) / x)
+  const rows = Object.keys(b).map(k => {
+    const x = mean(a[k])
+    const y = mean(b[k])
+    const change = x === 0 && y === 0 ? 'no change' : x === 0 ? 'new' : `${round(((y - x) / x) * 100, 0)}%`
+    const ci = bootstrap(a[k], b[k])
+    const verdict = !ci ? 'too few sessions' : ci[0] <= 0 && ci[1] >= 0 ? 'within noise' : ci[1] < 0 ? 'down' : 'up'
+    const role = targets.includes(k) ? 'target' : top.has(k) ? 'control' : null
+    return { metric: `${k} per session`, key: k, before: round(x), after: round(y), change, low: ci && round(ci[0]), high: ci && round(ci[1]), verdict, role, rel: rel(x, y) }
+  })
+  const controls = rows.filter(r => r.role === 'control' && r.rel !== null)
+  const controlChange = controls.length ? median(controls.map(r => r.rel)) : null
+  for (const r of rows) {
+    if (r.role === 'target') r.credited = r.verdict === 'down' && (controlChange === null || r.rel < controlChange)
+    delete r.rel
+    delete r.key
+  }
   return {
     sessionsBefore: previous.sessions.length,
     sessionsAfter: current.sessions.length,
     since: current.since ?? null,
     labelsNotCompared: [...new Set([...before, ...after])].filter(l => !shared.has(l)).sort(),
-    rows: Object.keys(b).map(k => {
-      const x = a[k] || 0
-      const y = b[k] || 0
-      const change = x === 0 && y === 0 ? 'no change' : x === 0 ? 'new' : `${round(((y - x) / x) * 100, 0)}%`
-      return { metric: `${k} per session`, before: round(x), after: round(y), change }
-    }),
+    controls: controls.length,
+    controlChange: controlChange === null ? null : `${round(controlChange * 100, 0)}%`,
+    rows,
   }
+}
+
+// Per facts label, in how many of the user's last five sessions it was given.
+// Labels and counts only, dated and with the sessions it rests on.
+export function habits(report) {
+  const last = report.sessions.filter(s => s.start).sort((x, y) => Date.parse(x.start) - Date.parse(y.start)).slice(-HABIT_WINDOW)
+  const facts = newMap()
+  for (const l of report.factLabels || []) facts[l] = { given: last.filter(s => (s.factsGiven || []).includes(l)).length, of: last.length }
+  return { generatedAt: report.generatedAt, source: 'erfana cut-waste scan-sessions.mjs', sessions: last.map(s => s.id), facts }
 }
 
 // The compare file is checked before use, because its labels and numbers go
@@ -279,10 +373,11 @@ export async function scan(opts) {
     oddNames,
     unparsedLines: sessions.reduce((a, s) => a + s.unparsedLines, 0),
     patternLabels: [...patterns.commands, ...patterns.tools].map(p => p.label),
+    factLabels: patterns.facts.map(p => p.label),
     signals: signalsFor(sessions),
     sessions,
   }
-  if (previous) report.comparison = compare(previous, report)
+  if (previous) report.comparison = compare(previous, report, opts.target)
   return { dir, total: ids.length, report }
 }
 
@@ -323,8 +418,13 @@ export function toMarkdown(report) {
     const c = report.comparison
     lines.push('', '## Compared with the last run', '', `Sessions: ${c.sessionsBefore} before, ${c.sessionsAfter} after${c.since ? ` (started since ${c.since})` : ''}.`)
     if (c.labelsNotCompared.length) lines.push('', `Pattern labels used in only one run, so not compared: ${c.labelsNotCompared.join(', ')}.`)
-    lines.push('', '| Metric | Before | After | Change |', '|---|---:|---:|---:|')
-    for (const r of c.rows) lines.push(`| ${r.metric} | ${fmt(r.before)} | ${fmt(r.after)} | ${r.change} |`)
+    lines.push('', `Controls: ${c.controls} untargeted top signals of the last run${c.controlChange === null ? '' : `, median change ${c.controlChange}`}. Top signals tend to fall on their own, so a target is credited only when its interval lies below zero and it fell more than the controls. An interval that covers zero is within noise.`)
+    lines.push('', '| Metric | Before | After | Change | 95% interval | Verdict | Role |', '|---|---:|---:|---:|---|---|---|')
+    for (const r of c.rows) {
+      const ci = r.low === null ? 'n/a' : `${fmt(r.low)} to ${fmt(r.high)}`
+      const role = r.role === 'target' ? `target, ${r.credited ? 'credited' : 'not credited'}` : r.role ?? ''
+      lines.push(`| ${r.metric} | ${fmt(r.before)} | ${fmt(r.after)} | ${r.change} | ${ci} | ${r.verdict} | ${role} |`)
+    }
   }
   return lines.join('\n') + '\n'
 }
@@ -351,6 +451,7 @@ async function main() {
     if (report.sessionCount === 0) throw new ExitError(3, `${total} session logs found in ${dir}, but --since or --exclude left none`)
     if (opts.out) writeOut(opts.out, JSON.stringify(report, null, 2) + '\n')
     if (opts.md) writeOut(opts.md, toMarkdown(report))
+    if (opts.habits) writeOut(opts.habits, JSON.stringify(habits(report), null, 2) + '\n')
     const byTokens = report.signals.filter(s => s.weightedTokens > 0).slice(0, 5).map(s => `  ${s.signal}: ${fmt(s.weightedTokens)} weighted tokens (${s.basis}), ${fmt(s.count)}x`)
     const byMinutes = report.signals.filter(s => s.minutes > 0).sort((a, b) => b.minutes - a.minutes).slice(0, 5).map(s => `  ${s.signal}: ${fmt(s.minutes)} min, ${fmt(s.count)}x`)
     const notes = [`missing fields: ${report.missing.length ? report.missing.join('; ') : 'none'}`]
