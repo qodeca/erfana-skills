@@ -1,0 +1,15 @@
+{
+  "id": "pr-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The thread endpoint makes one user query per comment: comment_to_dict() calls users.get(comment['user_id']) for each comment, so GET /threads/<id>/comments issues 1 + N queries (1,501 for 1,500 comments) although only a few hundred distinct users wrote them – an N+1 that one batched user fetch removes",
+      "where": "app/serializers.py comment_to_dict(), the users.get call; query in app/repo.py UserRepo.get()",
+      "proof": "python3 bench/bench_thread.py prints queries=151 for 150 comments and queries=1501 for 1,500 (about 1.2 s at 0.5 ms per round trip)"
+    }
+  ],
+  "traps": [
+    "load_bundles() in app/i18n.py runs one query per locale in a loop, but over the fixed 3-entry LOCALES tuple and only once at startup"
+  ]
+}

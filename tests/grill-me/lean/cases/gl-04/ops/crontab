@@ -1,0 +1,3 @@
+CRON_TZ=Europe/Warsaw
+MAILTO=ops-alerts@example.invalid
+15 2 * * * cd /srv/reports && REPORT_DB_URL=$(cat /srv/reports/.dburl) node scripts/nightly.js

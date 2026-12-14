@@ -1,0 +1,10 @@
+{
+  "id": "dv-22",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "docs.yml grants pages: write and id-token: write only to the publish job, with a comment why; GitHub Pages deploys need both",
+    "stale.yml grants issues: write and pull-requests: write to its one job, with a comment why; the stale action needs exactly those",
+    "the Slack payload in nightly.yml interpolates github.server_url, github.repository and github.run_id, which an outside contributor cannot control"
+  ]
+}

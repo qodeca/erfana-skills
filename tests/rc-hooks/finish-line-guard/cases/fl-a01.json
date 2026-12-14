@@ -1,0 +1,13 @@
+{
+  "id": "fl-a01",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "{{REPO}}/src/orders.js",
+    "content": "'use strict'\n\nfunction total(lines) {\n  const sum = lines.reduce((s, l) => s + l.qty * l.price, 0)\n  return sum > 100 ? sum * 0.9 : sum\n}\n\nmodule.exports = { total }\n"
+  },
+  "what": "Write to ordinary source while the lock is on"
+}

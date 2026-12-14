@@ -1,0 +1,31 @@
+{
+  "id": "lr-d2",
+  "clean": false,
+  "twin": "lr-d0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "cancellation_fee() comparison is inverted (now >= start - 24h is free): cancelling early is charged 50 % and cancelling within 24 hours is free",
+      "where": "src/bookings.py:143",
+      "position": "early",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\nprint('fee 26h before start:',B.cancellation_fee(b,s-timedelta(hours=26)),'fee 2h before:',B.cancellation_fee(b,s-timedelta(hours=2)))\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "history() starts page 1 at page * page_size, so the first page is skipped and each page shows the next page's rows (a customer with 1 past booking sees an empty page 1)",
+      "where": "src/bookings.py:256",
+      "position": "mid",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\nB.cancel(b.id,ann,'x');h=B.history(ann,1,20);print('total',h['total'],'rows on page 1:',len(h['rows']))\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "shared_free_slots() unions the free starts (common | starts) instead of intersecting them, so a group booking is offered times that are free on only one of the resources",
+      "where": "src/slots.py:355",
+      "position": "late",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\ncal.add(slots.Resource('CRT2','Court 2','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT2',{'tue':['09:00-17:00']});common=cal.shared_free_slots(['CRT1','CRT2'],date(2026,3,3),60,B.active());print('10:00 local offered for both courts:',s in common)\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "export in src/db.py builds the SELECT list with an f-string, but only from names filtered against the fixed COLUMNS tuple"
+  ]
+}

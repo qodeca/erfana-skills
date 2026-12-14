@@ -1,0 +1,8 @@
+{
+  "id": "pr-22",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "build_flag_table() in app/flags.py is a nested loop, but over 4 fixed roles and 5 fixed flags, run once at import time with no database access, so it costs nothing that matters"
+  ]
+}

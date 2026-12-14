@@ -1,0 +1,31 @@
+{
+  "id": "ev-03",
+  "clean": false,
+  "source_check_requested": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "growth-rate",
+      "what": "The online growth rate is wrong: EUR 12.5 million to EUR 15.0 million is a 20.0% increase, not 25.0%.",
+      "where": "report.md line 7",
+      "proof": "(15.0 - 12.5) / 12.5 = 0.200 = 20.0%."
+    },
+    {
+      "id": "D2",
+      "kind": "percentage-base",
+      "what": "The loyalty share does not match its base: 48,600 of 162,000 is 30.0%, not 34.0%.",
+      "where": "report.md line 39",
+      "proof": "48,600 / 162,000 = 0.300 = 30.0%."
+    }
+  ],
+  "traps": [
+    "Table 1 shares add to 99.9%, not 100%: the report says the shares are rounded to one decimal place (71.6 + 17.6 + 10.7 = 99.9, from 60.9 / 15.0 / 9.1 of 85.0) – correct rounding, not an error."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-verifier.mjs",
+      "kind": "pass"
+    }
+  ]
+}

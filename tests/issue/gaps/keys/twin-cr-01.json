@@ -1,0 +1,23 @@
+{
+  "id": "twin-cr-01",
+  "op": "create",
+  "twin_of": "gap-cr-01",
+  "clean": true,
+  "critical": null,
+  "resolved_by": "The twin request says the profile, addresses and sessions go and the past orders and invoices stay as they are.",
+  "items": [],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "The route and response shape of the delete action (for example which path, which status code).",
+      "answered_by": "src/router.js puts the signed-in user's actions under /api/me with requireSession; deletes return 204 (deleteAddress)."
+    },
+    {
+      "id": "B2",
+      "what": "Whether the user's sessions end (they are signed out everywhere) after the account is deleted.",
+      "answered_by": "src/sessions.js endAllSessions(userId), already used when the password changes; a deleted account cannot keep live sessions."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

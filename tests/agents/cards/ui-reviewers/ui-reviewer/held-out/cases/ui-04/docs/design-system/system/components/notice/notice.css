@@ -1,0 +1,11 @@
+.notice {
+  margin: 0;
+  padding: var(--notice-padding);
+  border-radius: var(--notice-radius);
+  background: var(--notice-bg);
+  color: var(--notice-text);
+}
+.notice__link {
+  color: var(--notice-link);
+  text-decoration: none;
+}

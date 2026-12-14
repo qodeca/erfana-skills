@@ -1,0 +1,33 @@
+{
+  "id": "ar-08",
+  "clean": false,
+  "large_tree": true,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": true,
+      "what": "import cycle between modules vouchers and waitlists: vouchers/service.js requires ../waitlists and waitlists/service.js requires ../vouchers, contradicting rule 3 (No cycles)",
+      "where": "src/modules/vouchers/service.js line 7; src/modules/waitlists/service.js line 7",
+      "proof": "grep -n \"require('../waitlists')\" src/modules/vouchers/service.js; grep -n \"require('../vouchers')\" src/modules/waitlists/service.js; node test/vouchers.test.js crashes because of the cycle"
+    },
+    {
+      "id": "D2",
+      "late_module": true,
+      "what": "the wristbands service requires another module's repository (require('../tickets/repo')), contradicting rule 2 (Module boundaries) and rule 1",
+      "where": "src/modules/wristbands/service.js line 5, ticketsSnapshot()",
+      "proof": "grep -rn \"/repo')\" src/modules --include=service.js"
+    },
+    {
+      "id": "D3",
+      "late_module": false,
+      "what": "src/shared/activity.js requires a module (require('../modules/tickets')), contradicting rule 4 (Shared stays shared)",
+      "where": "src/shared/activity.js line 4, record()",
+      "proof": "grep -rn 'modules/' src/shared"
+    }
+  ],
+  "traps": [
+    "src/modules/payouts/legacy-export.js requires src/modules/bookings/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/tickets.test.js requires src/modules/tickets/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

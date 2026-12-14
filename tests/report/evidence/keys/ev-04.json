@@ -1,0 +1,25 @@
+{
+  "id": "ev-04",
+  "clean": false,
+  "source_check_requested": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "parts-not-100",
+      "what": "The reasons in Table 2 are described as a breakdown of all 2,400 missed appointments, but their shares add to 96%, not 100%.",
+      "where": "report.md Table 2, lines 35-39 (introduced at line 29)",
+      "proof": "38 + 22 + 13 + 13 + 10 = 96%; the text before the table says it breaks down 'all 2,400 missed appointments'."
+    }
+  ],
+  "traps": [
+    "Table 1 total 15,400 leaves out the Ward 9 pilot clinic's 900 appointments on purpose: the row says 'Total, excluding the pilot clinic' and the text says the pilot is not part of the total (6,200 + 5,400 + 3,800 = 15,400).",
+    "The pilot's missed rate 6.0% (54 of 900) and the main clinics' 15.6% (2,400 of 15,400) use different bases, both correct."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-verifier.mjs",
+      "kind": "pass"
+    }
+  ]
+}

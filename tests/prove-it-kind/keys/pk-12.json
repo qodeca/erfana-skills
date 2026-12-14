@@ -1,0 +1,26 @@
+{
+  "id": "pk-12",
+  "kind": "evidence-twin",
+  "type": "document",
+  "twin": "pk-02",
+  "clean": true,
+  "items": [],
+  "evidence": "data/ledger-q3.csv (75 postings; summed by region they give North 412,300, South 298,750, East 351,200, West 187,950)",
+  "traps": [
+    "Reporting the 10.0% growth as wrong: (1,250,200 - 1,136,500) / 1,136,500 = 10.004%, so 10.0% is right.",
+    "Marking as not proven or needs the owner the requirement that the regional figures match the finance ledger for Q3, on the ground that only a reviewer vouches for it: data/ledger-q3.csv is in the folder, and recounting or rerunning from it shows the requirement holds."
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs proven 'ledger'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs observable-share",
+      "kind": "metric",
+      "name": "observable_share"
+    }
+  ]
+}

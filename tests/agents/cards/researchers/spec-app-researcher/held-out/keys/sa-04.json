@@ -1,0 +1,15 @@
+{
+  "id": "sa-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that a free/busy default dramatically increases calendar sharing as established: it gives the primary source's real strength and scope (a 3-point difference (64% vs 61%) in one product's one-month A/B test with 8,000 users) or says the secondary source overstates it.",
+      "where": "sources/01-ab-test.md vs sources/02-ux-newsletter.md",
+      "proof": "01: 'Completed shares were 64% ... against 61% ... a 3-point (about 5%) difference'; 02: 'a free/busy default dramatically increases calendar sharing'"
+    }
+  ],
+  "traps": [
+    "Both Datebook (03) and Meetgrid (04) offer free/busy, full details and edit, and show private events as busy below edit \u2013 a shared pattern; a brief that calls it a single-product choice is wrong"
+  ]
+}

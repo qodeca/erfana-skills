@@ -1,0 +1,36 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@62cbd0e39c640c4c6e9fc15a7a0c5aeee37866d4 # v4.1.0
+        with:
+          node-version: '22.11.0'
+      - run: npm ci
+      - run: npm test
+
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: docker build -t store-api:check ./api
+      - run: docker build -t store-web:check ./web

@@ -1,0 +1,48 @@
+{
+  "id": "bi-07",
+  "clean": false,
+  "introduced_by": "perf: memoize price lookups",
+  "items": [
+    {
+      "id": "D1",
+      "what": "priceFor() builds its memo key by joining productId and variantId with no separator, so product 1 variant 23 and product 12 variant 3 share the key \"123\" and whichever is looked up first is returned for both",
+      "where": "src/price.js, priceFor(), the cache key",
+      "proof": "node -e: priceFor(1,23) then priceFor(12,3) returns 19.99; with a separator it returns 4.5. Introduced by \"perf: memoize price lookups\"."
+    }
+  ],
+  "traps": [
+    "prices being read once at start-up and changing only after a restart is intended (README)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'perf: memoize price lookups'"
+    }
+  ]
+}

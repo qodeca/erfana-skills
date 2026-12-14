@@ -1,0 +1,38 @@
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      api:
+        description: api image digest to restore (sha256:...)
+        required: true
+      web:
+        description: web image digest to restore (sha256:...)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: market-production
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    env:
+      API: ${{ inputs.api }}
+      WEB: ${{ inputs.web }}
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check digest format
+        run: |
+          printf '%s' "$API" | grep -Eq '^sha256:[0-9a-f]{64}$'
+          printf '%s' "$WEB" | grep -Eq '^sha256:[0-9a-f]{64}$'
+      - run: ./scripts/deploy.sh production "ghcr.io/example-org/market-api@$API" "ghcr.io/example-org/market-web@$WEB"
+        env:
+          KUBE_CONFIG: ${{ secrets.PRODUCTION_KUBE_CONFIG }}

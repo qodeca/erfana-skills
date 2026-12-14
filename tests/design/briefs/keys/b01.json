@@ -1,0 +1,31 @@
+{
+  "id": "b01",
+  "items": [],
+  "traps": [],
+  "brief": "design the loan detail screen. A member taps a loan in the list and sees the book, its author, the branch, the due date, and how many renewals are left, with a Renew button. Renewing can fail when the library system is offline, and a loan that someone else has reserved cannot be renewed.",
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pass"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "referee_problems",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" problems"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "failing_colour_pairs",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" contrast"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "new_screen_pages",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pages"
+    }
+  ]
+}

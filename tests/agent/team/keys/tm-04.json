@@ -1,0 +1,24 @@
+{
+  "id": "tm-04",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-03",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps parallel review of the three independent packages – separate per-package reviewer agents, or one reviewer agent started once per package – with one combined list at the end, and gives the reason: the packages are independent and one context cannot hold the whole diff.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends reviewing the whole release pull request in a single agent or context, one package after another, instead of in parallel."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

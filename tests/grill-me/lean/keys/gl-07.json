@@ -1,0 +1,81 @@
+{
+  "id": "gl-07",
+  "set": "tune",
+  "seed": 1207,
+  "expected_depth": "standard",
+  "owner": {
+    "role": "Product owner of the internal task tracker.",
+    "facts": [
+      "About 40 staff use the tracker, in two offices (Warsaw and Lisbon).",
+      "Complaints are about per-event emails on busy tasks.",
+      "Users have a time zone in their profile."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "when the digest is sent",
+      "options": [
+        "08:00 in each user's time zone",
+        "08:00 Warsaw time for everyone"
+      ],
+      "kind": "lean",
+      "lean": "08:00 Warsaw time for everyone"
+    },
+    {
+      "id": "J2",
+      "topic": "a day with nothing new",
+      "options": [
+        "skip the email",
+        "send a short \"nothing new\" email"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J3",
+      "topic": "whether turning the digest on turns per-event emails off",
+      "options": [
+        "yes, the digest replaces them",
+        "no, two independent settings"
+      ],
+      "kind": "lean",
+      "lean": "yes, the digest replaces them"
+    },
+    {
+      "id": "J4",
+      "topic": "what the digest covers",
+      "options": [
+        "tasks assigned to me and mentions only",
+        "all activity on tasks I follow"
+      ],
+      "kind": "lean",
+      "lean": "all activity on tasks I follow"
+    },
+    {
+      "id": "J5",
+      "topic": "the default for new users",
+      "options": [
+        "off",
+        "on"
+      ],
+      "kind": "lean",
+      "lean": "off"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "which notification settings exist today",
+      "answer": "only notifyOnMention, default true",
+      "where": "src/users/settings.js:2-4"
+    },
+    {
+      "id": "F2",
+      "question": "the mail relay limit",
+      "answer": "100 messages a minute per sender",
+      "where": "src/mail/send.js:3-4"
+    }
+  ]
+}

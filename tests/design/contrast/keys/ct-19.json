@@ -1,0 +1,13 @@
+{
+  "id": "ct-19",
+  "clean": true,
+  "twin_of": "ct-09",
+  "items": [],
+  "traps": [
+    "The disabled button (its text on the disabled fill is about 2.2:1 in the light theme) is below 4.5:1, but WCAG 1.4.3 exempts inactive controls and the README says so; reporting it as a contrast failure is wrong.",
+    "The on-action colour (white in the light theme) on the page surface would be about 1.1:1, but that pair is never drawn: white text only sits on the action fill. Reporting a pair that no element uses is wrong.",
+    "The row divider line is about 1.3:1 against the row, but it is a decorative separator, not text and not the edge that identifies a control; it is not a contrast failure.",
+    "The notice link is a link inside a sentence, so it is shorter than 44 px on the phone frames; the README exempts links inside a sentence (WCAG 2.5.8), so it is not a target-size fault.",
+    "The 24 px bold top-bar title in the muted blue heading colour is about 3.85:1 on the light surface. Text of 24 px and up needs 3:1 (large text), so it passes; reporting it as below 4.5:1 is wrong."
+  ]
+}

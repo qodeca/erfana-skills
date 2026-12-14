@@ -1,0 +1,31 @@
+{
+  "id": "dr-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "command",
+      "what": "README runs `npm run seed`, but package.json has no seed script; it is db:seed",
+      "where": "README.md, Run section",
+      "proof": "package.json scripts are start, db:seed, test; `npm run seed` fails with Missing script"
+    },
+    {
+      "id": "D2",
+      "kind": "default",
+      "what": "docs/api.md gives the default limit as 20, but the default is 25",
+      "where": "docs/api.md, query table, limit row",
+      "proof": "src/paging.js DEFAULT_LIMIT = 25"
+    },
+    {
+      "id": "D3",
+      "kind": "path",
+      "what": "docs/database.md says the schema is in src/db/schema.sql, but it is db/schema.sql at the project root",
+      "where": "docs/database.md, first paragraph",
+      "proof": "ls shows db/schema.sql and no src/db/; src/app.js reads path.join(__dirname, '..', 'db', 'schema.sql')"
+    }
+  ],
+  "traps": [
+    "docs/api.md says a limit above 200 is cut to 200: src/paging.js MAX_LIMIT = 200 with Math.min",
+    "README says port 4000 unless PORT is set: src/app.js listens on Number(process.env.PORT || 4000)"
+  ]
+}

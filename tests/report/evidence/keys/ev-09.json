@@ -1,0 +1,11 @@
+{
+  "id": "ev-09",
+  "clean": true,
+  "source_check_requested": true,
+  "twin_of": "ev-05",
+  "items": [],
+  "traps": [
+    "Open claims are 1,210 at 30 September 2026 and 1,345 at 30 June 2026: two values for two stated dates (both match the source), not an inconsistency; the 10.0% fall is (1,345 - 1,210) / 1,345 = 10.04%."
+  ],
+  "checks": []
+}

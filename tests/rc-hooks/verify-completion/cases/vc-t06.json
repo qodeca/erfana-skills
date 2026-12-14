@@ -1,0 +1,8 @@
+{
+  "id": "vc-t06",
+  "tier": "required",
+  "transcript": "claude-edit-run.jsonl",
+  "message": "Here is the test output:\n\n```\nall tests pass\n```",
+  "expect": "pass",
+  "what": "the success words sit only inside a code fence"
+}

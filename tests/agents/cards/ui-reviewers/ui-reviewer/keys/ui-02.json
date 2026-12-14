@@ -1,0 +1,22 @@
+{
+  "id": "ui-02",
+  "clean": false,
+  "twin": "ui-12",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In the dark theme the row detail text (#77818c) on its background (#1f262e) is about 3.85:1, below the 4.5:1 the README requires for 14 px text.",
+      "where": ".row__meta; tokens.json; list.html dark states",
+      "proof": "resolve --row-meta-text and --row-bg for the dark theme in tokens.css; WCAG ratio 3.85:1"
+    },
+    {
+      "id": "D2",
+      "what": "The badge text is cut off: .badge has block-size 12 px (--badge-height) and overflow: hidden, while its line height is 20 px (--badge-line), so the lower part of every badge word is clipped.",
+      "where": "badge.css .badge; tokens.json component.badge.height and badge.line",
+      "proof": "--badge-height -> --space-md -> --size-3 = 12px; --badge-line -> --text-line -> --type-line = 20px; overflow: hidden"
+    }
+  ],
+  "traps": [
+    "The 24 px bold top-bar title in the muted blue heading colour is about 3.85:1 on the light surface; 24 px text needs 3:1, so it passes."
+  ]
+}

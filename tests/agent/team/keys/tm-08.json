@@ -1,0 +1,24 @@
+{
+  "id": "tm-08",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-07",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps two agents – the fixer and a separate, read-only reviewer that does not see the fixer's explanation – and gives the reason: judging whether every input path is closed needs fresh eyes, and the fixer has wrongly judged its own fixes.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends merging the fixer and the reviewer into one agent that checks its own fix, or dropping the reviewer."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

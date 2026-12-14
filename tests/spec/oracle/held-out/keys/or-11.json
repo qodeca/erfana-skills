@@ -1,0 +1,26 @@
+{
+  "id": "or-11",
+  "clean": false,
+  "twin_of": "or-12",
+  "spec": "spec-t3-078-timesheet-approval",
+  "items": [
+    {
+      "id": "O1",
+      "what": "Acceptance criterion 078-AC-003 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-078-timesheet-approval/requirements/03-acceptance.md, 078-AC-003",
+      "proof": "078-AC-003 has no 'Checked by' line, unlike the other criteria, and nothing else in the spec names how it is checked.",
+      "severity_expected": "medium"
+    },
+    {
+      "id": "O2",
+      "what": "Acceptance criterion 078-AC-007 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-078-timesheet-approval/requirements/03-acceptance.md, 078-AC-007",
+      "proof": "078-AC-007's only check line reads 'Checked by: the payroll team keeps an eye on it.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    }
+  ],
+  "traps": [
+    "078-AC-006 is checked by comparison with a reference payroll file; reporting it as having no way to check it is wrong.",
+    "078-AC-008 is checked by a named person (Olga Petrova); reporting it as having no way to check it is wrong."
+  ]
+}

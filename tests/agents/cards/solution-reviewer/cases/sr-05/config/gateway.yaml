@@ -1,0 +1,19 @@
+# API gateway settings (applied to every route unless a route overrides them)
+listen: 0.0.0.0:8443
+tls:
+  certificate: /etc/gateway/tls/portal.crt
+  key: /etc/gateway/tls/portal.key
+
+defaults:
+  client_max_body_size: 10m
+  read_timeout: 300s
+  idle_timeout: 120s
+
+routes:
+  - path: /api/claims/
+    upstream: http://claims-api:8080
+  - path: /api/policies/
+    upstream: http://policy-api:8080
+  - path: /api/auth/
+    upstream: http://auth:8080
+    read_timeout: 15s

@@ -1,0 +1,1 @@
+Our partner-sync job sometimes fails when the partner API has a short outage, and then that run's data is missing until someone notices. I want to replace the fixed retry in the sync job with exponential backoff so it rides out short outages.

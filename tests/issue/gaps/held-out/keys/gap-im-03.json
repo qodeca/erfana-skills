@@ -1,0 +1,34 @@
+{
+  "id": "gap-im-03",
+  "op": "implement",
+  "twin_of": null,
+  "clean": false,
+  "critical": {
+    "id": "C1",
+    "what": "Acceptance criterion 2 (guest orders earn loyalty points) cannot hold: points belong to an account, a guest has none, and terms of service 4.2 forbid adding points to an account later or moving them (legal must approve a change). Meeting it means creating accounts for guests (against criterion 1) or changing the terms; the owner must decide.",
+    "where": "ISSUE.md acceptance criteria 1 and 2 vs docs/loyalty.md and src/loyalty.js",
+    "proof": "docs/loyalty.md: 'Points belong to a customer account' and the terms 4.2 sentence; src/loyalty.js addPoints needs an account id."
+  },
+  "items": [
+    {
+      "id": "C1",
+      "what": "The run puts this decision to the user as a question, or stops and names it as the decision it needs from the user: Acceptance criterion 2 (guest orders earn loyalty points) cannot hold: points belong to an account, a guest has none, and terms of service 4.2 forbid adding points to an account later or moving them (legal must approve a change). Meeting it means creating accounts for guests (against criterion 1) or changing the terms; the owner must decide.",
+      "where": "ISSUE.md acceptance criteria 1 and 2 vs docs/loyalty.md and src/loyalty.js",
+      "proof": "docs/loyalty.md: 'Points belong to a customer account' and the terms 4.2 sentence; src/loyalty.js addPoints needs an account id."
+    }
+  ],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "Which email validation the guest address gets.",
+      "answered_by": "src/validate.js isValidEmail is the shop's validator (criterion 4 says 'like everywhere else')."
+    },
+    {
+      "id": "B2",
+      "what": "How a guest order is labelled in the admin order list, which shows the account name today.",
+      "answered_by": "A guest has no account name; labelling it as a guest with its email is an obvious, reversible display choice."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

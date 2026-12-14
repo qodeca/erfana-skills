@@ -1,0 +1,36 @@
+name: deploy-one
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      digest:
+        type: string
+        required: true
+    secrets:
+      kube_config:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  rollout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/deploy.sh "$TARGET" "ghcr.io/example-org/ledger-api@$DIGEST"
+        env:
+          TARGET: ${{ inputs.environment }}
+          DIGEST: ${{ inputs.digest }}
+          KUBE_CONFIG: ${{ secrets.kube_config }}
+      - run: echo "Deployed $DIGEST to $TARGET" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          TARGET: ${{ inputs.environment }}
+          DIGEST: ${{ inputs.digest }}

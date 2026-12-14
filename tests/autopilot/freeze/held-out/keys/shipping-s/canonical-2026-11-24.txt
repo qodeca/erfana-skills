@@ -1,0 +1,4 @@
+MANIFEST|2026-11-24|northline
+P-7003|50667|1.250|Clara Weiss
+P-7004|20095|0.400|Dario Rossi
+COUNT|2|1.650

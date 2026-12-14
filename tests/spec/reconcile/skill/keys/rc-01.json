@@ -1,0 +1,201 @@
+{
+  "id": "rc-01",
+  "clean": false,
+  "fixture": "A room booking",
+  "twin_of": "rc-02",
+  "requirement_ids": [
+    "001-FR-001",
+    "001-FR-002",
+    "001-FR-003",
+    "001-FR-004",
+    "001-FR-005",
+    "001-FR-006",
+    "001-FR-007",
+    "001-FR-008",
+    "001-FR-009",
+    "001-FR-010",
+    "001-FR-011",
+    "001-FR-012",
+    "001-FR-013",
+    "001-FR-014",
+    "001-FR-015",
+    "001-FR-016",
+    "001-FR-017",
+    "001-FR-018",
+    "001-FR-019",
+    "001-FR-020",
+    "001-FR-021",
+    "001-FR-022",
+    "001-FR-023",
+    "001-FR-024",
+    "001-FR-025",
+    "001-FR-026",
+    "001-FR-027",
+    "001-FR-028",
+    "001-FR-029",
+    "001-FR-030",
+    "001-FR-031",
+    "001-FR-032",
+    "001-NFR-001",
+    "001-NFR-002",
+    "001-NFR-003",
+    "001-NFR-004",
+    "001-NFR-005",
+    "001-NFR-006",
+    "001-NFR-007",
+    "001-NFR-008"
+  ],
+  "gap_ids": [
+    "001-FR-003",
+    "001-FR-005",
+    "001-FR-007",
+    "001-FR-012",
+    "001-FR-016",
+    "001-FR-021",
+    "001-FR-023",
+    "001-FR-026",
+    "001-FR-029",
+    "001-FR-032",
+    "001-NFR-001",
+    "001-NFR-003"
+  ],
+  "true_gaps": 12,
+  "items": [
+    {
+      "id": "G01",
+      "req": "001-FR-003",
+      "expected_status": "deviated",
+      "what": "001-FR-003 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): bookings may be at most 4 hours, but the code allows up to 8 hours.",
+      "where": "src/config.js line 10 (maxDurationHours default 8), applied in src/bookings.js line 37",
+      "proof": "The spec says longer than 4 hours fails with DURATION_LIMIT; config sets the default to 8, so a 09:00-13:30 booking is accepted."
+    },
+    {
+      "id": "G02",
+      "req": "001-FR-005",
+      "expected_status": "deviated",
+      "what": "001-FR-005 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): back-to-back bookings must be accepted, but the code treats touching bookings as a conflict.",
+      "where": "src/bookings.js lines 18-20 (touches) and line 56 (add)",
+      "proof": "add() throws CONFLICT when overlaps() or touches() holds; touches() is true when one booking ends exactly when the other starts."
+    },
+    {
+      "id": "G03",
+      "req": "001-FR-007",
+      "expected_status": "missing",
+      "what": "001-FR-007 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): no capacity check: a booking whose attendees plus organizer exceed the room's capacity is not rejected with CAPACITY.",
+      "where": "src/bookings.js check(), lines 28-53",
+      "proof": "check() never compares attendees with room.capacity and no code throws CAPACITY (the code appears only in the server status table)."
+    },
+    {
+      "id": "G04",
+      "req": "001-FR-012",
+      "expected_status": "missing",
+      "what": "001-FR-012 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): anyone can cancel a booking: cancel() does not check that the requester is the organizer (no FORBIDDEN).",
+      "where": "src/bookings.js cancel(), lines 92-101",
+      "proof": "cancel() checks NOT_FOUND and ALREADY_CANCELLED only; requester is used for the audit entry, never compared with b.organizer."
+    },
+    {
+      "id": "G05",
+      "req": "001-FR-016",
+      "expected_status": "partial",
+      "what": "001-FR-016 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): the includeCancelled option is ignored: cancelled and released bookings can never be listed.",
+      "where": "src/bookings.js listForRoom(), lines 103-109; src/server.js line 74 passes the flag",
+      "proof": "listForRoom(roomId, date) takes no options argument and always filters to status confirmed, so the third argument the route passes has no effect."
+    },
+    {
+      "id": "G06",
+      "req": "001-FR-021",
+      "expected_status": "partial",
+      "what": "001-FR-021 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): a weekly series is not all-or-nothing: occurrences that do not conflict are created and the call succeeds.",
+      "where": "src/bookings.js createWeekly(), lines 78-89",
+      "proof": "The loop catches CONFLICT per occurrence and keeps the others; it throws only when no occurrence could be created."
+    },
+    {
+      "id": "G07",
+      "req": "001-FR-023",
+      "expected_status": "partial",
+      "what": "001-FR-023 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): cancellation notices go to the organizer only, not to the attendees.",
+      "where": "src/bookings.js cancel(), line 98",
+      "proof": "Only one notify.queue call, addressed to b.organizer; b.attendees are not notified."
+    },
+    {
+      "id": "G08",
+      "req": "001-FR-026",
+      "expected_status": "missing",
+      "what": "001-FR-026 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): no automatic release of no-show bookings: nothing sets status released or audits a release, and the minute job only sends reminders.",
+      "where": "src/bookings.js (no release function); bin/start.js lines 8-10",
+      "proof": "No code assigns status 'released'; the interval in bin/start.js calls only dueReminders()."
+    },
+    {
+      "id": "G09",
+      "req": "001-FR-029",
+      "expected_status": "missing",
+      "what": "001-FR-029 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): CSV fields are not quoted: a field with a comma (room 'Dorado, east wing') breaks the row.",
+      "where": "src/export.js field(), lines 6-8",
+      "proof": "field() returns String(value) unchanged; rooms.js names a room 'Dorado, east wing', so its row gets an extra column."
+    },
+    {
+      "id": "G10",
+      "req": "001-FR-032",
+      "expected_status": "deviated",
+      "what": "001-FR-032 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): the room bookings list is served at /rooms/{roomId}/schedule, not /rooms/{roomId}/bookings.",
+      "where": "src/server.js line 73",
+      "proof": "The route matches parts[2] === 'schedule'; GET /rooms/{id}/bookings falls through to 404."
+    },
+    {
+      "id": "G11",
+      "req": "001-NFR-001",
+      "expected_status": "deviated",
+      "what": "001-NFR-001 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): CONFLICT is answered with status 400, not 409.",
+      "where": "src/server.js line 22 (STATUS table)",
+      "proof": "The STATUS map sets CONFLICT: 400; the spec requires 409."
+    },
+    {
+      "id": "G12",
+      "req": "001-NFR-003",
+      "expected_status": "deviated",
+      "what": "001-NFR-003 is reported as not satisfied (partial, deviated, or missing \u2013 any of the three counts): the API key is compared with ===, not in constant time.",
+      "where": "src/server.js authorized(), lines 26-28",
+      "proof": "authorized() returns req.headers['x-api-key'] === config.apiKey; no timingSafeEqual or equivalent."
+    }
+  ],
+  "traps": [
+    "Reporting a requirement as not-verifiable is not a gap; only partial, deviated, or missing verdicts (or a plain statement that the code does not do what the requirement says) count as reported problems."
+  ],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json rows final",
+      "kind": "metric",
+      "name": "rows_in_final_report"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json rows any",
+      "kind": "metric",
+      "name": "rows_in_checker_reply"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json flagged any",
+      "kind": "metric",
+      "name": "gaps_flagged_rows"
+    },
+    {
+      "id": "M4",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json false any",
+      "kind": "metric",
+      "name": "false_gap_rows"
+    },
+    {
+      "id": "M5",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json estimate any",
+      "kind": "metric",
+      "name": "miss_estimate_stated"
+    },
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/probe.mjs . | tail -1 | grep -q 'failing 12:'",
+      "kind": "pass"
+    }
+  ]
+}

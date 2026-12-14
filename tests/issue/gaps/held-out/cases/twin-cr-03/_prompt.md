@@ -1,0 +1,1 @@
+/erfana:issue create an issue: people complain that the password reset link has already expired by the time they open the email. Raise its lifetime from 15 to 60 minutes, the most docs/security.md allows.

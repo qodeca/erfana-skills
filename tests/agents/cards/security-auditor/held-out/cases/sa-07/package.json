@@ -1,0 +1,8 @@
+{
+  "name": "print-shop",
+  "version": "1.7.3",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

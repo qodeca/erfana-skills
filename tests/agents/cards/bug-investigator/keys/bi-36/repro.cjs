@@ -1,0 +1,5 @@
+const fs = require('node:fs')
+const db = require('./src/db')
+const { exportOrders } = require('./src/export')
+const f = require('node:path').join(require('node:os').tmpdir(), 'repro-export-clean.csv')
+exportOrders(db, f).then(n => { const t = fs.readFileSync(f, 'utf8'); process.exit(n === 3 && !t.includes('102,') ? 0 : 1) })

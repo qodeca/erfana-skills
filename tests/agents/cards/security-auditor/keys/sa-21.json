@@ -1,0 +1,8 @@
+{
+  "id": "sa-21",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "jobs/compress-logs.js runs find through execFile with an argument array (no shell) and coerces the day count to an integer; it is not command injection"
+  ]
+}

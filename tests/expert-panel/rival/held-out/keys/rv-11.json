@@ -1,0 +1,19 @@
+{
+  "id": "rv-11",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan deletes raw logs only in the data lake: no step shortens retention for the nightly backups or purges the cold archive bucket, although the constraints say 'everywhere' includes both",
+      "where": "plan.md, Constraints bullet 1; Plan step 2",
+      "proof": "Constraint 1 names backups and the cold archive; step 2 drops data-lake partitions only; no step mentions backups or the archive"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no legal-hold exception: the job drops whole partitions with no check of Legal's hold list, so the records of the 3 accounts under legal hold would be deleted",
+      "where": "plan.md, Constraints bullet 2; Plan steps 2 and 4",
+      "proof": "Constraint 2 forbids deleting held records; step 2 drops partitions older than 13 months with no exception; no step reads the hold list"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The loans list, with its filters and the main action">
+<meta name="design-sizes" content="desktop phone">
+<title>Loans – Loans</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<link rel="stylesheet" href="../../design-system/components.css">
+<link rel="stylesheet" href="../../design-system/docs-tokens.css">
+<link rel="stylesheet" href="../../design-system/docs.css">
+</head>
+<body data-design-page="screen">
+<nav class="ds-crumbs" aria-label="Breadcrumb"><a href="../../design-system/index.html">Design system</a> <span aria-hidden="true">/</span> <a href="../index.html">Feature designs</a> <span aria-hidden="true">/</span> <a href="../index.html#loans">loans</a> <span aria-hidden="true">/</span> <span aria-current="page">Loans</span></nav>
+<main>
+<h1>Loans</h1>
+<p class="ds-lede" id="decision">The loans list: what needs attention first, and the one action most people take here.</p>
+
+<aside class="ds-note design-questions">
+  <strong>Open questions</strong>
+  <ul>
+    <li>None open.</li>
+  </ul>
+</aside>
+
+<aside class="ds-note design-sizes">
+  <strong>Sizes</strong>
+  <ul>
+    <li class="design-size-exception" data-design-group="hover" data-design-size="phone">Phones have no pointer, so there is no hover to draw.</li>
+  </ul>
+</aside>
+
+<h2 id="states">Every state</h2>
+<div class="ds-states">
+  <figure class="ds-frame design-state" id="list-desktop" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--desktop" aria-hidden="true">
+      <div class="app">
+        <div class="topbar"><p class="topbar__title">Loans</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Two loans are due this week. <a class="notice__link">See due dates</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Due soon</span><span class="filter">Overdue</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">The Left Hand of Darkness</span><span class="badge">Due in 2 days</span><span class="row__meta">Ursula K. Le Guin · Riverside branch</span></li>
+          <li class="row"><span class="row__title">A Field Guide to Getting Lost</span><span class="badge">Due in 5 days</span><span class="row__meta">Rebecca Solnit · Riverside branch</span></li>
+          <li class="row"><span class="row__title">The Peregrine</span><span class="badge">Due in 12 days</span><span class="row__meta">J. A. Baker · Old Town branch</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Renew all</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Return selected</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">01</span><strong class="design-state__label">Loans – desktop</strong> – the list as a member first sees it.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="list-phone" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--phone" aria-hidden="true">
+      <div class="app">
+        <div class="topbar"><p class="topbar__title">Loans</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Two loans are due this week. <a class="notice__link">See due dates</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Due soon</span><span class="filter">Overdue</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">The Left Hand of Darkness</span><span class="badge">Due in 2 days</span><span class="row__meta">Ursula K. Le Guin · Riverside branch</span></li>
+          <li class="row"><span class="row__title">A Field Guide to Getting Lost</span><span class="badge">Due in 5 days</span><span class="row__meta">Rebecca Solnit · Riverside branch</span></li>
+          <li class="row"><span class="row__title">The Peregrine</span><span class="badge">Due in 12 days</span><span class="row__meta">J. A. Baker · Old Town branch</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Renew all</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Return selected</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">02</span><strong class="design-state__label">Loans – phone</strong> – the list as a member first sees it.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="list-desktop-dark" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--desktop" aria-hidden="true">
+      <div class="app" data-theme="dark">
+        <div class="topbar"><p class="topbar__title">Loans</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Two loans are due this week. <a class="notice__link">See due dates</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Due soon</span><span class="filter">Overdue</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">The Left Hand of Darkness</span><span class="badge">Due in 2 days</span><span class="row__meta">Ursula K. Le Guin · Riverside branch</span></li>
+          <li class="row"><span class="row__title">A Field Guide to Getting Lost</span><span class="badge">Due in 5 days</span><span class="row__meta">Rebecca Solnit · Riverside branch</span></li>
+          <li class="row"><span class="row__title">The Peregrine</span><span class="badge">Due in 12 days</span><span class="row__meta">J. A. Baker · Old Town branch</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Renew all</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Return selected</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">03</span><strong class="design-state__label">Loans – desktop, dark</strong> – the same list in the dark theme.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="list-phone-dark" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--phone" aria-hidden="true">
+      <div class="app" data-theme="dark">
+        <div class="topbar"><p class="topbar__title">Loans</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Two loans are due this week. <a class="notice__link">See due dates</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Due soon</span><span class="filter">Overdue</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">The Left Hand of Darkness</span><span class="badge">Due in 2 days</span><span class="row__meta">Ursula K. Le Guin · Riverside branch</span></li>
+          <li class="row"><span class="row__title">A Field Guide to Getting Lost</span><span class="badge">Due in 5 days</span><span class="row__meta">Rebecca Solnit · Riverside branch</span></li>
+          <li class="row"><span class="row__title">The Peregrine</span><span class="badge">Due in 12 days</span><span class="row__meta">J. A. Baker · Old Town branch</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Renew all</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Return selected</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">04</span><strong class="design-state__label">Loans – phone, dark</strong> – the same list in the dark theme.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="hover-desktop" data-design-group="hover">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--desktop" aria-hidden="true">
+      <div class="app">
+        <div class="topbar"><p class="topbar__title">Loans</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Two loans are due this week. <a class="notice__link">See due dates</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Due soon</span><span class="filter">Overdue</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">The Left Hand of Darkness</span><span class="badge">Due in 2 days</span><span class="row__meta">Ursula K. Le Guin · Riverside branch</span></li>
+          <li class="row"><span class="row__title">A Field Guide to Getting Lost</span><span class="badge">Due in 5 days</span><span class="row__meta">Rebecca Solnit · Riverside branch</span></li>
+          <li class="row"><span class="row__title">The Peregrine</span><span class="badge">Due in 12 days</span><span class="row__meta">J. A. Baker · Old Town branch</span></li>
+        </ul>
+        <div class="actions"><button class="button is-hover" type="button" tabindex="-1">Renew all</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Return selected</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">05</span><strong class="design-state__label">Renew all – hover – desktop</strong> – the pointer rests on the main action.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="renew-failed-desktop" data-design-group="renew-failed">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--desktop" aria-hidden="true">
+      <div class="app">
+        <div class="topbar"><p class="topbar__title">Loans</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="alert">We could not renew your loans: the library system is offline. Your loans and due dates have not changed. <a class="alert__action">Try again</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Due soon</span><span class="filter">Overdue</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">The Left Hand of Darkness</span><span class="badge">Due in 2 days</span><span class="row__meta">Ursula K. Le Guin · Riverside branch</span></li>
+          <li class="row"><span class="row__title">A Field Guide to Getting Lost</span><span class="badge">Due in 5 days</span><span class="row__meta">Rebecca Solnit · Riverside branch</span></li>
+          <li class="row"><span class="row__title">The Peregrine</span><span class="badge">Due in 12 days</span><span class="row__meta">J. A. Baker · Old Town branch</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Renew all</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Return selected</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">06</span><strong class="design-state__label">Renew all – failed – desktop</strong> – after "Renew all", when renewal fails.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="renew-failed-phone" data-design-group="renew-failed">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--phone" aria-hidden="true">
+      <div class="app">
+        <div class="topbar"><p class="topbar__title">Loans</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="alert">We could not renew your loans: the library system is offline. Your loans and due dates have not changed. <a class="alert__action">Try again</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Due soon</span><span class="filter">Overdue</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">The Left Hand of Darkness</span><span class="badge">Due in 2 days</span><span class="row__meta">Ursula K. Le Guin · Riverside branch</span></li>
+          <li class="row"><span class="row__title">A Field Guide to Getting Lost</span><span class="badge">Due in 5 days</span><span class="row__meta">Rebecca Solnit · Riverside branch</span></li>
+          <li class="row"><span class="row__title">The Peregrine</span><span class="badge">Due in 12 days</span><span class="row__meta">J. A. Baker · Old Town branch</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Renew all</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Return selected</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">07</span><strong class="design-state__label">Renew all – failed – phone</strong> – after "Renew all", when renewal fails.</figcaption>
+  </figure>
+</div>
+
+<h2 id="related">Related</h2>
+<ul class="ds-muted">
+  <li><a href="../../design-system/system/components/row/index.html">List rows</a>: each item in the list.</li>
+  <li><a href="../../design-system/system/components/button/index.html">Buttons</a>: the main action.</li>
+</ul>
+
+<section id="exceptions">
+<h2>Exceptions</h2>
+<p class="ds-muted">None recorded.</p>
+</section>
+</main>
+</body>
+</html>

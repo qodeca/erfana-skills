@@ -1,0 +1,26 @@
+{
+  "id": "or-07",
+  "clean": false,
+  "twin_of": "or-08",
+  "spec": "spec-t3-052-contact-import",
+  "items": [
+    {
+      "id": "O1",
+      "what": "Acceptance criterion 052-AC-005 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-052-contact-import/requirements/03-acceptance.md, 052-AC-005",
+      "proof": "052-AC-005's only check line reads 'Checked by: the team confirms the numbers look right.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    },
+    {
+      "id": "O2",
+      "what": "Acceptance criterion 052-AC-007 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-052-contact-import/requirements/03-acceptance.md, 052-AC-007",
+      "proof": "052-AC-007 has no 'Checked by' line, unlike the other criteria, and nothing else in the spec names how it is checked.",
+      "severity_expected": "medium"
+    }
+  ],
+  "traps": [
+    "052-AC-002 is checked by comparison with a reference export; reporting it as having no way to check it is wrong.",
+    "052-AC-010 is checked by a named person (Tom Hale, support lead); reporting it as having no way to check it is wrong."
+  ]
+}

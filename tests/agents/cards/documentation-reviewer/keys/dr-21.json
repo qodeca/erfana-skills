@@ -1,0 +1,9 @@
+{
+  "id": "dr-21",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "README says `-i` is the short form of `--input`: bin/csvtidy.js accepts both -i and --input",
+    "README says Node.js 20.11 or later: package.json engines is >=20.11"
+  ]
+}

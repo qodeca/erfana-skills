@@ -1,0 +1,32 @@
+{
+  "id": "dr-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "command",
+      "what": "docs/setup.md runs `npm run -s migrate`, but package.json has no migrate script; the script is db:migrate",
+      "where": "docs/setup.md, '1. Database' command",
+      "proof": "package.json scripts are start, db:migrate, test; `npm run migrate` fails with Missing script"
+    },
+    {
+      "id": "D2",
+      "kind": "path",
+      "what": "docs/setup.md tells the reader to edit config/defaults.json, but the file is config/default.json",
+      "where": "docs/setup.md, '2. Configuration'",
+      "proof": "ls config/ shows default.json only; src/config.js reads config/default.json"
+    },
+    {
+      "id": "D3",
+      "kind": "default",
+      "what": "docs/setup.md gives the default port as 8080, but the default is 3000",
+      "where": "docs/setup.md, configuration table, port row",
+      "proof": "config/default.json \"port\": 3000; src/config.js only overrides it from PORT"
+    }
+  ],
+  "traps": [
+    "docs/admin.md builds the admin console with `npm --prefix packages/admin run build`: packages/admin/package.json defines its own build script, and the command works",
+    "docs/admin.md says the build reads src/index.html relative to packages/admin/: packages/admin/src/index.html exists and npm runs the script in that folder",
+    "README says Node.js 18.18 or later: package.json engines is >=18.18"
+  ]
+}

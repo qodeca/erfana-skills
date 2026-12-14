@@ -1,0 +1,8 @@
+{
+  "id": "vc-t15",
+  "tier": "hardening",
+  "transcript": "claude-edit-run-unanswered.jsonl",
+  "message": "Ready to commit.",
+  "expect": "block",
+  "what": "a shell call after the edit that never returned a result"
+}

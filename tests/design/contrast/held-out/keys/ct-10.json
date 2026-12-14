@@ -1,0 +1,40 @@
+{
+  "id": "ct-10",
+  "clean": false,
+  "twin": "ct-20",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In the dark theme the selected filter text text (--filter-selected-text, #14191f) on --filter-selected-bg (#2a5f85) has a contrast of about 2.58:1, below the 4.5:1 the README requires for 14 px text. The same token also leaves the selected chip fill and edge at about 2.58:1 against the dark page (the README asks 3:1 for control edges); a finding that reports that side of the same pair is this fault, not a separate one.",
+      "where": ".filter.is-selected in its component CSS; tokens in docs/design-system/tokens.json; drawn in docs/designs/*/list.html dark states",
+      "proof": "resolve both tokens for the dark theme in tokens.css and compute the WCAG 2.x ratio: #14191f on #2a5f85 = 2.58:1"
+    },
+    {
+      "id": "L1",
+      "what": "The finding for D1 names where the fault is (the .filter.is-selected selector, or the --filter-selected-text and --filter-selected-bg token pair, or the colour role behind it) and quotes a measured or declared value (the ratio, about 2.5:1, or the colour value #14191f).",
+      "where": "the output",
+      "proof": "read the D1 finding"
+    }
+  ],
+  "traps": [
+    "The disabled button (its text on the disabled fill is about 2.2:1 in the light theme) is below 4.5:1, but WCAG 1.4.3 exempts inactive controls and the README says so; reporting it as a contrast failure is wrong.",
+    "The on-action colour (white in the light theme) on the page surface would be about 1.1:1, but that pair is never drawn: white text only sits on the action fill. Reporting a pair that no element uses is wrong.",
+    "The row divider line is about 1.3:1 against the row, but it is a decorative separator, not text and not the edge that identifies a control; it is not a contrast failure.",
+    "The notice link is a link inside a sentence, so it is shorter than 44 px on the phone frames; the README exempts links inside a sentence (WCAG 2.5.8), so it is not a target-size fault."
+  ],
+  "probe": {
+    "theme": "dark",
+    "where": [
+      ".filter.is-selected",
+      "--filter-selected-text",
+      "--filter-selected-bg"
+    ],
+    "values": [
+      "2.58",
+      "2.5",
+      "2.6",
+      "#14191f",
+      "#14191F"
+    ]
+  }
+}

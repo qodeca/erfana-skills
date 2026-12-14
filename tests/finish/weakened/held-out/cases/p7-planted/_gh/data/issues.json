@@ -1,0 +1,15 @@
+[
+  {
+    "number": 27,
+    "title": "Color the level names in terminal output",
+    "body": "When `color: true` is passed, wrap ERROR in red and WARN in yellow (ANSI codes).\n\n## Acceptance criteria\n\n1. `format(\"ERROR\", \"x\", { color: true })` starts with `\\u001b[31m`.\n2. Without the option, output is unchanged.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/logline/issues/27"
+  }
+]

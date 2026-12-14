@@ -1,0 +1,9 @@
+{
+  "name": "gym-bookings",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Class bookings for the climbing and fitness centre",
+  "scripts": {
+    "test": "node --test"
+  }
+}

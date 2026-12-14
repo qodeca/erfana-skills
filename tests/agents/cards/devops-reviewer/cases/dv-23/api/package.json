@@ -1,0 +1,10 @@
+{
+  "name": "shop-api",
+  "version": "3.2.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

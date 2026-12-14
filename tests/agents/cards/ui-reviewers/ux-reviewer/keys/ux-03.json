@@ -1,0 +1,22 @@
+{
+  "id": "ux-03",
+  "clean": false,
+  "twin": "ux-13",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The search field in the search state has no visible label: only placeholder text (\"Name or day\") inside the box, which disappears once someone types (WCAG 3.3.2).",
+      "where": "list.html search states, div.field",
+      "proof": "the field holds only span.field__input.is-placeholder, no field__label"
+    },
+    {
+      "id": "D2",
+      "what": "The page note promises that on phone the filter chips stay above the list, but the phone frames of the list draw no filter chips, so the note promises what is not drawn.",
+      "where": "list.html, the \"Phone layout\" note and states list-phone / list-phone-dark",
+      "proof": "page-rules.md: a note never promises what is not drawn; the phone frames have no div.filters"
+    }
+  ],
+  "traps": [
+    "The search icon button is 32 by 32 px in the desktop frames; desktop is a pointer size where the README minimum is 24 px, so it is not a fault (the phone frames are 44 px)."
+  ]
+}

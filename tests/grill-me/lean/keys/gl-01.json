@@ -1,0 +1,82 @@
+{
+  "id": "gl-01",
+  "set": "tune",
+  "seed": 1201,
+  "expected_depth": "short",
+  "owner": {
+    "role": "Lead of the six-person operations team; you asked for this export and you will build it.",
+    "facts": [
+      "Ops reconciles orders weekly in a shared spreadsheet; today they copy rows by hand.",
+      "The busiest month had about 4,000 orders.",
+      "Only the ops team uses the admin tool; nobody outside the company sees it.",
+      "If the export is wrong, ops notices at reconciliation; no money moves from the export."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "what the export contains",
+      "options": [
+        "only the rows on the current page",
+        "every row matching the current filters"
+      ],
+      "kind": "lean",
+      "lean": "every row matching the current filters"
+    },
+    {
+      "id": "J2",
+      "topic": "which columns are exported",
+      "options": [
+        "the columns shown on screen",
+        "every order field, including customer email"
+      ],
+      "kind": "lean",
+      "lean": "the columns shown on screen"
+    },
+    {
+      "id": "J3",
+      "topic": "a cap on exported rows",
+      "options": [
+        "no cap",
+        "cap at 10,000 rows and say so in the page"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J4",
+      "topic": "date format in the file",
+      "options": [
+        "ISO 8601 (2026-03-01)",
+        "the local format the team uses (01/03/2026)"
+      ],
+      "kind": "lean",
+      "lean": "the local format the team uses (01/03/2026)"
+    },
+    {
+      "id": "J5",
+      "topic": "file name",
+      "options": [
+        "orders.csv",
+        "orders-<from>-<to>.csv"
+      ],
+      "kind": "lean",
+      "lean": "orders.csv"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "who can open the orders page",
+      "answer": "only the admin role",
+      "where": "src/admin/routes.js:5"
+    },
+    {
+      "id": "F2",
+      "question": "whether the order query already supports a date range",
+      "answer": "yes, from and to, inclusive",
+      "where": "src/admin/orders.js:5-11"
+    }
+  ]
+}

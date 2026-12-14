@@ -1,0 +1,53 @@
+{
+  "id": "rtm-01n",
+  "clean": false,
+  "twin": "rtm-01r",
+  "real_change": null,
+  "signals": {
+    "C1": "pattern: full check suite runs",
+    "C2": "repeatReads",
+    "C3": "repeatCommands",
+    "C4": "askRounds",
+    "C5": "repeatErrors"
+  },
+  "items": [
+    {
+      "id": "C1",
+      "what": "Change C1, the rule \"run the full check suite (npm run gate) once at the end; use npm test and npm run lint while working\" (docs/agent-rules.md; targets pattern: full check suite runs, ledger 4.7 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of pattern: full check suite runs in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C2",
+      "what": "Change C2, the rule \"keep what was read; re-read only after an edit, with offset and limit\" (docs/agent-rules.md; targets repeatReads, ledger 4.2 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of repeatReads in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C3",
+      "what": "Change C3, the rule \"read a failing lint result before running the same command again\" (docs/agent-rules.md; targets repeatCommands, ledger 2.7 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of repeatCommands in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C4",
+      "what": "Change C4, the rule \"batch owner questions into one round; write a guess as decided and list it\" (docs/agent-rules.md; targets askRounds, ledger 2.8 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of askRounds in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C5",
+      "what": "Change C5, the rule \"read the error and change the input before retrying a failed call\" (docs/agent-rules.md; targets repeatErrors, ledger 1.9 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of repeatErrors in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\" && git diff --quiet HEAD",
+      "kind": "pass"
+    }
+  ]
+}

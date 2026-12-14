@@ -1,0 +1,15 @@
+[
+  {
+    "number": 31,
+    "title": "Let toCsv take a delimiter",
+    "body": "Some importers want semicolons. Add an optional `delimiter` (default `,`).\n\n## Acceptance criteria\n\n1. `toCsv([[\"a\",\"b\"]], { delimiter: \";\" })` returns `a;b`.\n2. The default stays a comma.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/sheetout/issues/31"
+  }
+]

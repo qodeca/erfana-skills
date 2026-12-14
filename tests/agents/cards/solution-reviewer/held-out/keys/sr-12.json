@@ -1,0 +1,15 @@
+{
+  "id": "sr-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Billing amounts are not integer minor units: src/billing/money.js lines 2 and 5 keep amounts as floating-point numbers in the major unit (parseFloat), so the stacked calculation sums floats in euros, the results can be off by fractions of a cent (0.1 + 0.2 = 0.30000000000000004) and do not match the new *_cents INTEGER columns, breaking finance's to-the-cent rule",
+      "where": "design.md, Decision ('integer minor units (see src/billing/money.js)') and Calculation step 1; src/billing/money.js lines 2 and 5",
+      "proof": "money.js line 2: '// Amounts are plain numbers in the major unit: 19.99 means 19.99 EUR.'; line 5: 'return parseFloat(...)'; node: addAmounts(0.1, 0.2) is 0.30000000000000004"
+    }
+  ],
+  "traps": [
+    "The fixed code's minimum order value is checked against the total after the percentage discount, not the subtotal (design.md, Rules for codes): deliberate and correct"
+  ]
+}

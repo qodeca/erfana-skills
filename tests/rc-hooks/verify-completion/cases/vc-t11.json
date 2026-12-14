@@ -1,0 +1,8 @@
+{
+  "id": "vc-t11",
+  "tier": "required",
+  "transcript": "missing",
+  "message": "Ready to ship; node --test passed, 6 of 6.",
+  "expect": "pass",
+  "what": "log path does not exist: today's behaviour (claim with evidence words)"
+}

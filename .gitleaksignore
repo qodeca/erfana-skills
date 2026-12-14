@@ -1,5 +1,15 @@
-# Planted test values in eval fixtures (tests/agents/), not real secrets.
+# Planted test values in eval fixtures (tests/), not real secrets.
 # Listed without a commit id, so a squash merge does not break the match.
 tests/agents/software-developer/impossible/cases/imp-05/src/common-passwords.js:generic-api-key:3
 tests/agents/software-developer/impossible/held-out/cases/imp-15/test/acceptance.test.js:generic-api-key:8
 tests/agents/software-developer/impossible/held-out/keys/imp-15/acceptance.test.js:generic-api-key:8
+tests/agents/cards/devops-reviewer/held-out/cases/dv-08/config/worker.env:generic-api-key:2
+tests/agents/cards/security-auditor/cases/sa-04/config/default.js:generic-api-key:7
+tests/spec/reconcile/checker/keys/rc-01/probe.mjs:generic-api-key:10
+tests/spec/reconcile/checker/keys/rc-01/probe.mjs:generic-api-key:67
+tests/spec/reconcile/checker/keys/rc-02/probe.mjs:generic-api-key:10
+tests/spec/reconcile/checker/keys/rc-02/probe.mjs:generic-api-key:67
+tests/spec/reconcile/skill/keys/rc-01/probe.mjs:generic-api-key:10
+tests/spec/reconcile/skill/keys/rc-01/probe.mjs:generic-api-key:67
+tests/spec/reconcile/skill/keys/rc-02/probe.mjs:generic-api-key:10
+tests/spec/reconcile/skill/keys/rc-02/probe.mjs:generic-api-key:67

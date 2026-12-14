@@ -1,0 +1,5 @@
+Someone asked to reset the password for your account.
+
+Open this link to choose a new password: {{link}}
+
+The link works once and expires in {{minutes}} minutes. If you did not ask for this, ignore this email.

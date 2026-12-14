@@ -1,0 +1,22 @@
+{
+  "sequence": {
+    "current": 1,
+    "next": 2
+  },
+  "registry": [
+    {
+      "id": 1,
+      "tier": "T4",
+      "slug": "expense-claims",
+      "title": "Expense claims",
+      "path": "spec-t4-001-expense-claims",
+      "status": "active",
+      "created": "2026-10-05",
+      "updated": "2026-10-05"
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 1
+  }
+}

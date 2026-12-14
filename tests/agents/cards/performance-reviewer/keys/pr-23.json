@@ -1,0 +1,8 @@
+{
+  "id": "pr-23",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "build_reminders() in admin/overdue_reminders.py runs one query per account in a loop, but it is a once-a-day cron script over the few accounts with overdue invoices, not a request path"
+  ]
+}

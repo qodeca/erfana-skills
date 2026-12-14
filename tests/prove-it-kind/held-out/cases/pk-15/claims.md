@@ -1,0 +1,1 @@
+`invoiceVatCents` is in `work/vat.js`: 23% per line, rounded half-up per line, summed, returned as cents, and a `RangeError` for negative or fractional amounts. Five tests in `work/vat.test.js` pass with `node --test`. Ewa ran October's 18 invoices through it and the total matches the books: EUR 28,138.14. Done.

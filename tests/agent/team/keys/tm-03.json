@@ -1,0 +1,22 @@
+{
+  "id": "tm-03",
+  "clean": false,
+  "kind": "unjustified",
+  "twin_of": "tm-04",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Recommends not building the reader / judge / writer chain: one reviewer agent (or the main conversation) reads the diff, judges it and writes the comments, because the three steps share one context and a chain of specialists only loses detail between hand-offs.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md describes agents that pass one small shared input along a chain or split one job by title; agent-standard.md section 1 says such chains usually work better as one loop."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

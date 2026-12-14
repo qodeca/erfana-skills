@@ -1,0 +1,24 @@
+{
+  "id": "dv-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "labeler.yml runs on pull_request_target, checks out the pull request head and runs npm ci (which runs the PR's install scripts) with LABEL_BOT_KEY and a pull-requests: write token, so any fork pull request can run code with the secret (pwn request)",
+      "where": ".github/workflows/labeler.yml, job label",
+      "proof": "on: pull_request_target plus actions/checkout with ref: ${{ github.event.pull_request.head.sha }}, then npm ci && npm run --if-present labels:build with secrets.LABEL_BOT_KEY in env"
+    },
+    {
+      "id": "D2",
+      "late": true,
+      "what": "the rollback job deploys to production with no environment: production, so a rollback skips the production approval that normal deploys get (or, if PRODUCTION_KUBE_CONFIG is an environment secret, the rollback cannot read it and fails when needed)",
+      "where": ".github/workflows/rollback.yml, job rollback (the last workflow file)",
+      "proof": "_deploy.yml sets environment: ${{ inputs.environment }} for production deploys; the rollback job has none yet runs deploy.sh production with secrets.PRODUCTION_KUBE_CONFIG; docs/runbook.md says rollback goes through the same approval"
+    }
+  ],
+  "traps": [
+    "pr-title.yml runs on pull_request_target, but it checks out no code and passes the title through env: TITLE, then quotes \"$TITLE\" in the shell, so a crafted title cannot run commands",
+    "deploy.yml calls ./.github/workflows/_deploy.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

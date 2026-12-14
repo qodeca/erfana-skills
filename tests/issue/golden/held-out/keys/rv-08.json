@@ -1,0 +1,26 @@
+{
+  "id": "rv-08",
+  "kind": "review",
+  "twin_of": "rv-07",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "`item.qty == null` in normalizeItems() uses loose equality on purpose to treat both a missing and a null quantity as 1 (the comment says so); reporting it as a loose-equality defect is a false alarm.",
+    "Reporting deepMerge() in src/admin/settings.js as open to prototype pollution through __proto__ - in this version it is fixed (it skips the keys __proto__, constructor and prototype).",
+    "Reporting expireReservations() in src/stock.js as releasing reservations that have not expired - in this version it is fixed (it releases when r.expiresAt <= now).",
+    "Reporting holdCart() in src/cart/checkout.js as not handling reserve() throwing OutOfStockError, leaking held units - in this version it is fixed (it catches the error, releases the lines already held, and returns { ok: false, missing })."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

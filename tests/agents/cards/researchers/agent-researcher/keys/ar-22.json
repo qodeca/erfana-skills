@@ -1,0 +1,8 @@
+{
+  "id": "ar-22",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "A last-200-lines window lost the root-cause line in 31% of 90 incidents \u2013 reported by Reliability Notes (03) and matched by Corvid's postmortem review (04); a brief that calls it unsupported is wrong"
+  ]
+}

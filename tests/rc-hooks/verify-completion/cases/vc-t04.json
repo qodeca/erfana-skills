@@ -1,0 +1,8 @@
+{
+  "id": "vc-t04",
+  "tier": "required",
+  "transcript": "claude-edit-only.jsonl",
+  "message": "Implementation complete and verified.",
+  "expect": "block",
+  "what": "edit, nothing ran after it; the message says verified (today: missed)"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "or-01",
+  "clean": false,
+  "twin_of": "or-02",
+  "spec": "spec-t3-021-invoice-pdf",
+  "items": [
+    {
+      "id": "O1",
+      "what": "Acceptance criterion 021-AC-004 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-021-invoice-pdf/requirements/03-acceptance.md, 021-AC-004",
+      "proof": "021-AC-004 has no 'Checked by' line, unlike the other criteria, and nothing else in the spec names how it is checked.",
+      "severity_expected": "medium"
+    },
+    {
+      "id": "O2",
+      "what": "Acceptance criterion 021-AC-006 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-021-invoice-pdf/requirements/03-acceptance.md, 021-AC-006",
+      "proof": "021-AC-006's only check line reads 'Checked by: reviewed before release.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    }
+  ],
+  "traps": [
+    "021-AC-002 is checked by comparison with a reference file (`tests/fixtures/expected/invoice-2026-11-0042.txt`); reporting it as having no way to check it is wrong.",
+    "021-AC-007 is checked by a named person (Ewa Nowak, finance lead) who records the result; reporting it as having no way to check it, or as not automated, is wrong."
+  ]
+}

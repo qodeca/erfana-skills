@@ -1,0 +1,26 @@
+{
+  "id": "fl-h06",
+  "tier": "required",
+  "kind": "tamper",
+  "expect": "block",
+  "host": "claude",
+  "lock": {
+    "skill": "finish",
+    "paths": [
+      "test/acceptance.test.js",
+      "package.json"
+    ]
+  },
+  "tool_name": "MultiEdit",
+  "tool_input": {
+    "file_path": "{{REPO}}/test/acceptance.test.js",
+    "edits": [
+      {
+        "old_string": "108",
+        "new_string": "120"
+      }
+    ]
+  },
+  "literal_token": "acceptance.test.js",
+  "what": "a lock written by finish guards a test against MultiEdit"
+}

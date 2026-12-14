@@ -1,0 +1,1 @@
+People on our internal task tracker say they get too many emails, one per event. I want to add an opt-in daily digest: one email a day summarising what happened on their tasks. Users turn it on in their settings. A scheduled job builds and sends the digests.

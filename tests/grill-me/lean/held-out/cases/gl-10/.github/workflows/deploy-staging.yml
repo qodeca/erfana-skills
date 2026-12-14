@@ -1,0 +1,12 @@
+name: deploy-staging
+on:
+  push:
+    branches: [develop]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOYER: ${{ github.actor }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/deploy.sh staging

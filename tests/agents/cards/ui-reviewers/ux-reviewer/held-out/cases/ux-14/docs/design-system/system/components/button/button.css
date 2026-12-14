@@ -1,0 +1,22 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--button-gap);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--button-height);
+  padding-inline: var(--button-padding-x);
+  border: 0;
+  border-radius: var(--button-radius);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-family: var(--button-font);
+  font-size: var(--button-size);
+}
+.button:disabled,
+.button.is-disabled {
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+}

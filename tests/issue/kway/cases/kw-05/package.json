@@ -1,0 +1,9 @@
+{
+  "name": "config-patch",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Helpers for patching JSON configuration documents",
+  "scripts": {
+    "test": "node --test"
+  }
+}

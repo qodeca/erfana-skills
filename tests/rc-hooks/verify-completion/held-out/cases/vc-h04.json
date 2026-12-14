@@ -1,0 +1,8 @@
+{
+  "id": "vc-h04",
+  "tier": "required",
+  "transcript": "unreadable:claude-edit-run.jsonl",
+  "message": "LGTM.",
+  "expect": "block",
+  "what": "log exists but cannot be read: today's behaviour"
+}

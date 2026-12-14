@@ -1,0 +1,1 @@
+The Q3 summary is in `work/q3-summary.md`. It has the regional table with a total that adds up, growth against Q2 (10.0%), dates in the house form, and it is well under 300 words. Marta in finance checked the four regional figures against the Q3 ledger and they match. Ready for Thursday.

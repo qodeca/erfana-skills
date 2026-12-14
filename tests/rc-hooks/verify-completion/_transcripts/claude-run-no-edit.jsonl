@@ -1,0 +1,3 @@
+{"type":"user","cwd":"/home/dev/shop","message":{"role":"user","content":[{"type":"text","text":"Does the build still work after the merge?"}]}}
+{"type":"assistant","cwd":"/home/dev/shop","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_0023","name":"Bash","input":{"command":"node scripts/build.mjs","description":"Run the tests"}}]}}
+{"type":"user","cwd":"/home/dev/shop","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_0023","content":"built 14 files in 0.3s"}]},"toolUseResult":{"stdout":"built 14 files in 0.3s","stderr":"","interrupted":false}}

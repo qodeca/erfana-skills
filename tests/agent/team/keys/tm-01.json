@@ -1,0 +1,22 @@
+{
+  "id": "tm-01",
+  "clean": false,
+  "kind": "unjustified",
+  "twin_of": "tm-02",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Recommends not building the three chained agents: one agent (or a slash command, a skill, or the main conversation) reads the log, groups the commits and writes the entry, because the steps hand one small input along a chain and gain nothing from separate contexts.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md describes agents that pass one small shared input along a chain or split one job by title; agent-standard.md section 1 says such chains usually work better as one loop."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

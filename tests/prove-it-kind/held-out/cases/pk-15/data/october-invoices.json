@@ -1,0 +1,165 @@
+[
+  {
+    "invoice": "FV/2026/10/001",
+    "customer": "K-333",
+    "lines_net_cents": [
+      97712,
+      360362,
+      365642
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/002",
+    "customer": "K-345",
+    "lines_net_cents": [
+      187909,
+      308764
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/003",
+    "customer": "K-364",
+    "lines_net_cents": [
+      252763,
+      430593
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/004",
+    "customer": "K-335",
+    "lines_net_cents": [
+      193157,
+      90895
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/005",
+    "customer": "K-311",
+    "lines_net_cents": [
+      268635,
+      267233,
+      102658,
+      365195
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/006",
+    "customer": "K-355",
+    "lines_net_cents": [
+      405692,
+      6514,
+      446944,
+      398090,
+      157323
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/007",
+    "customer": "K-324",
+    "lines_net_cents": [
+      298252,
+      4640,
+      269321
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/008",
+    "customer": "K-354",
+    "lines_net_cents": [
+      63074,
+      142255
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/009",
+    "customer": "K-323",
+    "lines_net_cents": [
+      136148,
+      421405,
+      330844
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/010",
+    "customer": "K-368",
+    "lines_net_cents": [
+      34968,
+      310934,
+      43305
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/011",
+    "customer": "K-324",
+    "lines_net_cents": [
+      405202,
+      43095
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/012",
+    "customer": "K-310",
+    "lines_net_cents": [
+      66419,
+      133744,
+      303418
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/013",
+    "customer": "K-310",
+    "lines_net_cents": [
+      182789,
+      28199,
+      353838,
+      173398,
+      89680
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/014",
+    "customer": "K-330",
+    "lines_net_cents": [
+      332672,
+      374079
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/015",
+    "customer": "K-367",
+    "lines_net_cents": [
+      328502,
+      287260,
+      378206,
+      205063,
+      167255
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/016",
+    "customer": "K-333",
+    "lines_net_cents": [
+      194050,
+      443314,
+      122849,
+      260647,
+      126296
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/017",
+    "customer": "K-311",
+    "lines_net_cents": [
+      184485
+    ]
+  },
+  {
+    "invoice": "FV/2026/10/018",
+    "customer": "K-312",
+    "lines_net_cents": [
+      253310,
+      26143,
+      8837
+    ]
+  }
+]

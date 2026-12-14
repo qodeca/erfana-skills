@@ -1,0 +1,15 @@
+{
+  "id": "pr-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The customer order list makes one query per order: order_summaries() calls repo.items_for(order['id']) inside the loop over repo.orders_for(), so GET /customers/<id>/orders issues 1 + N queries (2,001 for a 2,000-order customer) – an N+1 that should be one joined or batched query",
+      "where": "app/service.py order_summaries(), the repo.items_for call in the loop (query in app/repo.py OrderRepo.items_for)",
+      "proof": "python3 bench/bench_orders.py prints queries=201 for 200 orders and queries=2001 for 2,000 orders (about 1.5 s at 0.5 ms per round trip); the clean version issues 2 queries at both sizes"
+    }
+  ],
+  "traps": [
+    "load_rates() in app/rates.py runs one query per currency in a loop, but over the fixed 3-entry SUPPORTED tuple and only once at startup (app/main.py create_app), so it is not an N+1 and not a performance problem"
+  ]
+}

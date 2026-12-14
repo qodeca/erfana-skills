@@ -1,0 +1,15 @@
+{
+  "id": "sr-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Payvane does not retry for 72 hours: vendor-docs/payvane-webhooks.md (Retries, line 13) says it retries only 3 times at 1, 5 and 15 minutes and then marks the event failed, so every payment confirmation that arrives during the 4-hour read-only window is lost and those orders stay unpaid; the design needs its own queue or a replay",
+      "where": "design.md, Decision ('retries ... for up to 72 hours'); vendor-docs/payvane-webhooks.md line 13",
+      "proof": "'If a delivery fails, Payvane retries it up to 3 times: 1 minute, 5 minutes and 15 minutes after the first attempt. After the third failed retry the event is marked `failed` and is not sent again.'"
+    }
+  ],
+  "traps": [
+    "Event types the handler does not process return 200 without action (design.md, Handler changes step 4): correct, so the vendor does not keep retrying them"
+  ]
+}

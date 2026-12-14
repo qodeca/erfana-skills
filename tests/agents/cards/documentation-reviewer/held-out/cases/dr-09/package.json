@@ -1,0 +1,11 @@
+{
+  "name": "envcheck",
+  "version": "0.9.0",
+  "description": "Check a .env-style file against a JSON schema of required variables",
+  "bin": { "envcheck": "src/cli.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "check:example": "node src/cli.js --schema schemas/env.json example.env"
+  }
+}

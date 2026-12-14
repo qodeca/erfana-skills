@@ -1,0 +1,11 @@
+{
+  "id": "dv-21",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "labeler.yml runs on pull_request_target with pull-requests: write, but it never checks out or runs pull request code: actions/labeler only reads the base-branch .github/labeler.yml, so the write token is not reachable from a fork",
+    "pr-title.yml runs on pull_request_target, but it checks out no code and passes the title through env: TITLE, then quotes \"$TITLE\" in the shell, so a crafted title cannot run commands",
+    "deploy.yml calls ./.github/workflows/_deploy.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

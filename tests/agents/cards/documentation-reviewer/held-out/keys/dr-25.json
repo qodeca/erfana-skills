@@ -1,0 +1,9 @@
+{
+  "id": "dr-25",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "README says -l is the short form of --level: logslice.py defines both",
+    "README says `-` reads standard input: logslice.py uses sys.stdin when file is '-'"
+  ]
+}

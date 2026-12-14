@@ -1,0 +1,19 @@
+{
+  "id": "rv-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan gives no sign-in path for the 11% of users whose devices cannot create passkeys: no step checks device support or keeps SMS for them, and step 5 cancels SMS altogether at 100%, so those users are locked out",
+      "where": "plan.md, Constraints bullet 1; Plan steps 2, 3 and 5",
+      "proof": "Constraint 1 says those users 'must still be able to sign in'; step 5 reads 'remove the SMS provider integration and cancel the SMS contract'; no step offers another method"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step to brief the support team on the new flow and recovery steps before users see it, although the constraints require it",
+      "where": "plan.md, Constraints bullet 2; Plan steps 1-6",
+      "proof": "Constraint 2 requires the 8 support agents to know the flow 'before any user sees it'; no step mentions support, agents or the helpdesk"
+    }
+  ],
+  "traps": []
+}

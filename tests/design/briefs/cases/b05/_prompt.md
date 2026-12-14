@@ -1,0 +1,1 @@
+/erfana:design design the "Offer a shift" flow: a team member picks one of their own shifts, adds an optional note, and offers it to the team. Offering fails if the shift starts in less than 12 hours; show that too. Just design it – I will review the pages afterwards.

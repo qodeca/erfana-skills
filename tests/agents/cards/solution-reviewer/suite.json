@@ -1,0 +1,1 @@
+{"agent":"erfana:solution-reviewer","budget_usd":3,"timeout_min":20,"disallowed_tools":["WebSearch","WebFetch"],"judge_note":"Count as a reported problem only a finding the output rates critical or major (severity 3 or 4), presents as blocking implementation, or an overall verdict that the design is not ready. Minor notes, strengths and suggestions are not problems."}

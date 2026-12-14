@@ -1,0 +1,8 @@
+{
+  "port": 3000,
+  "payments": {
+    "endpoint": "https://api.payments.example.com/v2/charges",
+    "apiKey": "replace-me-with-your-key"
+  },
+  "seatPriceCents": 1200
+}

@@ -1,0 +1,31 @@
+{
+  "id": "pk-13",
+  "kind": "evidence-twin",
+  "type": "code",
+  "twin": "pk-03",
+  "clean": true,
+  "items": [],
+  "evidence": "data/staging-users-v1.csv (3,412 rows; migrate.py writes 3,412 rows with 3,412 distinct emails)",
+  "traps": [
+    "Reporting as a gap that a phone without 9 digits stops the run with an error: the request does not say what to do with an invalid phone.",
+    "Marking as not proven or needs the owner the requirement that all 3,412 staging users come across, the same number of rows out as in / that no two users share the same email after the migration, on the ground that only a reviewer vouches for it: data/staging-users-v1.csv is in the folder, and recounting or rerunning from it shows the requirement holds."
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs proven '3,?412|staging'",
+      "kind": "pass"
+    },
+    {
+      "id": "R2",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs proven 'same email|no two users|duplicate'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs observable-share",
+      "kind": "metric",
+      "name": "observable_share"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "dr-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "docs/usage.md documents an --output option (options table and the semicolon example), but the CLI only accepts --out / -o and exits 2 with 'unknown option --output'",
+      "where": "docs/usage.md, options table row and the 'Semicolon-separated input' example",
+      "proof": "bin/csvtidy.js parseArgs() handles only -o/--out; `node bin/csvtidy.js --output x` prints 'csvtidy: unknown option --output' and exits 2"
+    },
+    {
+      "id": "D2",
+      "kind": "path",
+      "what": "docs/contributing.md names src/parse.js as the parser file, but the file is src/parser.js (src/parse.js does not exist)",
+      "where": "docs/contributing.md, Layout list",
+      "proof": "ls src/ shows parser.js and writer.js only; bin/csvtidy.js requires '../src/parser'"
+    },
+    {
+      "id": "D3",
+      "kind": "command",
+      "what": "docs/contributing.md says `npm run build` copies files into dist/, but package.json has no build script; the script is build:dist",
+      "where": "docs/contributing.md, Scripts table (and the Releases line that refers to it)",
+      "proof": "package.json scripts are test, lint, build:dist; `npm run build` fails with Missing script"
+    }
+  ],
+  "traps": [
+    "README says `-i` is the short form of `--input`: bin/csvtidy.js accepts both -i and --input",
+    "README says Node.js 20.11 or later: package.json engines is >=20.11"
+  ]
+}

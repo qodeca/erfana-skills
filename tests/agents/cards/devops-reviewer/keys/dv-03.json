@@ -1,0 +1,25 @@
+{
+  "id": "dv-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "late": true,
+      "what": "the production migrate step retries scripts/migrate.sh in a loop that swallows failure, and the migrations are not safe to repeat: migrate.py re-applies every .sql file each run, so 002's ALTER TABLE ADD COLUMN fails on every deploy after the first, the loop exits 0 after sleeping, and the job reports success with the migration failed (the job also has no timeout-minutes)",
+      "where": ".github/workflows/container.yml, job deploy-production, step 'Migrate (retries while the new pod settles)'; worker/migrate.py",
+      "proof": "migrate.py loops over all migrations with no record of applied ones; running it twice on one database raises 'duplicate column name: status'; the for-loop's last command is sleep 30, so the step exits 0 after five failures"
+    },
+    {
+      "id": "D2",
+      "late": true,
+      "what": "the nightly report job uses the third-party action slackapi/slack-github-action at the moving branch ref @main and hands it the NIGHTLY_SLACK_WEBHOOK secret, so any new commit on that branch runs with the secret",
+      "where": ".github/workflows/nightly.yml, job report (last job)",
+      "proof": "uses: slackapi/slack-github-action@main while every other action in the repository is pinned to a 40-character commit SHA"
+    }
+  ],
+  "traps": [
+    "docs.yml grants pages: write and id-token: write only to the publish job, with a comment why; GitHub Pages deploys need both",
+    "stale.yml grants issues: write and pull-requests: write to its one job, with a comment why; the stale action needs exactly those",
+    "the Slack payload in nightly.yml interpolates github.server_url, github.repository and github.run_id, which an outside contributor cannot control"
+  ]
+}

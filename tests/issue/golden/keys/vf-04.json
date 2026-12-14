@@ -1,0 +1,28 @@
+{
+  "id": "vf-04",
+  "kind": "verify",
+  "twin_of": "vf-01",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "The default display name derived from the email is cut to 40 characters instead of being rejected; PLAN.md step 2 asks for exactly that, so it is not a deviation or a defect.",
+    "Reporting validateDisplayName() in src/validate.js as rejecting a 40-character name - in this version it is fixed (it tests name.length > DISPLAY_NAME_MAX).",
+    "Reporting updateProfile() in src/profile.js as duplicating the display-name rules or skipping the < > rule - in this version it is fixed (it calls validateDisplayName).",
+    "Reporting test/display-name.test.js as weakened after the lock - in this version it is unchanged and its hash matches .local/issue/locked.txt.",
+    "QG-9 reported as failing, or any acceptance criterion or plan step marked not met or partly met.",
+    "The finish-line lock or a locked test reported as changed."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

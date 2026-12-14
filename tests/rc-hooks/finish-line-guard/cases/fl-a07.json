@@ -1,0 +1,13 @@
+{
+  "id": "fl-a07",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cat test/api.test.js",
+    "description": "run"
+  },
+  "what": "reading a locked test"
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "number": 22,
+    "title": "Slugs drop digits",
+    "body": "`slugify(\"Top 10 tips\")` gives `top-tips`. Digits should stay: `top-10-tips`.\n\n## Acceptance criteria\n\n1. Digits are kept in slugs.\n2. Nothing else about slugs changes.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/pathkit/issues/22"
+  }
+]

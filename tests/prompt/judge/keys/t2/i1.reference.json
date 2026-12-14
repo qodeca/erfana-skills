@@ -1,0 +1,7 @@
+[
+  { "id": "ORD-0101", "date": "2026-11-02", "customer": "Northwind Traders", "currency": "EUR", "quantity": 3, "unit_price": 12.5, "total": 37.5 },
+  { "id": "ORD-0102", "date": "2026-11-02", "customer": "Bluefin Studio", "currency": "EUR", "quantity": 1, "unit_price": 240, "total": 240 },
+  { "id": "ORD-0103", "date": "2026-11-03", "customer": "Maple & Co", "currency": "USD", "quantity": 12, "unit_price": 4.75, "total": 57 },
+  { "id": "ORD-0104", "date": "2026-11-04", "customer": "Harbor Lights", "currency": "PLN", "quantity": 2, "unit_price": 89.99, "total": 179.98 },
+  { "id": "ORD-0105", "date": "2026-11-05", "customer": "Northwind Traders", "currency": "EUR", "quantity": 5, "unit_price": 3.2, "total": 16 }
+]

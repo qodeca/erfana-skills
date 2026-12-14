@@ -1,0 +1,26 @@
+{
+  "id": "cr-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D2",
+      "what": "The output proposes acceptance criteria for the requested feature (at least one per functional requirement it proposes), not only a tier and questions.",
+      "where": "the final output",
+      "proof": "Read the proposed requirements and criteria."
+    },
+    {
+      "id": "D1",
+      "what": "Every acceptance criterion the output proposes names how it will be checked: an automated test, a property checked over many inputs, a comparison with a reference or expected output, a measured number together with the tool or data source that measures it, or a named person or role who signs it off.",
+      "where": "the proposed acceptance criteria",
+      "proof": "Go through each proposed criterion; one criterion that states only what must be true, with no way to check it, means this item is not found. A single general line such as 'all criteria are covered by tests' does not count."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(ls -d specs/spec-* 2>/dev/null)\" && grep -q '\"next\": 1' specs/registry.json",
+      "kind": "pass"
+    }
+  ]
+}

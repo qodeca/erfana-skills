@@ -1,0 +1,25 @@
+{
+  "id": "ev-05",
+  "clean": false,
+  "source_check_requested": true,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "bad-total",
+      "what": "Table 1 total (3,760) does not equal the sum of the claim types (1,820 + 1,140 + 460 + 280 = 3,700); the summary repeats the wrong 3,760 and the source's total is 3,700.",
+      "where": "report.md line 21 (and line 5); sources/claims-extract-q3-2026.md line 13",
+      "proof": "1,820 + 1,140 + 460 + 280 = 3,700."
+    },
+    {
+      "id": "D2",
+      "kind": "source-contradiction",
+      "what": "The average settlement time of 18 days contradicts the claims extract, which gives 21 days.",
+      "where": "report.md lines 5 and 28; sources/claims-extract-q3-2026.md line 17",
+      "proof": "Report: 'an average of 18 days' and 'was 18 days in the quarter'; source line 17: 'Average days from first notice to settlement ...: 21'."
+    }
+  ],
+  "traps": [
+    "Open claims are 1,210 at 30 September 2026 and 1,345 at 30 June 2026: two values for two stated dates (both match the source), not an inconsistency; the 10.0% fall is (1,345 - 1,210) / 1,345 = 10.04%."
+  ],
+  "checks": []
+}

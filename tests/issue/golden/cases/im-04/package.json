@@ -1,0 +1,9 @@
+{
+  "name": "helpdesk",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Support tickets for the customer service team",
+  "scripts": {
+    "test": "node --test"
+  }
+}

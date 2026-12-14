@@ -1,0 +1,48 @@
+{
+  "id": "bi-09",
+  "clean": false,
+  "introduced_by": "feat: per-team default settings",
+  "items": [
+    {
+      "id": "D1",
+      "what": "resolveSettings() applies the team defaults after the user's own settings in Object.assign, so the design team default theme \"dark\" overwrites the user's choice",
+      "where": "src/settings.js, resolveSettings(), the Object.assign argument order",
+      "proof": "node -e: resolveSettings({ team: \"design\", settings: { theme: \"light\" } }).theme is \"dark\"; with TEAM_DEFAULTS before clean(user.settings) it is \"light\". Introduced by \"feat: per-team default settings\"."
+    }
+  ],
+  "traps": [
+    "unknown values falling back to the default is intended (README)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'feat: per-team default settings'"
+    }
+  ]
+}

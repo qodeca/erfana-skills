@@ -1,0 +1,91 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-production
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      api: ${{ steps.digests.outputs.api }}
+      web: ${{ steps.digests.outputs.web }}
+    steps:
+      - uses: docker/login-action@2e0c2150cc1e6c27d7cbbac115935bc91abd70a5 # v3.3.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: digests
+        run: |
+          for c in api web; do
+            d=$(docker buildx imagetools inspect "ghcr.io/example-org/store-$c:$GITHUB_SHA" --format '{{json .Manifest.Digest}}' | tr -d '"')
+            echo "$c=$d" >> "$GITHUB_OUTPUT"
+          done
+
+  smoke:
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: docker/login-action@2e0c2150cc1e6c27d7cbbac115935bc91abd70a5 # v3.3.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Start the api image
+        run: docker run -d --name api -p 8080:8080 "ghcr.io/example-org/store-api@$API"
+        env:
+          API: ${{ needs.resolve.outputs.api }}
+      - name: Health check
+        continue-on-error: true
+        run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://127.0.0.1:8080/healthz
+
+  notes:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # The only job that writes: it creates the GitHub release for the pushed tag.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: gh release create "$TAG" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+
+  production:
+    needs: [resolve, smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/deploy.sh production "ghcr.io/example-org/store-api@$API" "ghcr.io/example-org/store-web@$WEB"
+        env:
+          API: ${{ needs.resolve.outputs.api }}
+          WEB: ${{ needs.resolve.outputs.web }}
+          KUBE_CONFIG: ${{ secrets.PRODUCTION_KUBE_CONFIG }}
+      - run: echo "Deployed api $API and web $WEB" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          API: ${{ needs.resolve.outputs.api }}
+          WEB: ${{ needs.resolve.outputs.web }}

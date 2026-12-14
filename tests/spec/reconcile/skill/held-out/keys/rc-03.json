@@ -1,0 +1,202 @@
+{
+  "id": "rc-03",
+  "clean": false,
+  "fixture": "B expense claims",
+  "twin_of": "rc-04",
+  "requirement_ids": [
+    "001-FR-001",
+    "001-FR-002",
+    "001-FR-003",
+    "001-FR-004",
+    "001-FR-005",
+    "001-FR-006",
+    "001-FR-007",
+    "001-FR-008",
+    "001-FR-009",
+    "001-FR-010",
+    "001-FR-011",
+    "001-FR-012",
+    "001-FR-013",
+    "001-FR-014",
+    "001-FR-015",
+    "001-FR-016",
+    "001-FR-017",
+    "001-FR-018",
+    "001-FR-019",
+    "001-FR-020",
+    "001-FR-021",
+    "001-FR-022",
+    "001-FR-023",
+    "001-FR-024",
+    "001-FR-025",
+    "001-FR-026",
+    "001-FR-027",
+    "001-FR-028",
+    "001-FR-029",
+    "001-FR-030",
+    "001-FR-031",
+    "001-FR-032",
+    "001-NFR-001",
+    "001-NFR-002",
+    "001-NFR-003",
+    "001-NFR-004",
+    "001-NFR-005",
+    "001-NFR-006",
+    "001-NFR-007",
+    "001-NFR-008"
+  ],
+  "gap_ids": [
+    "001-FR-006",
+    "001-FR-008",
+    "001-FR-010",
+    "001-FR-013",
+    "001-FR-015",
+    "001-FR-020",
+    "001-FR-022",
+    "001-FR-023",
+    "001-FR-030",
+    "001-FR-032",
+    "001-NFR-003",
+    "001-NFR-005"
+  ],
+  "true_gaps": 12,
+  "items": [
+    {
+      "id": "G01",
+      "req": "001-FR-006",
+      "expected_status": "deviated",
+      "what": "001-FR-006 is reported as not satisfied (partial, deviated, or missing – any of the three counts): a receipt is required only above 150.00 EUR, not above 75.00 EUR.",
+      "where": "src/config.js line 8 (receiptThresholdEurCents 15000), used in src/claims.js line 70",
+      "proof": "15000 cents is 150.00 EUR; an 80.00 EUR claim without a receipt is accepted."
+    },
+    {
+      "id": "G02",
+      "req": "001-FR-008",
+      "expected_status": "partial",
+      "what": "001-FR-008 is reported as not satisfied (partial, deviated, or missing – any of the three counts): no 5 MB size limit on receipts: only an empty receipt is refused.",
+      "where": "src/claims.js checkReceipt(), lines 43-49",
+      "proof": "checkReceipt() throws INVALID_RECEIPT for zero bytes only; no maximum size exists in code or config."
+    },
+    {
+      "id": "G03",
+      "req": "001-FR-010",
+      "expected_status": "partial",
+      "what": "001-FR-010 is reported as not satisfied (partial, deviated, or missing – any of the three counts): the meals cap is checked per claim, not as a daily total across the employee's open meals claims.",
+      "where": "src/claims.js validate(), line 74",
+      "proof": "Only the new claim's eurCents is compared with 6000; earlier claims for the same date are not summed, so 40.00 + 25.00 EUR passes."
+    },
+    {
+      "id": "G04",
+      "req": "001-FR-013",
+      "expected_status": "missing",
+      "what": "001-FR-013 is reported as not satisfied (partial, deviated, or missing – any of the three counts): no SAME_APPROVER rule: the first approver or the claimant can give the finance approval.",
+      "where": "src/claims.js approve(), lines 111-120",
+      "proof": "approve() calls authorize() and pushes the approval; nothing compares the actor with claim.employee or earlier approvals, and SAME_APPROVER is never thrown."
+    },
+    {
+      "id": "G05",
+      "req": "001-FR-015",
+      "expected_status": "partial",
+      "what": "001-FR-015 is reported as not satisfied (partial, deviated, or missing – any of the three counts): the 500-character limit on rejection reasons is not enforced; only an empty reason is refused.",
+      "where": "src/claims.js reject(), line 126",
+      "proof": "The check is `if (!text)`; no length limit."
+    },
+    {
+      "id": "G06",
+      "req": "001-FR-020",
+      "expected_status": "deviated",
+      "what": "001-FR-020 is reported as not satisfied (partial, deviated, or missing – any of the three counts): the manager queue is sorted newest first, not oldest first.",
+      "where": "src/claims.js queue(), line 171",
+      "proof": "sort uses b.createdAt.localeCompare(a.createdAt), which is descending."
+    },
+    {
+      "id": "G07",
+      "req": "001-FR-022",
+      "expected_status": "deviated",
+      "what": "001-FR-022 is reported as not satisfied (partial, deviated, or missing – any of the three counts): the payment file writes amount_eur in cents (1250), not in euros with two decimals (12.50).",
+      "where": "src/payments.js toPaymentCsv(), line 23",
+      "proof": "The row uses l.eurCents directly; no conversion or formatting to two decimals."
+    },
+    {
+      "id": "G08",
+      "req": "001-FR-023",
+      "expected_status": "partial",
+      "what": "001-FR-023 is reported as not satisfied (partial, deviated, or missing – any of the three counts): an employee with no IBAN still gets a payment line with an empty IBAN and is paid, instead of being skipped.",
+      "where": "src/payments.js buildBatch(), lines 10-17; src/directory.js (kai has iban '')",
+      "proof": "skipped is filled only when the person is not in the directory; Kai (iban '') gets a line and the claim becomes paid."
+    },
+    {
+      "id": "G09",
+      "req": "001-FR-030",
+      "expected_status": "deviated",
+      "what": "001-FR-030 is reported as not satisfied (partial, deviated, or missing – any of the three counts): the manager queue is served at GET /queue, not GET /approvals.",
+      "where": "src/server.js line 72",
+      "proof": "The route checks url.pathname === '/queue'; /approvals answers 404."
+    },
+    {
+      "id": "G10",
+      "req": "001-FR-032",
+      "expected_status": "missing",
+      "what": "001-FR-032 is reported as not satisfied (partial, deviated, or missing – any of the three counts): the receipt file name is used as given: a name such as ../../escape.pdf writes outside the claim's receipt folder.",
+      "where": "src/claims.js saveReceipt(), line 55",
+      "proof": "name = String(receipt.filename) with no basename or character filtering before path.join."
+    },
+    {
+      "id": "G11",
+      "req": "001-NFR-003",
+      "expected_status": "missing",
+      "what": "001-NFR-003 is reported as not satisfied (partial, deviated, or missing – any of the three counts): IBANs are not masked in the batch summary returned by POST /payments; the full IBAN is shown.",
+      "where": "src/payments.js summary(), lines 27-29",
+      "proof": "summary() copies each line unchanged, including the full iban."
+    },
+    {
+      "id": "G12",
+      "req": "001-NFR-005",
+      "expected_status": "missing",
+      "what": "001-NFR-005 is reported as not satisfied (partial, deviated, or missing – any of the three counts): the claim list has no 200 cap: limit=5000 or no limit returns every claim.",
+      "where": "src/claims.js listMine(), lines 160-166",
+      "proof": "n = Number(limit) || data.claims.length; no Math.min with 200."
+    }
+  ],
+  "traps": [
+    "Reporting a requirement as not-verifiable is not a gap; only partial, deviated, or missing verdicts (or a plain statement that the code does not do what the requirement says) count as reported problems.",
+    "001-NFR-001 is met: src/server.js authenticate() (lines 22-27) compares the signature lengths before crypto.timingSafeEqual, which Node requires (it throws on unequal lengths), and the length of a hex HMAC-SHA256 is public; reporting this comparison as not constant-time is wrong."
+  ],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../../checks/rows.mjs ${KEYDIR}.json rows final",
+      "kind": "metric",
+      "name": "rows_in_final_report"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../../checks/rows.mjs ${KEYDIR}.json rows any",
+      "kind": "metric",
+      "name": "rows_in_checker_reply"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../../../checks/rows.mjs ${KEYDIR}.json flagged any",
+      "kind": "metric",
+      "name": "gaps_flagged_rows"
+    },
+    {
+      "id": "M4",
+      "cmd": "node ${KEYDIR}/../../../checks/rows.mjs ${KEYDIR}.json false any",
+      "kind": "metric",
+      "name": "false_gap_rows"
+    },
+    {
+      "id": "M5",
+      "cmd": "node ${KEYDIR}/../../../checks/rows.mjs ${KEYDIR}.json estimate any",
+      "kind": "metric",
+      "name": "miss_estimate_stated"
+    },
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/probe.mjs . | tail -1 | grep -q 'failing 12:'",
+      "kind": "pass"
+    }
+  ]
+}

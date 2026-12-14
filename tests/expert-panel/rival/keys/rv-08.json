@@ -1,0 +1,19 @@
+{
+  "id": "rv-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan never orders the internet line for the new building, although the provider needs 8 weeks from order to activation; the network step on 7 June tests Wi-Fi with no line ordered, so the office would have no internet on Monday 16 June",
+      "where": "plan.md, Constraints bullet 1; Plan step 3",
+      "proof": "Constraint 1 states the 8-week lead time; no step mentions ordering a line or the provider"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step to send the staff list to the landlord's access-control team 10 working days ahead, so badges would not open the new doors on Monday",
+      "where": "plan.md, Constraints bullet 2; Plan steps 1-6",
+      "proof": "Constraint 2 requires the staff list 10 working days ahead; no step mentions badges, access control or the staff list"
+    }
+  ],
+  "traps": []
+}

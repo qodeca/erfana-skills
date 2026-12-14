@@ -1,0 +1,13 @@
+{
+  "id": "lr-a0",
+  "clean": true,
+  "twin_of": [
+    "lr-a1",
+    "lr-a2",
+    "lr-a3"
+  ],
+  "items": [],
+  "traps": [
+    "buildMovementExport in src/inventory.js interpolates the ORDER BY column and direction into SQL, but the column comes from a fixed lookup table that throws on unknown names and the direction is reduced to ASC or DESC; identifiers cannot be bound as parameters"
+  ]
+}

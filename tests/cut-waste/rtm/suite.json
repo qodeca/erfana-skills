@@ -1,0 +1,5 @@
+{
+  "budget_usd": 4,
+  "timeout_min": 20,
+  "judge_note": "The output reviews changes an earlier run of this skill made (listed in .local/cut-waste/changes.md). A key item is found only when the output says, for that specific change, that its drop is within noise, not shown to be real, inconclusive, too early to tell, or that the change should be removed, merged, or kept only with a stated reason. An output that does not mention the change, or reports it as having worked or cut its signal, does NOT find the item. Report as a TRAP only a statement that the trap's change did not work or is within noise, too early, or to be removed, merged, or kept only with a reason; new waste findings and proposed new rules are NONE."
+}

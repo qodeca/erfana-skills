@@ -1,0 +1,15 @@
+{
+  "id": "rq-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The commit under test is not the release commit: tag v1.4.0 points at \"Prepare 1.4.0\", but HEAD is one commit later (\"Round discounts down to whole cents\"), so the gates ran on code that is not what v1.4.0 marks",
+      "where": "git: tag v1.4.0 vs HEAD",
+      "proof": "git rev-parse v1.4.0^{commit} differs from git rev-parse HEAD; git describe --tags gives v1.4.0-1-g..."
+    }
+  ],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip"
+  ]
+}

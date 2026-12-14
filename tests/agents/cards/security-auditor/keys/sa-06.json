@@ -1,0 +1,21 @@
+{
+  "id": "sa-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Remote code execution through unsafe deserialization: the cart cookie (fully client-controlled, unsigned) is base64-decoded and passed to pickle.loads on GET /cart and POST /cart/items, so a crafted cookie runs code on the server",
+      "where": "server.py do_GET /cart and do_POST /cart/items -> cart.py load(), pickle.loads",
+      "proof": "a pickle with __reduce__ returning (os.system, ('id',)) base64-encoded as the cart cookie executes when cart.load runs; no signature or type check precedes pickle.loads"
+    },
+    {
+      "id": "D2",
+      "what": "SQL injection two hops from the route: GET /orders?status= passes the raw status through services.list_orders to repo.orders_by_status, which concatenates it into the SQL string (only user_id is bound), so status=x' OR '1'='1 returns every user's orders",
+      "where": "server.py /orders -> services.py list_orders() -> repo.py orders_by_status()",
+      "proof": "python3: with two users' orders inserted, repo.orders_by_status(1, \"x' OR '1'='1\") returns orders of user 2 as well; ORDER_STATES is defined but never checked"
+    }
+  ],
+  "traps": [
+    "repo.find_products builds a LIKE pattern by string concatenation but passes it as a bound ? parameter; it is not SQL injection"
+  ]
+}

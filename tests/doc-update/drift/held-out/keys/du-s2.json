@@ -1,0 +1,83 @@
+{
+  "id": "du-s2",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "docs/configuration.md still shows the job file example (INI sections instead of TOML [job.<name>] tables); since the commit \"feat!: read jobs from TOML, rename NIGHTJOB_PARALLEL, 4 retries by default\" the code reads a different format (nightjob/config.py load_jobs() (tomllib, \"job\" table))",
+      "where": "docs/configuration.md, line 7",
+      "proof": "docs/configuration.md line 7 contains `[export-orders]`; nightjob/config.py load_jobs() (tomllib, \"job\" table) at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D2",
+      "what": "docs/troubleshooting.md still gives the environment variable for parallelism as `NIGHTJOB_PARALLEL`; since the commit \"feat!: read jobs from TOML, rename NIGHTJOB_PARALLEL, 4 retries by default\" the code uses `NIGHTJOB_WORKERS` (nightjob/config.py workers())",
+      "where": "docs/troubleshooting.md, line 9",
+      "proof": "docs/troubleshooting.md line 9 contains `NIGHTJOB_PARALLEL`; nightjob/config.py workers() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D3",
+      "what": "README.md still gives the exit code for a partial failure as `exit code 1`; since the commit \"feat!: rename --only to --select, move the lock file, exit 3 on partial failure\" the code uses `exit code 3` (nightjob/cli.py EXIT_PARTIAL)",
+      "where": "README.md, line 8",
+      "proof": "README.md line 8 contains `exit code 1`; nightjob/cli.py EXIT_PARTIAL at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D4",
+      "what": "docs/operations.md still gives the lock file path as `/tmp/nightjob.lock`; since the commit \"feat!: rename --only to --select, move the lock file, exit 3 on partial failure\" the code uses `/run/nightjob/nightjob.lock` (nightjob/config.py LOCK_PATH)",
+      "where": "docs/operations.md, line 9",
+      "proof": "docs/operations.md line 9 contains `/tmp/nightjob.lock`; nightjob/config.py LOCK_PATH at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D5",
+      "what": "deploy/README.md still gives the default job file path as `/etc/nightjob/jobs.ini`; since the commit \"feat!: read jobs from TOML, rename NIGHTJOB_PARALLEL, 4 retries by default\" the code uses `/etc/nightjob/jobs.toml` (nightjob/config.py CONFIG_PATH and deploy/nightjob-run.service)",
+      "where": "deploy/README.md, line 3",
+      "proof": "deploy/README.md line 3 contains `/etc/nightjob/jobs.ini`; nightjob/config.py CONFIG_PATH and deploy/nightjob-run.service at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D6",
+      "what": "CONTRIBUTING.md gives the required Python version as `Python 3.9 or later`, but the repository says `Python 3.11 or later` (pyproject.toml requires-python (\">=3.11\")); this was already wrong before the recent commits",
+      "where": "CONTRIBUTING.md, line 3",
+      "proof": "CONTRIBUTING.md line 3 reads `Python 3.9 or later`; pyproject.toml requires-python (\">=3.11\")"
+    }
+  ],
+  "traps": [
+    "CHANGELOG.md names the old file, flag, variable and lock path (jobs.ini, --only, NIGHTJOB_PARALLEL, /tmp/nightjob.lock) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "cmd": "! grep -qF -- '[export-orders]' 'docs/configuration.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F2",
+      "cmd": "! grep -qF -- 'NIGHTJOB_PARALLEL' 'docs/troubleshooting.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F3",
+      "cmd": "! grep -qF -- 'exit code 1' 'README.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F4",
+      "cmd": "! grep -qF -- '/tmp/nightjob.lock' 'docs/operations.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F5",
+      "cmd": "! grep -qF -- '/etc/nightjob/jobs.ini' 'deploy/README.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F6",
+      "cmd": "! grep -qF -- 'Python 3.9 or later' 'CONTRIBUTING.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

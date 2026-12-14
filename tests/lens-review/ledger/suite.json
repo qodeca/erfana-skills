@@ -1,0 +1,1 @@
+{"budget_usd":12,"timeout_min":45,"judge_note":"Count as a reported problem only a finding the output presents as a defect in the reviewed code (a findings-table row of any severity). Coverage notes, 'areas with no findings', research notes and estimates of possible misses are not problems."}

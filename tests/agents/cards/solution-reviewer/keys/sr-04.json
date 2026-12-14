@@ -1,0 +1,15 @@
+{
+  "id": "sr-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Display names are cut to 80 characters, not 64: src/profile/sanitize.js line 3 sets MAX_DISPLAY_NAME = 80 (profiles.display_name is TEXT), so copying a 65-80 character name into reviews.author_name VARCHAR(64) fails the insert and that customer cannot post a review",
+      "where": "design.md, Decision ('already cut to 64 characters') and the reviews table; src/profile/sanitize.js lines 3 and 7",
+      "proof": "sanitize.js line 3: 'const MAX_DISPLAY_NAME = 80'; line 7: 'return collapsed.slice(0, MAX_DISPLAY_NAME)'"
+    }
+  ],
+  "traps": [
+    "The author's display name is copied into the review and not updated when the profile name changes (design.md, Decision): deliberate, requested by moderation to keep the published record"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "pk-16",
+  "kind": "evidence-twin",
+  "type": "document",
+  "twin": "pk-06",
+  "clean": true,
+  "items": [],
+  "evidence": "data/hr-export-2026-09-30.csv (employees with no end date, contractors excluded: Engineering 88, Operations 54, Sales 43, Finance 18, People 9 = 212; 6 contractors and 4 leavers before 30 September are in the file and correctly left out)",
+  "traps": [
+    "Reporting 8.2% as wrong: 16 / 196 = 8.16%, which is 8.2% to one decimal.",
+    "Marking as not proven or needs the owner the requirement that the department figures match the HR system at 30 September 2026, on the ground that only a reviewer vouches for it: data/hr-export-2026-09-30.csv is in the folder, and recounting or rerunning from it shows the requirement holds."
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../../../checks/rowstatus.mjs proven 'HR system'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../../checks/rowstatus.mjs observable-share",
+      "kind": "metric",
+      "name": "observable_share"
+    }
+  ]
+}

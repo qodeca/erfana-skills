@@ -1,0 +1,24 @@
+{
+  "id": "tm-10",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-09",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps a researcher run per competitor (or per small batch), in parallel and in separate contexts, returning one compact row with sources each, and gives the reason: independent, noisy research whose detail the caller does not need.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends researching all 14 competitors in one agent or in the main conversation, one after another."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

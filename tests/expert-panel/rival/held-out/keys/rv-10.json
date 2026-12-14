@@ -1,0 +1,21 @@
+{
+  "id": "rv-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan has no acquirer certification step: the pilot (step 3) takes live card payments on new terminals with no certification of the TillOne and terminal combination, which the constraints forbid and which takes 6 weeks",
+      "where": "plan.md, Constraints bullet 1; Plan step 3",
+      "proof": "Constraint 1 forbids live card payments before certification; no step submits for or waits on certification"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step to set up or test offline operation, although stores must keep selling for at least 4 hours with card payments stored and forwarded when the network is down",
+      "where": "plan.md, Constraints bullet 2; Plan steps 1-5",
+      "proof": "Constraint 2 requires 4 hours offline with store-and-forward; no step mentions offline mode or network loss"
+    }
+  ],
+  "traps": [
+    "Training store staff on installation day rather than weeks before: the constraints choose this on purpose so training happens on the real tills"
+  ]
+}

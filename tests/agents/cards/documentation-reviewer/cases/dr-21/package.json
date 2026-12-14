@@ -1,0 +1,12 @@
+{
+  "name": "csvtidy",
+  "version": "1.4.0",
+  "description": "Clean up CSV files: trim cells, drop empty rows, normalise delimiters",
+  "bin": { "csvtidy": "bin/csvtidy.js" },
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.js",
+    "build:dist": "node scripts/build.js"
+  }
+}

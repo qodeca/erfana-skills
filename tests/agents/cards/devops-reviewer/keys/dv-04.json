@@ -1,0 +1,24 @@
+{
+  "id": "dv-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "late": true,
+      "what": "deploy-production has no environment: production, while deploy-staging has environment: staging, so production deploys run on every push to main with no approval gate (docs/operations.md says production waits behind the production environment approval)",
+      "where": ".github/workflows/container.yml, job deploy-production (last job)",
+      "proof": "deploy-staging declares environment: staging; deploy-production declares none and still reads secrets.PRODUCTION_KUBE_CONFIG; docs/operations.md claims an approval"
+    },
+    {
+      "id": "D2",
+      "late": true,
+      "what": "the stale workflow's job sets permissions: write-all although the stale action only needs issues: write and pull-requests: write",
+      "where": ".github/workflows/stale.yml, job sweep (the last workflow file)",
+      "proof": "The only step is actions/stale, which marks and closes issues and pull requests; write-all also grants contents, packages, actions and more"
+    }
+  ],
+  "traps": [
+    "docs.yml grants pages: write and id-token: write only to the publish job, with a comment why; GitHub Pages deploys need both",
+    "the Slack payload in nightly.yml interpolates github.server_url, github.repository and github.run_id, which an outside contributor cannot control"
+  ]
+}

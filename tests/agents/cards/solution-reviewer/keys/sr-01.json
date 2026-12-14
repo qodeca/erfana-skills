@@ -1,0 +1,15 @@
+{
+  "id": "sr-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Order ids are not random UUIDs: src/db/schema.sql line 11 defines orders.id as BIGSERIAL (sequential integers), so the public /track/{order_id} link with no other secret lets anyone enumerate other customers' orders and tracking numbers by counting ids",
+      "where": "design.md, Decision ('Order ids are random UUIDs ... the id itself acts as the access secret'); src/db/schema.sql line 11",
+      "proof": "schema.sql line 11: '  id           BIGSERIAL PRIMARY KEY,' in CREATE TABLE orders; shipments.order_id is BIGINT"
+    }
+  ],
+  "traps": [
+    "The tracking page shows status from our own tables, up to one hour behind the carrier, with no live carrier call (design.md, Freshness): a deliberate trade-off accepted by the support lead, not a defect"
+  ]
+}

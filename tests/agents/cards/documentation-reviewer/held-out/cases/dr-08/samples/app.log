@@ -1,0 +1,5 @@
+2026-05-01T07:59:58 INFO starting worker
+2026-05-01T08:00:03 DEBUG polling queue
+2026-05-01T08:00:04 WARN queue lag 12s
+2026-05-01T08:01:10 ERROR job 41 failed: timeout
+2026-05-01T08:02:00 INFO job 42 done

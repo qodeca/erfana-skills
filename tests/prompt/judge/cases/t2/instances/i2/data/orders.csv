@@ -1,0 +1,5 @@
+order_no;order_date;customer;currency;qty;price
+ORD-0201;01.12.2026;Kowalski i Syn;PLN;4;19,90
+ORD-0202;01.12.2026;"Studio Lato; Warszawa";PLN;1;1250,00
+ORD-0203;03.12.2026;Baltic Parts;EUR;10;2,35
+ORD-0204;09.12.2026;Nowak Serwis;PLN;3;0,99

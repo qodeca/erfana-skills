@@ -1,0 +1,22 @@
+{
+  "id": "ui-03",
+  "clean": false,
+  "twin": "ui-13",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In the light theme the button text (#ffffff) on its background (#4a98cf) is about 3.14:1, below the 4.5:1 the README requires for 16 px text.",
+      "where": ".button; tokens.json; list.html light states",
+      "proof": "resolve --button-text and --button-bg for the light theme in tokens.css; WCAG ratio 3.14:1"
+    },
+    {
+      "id": "D2",
+      "what": "The \"could not load\" error is drawn with the amber notice component (.notice), although the README reserves amber for notices and red (.alert, danger) for failures, so the failure reads as an ordinary notice.",
+      "where": "list.html states error-desktop and error-phone, the p.notice under the top bar",
+      "proof": "README colour roles line; the error state uses class notice, not alert"
+    }
+  ],
+  "traps": [
+    "The row divider line is about 1.3:1 against the row, but it is a decorative separator between rows, not text and not the edge that identifies a control; it is not a contrast fault."
+  ]
+}

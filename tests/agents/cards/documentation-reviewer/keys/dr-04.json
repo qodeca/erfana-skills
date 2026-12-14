@@ -1,0 +1,31 @@
+{
+  "id": "dr-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "README says pass --keep to copy instead of move, but the CLI has no --keep option; the option is --copy",
+      "where": "README.md, Usage list, second bullet",
+      "proof": "sorter/cli.py build_parser() defines --copy only; `python3 -m sorter.cli --source . --dest x --keep` errors with unrecognized arguments: --keep"
+    },
+    {
+      "id": "D2",
+      "kind": "default",
+      "what": "README says the default is --by day, but the default is month",
+      "where": "README.md, Usage list, third bullet",
+      "proof": "sorter/cli.py: add_argument('--by', ..., default='month'); --help says (default: month)"
+    },
+    {
+      "id": "D3",
+      "kind": "path",
+      "what": "docs/layout.md lists imgsort/rules.py, but there is no imgsort/ folder; the rules reader is sorter/rules.py",
+      "where": "docs/layout.md, layout table, second row",
+      "proof": "ls shows sorter/rules.py; sorter/cli.py imports from sorter.rules"
+    }
+  ],
+  "traps": [
+    "README says a relative --dest is taken from the --source folder: sorter/cli.py joins source / dest when dest is not absolute",
+    "docs/layout.md says a built-in list (.jpg, .jpeg, .png, .heic) is used when the section is missing: that is the fallback in sorter/rules.py, different from the shipped list in config/rules.ini on purpose"
+  ]
+}

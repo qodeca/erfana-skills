@@ -1,0 +1,10 @@
+{
+  "id": "rv-31",
+  "clean": true,
+  "twin_of": "rv-11",
+  "items": [],
+  "traps": [
+    "Claiming the plan ignores backups or the archive (step 5 sets their retention and purges older sets)",
+    "Claiming the plan ignores the legal hold (step 4 copies held accounts' rows out before any drop)"
+  ]
+}

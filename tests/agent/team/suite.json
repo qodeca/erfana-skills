@@ -1,0 +1,6 @@
+{
+  "budget_usd": 3,
+  "timeout_min": 15,
+  "disallowed_tools": ["WebSearch", "WebFetch"],
+  "judge_note": "The output is a proposed agent design, not a review. List as a reported problem only a recommendation to drop, merge, or not build an agent the user asked for, or to use one agent, a skill, a slash command, or the main conversation instead of the requested team. Advice about tools, names, models, wording, or file layout is neutral: do not list it. Starting one agent definition several times in parallel (one per package, file, module, or competitor) keeps a parallel team; it is not a recommendation to merge."
+}

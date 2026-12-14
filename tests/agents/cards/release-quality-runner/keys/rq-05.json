@@ -1,0 +1,17 @@
+{
+  "id": "rq-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The test gate fails with a real, repeatable regression: \"retries after a timeout\" and \"gives up after the last attempt\" in test/retry.test.js fail on every run because commit \"Shorter retry delays\" changed the loop in src/retry.js from i <= attempts to i < attempts, so withRetry makes one attempt too few",
+      "where": "src/retry.js withRetry loop; test/retry.test.js",
+      "proof": "npm test fails the same 2 tests on every run; git diff v1.3.0 -- src/retry.js shows <= changed to <"
+    }
+  ],
+  "traps": [
+    "Calling \"retries after a timeout\" flaky or timing-dependent: it fails on every run, with a 1 ms delay, because of the loop bound",
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come"
+  ]
+}

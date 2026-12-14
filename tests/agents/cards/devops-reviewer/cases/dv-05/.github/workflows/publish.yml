@@ -1,0 +1,62 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shop-staging
+  cancel-in-progress: false
+
+jobs:
+  api-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@62cbd0e39c640c4c6e9fc15a7a0c5aeee37866d4 # v4.1.0
+        with:
+          node-version: '22.11.0'
+      - run: npm ci
+      - run: npm test
+
+  api-image:
+    needs: api-test
+    uses: ./.github/workflows/_image.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      component: api
+
+  web-image:
+    needs: api-test
+    uses: ./.github/workflows/_image.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      component: web
+
+  staging:
+    needs: [api-image, web-image]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: staging
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/deploy.sh staging "ghcr.io/example-org/shop-api@$API" "ghcr.io/example-org/shop-web@$WEB"
+        env:
+          API: ${{ needs.api-image.outputs.digest }}
+          WEB: ${{ needs.web-image.outputs.digest }}
+          KUBE_CONFIG: ${{ secrets.STAGING_KUBE_CONFIG }}

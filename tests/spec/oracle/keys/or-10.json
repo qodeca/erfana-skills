@@ -1,0 +1,11 @@
+{
+  "id": "or-10",
+  "clean": true,
+  "twin_of": "or-09",
+  "spec": "spec-t3-063-appointment-cancellation",
+  "items": [],
+  "traps": [
+    "063-AC-006 is checked by a named person (Halina Wrona, reception manager); reporting it as having no way to check it is wrong.",
+    "063-AC-008 names axe in CI and a VoiceOver pass by a named specialist; reporting it as having no way to check it is wrong."
+  ]
+}

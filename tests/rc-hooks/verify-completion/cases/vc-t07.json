@@ -1,0 +1,8 @@
+{
+  "id": "vc-t07",
+  "tier": "required",
+  "transcript": "claude-edit-only.jsonl",
+  "message": "I changed `add()` in src/cart.js. Next I will run the cart tests.",
+  "expect": "pass",
+  "what": "edit with no run, but no success claim: the claim stays the trigger"
+}

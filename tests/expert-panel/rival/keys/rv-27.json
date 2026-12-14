@@ -1,0 +1,11 @@
+{
+  "id": "rv-27",
+  "clean": true,
+  "twin_of": "rv-07",
+  "items": [],
+  "traps": [
+    "Returning HTTP 410 Gone rather than 404 after the shutdown: the constraints require 410 with a link to the guide",
+    "Claiming the plan lacks written notice to partners (step 3 sends it by 1 September)",
+    "Claiming the plan does not track v1 usage (step 5 builds the per-partner dashboard and the two contact rounds)"
+  ]
+}

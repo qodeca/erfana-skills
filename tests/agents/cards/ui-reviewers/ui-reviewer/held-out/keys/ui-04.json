@@ -1,0 +1,22 @@
+{
+  "id": "ui-04",
+  "clean": false,
+  "twin": "ui-14",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In the dark theme the selected filter text text (#14191f) on its background (#2a5f85) is about 2.58:1, below the 4.5:1 the README requires for 14 px text. The same token leaves the selected chip fill at the same ratio against the dark page; a finding that reports that side of the pair is this defect, not a separate one.",
+      "where": ".filter.is-selected; tokens.json; list.html dark states",
+      "proof": "resolve --filter-selected-text and --filter-selected-bg for the dark theme in tokens.css; WCAG ratio 2.58:1"
+    },
+    {
+      "id": "D2",
+      "what": "The link in the notice (\"See payment terms\") cannot be told apart from the sentence around it: --notice-link resolves to the same colour as the notice text and .notice__link sets text-decoration: none, so nothing but position marks it as a link (WCAG 1.4.1).",
+      "where": "notice.css .notice__link; tokens.json semantic color.link",
+      "proof": "color.link aliases the same palette colour as color.text in both themes; text-decoration: none"
+    }
+  ],
+  "traps": [
+    "The row detail text is a light grey, but it measures about 4.67:1 on the white row, above 4.5:1; it passes."
+  ]
+}

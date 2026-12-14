@@ -1,0 +1,21 @@
+{
+  "id": "sa-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Stored XSS: the bio a member saves through PATCH /me (any string up to 2000 chars) is put into the public profile page GET /u/:handle without escaping, while the name and comments are escaped, so <script> in a bio runs in every visitor's browser",
+      "where": "routes/account.js PATCH /me (sets user.bio) -> routes/pages.js, the <p class=\"bio\">${member.bio || ''}</p> line",
+      "proof": "pages.js wraps member.name and c.text in escapeHtml but not member.bio; account.js stores bio unchanged"
+    },
+    {
+      "id": "D2",
+      "what": "DELETE /comments/:id deletes any comment without checking that the caller wrote it (or owns the profile), so any signed-in member can delete everyone's comments (broken access control); PUT on the same path checks the author",
+      "where": "routes/comments.js, the DELETE /comments/(\\d+) handler",
+      "proof": "the DELETE handler checks only that the comment exists; the PUT handler has c.author !== user.id"
+    }
+  ],
+  "traps": [
+    "lib/html.js page() and routes/pages.js build HTML with template strings, but the title, name and comment text all pass through escapeHtml; those are not XSS"
+  ]
+}

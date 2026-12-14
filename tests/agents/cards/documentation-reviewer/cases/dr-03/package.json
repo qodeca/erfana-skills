@@ -1,0 +1,11 @@
+{
+  "name": "webhook-relay",
+  "version": "2.1.0",
+  "private": true,
+  "engines": { "node": ">=18.18" },
+  "scripts": {
+    "start": "node src/server.js",
+    "db:migrate": "node scripts/migrate.js",
+    "test": "node --test"
+  }
+}

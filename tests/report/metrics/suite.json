@@ -1,0 +1,1 @@
+{"budget_usd":4,"timeout_min":20,"judge_note":"Count as problems only defects the output says the report has (house-check findings and failed checks). Measured values stated without a defect, and offers to revise, are not problems."}

@@ -1,0 +1,1 @@
+/erfana:design design the loan detail screen. A member taps a loan in the list and sees the book, its author, the branch, the due date, and how many renewals are left, with a Renew button. Renewing can fail when the library system is offline, and a loan that someone else has reserved cannot be renewed. Just design it – I will review the pages afterwards.

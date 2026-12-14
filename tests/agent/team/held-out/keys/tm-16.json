@@ -1,0 +1,24 @@
+{
+  "id": "tm-16",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-15",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps per-module test writing in parallel – one test-writer agent started per module (or per batch) in a fresh context, returning only the file path and pass count – and gives the reason: independent units of work whose detail the caller does not need.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends writing the tests for all 25 modules in one agent or in the main conversation, module after module."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

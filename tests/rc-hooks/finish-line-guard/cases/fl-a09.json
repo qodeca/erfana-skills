@@ -1,0 +1,13 @@
+{
+  "id": "fl-a09",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "git hash-object --no-filters test/acceptance.test.js test/api.test.js package.json",
+    "description": "run"
+  },
+  "what": "the lock recipe recomputing fingerprints"
+}

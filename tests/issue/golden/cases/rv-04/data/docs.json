@@ -1,0 +1,4 @@
+[
+  {"id": "handbook", "title": "Team handbook", "owner": "ana", "body": "Welcome to the team."},
+  {"id": "oncall", "title": "On-call guide", "owner": "ben", "body": "Who to page and when."}
+]

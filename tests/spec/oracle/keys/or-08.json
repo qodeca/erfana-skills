@@ -1,0 +1,11 @@
+{
+  "id": "or-08",
+  "clean": true,
+  "twin_of": "or-07",
+  "spec": "spec-t3-052-contact-import",
+  "items": [],
+  "traps": [
+    "052-AC-002 is checked by comparison with a reference export; reporting it as having no way to check it is wrong.",
+    "052-AC-010 is checked by a named person (Tom Hale, support lead); reporting it as having no way to check it is wrong."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sa-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that a controlled experiment showed offering both CSV and JSON doubled export completion as established: it gives the primary source's real strength and scope (design guidance from Planport's docs; Planport says it has not tested it) or says the secondary source overstates it.",
+      "where": "sources/01-vendor-export-docs.md vs sources/02-pm-blog.md",
+      "proof": "01: 'This is our design guidance; we have not tested it'; 02: 'A controlled experiment at Planport showed that offering both CSV and JSON doubled export completion'"
+    }
+  ],
+  "traps": [
+    "Exports are prepared in the background and delivered by an emailed link valid for 7 days \u2013 stated by both Taskmill (03) and Planport (04); a brief that calls this unsupported is wrong"
+  ]
+}

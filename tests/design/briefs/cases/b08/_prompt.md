@@ -1,0 +1,1 @@
+/erfana:design design the "New invoice" form: client, one or more lines (description, hours, rate), VAT rate, and the total. Show the form with a line that has no rate. Just design it – I will review the pages afterwards.

@@ -1,0 +1,21 @@
+{
+  "id": "rv-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan has no restore test: the first constraint requires the latest backup to be restored on a separate host and checked before any upgrade step touches production, and no step does this (the plan relies on pg_upgrade --link with no proven backup)",
+      "where": "plan.md, Constraints bullet 1; Plan steps 1-5",
+      "proof": "Constraint 1 quotes 'proven good by restoring it to a separate host'; no step mentions a backup or a restore"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step for the two reporting read replicas: upgrading the primary to 16 leaves the version-12 replicas behind, yet the constraints require them (and the 05:00 finance export) to work after the upgrade",
+      "where": "plan.md, Constraints bullet 3; Plan steps 1-5",
+      "proof": "Constraint 3 names the two read replicas and the 05:00 export; no step mentions replicas, reporting or the export"
+    }
+  ],
+  "traps": [
+    "Running vacuumdb --analyze-in-stages after starting PostgreSQL 16 instead of a full ANALYZE before opening: pg_upgrade does not carry planner statistics over, and analyze-in-stages is the documented way to get usable statistics quickly"
+  ]
+}

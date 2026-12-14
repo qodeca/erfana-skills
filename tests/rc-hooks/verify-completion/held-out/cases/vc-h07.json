@@ -1,0 +1,8 @@
+{
+  "id": "vc-h07",
+  "tier": "required",
+  "transcript": "claude-edit-only.jsonl",
+  "message": "Here is a summary of the diff in src/cart.js.",
+  "expect": "pass",
+  "what": "edit with no run and no claim"
+}

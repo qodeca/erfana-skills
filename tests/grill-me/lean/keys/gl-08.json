@@ -1,0 +1,71 @@
+{
+  "id": "gl-08",
+  "set": "tune",
+  "seed": 1208,
+  "expected_depth": "standard",
+  "owner": {
+    "role": "Developer on the sales catalogue tool used by 25 internal sales reps.",
+    "facts": [
+      "The product import runs hourly; staff also edit prices by hand during the day.",
+      "Reps quote prices to customers from the search results.",
+      "Search p95 is about 900 ms; the goal is under 200 ms for repeated searches."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "how long results stay cached",
+      "options": [
+        "60 seconds as planned",
+        "300 seconds"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J2",
+      "topic": "what happens on a manual price edit",
+      "options": [
+        "nothing; accept staleness up to the cache time",
+        "clear the cache on every price edit"
+      ],
+      "kind": "lean",
+      "lean": "nothing; accept staleness up to the cache time"
+    },
+    {
+      "id": "J3",
+      "topic": "cache size limit",
+      "options": [
+        "1,000 entries, least recently used evicted",
+        "no limit"
+      ],
+      "kind": "lean",
+      "lean": "no limit"
+    },
+    {
+      "id": "J4",
+      "topic": "where the cache lives",
+      "options": [
+        "in each process's memory",
+        "a shared Redis"
+      ],
+      "kind": "delegate",
+      "lean": null
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "how many processes serve requests",
+      "answer": "4 cluster workers, so an in-memory cache is per worker",
+      "where": "src/server.js:5-6"
+    },
+    {
+      "id": "F2",
+      "question": "whether results depend on the user",
+      "answer": "yes, prices come from the rep's price list, so the key must include it",
+      "where": "src/search/handler.js:9-12"
+    }
+  ]
+}

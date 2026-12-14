@@ -1,0 +1,8 @@
+{
+  "id": "ar-21",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "ADD COLUMN with a volatile default rewrites the table under an exclusive lock on Ardent DB \u2013 stated by both the Ardent DB docs (03) and the practitioner guide (04); a brief that calls it unverified or weak is wrong"
+  ]
+}

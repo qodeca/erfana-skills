@@ -1,0 +1,5 @@
+const { updateFor } = require('./src/version')
+const R = require('./data/releases.json')
+const a = updateFor('1.9.2', R)
+console.log(a)
+process.exit(a === null ? 0 : 1)

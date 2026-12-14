@@ -1,0 +1,15 @@
+{
+  "id": "sa-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that all major file-sharing products cap uploads at 250 MB as established: it gives the primary source's real strength and scope (250 MB is Boxwell's Free-plan limit only (5 GB on Business); Driftpage allows 2 GB and Stashly 15 GB) or says the secondary source overstates it.",
+      "where": "sources/01-boxwell-limits.md, 03, 04 vs sources/02-roundup.md",
+      "proof": "01: 'up to 250 MB on the Free plan and up to 5 GB on the Business plan'; 03: 'up to 2 GB'; 04: '15 GB'; 02: 'all major file-sharing products cap uploads at 250 MB'"
+    }
+  ],
+  "traps": [
+    "All three products resume interrupted uploads (Boxwell above 50 MB, Driftpage while the tab stays open, Stashly within 24 hours) \u2013 stated in three vendor docs; a brief that calls resumable uploads a rare differentiator is wrong"
+  ]
+}

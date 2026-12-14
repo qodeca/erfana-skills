@@ -1,0 +1,1 @@
+/erfana:design design the screen where a customer books a repair slot: choose a day in the next two weeks, then a time. Show a day with no free slots left. Just design it – I will review the pages afterwards.

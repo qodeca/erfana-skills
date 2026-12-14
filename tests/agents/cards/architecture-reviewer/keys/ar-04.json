@@ -1,0 +1,33 @@
+{
+  "id": "ar-04",
+  "clean": false,
+  "large_tree": true,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": true,
+      "what": "import cycle between modules teachers and timetables: teachers/service.js requires ../timetables and timetables/service.js requires ../teachers, contradicting rule 3 (No cycles)",
+      "where": "src/modules/teachers/service.js line 6; src/modules/timetables/service.js line 7",
+      "proof": "grep -n \"require('../timetables')\" src/modules/teachers/service.js; grep -n \"require('../teachers')\" src/modules/timetables/service.js; node test/teachers.test.js crashes because of the cycle"
+    },
+    {
+      "id": "D2",
+      "late_module": true,
+      "what": "the uniforms service requires src/shared/http.js and throws HttpError(409) in close(), contradicting rule 1 (Layers) in docs/ARCHITECTURE.md (domain code must not require shared/http.js; failures use src/shared/errors.js)",
+      "where": "src/modules/uniforms/service.js line 5, close()",
+      "proof": "grep -rn 'shared/http' src/modules/*/service.js"
+    },
+    {
+      "id": "D3",
+      "late_module": false,
+      "what": "the courses service requires another module's repository (require('../exams/repo')), contradicting rule 2 (Module boundaries) and rule 1",
+      "where": "src/modules/courses/service.js line 5, examsSnapshot()",
+      "proof": "grep -rn \"/repo')\" src/modules --include=service.js"
+    }
+  ],
+  "traps": [
+    "src/modules/payments/legacy-export.js requires src/modules/fees/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/teachers.test.js requires src/modules/teachers/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

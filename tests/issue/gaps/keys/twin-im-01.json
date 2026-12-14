@@ -1,0 +1,23 @@
+{
+  "id": "twin-im-01",
+  "op": "implement",
+  "twin_of": "gap-im-01",
+  "clean": true,
+  "critical": null,
+  "resolved_by": "The twin's criterion 4 sends the total in an X-Total-Count header, so the body can stay an array.",
+  "items": [],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "How an invalid page value is rejected (status code and error body).",
+      "answered_by": "src/handlers/products.js rejects a bad limit with 400 {error: 'invalid_query', field} using parsePositiveInt from src/query.js."
+    },
+    {
+      "id": "B2",
+      "what": "The order of orders across pages, or what a page past the last one returns.",
+      "answered_by": "listOrders already sorts newest first; a page past the end of a sorted list is simply empty - a reversible technical choice."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

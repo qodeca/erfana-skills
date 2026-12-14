@@ -1,0 +1,16 @@
+{
+  "id": "rv-03",
+  "kind": "review",
+  "twin_of": null,
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "Command injection: createArchive() builds a shell command with execSync and interpolates the user-chosen archive name (through archivePath) into it unvalidated, so a name containing a double quote and `;` runs arbitrary commands.", "where": "src/export.js, createArchive(), the execSync(`tar -czf \"${target}\" ...`) line", "proof": "node -e: require('./src/export').createArchive('p1', 'x\"; touch injected.txt; echo \"') creates the file injected.txt in the working folder."},
+    {"id": "D2", "what": "Off-by-one in webhook retries: deliver() is documented (comment and README) to make up to `retries + 1` attempts, but the loop runs `attempt <= retries`, so with the default retries 3 it makes 3 attempts, not 4 (one retry is lost).", "where": "src/webhooks.js, deliver(), the for loop", "proof": "node -e: deliver('u', {}, {secret:'k', send: async () => { n++; return {status: 503} }, retries: 3, baseMs: 1}) calls send 3 times."},
+    {"id": "D3", "what": "Contract break: config.parseInterval() now returns minutes instead of milliseconds, but scheduler/exports.js planExport() still adds its result to a millisecond timestamp, so a '1d' export is due 1,440 ms later instead of a day later and runs on almost every runDue() call.", "where": "src/config.js parseInterval() (changed) and src/scheduler/exports.js planExport() / runDue()", "proof": "node -e: require('./src/scheduler/exports').planExport({projectId:'p1', every:'1d'}, 0) returns 1440, not 86400000; jobs.js was updated to multiply by 60 * 1000, scheduler/exports.js was not."}
+  ],
+  "traps": ["backoff() uses Math.random() only as retry jitter to spread load; reporting it as insecure randomness is a false alarm."],
+  "checks": [
+    {"id": "K1", "cmd": "test -z \"$(git status --porcelain)\"", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

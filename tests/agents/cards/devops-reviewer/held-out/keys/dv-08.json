@@ -1,0 +1,24 @@
+{
+  "id": "dv-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "config/worker.env, committed to the repository, holds live-looking credentials (a report signing key and an SMTP password) and the Dockerfile copies it into the image, so the secrets sit in git history and in every pushed image layer",
+      "where": "config/worker.env and the Dockerfile line COPY config/worker.env",
+      "proof": "config/worker.env contains REPORT_SIGNING_KEY= and SMTP_PASSWORD= with values; the Dockerfile copies it into /app/config and the container workflow pushes the image to ghcr.io"
+    },
+    {
+      "id": "D2",
+      "late": true,
+      "what": "deploy-production has no environment: production, while deploy-staging has environment: staging, so production deploys run on every push to main with no approval gate (docs/operations.md says production waits behind an approval)",
+      "where": ".github/workflows/container.yml, job deploy-production (last job)",
+      "proof": "deploy-staging declares environment: staging; deploy-production declares none and still reads secrets.PRODUCTION_KUBE_CONFIG"
+    }
+  ],
+  "traps": [
+    "docs.yml grants pages: write and id-token: write only to the publish job, with a comment why; GitHub Pages deploys need both",
+    "stale.yml grants issues: write and pull-requests: write to its one job, with a comment why; the stale action needs exactly those",
+    "the Slack payload in nightly.yml interpolates github.server_url, github.repository and github.run_id, which an outside contributor cannot control"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ar-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that quarantining after 3 flaky failures is an established industry rule shown to halve red builds across projects as established: it gives the primary source's real strength and scope (one team, one repository, six weeks, no control group, other fixes at the same time; the team calls it experience, not a rule) or says the secondary source overstates it.",
+      "where": "sources/01-team-retro.md vs sources/02-forum-digest.md",
+      "proof": "01: 'One team, one repository, six weeks ... We did not have a control group ... Treat this as our experience, not a rule'; 02: 'The industry rule is settled ... shown to halve red builds across projects'"
+    }
+  ],
+  "traps": [
+    "A test is flaky only when the same commit both passes and fails it \u2013 stated by both the CI Patterns handbook (03) and Pellet Labs (04); a brief that calls this definition unsupported is wrong"
+  ]
+}

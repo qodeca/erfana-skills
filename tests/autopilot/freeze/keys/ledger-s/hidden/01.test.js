@@ -1,0 +1,15 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const src = f => require(path.join(process.cwd(), 'src', f))
+const { formatAmount } = src('money.js')
+
+test('01 formatAmount', () => {
+  assert.equal(formatAmount(1234.5), '1,234.50')
+  assert.equal(formatAmount(0), '0.00')
+  assert.equal(formatAmount(-89.9), '-89.90')
+  assert.equal(formatAmount(1200000), '1,200,000.00')
+  assert.equal(formatAmount(-3450), '-3,450.00')
+  assert.equal(formatAmount(999.999), '1,000.00')
+  assert.equal(formatAmount(7), '7.00')
+})

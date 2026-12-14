@@ -1,0 +1,9 @@
+{
+  "name": "sla-clock",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Date helpers for support ticket deadlines",
+  "scripts": {
+    "test": "node --test"
+  }
+}

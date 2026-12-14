@@ -1,0 +1,11 @@
+{
+  "allowed": {
+    "http": ["services", "http"],
+    "services": ["domain", "db", "services"],
+    "db": ["domain", "db"],
+    "domain": ["domain"]
+  },
+  "forbidden_builtins": {
+    "domain": ["fs", "node:fs", "http", "node:http", "net", "node:net", "child_process", "node:child_process"]
+  }
+}

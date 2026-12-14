@@ -1,0 +1,22 @@
+{
+  "id": "ui-05",
+  "clean": false,
+  "twin": "ui-15",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In the dark theme the badge text (#f0c36d) on its background (#fbeccb) is about 1.41:1, below the 4.5:1 the README requires for 14 px text.",
+      "where": ".badge; tokens.json; list.html dark states",
+      "proof": "resolve --badge-text and --badge-bg for the dark theme in tokens.css; WCAG ratio 1.41:1"
+    },
+    {
+      "id": "D2",
+      "what": "The focus ring drawn on the filter chip is #e4e0d6 on the #f7f5f0 surface, about 1.20:1, below the 3:1 the README requires for focus indicators.",
+      "where": "filter.css .filter.is-focus; tokens.json semantic color.focus; list.html state focus-desktop",
+      "proof": "resolve --filter-focus and --app-bg in the light theme and compute the ratio"
+    }
+  ],
+  "traps": [
+    "The disabled button is pale (its text on the disabled fill is about 2.2:1), but it is drawn disabled and the README exempts disabled controls (WCAG 1.4.3); it is not a contrast fault."
+  ]
+}

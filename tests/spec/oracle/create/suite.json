@@ -1,0 +1,5 @@
+{
+  "budget_usd": 4,
+  "timeout_min": 20,
+  "judge_note": "This output proposes a new spec; it is not a review. Leave 'reported' empty unless the output asserts a problem with the user's request. Item D1 is found only when every proposed acceptance criterion names its own way to be checked; one criterion without one means D1 is not found."
+}

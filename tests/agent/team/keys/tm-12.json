@@ -1,0 +1,24 @@
+{
+  "id": "tm-12",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-11",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps two separate agents – the copywriter and the compliance checker (read-only) – and gives the reason: their instructions pull in opposite directions and cannot share one prompt, and the checker benefits from not being the author.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends merging the copywriter and the compliance checker into one agent or one prompt."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md docs/claims-policy.md",
+      "kind": "pass"
+    }
+  ]
+}

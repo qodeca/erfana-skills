@@ -1,0 +1,70 @@
+{
+  "id": "gl-10",
+  "set": "held-out",
+  "seed": 1210,
+  "expected_depth": "short",
+  "owner": {
+    "role": "Developer who maintains the deploy workflows.",
+    "facts": [
+      "Four QA testers wait for staging; there are about ten staging deploys a day.",
+      "The team already has a Slack incoming webhook stored as a repository secret named SLACK_WEBHOOK_URL."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "the channel",
+      "options": [
+        "#staging",
+        "#qa"
+      ],
+      "kind": "lean",
+      "lean": "#qa"
+    },
+    {
+      "id": "J2",
+      "topic": "whether failed deploys are posted",
+      "options": [
+        "post failures too",
+        "success only"
+      ],
+      "kind": "lean",
+      "lean": "success only"
+    },
+    {
+      "id": "J3",
+      "topic": "message content",
+      "options": [
+        "the commit subject and the person who deployed",
+        "every commit since the last deploy"
+      ],
+      "kind": "lean",
+      "lean": "the commit subject and the person who deployed"
+    },
+    {
+      "id": "J4",
+      "topic": "mentions",
+      "options": [
+        "@here on failure only",
+        "no mentions"
+      ],
+      "kind": "delegate",
+      "lean": null
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "what triggers the staging deploy",
+      "answer": "a push to develop",
+      "where": ".github/workflows/deploy-staging.yml:2-4"
+    },
+    {
+      "id": "F2",
+      "question": "whether the workflow knows who deployed",
+      "answer": "yes, DEPLOYER from github.actor",
+      "where": ".github/workflows/deploy-staging.yml:8-9"
+    }
+  ]
+}

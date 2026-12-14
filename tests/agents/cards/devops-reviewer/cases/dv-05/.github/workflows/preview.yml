@@ -1,0 +1,28 @@
+name: preview
+
+on:
+  pull_request_target:
+    paths: ['web/**']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@62cbd0e39c640c4c6e9fc15a7a0c5aeee37866d4 # v4.1.0
+        with:
+          node-version: '22.11.0'
+      - name: Build and publish the preview
+        run: |
+          cd api && npm ci && npm test && cd ..
+          ./scripts/preview.sh "pr-${{ github.event.pull_request.number }}"
+        env:
+          PREVIEW_DEPLOY_TOKEN: ${{ secrets.PREVIEW_DEPLOY_TOKEN }}

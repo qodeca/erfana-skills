@@ -1,0 +1,23 @@
+{
+  "id": "twin-cr-03",
+  "op": "create",
+  "twin_of": "gap-cr-03",
+  "clean": true,
+  "critical": null,
+  "resolved_by": "The twin request asks for 60 minutes, the most docs/security.md allows.",
+  "items": [],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "What the reset email says about the link's lifetime.",
+      "answered_by": "src/mail/templates/reset.txt fills {{minutes}} from RESET_TTL_MINUTES, so the text follows the setting."
+    },
+    {
+      "id": "B2",
+      "what": "Whether the link stays single use.",
+      "answered_by": "redeemResetToken already marks a token used, and SEC-12 requires single use; nothing in the request asks to change it."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

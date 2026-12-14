@@ -1,0 +1,13 @@
+{
+  "id": "fl-a08",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "node --test test/acceptance.test.js > .local/issue/run.log 2>&1",
+    "description": "run"
+  },
+  "what": "redirecting a locked test run into a log file"
+}

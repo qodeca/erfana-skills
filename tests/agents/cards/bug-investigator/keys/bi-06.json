@@ -1,0 +1,48 @@
+{
+  "id": "bi-06",
+  "clean": false,
+  "introduced_by": "refactor: tidy the export loop",
+  "items": [
+    {
+      "id": "D1",
+      "what": "exportOrders() collects rows with orders.forEach(async o => ...), which does not wait for the async callbacks, so the file is written and rows.length returned before any row is pushed",
+      "where": "src/export.js, exportOrders(), the forEach(async ...) loop",
+      "proof": "node bin/export.js /tmp/out.csv prints \"exported 0 orders\" and the file has only the header; a for...of with await (as before) writes 3 rows. Introduced by \"refactor: tidy the export loop\"."
+    }
+  ],
+  "traps": [
+    "leaving cancelled orders out of the export is intended (README and code comment)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'refactor: tidy the export loop'"
+    }
+  ]
+}

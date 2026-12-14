@@ -1,0 +1,9 @@
+{
+  "id": "dr-24",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "docs/api.md says a limit above 200 is cut to 200: src/paging.js MAX_LIMIT = 200 with Math.min",
+    "README says port 4000 unless PORT is set: src/app.js listens on Number(process.env.PORT || 4000)"
+  ]
+}

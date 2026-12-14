@@ -1,0 +1,48 @@
+{
+  "id": "bi-11",
+  "clean": false,
+  "introduced_by": "feat: log which rule blocked a post",
+  "items": [
+    {
+      "id": "D1",
+      "what": "isBlocked() returns false inside the loop as soon as the first rule does not match (the else branch), so only the first rule in the list is ever checked",
+      "where": "src/moderate.js, isBlocked(), the else { return false } inside the for loop",
+      "proof": "node -e: isBlocked(\"win at the casino\", compile([\"spam\",\"casino\"])) is false; without the else branch it is true. Introduced by \"feat: log which rule blocked a post\"."
+    }
+  ],
+  "traps": [
+    "whole-word matching (spamalot not blocked) is intended (README)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'feat: log which rule blocked a post'"
+    }
+  ]
+}

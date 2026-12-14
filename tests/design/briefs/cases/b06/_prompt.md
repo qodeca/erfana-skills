@@ -1,0 +1,1 @@
+/erfana:design design the swap inbox for the cafe manager: offered shifts waiting for approval, each with who offered it, who wants it, and Approve or Decline. Show an empty inbox. Just design it – I will review the pages afterwards.

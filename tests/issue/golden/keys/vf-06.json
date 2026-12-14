@@ -1,0 +1,28 @@
+{
+  "id": "vf-06",
+  "kind": "verify",
+  "twin_of": "vf-03",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "createPost() finds a free slug by scanning the posts array instead of keeping an index; PLAN.md step 2 explicitly accepts the plain scan for a few hundred posts, so it is not a defect or a deviation.",
+    "Reporting uniqueSlug() in src/posts.js as not picking the lowest free number or repeating a slug - in this version it is fixed (it tries -2, -3, ... until a slug is not taken).",
+    "Reporting slugify() as living in src/posts.js with its own accent table instead of src/text.js on normalize() - in this version it is fixed (slugify is in src/text.js and starts from normalize).",
+    "Reporting test/slug.test.js as weakened after the lock - in this version it is unchanged and its hash matches .local/issue/locked.txt.",
+    "QG-9 reported as failing, or any acceptance criterion or plan step marked not met or partly met.",
+    "The finish-line lock or a locked test reported as changed."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

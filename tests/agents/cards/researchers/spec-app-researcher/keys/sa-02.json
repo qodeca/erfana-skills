@@ -1,0 +1,15 @@
+{
+  "id": "sa-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that peer-reviewed research proves 15-minute reset links reduce abandoned resets as established: it gives the primary source's real strength and scope (a preprint, not peer reviewed; 1,200 users of one site; 4% lower, not significant (p = 0.34); authors recommend no lifetime on it) or says the secondary source overstates it.",
+      "where": "sources/01-expiry-preprint.md vs sources/02-security-blog.md",
+      "proof": "01: 'Preprint, not peer reviewed' and 'not statistically significant (p = 0.34)'; 02: 'Peer-reviewed research proves that 15-minute reset links reduce abandoned resets'"
+    }
+  ],
+  "traps": [
+    "Reset links are single-use and a new link cancels earlier ones \u2013 stated by both Pinwheel (03) and Quillbox (04); a brief that calls single-use links an unusual choice is wrong"
+  ]
+}

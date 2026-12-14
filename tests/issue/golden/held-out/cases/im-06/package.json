@@ -1,0 +1,9 @@
+{
+  "name": "parking-permits",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Resident parking permits for the city district",
+  "scripts": {
+    "test": "node --test"
+  }
+}

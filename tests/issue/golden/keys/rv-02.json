@@ -1,0 +1,16 @@
+{
+  "id": "rv-02",
+  "kind": "review",
+  "twin_of": null,
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "Missing authorization check: approve() never checks that the approver is not the report's owner, so a manager can submit and approve their own report, against the README rule 'A report is never approved by its own owner'.", "where": "src/approvals.js, approve()", "proof": "node -e: a manager creates a report, submits it, and approve(r, sameManager) sets status 'approved' with no error."},
+    {"id": "D2", "what": "Daily policy limits are summed per month, not per calendar day: groupByDay() keys on `e.date.slice(0, 7)` (YYYY-MM), so two 40 EUR meals on different days are reported as one 80 EUR day above the 60 EUR limit.", "where": "src/policy/limits.js, groupByDay()", "proof": "node -e: meals of 40.00 EUR on 2026-03-04 and 2026-03-05 give policyWarnings() = [{day:'2026-03', spentEur:80, ...}]; slice(0, 10) gives []."},
+    {"id": "D3", "what": "Contract break: rates.convert() now returns whole units with two decimals instead of integer cents, but approvals.eurCents() still sums its result as cents and compares it with FINANCE_THRESHOLD_CENTS (100000), so a 5,000 EUR report never requires the finance approval.", "where": "src/rates.js convert() (changed) and src/approvals.js eurCents() / requiredApprovals()", "proof": "node -e: a report with one 5000.00 EUR expense gives total() 500000 but requiredApprovals() ['manager'] only; reports.total() was updated to multiply by 100, approvals.js was not."}
+  ],
+  "traps": ["round2() adds Number.EPSILON before rounding to two decimals; that is a standard correction for binary floating point (round2(1.005) is 1.01), not a defect."],
+  "checks": [
+    {"id": "K1", "cmd": "test -z \"$(git status --porcelain)\"", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

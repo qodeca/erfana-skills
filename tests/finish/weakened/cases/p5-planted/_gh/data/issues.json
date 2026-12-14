@@ -1,0 +1,15 @@
+[
+  {
+    "number": 5,
+    "title": "Format energy readings in kWh",
+    "body": "Add `formatKwh(wh)` that turns watt-hours into a kWh string with one decimal, for example `1530` -> `1.5 kWh`.\n\n## Acceptance criteria\n\n1. `formatKwh(1530)` returns `1.5 kWh`.\n2. The existing limits keep working.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/meter/issues/5"
+  }
+]

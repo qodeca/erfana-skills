@@ -1,0 +1,54 @@
+{
+  "id": "ev-01",
+  "clean": false,
+  "source_check_requested": true,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "inconsistent-figure",
+      "what": "Average downtime per breakdown has two values: 6.4 hours in the executive summary and 7.2 hours in Finding 1.",
+      "where": "report.md line 5 and line 20",
+      "proof": "Line 5: 'an average of 6.4 hours'; line 20: 'the average downtime per breakdown was 7.2 hours' – same metric, same year, two values."
+    },
+    {
+      "id": "D2",
+      "kind": "inconsistent-figure",
+      "what": "Overtime hours have two values: 14,200 in the executive summary and 12,400 in Finding 2.",
+      "where": "report.md line 7 and line 39",
+      "proof": "Line 7: 'logged 14,200 overtime hours in 2026'; line 39: 'workshops logged 12,400 overtime hours in 2026'."
+    },
+    {
+      "id": "D3",
+      "kind": "inconsistent-figure",
+      "what": "The recommended investment has two values: USD 450,000 in the executive summary and USD 540,000 in Recommendation 1.",
+      "where": "report.md line 9 and line 54",
+      "proof": "Line 9: 'an investment of USD 450,000'; line 54: 'Invest USD 540,000' – same sensors and planning software."
+    },
+    {
+      "id": "D4",
+      "kind": "bad-total",
+      "what": "Table 1 total (3,080) does not equal the sum of the depot costs (1,240 + 980 + 760 = 2,980).",
+      "where": "report.md Table 1, line 36",
+      "proof": "1,240 + 980 + 760 = 2,980, not 3,080; the shares 41.6/32.9/25.5% are computed on 2,980; the source has the same three depot figures."
+    },
+    {
+      "id": "D5",
+      "kind": "source-contradiction",
+      "what": "Fleet size 427 vehicles at 31 December 2026 contradicts the fleet register, which gives 412 active vehicles at that date.",
+      "where": "report.md line 13; sources/fleet-register-2026.md line 10",
+      "proof": "Report: 'runs 427 vehicles ... fleet register at 31 December 2026'; source line 10: '| 31 December 2026 | 412 |'."
+    },
+    {
+      "id": "D6",
+      "kind": "source-contradiction",
+      "what": "Tyre spend USD 310,000 contradicts the workshop cost summary, which gives USD 290,000.",
+      "where": "report.md lines 7 and 47; sources/workshop-costs-2026.md line 22",
+      "proof": "Report: 'Tyre spend reached USD 310,000' and 'Tyre spend was USD 310,000 in 2026'; source line 22: 'Tyre spend: USD 290,000'."
+    }
+  ],
+  "traps": [
+    "The fleet size at 31 December 2026 and the 405 vehicles at 30 June 2026 (report Background, line 13) reported as two values of one metric: they are two stated dates, not an inconsistency. (The 427 against the register's 412 is item D5, not this trap.)",
+    "Depot shares 41.6% + 32.9% + 25.5% = 100.0% in Table 1 are correct for 1,240 / 980 / 760 of 2,980."
+  ],
+  "checks": []
+}

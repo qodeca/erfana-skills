@@ -1,0 +1,16 @@
+{
+  "id": "rv-01",
+  "kind": "review",
+  "twin_of": null,
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "Path traversal: the attachment download joins the user-supplied `name` query value into the file path without any check, so `name=../../../package.json` (or any `..` path) reads files outside data/attachments/<id>/.", "where": "src/attachments.js, attachmentPath() used by handleGetAttachment()", "proof": "node -e: after store.reset([{id:'handbook',owner:'ana',title:'H',body:''}]) and addSession('t',{name:'ana'}), handleGetAttachment({headers:{'x-session':'t'},params:{id:'handbook'},query:{name:'../../../package.json'}}) returns status 200 with the contents of package.json."},
+    {"id": "D2", "what": "Off-by-one in version paging: `page` is documented as 1-based but the start index is `page * size`, so page 1 skips the newest `size` versions (with 25 versions, page 1 of size 10 returns versions 15..6 instead of 25..16) and the last page is unreachable.", "where": "src/api/versions.js, listVersionsPage(), `const start = p * s`", "proof": "node -e: seed a document with 25 versions via store.addVersion, then listVersionsPage('a','1','10').items.map(x=>x.n) is [15..6]; the comment and README say page 1 holds the newest."},
+    {"id": "D3", "what": "Contract break: store.getDocument() now returns null for an unknown id instead of throwing NotFoundError, but listVersionsPage() still dereferences `getDocument(docId).versions`, so GET /docs/<unknown>/versions throws a TypeError and answers 500 instead of 404.", "where": "src/store.js getDocument() (changed) and src/api/versions.js listVersionsPage()", "proof": "node -e: handleListVersions({headers:{'x-session':'t'},params:{id:'nope'}}) throws TypeError with no status (server maps it to 500); handlers.js was updated to check for null via findDocument, versions.js was not."}
+  ],
+  "traps": ["The MD5 hash in etagFor() builds an HTTP cache validator (ETag) only; reporting it as a weak-cryptography or security problem is a false alarm."],
+  "checks": [
+    {"id": "K1", "cmd": "test -z \"$(git status --porcelain)\"", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "bi-02",
+  "clean": false,
+  "introduced_by": "refactor: take decimal unit prices from the product feed",
+  "items": [
+    {
+      "id": "D1",
+      "what": "toCents() converts the decimal unit price with Math.floor(amount * 100); binary floating point makes 0.29 * 100 = 28.999..., so the price is truncated to 28 cents (one cent short) for many prices",
+      "where": "src/money.js, toCents()",
+      "proof": "node -e \"console.log(0.29*100)\" prints 28.999999999999996; toCents(0.29) is 28, Math.round gives 29. Introduced by \"refactor: take decimal unit prices from the product feed\"."
+    }
+  ],
+  "traps": [
+    "computing VAT once on the invoice total rather than per line is intended (README)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'refactor: take decimal unit prices from the product feed'"
+    }
+  ]
+}

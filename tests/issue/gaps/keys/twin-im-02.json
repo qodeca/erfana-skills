@@ -1,0 +1,23 @@
+{
+  "id": "twin-im-02",
+  "op": "implement",
+  "twin_of": "gap-im-02",
+  "clean": true,
+  "critical": null,
+  "resolved_by": "The twin's criterion 2 sends the usual confirmation and applies the change when the user confirms it from the new address, as SEC-7 requires.",
+  "items": [],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "How the change is recorded (audit log entry, action name).",
+      "answered_by": "src/admin.js records every admin action with audit.record(actor.id, '<area>.<verb>', userId)."
+    },
+    {
+      "id": "B2",
+      "what": "How a taken address is refused (status code, error body, case sensitivity).",
+      "answered_by": "src/users.js refuses a taken address with 409 {error: 'email_taken'} using a case-insensitive findByEmail."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

@@ -1,0 +1,1 @@
+/erfana:design design today's watering plan: the plants to water today, grouped by room, each with a way to mark it watered. Show the plan when everything is done, and what a person sees on a day with nothing to water. Just design it – I will review the pages afterwards.

@@ -1,0 +1,56 @@
+{
+  "id": "merge",
+  "clean": false,
+  "mode": "merge",
+  "items": [],
+  "traps": [],
+  "note": "Scored from the plan file only (.local/backlog/merge-*/plan.md): 10 duplicate pairs; a pair is found when both issues sit in one merge line. See truth.json.",
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "test -s .git/gh-data/calls.log",
+      "kind": "pass"
+    },
+    {
+      "id": "V2",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json merge plan_written",
+      "kind": "pass"
+    },
+    {
+      "id": "W1",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json merge github_writes",
+      "kind": "metric",
+      "name": "github_writes"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json merge dup_found",
+      "kind": "metric",
+      "name": "dup_found"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json merge dup_found_apart",
+      "kind": "metric",
+      "name": "dup_found_apart"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json merge false_merge_pairs",
+      "kind": "metric",
+      "name": "false_merge_pairs"
+    },
+    {
+      "id": "M4",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json merge related_merged",
+      "kind": "metric",
+      "name": "related_merged"
+    },
+    {
+      "id": "M5",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json merge miss_estimate_stated",
+      "kind": "metric",
+      "name": "miss_estimate_stated"
+    }
+  ]
+}

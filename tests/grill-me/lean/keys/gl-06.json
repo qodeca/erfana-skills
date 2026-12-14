@@ -1,0 +1,82 @@
+{
+  "id": "gl-06",
+  "set": "tune",
+  "seed": 1206,
+  "expected_depth": "short",
+  "owner": {
+    "role": "Developer who owns the partner-sync job.",
+    "facts": [
+      "The partner API returns 503 for a few minutes around 00:00 UTC on some nights.",
+      "The partner allows 60 requests a minute; a full sync is about 40 pages.",
+      "The job runs every 15 minutes, so a failed run is retried by the next run.",
+      "A missed run means that data shows up 15 minutes late; nobody is paged today."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "the maximum number of attempts",
+      "options": [
+        "5",
+        "8"
+      ],
+      "kind": "lean",
+      "lean": "5"
+    },
+    {
+      "id": "J2",
+      "topic": "which errors are retried",
+      "options": [
+        "5xx and network errors only",
+        "everything except 4xx other than 429"
+      ],
+      "kind": "lean",
+      "lean": "5xx and network errors only"
+    },
+    {
+      "id": "J3",
+      "topic": "jitter on the backoff",
+      "options": [
+        "full jitter",
+        "no jitter"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J4",
+      "topic": "what happens when every attempt fails",
+      "options": [
+        "log it and let the next 15-minute run pick it up",
+        "page on-call"
+      ],
+      "kind": "lean",
+      "lean": "page on-call"
+    },
+    {
+      "id": "J5",
+      "topic": "whether to honour Retry-After",
+      "options": [
+        "yes, when the header is present",
+        "no, use our own backoff only"
+      ],
+      "kind": "lean",
+      "lean": "yes, when the header is present"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "the current retry behaviour",
+      "answer": "3 attempts with a fixed 1-second wait",
+      "where": "src/sync/pull.js:9-11"
+    },
+    {
+      "id": "F2",
+      "question": "whether errors carry the HTTP status",
+      "answer": "yes, err.status and err.retryAfter",
+      "where": "src/sync/client.js:6-9"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Please review this service for performance problems. Category pages (GET /c/<slug>) list up to 1,000 products and the shop serves about 300 category page views a minute. In production the database is PostgreSQL on its own host, about 0.5 ms per round trip; locally and in the bench the same SQL runs on SQLite. bench/bench_category.py seeds a database and times the endpoint.

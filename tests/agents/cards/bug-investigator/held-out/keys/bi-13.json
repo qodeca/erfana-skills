@@ -1,0 +1,48 @@
+{
+  "id": "bi-13",
+  "clean": false,
+  "introduced_by": "refactor: plain object for the seen list",
+  "items": [
+    {
+      "id": "D1",
+      "what": "recipients() keeps the seen list in a plain object keyed by the user object; every object converts to the same key \"[object Object]\", so after the first user every other user counts as already notified",
+      "where": "src/notify.js, recipients(), seen[user]",
+      "proof": "node -e: recipients({ mentions: [\"ana\",\"bo\",\"cy\"] }, users) returns only Ana; keying by user.id (or a Set of ids) returns all three. Introduced by \"refactor: plain object for the seen list\"."
+    }
+  ],
+  "traps": [
+    "one notification per person per comment is intended (code comment and test)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'refactor: plain object for the seen list'"
+    }
+  ]
+}

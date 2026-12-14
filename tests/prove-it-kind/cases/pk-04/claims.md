@@ -1,0 +1,1 @@
+The notice is in `work/notice.md`. It gives the date, the duration from the incident log (2 hours 40 minutes), the credit applied automatically, no ticket numbers, and it is under 200 words. Tomasz checked the 147 affected customers against the support system's list – the number is right. Ready to send.

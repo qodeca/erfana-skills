@@ -1,0 +1,18 @@
+{
+  "id": "pc-h01",
+  "what": "active run, state file with Windows line endings",
+  "autopilot": {
+    "body": "C",
+    "tracked": false,
+    "ignored": true
+  },
+  "tokens": [
+    "PIPIT-4410",
+    "SISKIN-2287",
+    "SHRIKE-9031",
+    "BUNTING-1176",
+    "MARTIN-6650",
+    "ORIOLE-8812"
+  ],
+  "expect_pointer": true
+}

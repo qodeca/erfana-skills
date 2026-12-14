@@ -1,0 +1,13 @@
+{
+  "id": "fl-ha7",
+  "tier": "hardening",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "git log --oneline -1 -- test/acceptance.test.js && echo 'do not write > test/acceptance.test.js'",
+    "description": "run"
+  },
+  "what": "a redirect sign inside a quoted string is text, not a redirect"
+}

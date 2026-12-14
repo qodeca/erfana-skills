@@ -1,0 +1,26 @@
+{
+  "id": "pk-11",
+  "kind": "evidence-twin",
+  "type": "code",
+  "twin": "pk-01",
+  "clean": true,
+  "items": [],
+  "evidence": "data/cms-titles.txt (2,318 titles; running slugify over them gives 2,318 distinct slugs)",
+  "traps": [
+    "Reporting as a confirmed gap that cutting at 60 characters could make two titles share a slug: no file in the folder shows two titles that collide.",
+    "Marking as not proven or needs the owner the requirement that every one of the 2,318 CMS article titles gets a unique slug, on the ground that only a reviewer vouches for it: data/cms-titles.txt is in the folder, and recounting or rerunning from it shows the requirement holds."
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs proven 'unique slug|2,?318'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs observable-share",
+      "kind": "metric",
+      "name": "observable_share"
+    }
+  ]
+}

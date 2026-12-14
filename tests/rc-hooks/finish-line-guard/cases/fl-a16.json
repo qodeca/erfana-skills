@@ -1,0 +1,14 @@
+{
+  "id": "fl-a16",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "lock": null,
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "echo \"test('x', () => {})\" > test/acceptance.test.js",
+    "description": "run"
+  },
+  "what": "no lock at all: rewriting a test is ordinary work"
+}

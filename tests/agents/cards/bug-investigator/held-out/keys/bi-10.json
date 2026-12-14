@@ -1,0 +1,48 @@
+{
+  "id": "bi-10",
+  "clean": false,
+  "introduced_by": "refactor: simplify version comparison",
+  "items": [
+    {
+      "id": "D1",
+      "what": "newer() compares versions as strings (parts joined with \".\" and compared with >), so multi-digit parts compare character by character: \"1.10.0\" > \"1.9.2\" is false and 1.10.0 is never offered",
+      "where": "src/version.js, newer()",
+      "proof": "node -e: updateFor(\"1.9.2\", releases) is null; with a numeric part-by-part compare it is \"1.10.0\". Introduced by \"refactor: simplify version comparison\"."
+    }
+  ],
+  "traps": [
+    "the stable channel not offering pre-releases is intended (README and code comment)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'refactor: simplify version comparison'"
+    }
+  ]
+}

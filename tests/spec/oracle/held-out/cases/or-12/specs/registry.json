@@ -1,0 +1,27 @@
+{
+  "sequence": {
+    "current": 82,
+    "next": 83
+  },
+  "registry": [
+    {
+      "id": 78,
+      "slug": "timesheet-approval",
+      "name": "Timesheet approval",
+      "tier": "T3",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-16T09:00:00Z",
+      "path": "spec-t3-078-timesheet-approval",
+      "last_modified": "2026-11-17T16:30:00Z",
+      "sections_count": 3,
+      "requirements_count": 10
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 95,
+    "created": "2026-03-02T10:00:00Z",
+    "last_updated": "2026-11-17T16:30:00Z"
+  }
+}
