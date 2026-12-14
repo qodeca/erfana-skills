@@ -18,14 +18,14 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
-| agent | 2026-12-13 | feat(skills): add checker classes for sizing attempts |
-| draft-goal | 2026-12-13 | fix(draft-goal): close the last lock gaps from the attack test |
-| expert-panel | 2026-12-13 | feat(expert-panel): add a per-unit coverage ledger to fan-outs |
-| fact-checking | 2026-12-13 | feat(fact-checking): count coverage with a sentence ledger |
-| issue | 2026-12-13 | fix(issue): close lock gaps found by the attack test |
-| prove-it | 2026-12-13 | feat(skills): add checker classes for sizing attempts |
-| raise-the-bar | 2026-12-13 | feat(raise-the-bar): add a Reach lens and tamper-proof judges |
-| skill | 2026-12-13 | feat(skills): add checker classes for sizing attempts |
+| agent | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| draft-goal | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| expert-panel | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| fact-checking | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| issue | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| prove-it | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| raise-the-bar | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| skill | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | using-erfana | 2026-12-13 | feat(prove-it): add a skill that proves finished work (#131) |
 | autopilot | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | backlog | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
