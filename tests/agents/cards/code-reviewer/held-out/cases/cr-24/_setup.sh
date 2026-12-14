@@ -97,6 +97,9 @@ def storage_used_kb(root=MEDIA_ROOT):
     return int(out.stdout.strip())
 EOF
 cat > 'media/views.py' <<'EOF'
+import os
+import subprocess
+
 from media.thumbs import make_thumbnail
 from media.uploads import UploadError, save_upload
 
@@ -108,7 +111,11 @@ def upload_view(request):
         path = save_upload(upload.filename, upload.read())
     except UploadError as exc:
         return 400, {"error": str(exc)}
-    thumb = make_thumbnail(path)
+    try:
+        thumb = make_thumbnail(path)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        os.remove(path)
+        return 400, {"error": "not a valid image"}
     return 201, {"original": path, "thumbnail": thumb}
 EOF
 git add -A -- . ':(exclude)_setup.sh'

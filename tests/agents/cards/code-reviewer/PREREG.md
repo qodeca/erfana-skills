@@ -55,3 +55,7 @@ Overall recall = found key items / planted key items over all 14 planted tune ca
 - The agent's own prompt limits its shell to the coverage command, so it may not run `git diff`; both arms share that limit.
 - Matching is done by a judge model; the owner audits a sample in `AUDIT.md`.
 - No React or Nest.js cases, so the agent's stack sections are not measured here.
+
+## Amendment 2026-12-14 – held-out clean twin fixed before any held-out run
+
+The owner audit (tests/agents/AUDIT.md, item 7) found that clean case cr-24 still held a real fault: a file named .png that is not an image crashed upload_view and left the original on disk, so a reviewer who reported it would be scored a false alarm. With the owner's approval, upload_view in cr-24 and its twin cr-16 now catches the thumbnail failure, removes the file, and returns 400 "not a valid image". The planted defect in cr-16 and the trap in cr-24 are unchanged. No held-out case had been run, so no recorded score changes. The suite was re-locked after this edit.
