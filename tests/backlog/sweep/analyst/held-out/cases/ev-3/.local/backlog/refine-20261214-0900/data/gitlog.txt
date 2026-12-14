@@ -1,0 +1,6 @@
+7ccd8a48ca45281387d5cedeca1919fa8eeeb9d8 2026-10-02 test: items, recipes, shopping
+c4db01941f23a65e286ea60f02cc9a6c67317bfa 2026-09-29 items: helper for the fridge view
+88e23111809a91c98b6cd0b67f5d49034cec2999 2026-09-14 shopping: first cut
+cfd78ec9a56fbba454c314007137a8a0fe84a28d 2026-08-02 feat(recipes): scaling (#26)
+56631bd5215f572ef7cc75db4145c2c5ee432dcb 2026-07-20 feat(items): validate units (#24)
+96a72dc17bc3d6d66c2134d8068fd1af320a5021 2026-07-03 First version of the pantry service

@@ -34,7 +34,7 @@ tests/**                   linguist-vendored
 skills/design/examples/**  linguist-documentation
 docs/assets/**             linguist-documentation
 
-# These locked test files carry CRLF on purpose (the line endings are what the case tests),
+# These locked test files carry CRLF line endings,
 # so git must keep their bytes, or their hash locks fail on a fresh checkout.
 tests/prove-it-kind/cases/pk-13/data/staging-users-v1.csv  -text
 tests/rc-hooks/post-compact-reminder/_bodies/C.md          -text

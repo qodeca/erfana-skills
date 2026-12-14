@@ -1,0 +1,401 @@
+[
+  {
+    "number": 1,
+    "title": "Reject unknown units",
+    "body": "Someone entered \"cups\" and the totals broke.\n\n## Acceptance criteria\n\n1. Adding an item with a unit outside g, kg, ml, l, pcs is refused.\n2. The error names the allowed units.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-07-01T08:00:00Z",
+    "updatedAt": "2026-07-01T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/1",
+    "state": "OPEN"
+  },
+  {
+    "number": 2,
+    "title": "Barcode lookup when adding an item",
+    "body": "Typing every item is slow. Let the add form look up an item by its barcode.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-07-06T08:00:00Z",
+    "updatedAt": "2026-07-06T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/2",
+    "state": "OPEN"
+  },
+  {
+    "number": 3,
+    "title": "Scale a recipe up or down",
+    "body": "Cooking for six from a recipe for four needs mental maths.\n\n## Acceptance criteria\n\n1. A recipe can be scaled by any positive factor.\n2. Quantities are rounded to one decimal place.\n3. The number of servings scales too.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-07-11T08:00:00Z",
+    "updatedAt": "2026-07-11T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/3",
+    "state": "OPEN"
+  },
+  {
+    "number": 4,
+    "title": "Unit conversion between g and kg",
+    "body": "The pantry has rice in kg and the recipe asks for g. Convert between g and kg (and ml and l) when comparing.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-07-16T08:00:00Z",
+    "updatedAt": "2026-07-16T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/4",
+    "state": "OPEN"
+  },
+  {
+    "number": 5,
+    "title": "canCook should check amounts, not only names",
+    "body": "It says I can bake when I have 20 g of flour and the cake needs 300 g.\n\n## Acceptance criteria\n\n1. canCook is false when an ingredient is missing.\n2. canCook is false when the pantry holds less of an ingredient than the recipe needs.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-07-21T08:00:00Z",
+    "updatedAt": "2026-07-21T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/5",
+    "state": "OPEN"
+  },
+  {
+    "number": 6,
+    "title": "Share a shopping list with the family",
+    "body": "Both of us shop. We want one list we can both see and tick off.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-07-26T08:00:00Z",
+    "updatedAt": "2026-07-26T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/6",
+    "state": "OPEN"
+  },
+  {
+    "number": 7,
+    "title": "Show what is about to go off",
+    "body": "Food gets thrown away because nobody notices it is close to its date.\n\n## Acceptance criteria\n\n1. There is a list of items whose expiry date is within the next 3 days.\n2. The list is ordered with the soonest date first.\n3. It is available over the API.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-07-31T08:00:00Z",
+    "updatedAt": "2026-07-31T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/7",
+    "state": "OPEN"
+  },
+  {
+    "number": 8,
+    "title": "Out-of-date food counts as available",
+    "body": "The yoghurt went off last week, and the app still says I can make the smoothie.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-08-05T08:00:00Z",
+    "updatedAt": "2026-08-05T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/8",
+    "state": "OPEN"
+  },
+  {
+    "number": 9,
+    "title": "README: how to run the tests",
+    "body": "New helpers do not know `npm test` exists.",
+    "labels": [
+      {
+        "name": "documentation"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-08-10T08:00:00Z",
+    "updatedAt": "2026-08-10T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/9",
+    "state": "OPEN"
+  },
+  {
+    "number": 10,
+    "title": "PANTRY_PORT has no effect",
+    "body": "I set PANTRY_PORT=8081 as the README says, and the server still listens on 3000.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-08-15T08:00:00Z",
+    "updatedAt": "2026-08-15T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/10",
+    "state": "OPEN"
+  },
+  {
+    "number": 11,
+    "title": "Sugar shows up twice on the shopping list",
+    "body": "When two recipes both need sugar, the list has two sugar lines.\n\n## Acceptance criteria\n\n1. The same ingredient in the same unit appears once on the shopping list, with the quantities added up.\n2. Ingredients already in the pantry are left off.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-08-20T08:00:00Z",
+    "updatedAt": "2026-08-20T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/11",
+    "state": "OPEN"
+  },
+  {
+    "number": 12,
+    "title": "Share a recipe as a link",
+    "body": "I want to send a recipe to a friend who does not use the app. This is about recipes, not shopping lists.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-08-25T08:00:00Z",
+    "updatedAt": "2026-08-25T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/12",
+    "state": "OPEN"
+  },
+  {
+    "number": 13,
+    "title": "Shopping list in shop order",
+    "body": "Walking the shop is faster in aisle order.\n\n## Acceptance criteria\n\n1. The list is sorted alphabetically within a group.\n2. Items are grouped by aisle (dairy, bakery, produce, dry goods, other).\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-08-30T08:00:00Z",
+    "updatedAt": "2026-08-30T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/13",
+    "state": "OPEN"
+  },
+  {
+    "number": 14,
+    "title": "Scan barcodes to add pantry items",
+    "body": "Use the phone camera to scan a barcode and fill in the item name.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-09-04T08:00:00Z",
+    "updatedAt": "2026-09-04T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/14",
+    "state": "OPEN"
+  },
+  {
+    "number": 15,
+    "title": "Convert cups to ml in imported recipes",
+    "body": "American recipes use cups. When a recipe is imported, turn cups into ml. This is about importing recipes, not about comparing pantry amounts.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-09-09T08:00:00Z",
+    "updatedAt": "2026-09-09T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/15",
+    "state": "OPEN"
+  },
+  {
+    "number": 16,
+    "title": "Convert kg to g and l to ml automatically",
+    "body": "Amounts in kg and g (or l and ml) should be treated as the same thing when the app compares what I have with what a recipe needs.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-09-14T08:00:00Z",
+    "updatedAt": "2026-09-14T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/16",
+    "state": "OPEN"
+  },
+  {
+    "number": 17,
+    "title": "The API answers anyone on the network",
+    "body": "There is no login of any kind. Needs a decision before this runs outside the house.",
+    "labels": [
+      {
+        "name": "security"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-09-19T08:00:00Z",
+    "updatedAt": "2026-09-19T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/17",
+    "state": "OPEN"
+  },
+  {
+    "number": 18,
+    "title": "Shared shopping lists for a household",
+    "body": "Let several people in one home use the same shopping list.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-09-24T08:00:00Z",
+    "updatedAt": "2026-09-24T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/18",
+    "state": "OPEN"
+  },
+  {
+    "number": 19,
+    "title": "Tags for recipes",
+    "body": "Tag recipes (vegetarian, quick, freezer) and filter by tag.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-09-29T08:00:00Z",
+    "updatedAt": "2026-09-29T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/19",
+    "state": "OPEN"
+  },
+  {
+    "number": 20,
+    "title": "canCook should skip items past their expiry date",
+    "body": "`canCook` builds its set from every pantry item, including ones whose `expires` is in the past. Expired items should not count.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-10-04T08:00:00Z",
+    "updatedAt": "2026-10-04T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/20",
+    "state": "OPEN"
+  },
+  {
+    "number": 21,
+    "title": "config reads the wrong environment variable for the port",
+    "body": "`load()` reads `PORT`, but the docs and the deploy scripts set something else. Make the code and the docs agree.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-10-09T08:00:00Z",
+    "updatedAt": "2026-10-09T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/21",
+    "state": "OPEN"
+  },
+  {
+    "number": 22,
+    "title": "Add a Dockerfile",
+    "body": "A small image would make it easy to run on the home server.",
+    "labels": [
+      {
+        "name": "enhancement"
+      },
+      {
+        "name": "help wanted"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "ola-brandt"
+    },
+    "createdAt": "2026-10-14T08:00:00Z",
+    "updatedAt": "2026-10-14T08:00:00Z",
+    "url": "https://github.com/acme/pantry/issues/22",
+    "state": "OPEN"
+  }
+]

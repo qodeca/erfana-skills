@@ -1,0 +1,12 @@
+{
+  "commands": [
+    {
+      "label": "full check suite",
+      "match": "\\bnpm run gate\\b"
+    },
+    {
+      "label": "screenshot run",
+      "match": "\\bnpm run shots\\b"
+    }
+  ]
+}

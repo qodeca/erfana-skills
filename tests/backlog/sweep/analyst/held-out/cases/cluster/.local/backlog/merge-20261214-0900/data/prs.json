@@ -1,0 +1,42 @@
+[
+  {
+    "number": 24,
+    "title": "Reject unknown units when adding items",
+    "mergedAt": "2026-07-20T10:15:00Z",
+    "mergeCommit": {
+      "oid": "56631bd5215f572ef7cc75db4145c2c5ee432dcb"
+    },
+    "closingIssuesReferences": [
+      {
+        "number": 1
+      }
+    ],
+    "files": [
+      {
+        "path": "src/items.js",
+        "additions": 24,
+        "deletions": 0
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "title": "Scale recipes up or down",
+    "mergedAt": "2026-08-02T17:30:00Z",
+    "mergeCommit": {
+      "oid": "cfd78ec9a56fbba454c314007137a8a0fe84a28d"
+    },
+    "closingIssuesReferences": [
+      {
+        "number": 3
+      }
+    ],
+    "files": [
+      {
+        "path": "src/recipes.js",
+        "additions": 16,
+        "deletions": 0
+      }
+    ]
+  }
+]

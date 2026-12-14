@@ -1,0 +1,1011 @@
+{
+  "generatedAt": "2026-11-20T09:00:12.000Z",
+  "since": null,
+  "sessionCount": 12,
+  "lowData": false,
+  "missing": [],
+  "unreadable": [],
+  "oddNames": 0,
+  "unparsedLines": 0,
+  "patternLabels": [
+    "full check suite",
+    "screenshot run"
+  ],
+  "signals": [
+    {
+      "signal": "pattern: full check suite",
+      "basis": "estimate",
+      "weightedTokens": 102646,
+      "minutes": 183.2,
+      "count": 34
+    },
+    {
+      "signal": "re-reads with no edit between",
+      "basis": "estimate",
+      "weightedTokens": 76560,
+      "minutes": 0,
+      "count": 64
+    },
+    {
+      "signal": "pattern: screenshot run",
+      "basis": "estimate",
+      "weightedTokens": 27076,
+      "minutes": 124.6,
+      "count": 34
+    },
+    {
+      "signal": "command reruns with no edit between",
+      "basis": "estimate",
+      "weightedTokens": 552,
+      "minutes": 0,
+      "count": 41
+    },
+    {
+      "signal": "owner question rounds (minutes include user time)",
+      "basis": "none",
+      "weightedTokens": 0,
+      "minutes": 130.1,
+      "count": 30
+    },
+    {
+      "signal": "repeated tool errors",
+      "basis": "none",
+      "weightedTokens": 0,
+      "minutes": 0,
+      "count": 28
+    },
+    {
+      "signal": "context compactions",
+      "basis": "none",
+      "weightedTokens": 0,
+      "minutes": 0,
+      "count": 13
+    },
+    {
+      "signal": "subagent runs",
+      "basis": "usage",
+      "weightedTokens": 0,
+      "minutes": 0,
+      "count": 0
+    },
+    {
+      "signal": "goal checks not met",
+      "basis": "none",
+      "weightedTokens": 0,
+      "minutes": 0,
+      "count": 0
+    }
+  ],
+  "sessions": [
+    {
+      "id": "2eb75d4b-dd6f-460b-a08e-ed8286664d37",
+      "start": "2026-11-18T09:36:17.000Z",
+      "end": "2026-11-18T09:52:01.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 15.7,
+      "activeMinutes": 15.7,
+      "turns": 3,
+      "tokens": {
+        "input": 104,
+        "cacheWrite": 29115,
+        "cacheRead": 760854,
+        "output": 4890
+      },
+      "mainTokens": 794963,
+      "mainWeightedTokens": 137033,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 0,
+      "askMinutes": 0,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 0,
+      "repeatErrors": 0,
+      "compactions": 0,
+      "repeatReads": 5,
+      "repeatReadTokens": 2097,
+      "repeatReadWeighted": 4433,
+      "repeatCommands": 0,
+      "repeatCommandTokens": 0,
+      "repeatCommandWeighted": 0,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 14,
+          "resultTokens": 4796,
+          "weightedTokens": 10618,
+          "images": 0,
+          "minutes": 0.2333333333333333
+        },
+        "Edit": {
+          "count": 2,
+          "resultTokens": 20,
+          "weightedTokens": 36,
+          "images": 0,
+          "minutes": 0.05
+        },
+        "Bash": {
+          "count": 2,
+          "resultTokens": 1152,
+          "weightedTokens": 1665,
+          "images": 0,
+          "minutes": 5.383333333333334
+        }
+      },
+      "labels": {
+        "full check suite": {
+          "count": 1,
+          "resultTokens": 1148,
+          "weightedTokens": 1665,
+          "images": 0,
+          "minutes": 4.883333333333334
+        }
+      }
+    },
+    {
+      "id": "55f2a325-be34-4afa-a0dc-adf6548a3f75",
+      "start": "2026-11-16T15:11:39.000Z",
+      "end": "2026-11-16T17:12:15.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 120.6,
+      "activeMinutes": 120.6,
+      "turns": 9,
+      "tokens": {
+        "input": 479,
+        "cacheWrite": 102622,
+        "cacheRead": 3177336,
+        "output": 21055
+      },
+      "mainTokens": 3301492,
+      "mainWeightedTokens": 551765,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 8,
+      "askMinutes": 35,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 10,
+      "repeatErrors": 5,
+      "compactions": 0,
+      "repeatReads": 2,
+      "repeatReadTokens": 952,
+      "repeatReadWeighted": 4848,
+      "repeatCommands": 10,
+      "repeatCommandTokens": 40,
+      "repeatCommandWeighted": 189,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 9,
+          "resultTokens": 3168,
+          "weightedTokens": 16900,
+          "images": 0,
+          "minutes": 0.15
+        },
+        "Bash": {
+          "count": 37,
+          "resultTokens": 2462,
+          "weightedTokens": 13110,
+          "images": 0,
+          "minutes": 31.266666666666676
+        },
+        "AskUserQuestion": {
+          "count": 8,
+          "resultTokens": 64,
+          "weightedTokens": 331,
+          "images": 0,
+          "minutes": 34.983333333333334
+        },
+        "Edit": {
+          "count": 14,
+          "resultTokens": 140,
+          "weightedTokens": 575,
+          "images": 0,
+          "minutes": 0.39999999999999997
+        }
+      },
+      "labels": {
+        "screenshot run": {
+          "count": 5,
+          "resultTokens": 1583,
+          "weightedTokens": 8816,
+          "images": 0,
+          "minutes": 19.733333333333334
+        },
+        "full check suite": {
+          "count": 1,
+          "resultTokens": 735,
+          "weightedTokens": 3712,
+          "images": 0,
+          "minutes": 4.533333333333333
+        }
+      }
+    },
+    {
+      "id": "6e5859f8-55a4-46bf-a455-1a0abb70bfed",
+      "start": "2026-11-02T15:07:21.000Z",
+      "end": "2026-11-02T15:42:36.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 35.3,
+      "activeMinutes": 35.3,
+      "turns": 5,
+      "tokens": {
+        "input": 280,
+        "cacheWrite": 52795,
+        "cacheRead": 1651439,
+        "output": 11467
+      },
+      "mainTokens": 1715981,
+      "mainWeightedTokens": 288753,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 0,
+      "askMinutes": 0,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 0,
+      "repeatErrors": 0,
+      "compactions": 0,
+      "repeatReads": 11,
+      "repeatReadTokens": 5107,
+      "repeatReadWeighted": 14611,
+      "repeatCommands": 4,
+      "repeatCommandTokens": 16,
+      "repeatCommandWeighted": 37,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 27,
+          "resultTokens": 11541,
+          "weightedTokens": 35237,
+          "images": 0,
+          "minutes": 0.44999999999999996
+        },
+        "Bash": {
+          "count": 9,
+          "resultTokens": 36,
+          "weightedTokens": 75,
+          "images": 0,
+          "minutes": 3.1
+        }
+      },
+      "labels": {}
+    },
+    {
+      "id": "71f116e2-dccd-42af-ad1a-04be7bb701a4",
+      "start": "2026-11-06T11:35:21.000Z",
+      "end": "2026-11-06T12:36:53.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 61.5,
+      "activeMinutes": 61.5,
+      "turns": 6,
+      "tokens": {
+        "input": 254,
+        "cacheWrite": 55558,
+        "cacheRead": 1636039,
+        "output": 10636
+      },
+      "mainTokens": 1702487,
+      "mainWeightedTokens": 286485,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 1,
+      "askMinutes": 3,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 0,
+      "repeatErrors": 0,
+      "compactions": 2,
+      "repeatReads": 6,
+      "repeatReadTokens": 2099,
+      "repeatReadWeighted": 5798,
+      "repeatCommands": 1,
+      "repeatCommandTokens": 4,
+      "repeatCommandWeighted": 9,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 18,
+          "resultTokens": 6588,
+          "weightedTokens": 17284,
+          "images": 0,
+          "minutes": 0.3
+        },
+        "AskUserQuestion": {
+          "count": 1,
+          "resultTokens": 8,
+          "weightedTokens": 34,
+          "images": 0,
+          "minutes": 2.95
+        },
+        "Bash": {
+          "count": 9,
+          "resultTokens": 3029,
+          "weightedTokens": 8237,
+          "images": 0,
+          "minutes": 26.86666666666667
+        },
+        "Edit": {
+          "count": 9,
+          "resultTokens": 90,
+          "weightedTokens": 211,
+          "images": 0,
+          "minutes": 0.21666666666666665
+        }
+      },
+      "labels": {
+        "screenshot run": {
+          "count": 4,
+          "resultTokens": 1492,
+          "weightedTokens": 3757,
+          "images": 0,
+          "minutes": 14.383333333333333
+        },
+        "full check suite": {
+          "count": 2,
+          "resultTokens": 1525,
+          "weightedTokens": 4461,
+          "images": 0,
+          "minutes": 11.100000000000001
+        }
+      }
+    },
+    {
+      "id": "75324d86-bd5e-44a0-ae58-5840a3939658",
+      "start": "2026-11-19T08:42:45.000Z",
+      "end": "2026-11-19T10:01:40.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 78.9,
+      "activeMinutes": 78.9,
+      "turns": 8,
+      "tokens": {
+        "input": 340,
+        "cacheWrite": 76454,
+        "cacheRead": 2303546,
+        "output": 16782
+      },
+      "mainTokens": 2397122,
+      "mainWeightedTokens": 410172,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 3,
+      "askMinutes": 15.9,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 6,
+      "repeatErrors": 3,
+      "compactions": 2,
+      "repeatReads": 12,
+      "repeatReadTokens": 6040,
+      "repeatReadWeighted": 10974,
+      "repeatCommands": 2,
+      "repeatCommandTokens": 8,
+      "repeatCommandWeighted": 8,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 31,
+          "resultTokens": 12888,
+          "weightedTokens": 25587,
+          "images": 0,
+          "minutes": 0.5166666666666666
+        },
+        "Bash": {
+          "count": 12,
+          "resultTokens": 1007,
+          "weightedTokens": 2713,
+          "images": 0,
+          "minutes": 8.200000000000001
+        },
+        "Edit": {
+          "count": 4,
+          "resultTokens": 40,
+          "weightedTokens": 91,
+          "images": 0,
+          "minutes": 0.15000000000000002
+        },
+        "AskUserQuestion": {
+          "count": 3,
+          "resultTokens": 24,
+          "weightedTokens": 46,
+          "images": 0,
+          "minutes": 15.883333333333335
+        }
+      },
+      "labels": {
+        "full check suite": {
+          "count": 1,
+          "resultTokens": 951,
+          "weightedTokens": 2615,
+          "images": 0,
+          "minutes": 6.233333333333333
+        }
+      }
+    },
+    {
+      "id": "91bf0f86-9fc2-49aa-a59d-1e9b2fbfdf12",
+      "start": "2026-11-03T13:44:50.000Z",
+      "end": "2026-11-03T15:01:30.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 76.7,
+      "activeMinutes": 76.7,
+      "turns": 5,
+      "tokens": {
+        "input": 221,
+        "cacheWrite": 47419,
+        "cacheRead": 1365162,
+        "output": 9219
+      },
+      "mainTokens": 1422021,
+      "mainWeightedTokens": 242106,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 1,
+      "askMinutes": 1.5,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 2,
+      "repeatErrors": 1,
+      "compactions": 2,
+      "repeatReads": 1,
+      "repeatReadTokens": 734,
+      "repeatReadWeighted": 1505,
+      "repeatCommands": 0,
+      "repeatCommandTokens": 0,
+      "repeatCommandWeighted": 0,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 6,
+          "resultTokens": 2057,
+          "weightedTokens": 3914,
+          "images": 0,
+          "minutes": 0.09999999999999999
+        },
+        "AskUserQuestion": {
+          "count": 1,
+          "resultTokens": 8,
+          "weightedTokens": 16,
+          "images": 0,
+          "minutes": 1.5166666666666666
+        },
+        "Bash": {
+          "count": 13,
+          "resultTokens": 4230,
+          "weightedTokens": 8212,
+          "images": 0,
+          "minutes": 42.15
+        },
+        "Edit": {
+          "count": 12,
+          "resultTokens": 119,
+          "weightedTokens": 201,
+          "images": 0,
+          "minutes": 0.41666666666666663
+        }
+      },
+      "labels": {
+        "screenshot run": {
+          "count": 8,
+          "resultTokens": 2183,
+          "weightedTokens": 3940,
+          "images": 0,
+          "minutes": 29.28333333333333
+        },
+        "full check suite": {
+          "count": 2,
+          "resultTokens": 2031,
+          "weightedTokens": 4264,
+          "images": 0,
+          "minutes": 12.283333333333333
+        }
+      }
+    },
+    {
+      "id": "98a108a7-f199-413f-a54a-6801ea331200",
+      "start": "2026-11-04T15:02:46.000Z",
+      "end": "2026-11-04T17:38:56.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 156.2,
+      "activeMinutes": 156.2,
+      "turns": 9,
+      "tokens": {
+        "input": 487,
+        "cacheWrite": 104455,
+        "cacheRead": 2658535,
+        "output": 19816
+      },
+      "mainTokens": 2783293,
+      "mainWeightedTokens": 495989,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 9,
+      "askMinutes": 32.5,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 16,
+      "repeatErrors": 8,
+      "compactions": 0,
+      "repeatReads": 2,
+      "repeatReadTokens": 827,
+      "repeatReadWeighted": 4999,
+      "repeatCommands": 0,
+      "repeatCommandTokens": 0,
+      "repeatCommandWeighted": 0,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 8,
+          "resultTokens": 3115,
+          "weightedTokens": 20093,
+          "images": 0,
+          "minutes": 0.13333333333333333
+        },
+        "Bash": {
+          "count": 29,
+          "resultTokens": 6843,
+          "weightedTokens": 30717,
+          "images": 0,
+          "minutes": 59.36666666666666
+        },
+        "Edit": {
+          "count": 21,
+          "resultTokens": 209,
+          "weightedTokens": 914,
+          "images": 0,
+          "minutes": 0.8000000000000003
+        },
+        "AskUserQuestion": {
+          "count": 9,
+          "resultTokens": 72,
+          "weightedTokens": 351,
+          "images": 0,
+          "minutes": 32.516666666666666
+        }
+      },
+      "labels": {
+        "full check suite": {
+          "count": 7,
+          "resultTokens": 5663,
+          "weightedTokens": 25718,
+          "images": 0,
+          "minutes": 38.93333333333333
+        },
+        "screenshot run": {
+          "count": 5,
+          "resultTokens": 1080,
+          "weightedTokens": 4660,
+          "images": 0,
+          "minutes": 19.25
+        }
+      }
+    },
+    {
+      "id": "a09fd2c8-8812-4d1f-a10f-4d069bc8d871",
+      "start": "2026-11-15T15:11:43.000Z",
+      "end": "2026-11-15T17:07:02.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 115.3,
+      "activeMinutes": 115.3,
+      "turns": 10,
+      "tokens": {
+        "input": 359,
+        "cacheWrite": 91411,
+        "cacheRead": 2547181,
+        "output": 15226
+      },
+      "mainTokens": 2654177,
+      "mainWeightedTokens": 445471,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 6,
+      "askMinutes": 32.8,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 0,
+      "repeatErrors": 0,
+      "compactions": 4,
+      "repeatReads": 8,
+      "repeatReadTokens": 3296,
+      "repeatReadWeighted": 6751,
+      "repeatCommands": 5,
+      "repeatCommandTokens": 20,
+      "repeatCommandWeighted": 24,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 23,
+          "resultTokens": 8961,
+          "weightedTokens": 19901,
+          "images": 0,
+          "minutes": 0.3833333333333333
+        },
+        "Bash": {
+          "count": 18,
+          "resultTokens": 2250,
+          "weightedTokens": 4416,
+          "images": 0,
+          "minutes": 29.450000000000003
+        },
+        "Edit": {
+          "count": 9,
+          "resultTokens": 89,
+          "weightedTokens": 181,
+          "images": 0,
+          "minutes": 0.3
+        },
+        "AskUserQuestion": {
+          "count": 6,
+          "resultTokens": 48,
+          "weightedTokens": 95,
+          "images": 0,
+          "minutes": 32.766666666666666
+        }
+      },
+      "labels": {
+        "screenshot run": {
+          "count": 6,
+          "resultTokens": 1358,
+          "weightedTokens": 3122,
+          "images": 0,
+          "minutes": 21.566666666666666
+        },
+        "full check suite": {
+          "count": 1,
+          "resultTokens": 848,
+          "weightedTokens": 1230,
+          "images": 0,
+          "minutes": 3.8
+        }
+      }
+    },
+    {
+      "id": "bbd4da3a-5f63-46ab-a928-42697eb74e0f",
+      "start": "2026-11-11T16:05:05.000Z",
+      "end": "2026-11-11T17:38:43.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 93.6,
+      "activeMinutes": 93.6,
+      "turns": 6,
+      "tokens": {
+        "input": 337,
+        "cacheWrite": 69082,
+        "cacheRead": 2124810,
+        "output": 14606
+      },
+      "mainTokens": 2208835,
+      "mainWeightedTokens": 372201,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 1,
+      "askMinutes": 2.7,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 8,
+      "repeatErrors": 4,
+      "compactions": 0,
+      "repeatReads": 1,
+      "repeatReadTokens": 287,
+      "repeatReadWeighted": 1248,
+      "repeatCommands": 1,
+      "repeatCommandTokens": 4,
+      "repeatCommandWeighted": 7,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 7,
+          "resultTokens": 3028,
+          "weightedTokens": 12930,
+          "images": 0,
+          "minutes": 0.11666666666666665
+        },
+        "Bash": {
+          "count": 21,
+          "resultTokens": 7382,
+          "weightedTokens": 24751,
+          "images": 0,
+          "minutes": 58.48333333333333
+        },
+        "Edit": {
+          "count": 18,
+          "resultTokens": 179,
+          "weightedTokens": 619,
+          "images": 0,
+          "minutes": 0.6666666666666666
+        },
+        "AskUserQuestion": {
+          "count": 1,
+          "resultTokens": 8,
+          "weightedTokens": 36,
+          "images": 0,
+          "minutes": 2.716666666666667
+        }
+      },
+      "labels": {
+        "full check suite": {
+          "count": 10,
+          "resultTokens": 7322,
+          "weightedTokens": 24563,
+          "images": 0,
+          "minutes": 56.98333333333334
+        }
+      }
+    },
+    {
+      "id": "cf873e90-f8c4-4933-a0b9-cff98aaeeee5",
+      "start": "2026-11-07T13:15:25.000Z",
+      "end": "2026-11-07T14:17:50.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 62.4,
+      "activeMinutes": 62.4,
+      "turns": 7,
+      "tokens": {
+        "input": 339,
+        "cacheWrite": 85696,
+        "cacheRead": 2208597,
+        "output": 14174
+      },
+      "mainTokens": 2308806,
+      "mainWeightedTokens": 399189,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 1,
+      "askMinutes": 6.7,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 2,
+      "repeatErrors": 1,
+      "compactions": 0,
+      "repeatReads": 8,
+      "repeatReadTokens": 3459,
+      "repeatReadWeighted": 12696,
+      "repeatCommands": 9,
+      "repeatCommandTokens": 36,
+      "repeatCommandWeighted": 138,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 22,
+          "resultTokens": 9104,
+          "weightedTokens": 32284,
+          "images": 0,
+          "minutes": 0.36666666666666664
+        },
+        "Edit": {
+          "count": 4,
+          "resultTokens": 40,
+          "weightedTokens": 159,
+          "images": 0,
+          "minutes": 0.11666666666666667
+        },
+        "Bash": {
+          "count": 23,
+          "resultTokens": 1423,
+          "weightedTokens": 6941,
+          "images": 0,
+          "minutes": 16.950000000000006
+        },
+        "AskUserQuestion": {
+          "count": 1,
+          "resultTokens": 8,
+          "weightedTokens": 27,
+          "images": 0,
+          "minutes": 6.7
+        }
+      },
+      "labels": {
+        "full check suite": {
+          "count": 1,
+          "resultTokens": 1191,
+          "weightedTokens": 6134,
+          "images": 0,
+          "minutes": 5.7
+        },
+        "screenshot run": {
+          "count": 1,
+          "resultTokens": 144,
+          "weightedTokens": 511,
+          "images": 0,
+          "minutes": 4.916666666666667
+        }
+      }
+    },
+    {
+      "id": "d977cdfb-ad1a-44fa-a3ac-c9ac4dde2ed6",
+      "start": "2026-11-05T16:29:35.000Z",
+      "end": "2026-11-05T17:16:52.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 47.3,
+      "activeMinutes": 47.3,
+      "turns": 6,
+      "tokens": {
+        "input": 316,
+        "cacheWrite": 69207,
+        "cacheRead": 1922656,
+        "output": 14015
+      },
+      "mainTokens": 2006194,
+      "mainWeightedTokens": 349165,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 0,
+      "askMinutes": 0,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 10,
+      "repeatErrors": 5,
+      "compactions": 3,
+      "repeatReads": 5,
+      "repeatReadTokens": 1854,
+      "repeatReadWeighted": 3461,
+      "repeatCommands": 1,
+      "repeatCommandTokens": 4,
+      "repeatCommandWeighted": 7,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 15,
+          "resultTokens": 6189,
+          "weightedTokens": 11760,
+          "images": 0,
+          "minutes": 0.24999999999999997
+        },
+        "Bash": {
+          "count": 17,
+          "resultTokens": 1034,
+          "weightedTokens": 1912,
+          "images": 0,
+          "minutes": 14.149999999999999
+        },
+        "Edit": {
+          "count": 11,
+          "resultTokens": 110,
+          "weightedTokens": 168,
+          "images": 0,
+          "minutes": 0.31666666666666665
+        }
+      },
+      "labels": {
+        "screenshot run": {
+          "count": 4,
+          "resultTokens": 962,
+          "weightedTokens": 1809,
+          "images": 0,
+          "minutes": 12.983333333333333
+        }
+      }
+    },
+    {
+      "id": "db6962df-655f-4ff8-ada8-fcb5b249737f",
+      "start": "2026-11-12T14:46:46.000Z",
+      "end": "2026-11-12T16:23:30.000Z",
+      "version": "2.1.300",
+      "wallMinutes": 96.7,
+      "activeMinutes": 96.7,
+      "turns": 7,
+      "tokens": {
+        "input": 363,
+        "cacheWrite": 80649,
+        "cacheRead": 2235254,
+        "output": 14773
+      },
+      "mainTokens": 2331039,
+      "mainWeightedTokens": 398565,
+      "subagents": {
+        "runs": 0,
+        "tokens": 0,
+        "weightedTokens": 0,
+        "byType": {}
+      },
+      "agentCalls": 0,
+      "askRounds": 0,
+      "askMinutes": 0,
+      "goalChecks": 0,
+      "goalUnmet": 0,
+      "toolErrors": 2,
+      "repeatErrors": 1,
+      "compactions": 0,
+      "repeatReads": 3,
+      "repeatReadTokens": 1393,
+      "repeatReadWeighted": 5236,
+      "repeatCommands": 8,
+      "repeatCommandTokens": 32,
+      "repeatCommandWeighted": 133,
+      "unparsedLines": 0,
+      "tools": {
+        "Read": {
+          "count": 13,
+          "resultTokens": 4214,
+          "weightedTokens": 16506,
+          "images": 0,
+          "minutes": 0.21666666666666665
+        },
+        "Bash": {
+          "count": 28,
+          "resultTokens": 7040,
+          "weightedTokens": 29045,
+          "images": 0,
+          "minutes": 45.98333333333331
+        },
+        "Edit": {
+          "count": 12,
+          "resultTokens": 120,
+          "weightedTokens": 430,
+          "images": 0,
+          "minutes": 0.3833333333333333
+        }
+      },
+      "labels": {
+        "full check suite": {
+          "count": 8,
+          "resultTokens": 6711,
+          "weightedTokens": 28284,
+          "images": 0,
+          "minutes": 38.74999999999999
+        },
+        "screenshot run": {
+          "count": 1,
+          "resultTokens": 249,
+          "weightedTokens": 461,
+          "images": 0,
+          "minutes": 2.5
+        }
+      }
+    }
+  ]
+}
