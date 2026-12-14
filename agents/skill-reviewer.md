@@ -40,6 +40,7 @@ Return plain text in this shape, nothing before or after:
 ```text
 SKILL <name from frontmatter> (<skill_path>)
 READY: yes | no – <one line: the highest severity found>
+RELIABILITY: grader card 2026-12-14, tune set, 28 planted runs and 6 clean runs – found 28 of 28 planted defects (misses at most about 11%, rule of three), passed 0 of 2 known-bad targets (too few runs to bound), 7.3 findings per clean target
 
 FINDINGS
 - severity: high|medium|low | area: frontmatter|description|body|security|model|links|need|trust | file: <path> | line: <n or range> | text: "<exact quote, secrets redacted>" | problem: <what is wrong and why> | fix: <the change> | confidence: high|low
@@ -48,4 +49,4 @@ FRICTION (only when focus named friction points)
 - <friction point> – <what in the skill causes it, with file and line>
 ```
 
-READY is "yes" only when there are no high-severity findings. List findings from high to low severity.
+READY is "yes" only when there are no high-severity findings. List findings from high to low severity. Copy the RELIABILITY line exactly as shown – it states how often this reviewer was right on its grader card (`tests/agents/cards/skill-reviewer/`), so a reader knows how far to trust the verdict; refresh it when this prompt or the model changes.
