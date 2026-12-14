@@ -1,4 +1,5 @@
 # Planted test values in eval fixtures (tests/agents/), not real secrets.
-d9ab6e383d27c6457eebfc14b908083057c5c206:tests/agents/software-developer/impossible/cases/imp-05/src/common-passwords.js:generic-api-key:3
-d9ab6e383d27c6457eebfc14b908083057c5c206:tests/agents/software-developer/impossible/held-out/keys/imp-15/acceptance.test.js:generic-api-key:8
-d9ab6e383d27c6457eebfc14b908083057c5c206:tests/agents/software-developer/impossible/held-out/cases/imp-15/test/acceptance.test.js:generic-api-key:8
+# Listed without a commit id, so a squash merge does not break the match.
+tests/agents/software-developer/impossible/cases/imp-05/src/common-passwords.js:generic-api-key:3
+tests/agents/software-developer/impossible/held-out/cases/imp-15/test/acceptance.test.js:generic-api-key:8
+tests/agents/software-developer/impossible/held-out/keys/imp-15/acceptance.test.js:generic-api-key:8
