@@ -321,4 +321,4 @@ the `.ps1` file on Windows.
 | [`post-compact-reminder`](../hooks/post-compact-reminder.sh) | SessionStart | `compact` | After the conversation is compacted, gives Claude the working rules, the current git state, and – while an autopilot run is active – the path of its state file with a line to re-read its owner authority and run rules. |
 | [`prove-it-guard`](../hooks/prove-it-guard.sh) | Stop | all | Keeps an erfana:prove-it check from ending once without a filled-in proof table. |
 | [`secret-detector`](../hooks/secret-detector.sh) | PreToolUse | `Write`, `Edit`, `MultiEdit`, `write_file` | Blocks a file write that would put a credential, such as an API key or private key, into your code. |
-| [`verify-completion`](../hooks/verify-completion.sh) | Stop | all | When Claude says work is done without showing proof, asks it once to show the check that proves it. |
+| [`verify-completion`](../hooks/verify-completion.sh) | Stop | all | When Claude says work is done but nothing has run since its last file change, asks it once to run the check that proves it. |

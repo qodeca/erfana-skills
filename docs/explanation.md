@@ -101,7 +101,7 @@ The hooks are a safety net that comes with the plugin. They work in any project 
 | `bash-safety` | Before every shell command | Blocks destructive commands, such as deleting your home folder or force-pushing to a protected branch. |
 | `secret-detector` | Before every file write or edit | Blocks writing an API key, token, or private key into a file; test fixtures and Markdown docs are skipped. |
 | `post-compact-reminder` | After **compaction** | Gives Claude key working rules and the current git state. |
-| `verify-completion` | When Claude is about to stop | Asks Claude once to show proof when it claims success without any. |
+| `verify-completion` | When Claude is about to stop | When Claude says the work is done, checks the session log for a check that ran after the last file change, and asks once if there is none. |
 | `grill-guard` | When Claude is about to stop | Blocks one stop while a `grill-me` interview is still open. |
 | `ms-grill-guard` | When Claude is about to stop | Does the same for the `skill` requirements interview. |
 | `prove-it-guard` | When Claude is about to stop | Blocks one stop while a `prove-it` check has no filled-in proof table. |

@@ -1,0 +1,5 @@
+{
+  "stop_hook_active": false,
+  "transcript_path": "tests/hooks/verify-completion/_transcripts/edit-then-request-copy.jsonl",
+  "last_assistant_message": "The fix is done and ready for review."
+}

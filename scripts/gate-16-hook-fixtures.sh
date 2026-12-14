@@ -125,6 +125,20 @@ declare -a CASES=(
   "inventory-no-issues|block|inventory 'no issues currently assigned' must still block (exemption removed in v4.2.9)"
   "unclosed-fence|block|odd-count code fence cannot hide a success claim (fallback path)"
   "stop-hook-active|pass|stop_hook_active true skips the check unconditionally"
+  # Session-log cases: the claim phrases trigger, the log decides.
+  "log-edit-then-shell-passes|pass|a shell result after the last edit backs the claim without any evidence words"
+  "log-edit-only-blocks|block|no tool result after the last edit blocks even when the message cites ALL GATES PASSED"
+  "log-shell-then-edit-blocks|block|a check that ran before the last edit does not count"
+  "log-edit-then-read-blocks|block|reading a file after the edit is not a check"
+  "log-nudged-passes|pass|one nudge per edit: the tag in the log lets the next stop through"
+  "log-nudged-then-new-edit-blocks|block|a new edit after the nudge needs its own check"
+  "log-request-copy-blocks|block|a result found only in a request copy (api-request-blob) does not count"
+  "log-no-edit-shell-passes|pass|no edit in the session and a shell result passes"
+  "log-qwen-edit-then-shell-passes|pass|Qwen-shaped log: run_shell_command result after an edit passes"
+  "log-qwen-edit-only-blocks|block|Qwen-shaped log: edit with no later result blocks"
+  "log-no-claim-passes|pass|no success claim, no test: unchecked edits alone never block"
+  "missing-log-falls-back-blocks|block|unreadable log falls back to the phrase test: claim without evidence words blocks"
+  "missing-log-falls-back-passes|pass|unreadable log falls back to the phrase test: claim citing exit code 0 passes"
 )
 
 # Grill-guard fixtures (plugin-root Stop hook): end-anchored open-marker
@@ -386,6 +400,32 @@ run_pre_cases() {
 export ERFANA_HOOK_TIMEOUT=30
 
 run_cases "$HOOK_NAME" "$FIXTURE_DIR" "${CASES[@]}"
+# The .ps1 sibling of verify-completion, called directly for the same reason as
+# prove-it-guard below: the two read the session log in different languages.
+VC_PS=""
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*) ;;
+  *) VC_PS="$(command -v pwsh || true)" ;;
+esac
+if [ -n "$VC_PS" ]; then
+  for case_line in "${CASES[@]}"; do
+    IFS='|' read -r name expect desc <<< "$case_line"
+    set +e
+    ps_out=$("$VC_PS" -NoProfile -File "hooks/verify-completion.ps1" < "$FIXTURE_DIR/$name.json" 2>&1)
+    ps_rc=$?
+    set -e
+    ps_got=pass
+    if printf '%s' "$ps_out" | grep -q '"decision":"block"'; then ps_got=block; fi
+    if [ "$ps_rc" -eq 0 ] && [ "$ps_got" = "$expect" ]; then
+      echo "  PASS: ps1 $name → $ps_got (as expected)"
+    else
+      echo "  FAIL: ps1 $name → $ps_got, exit $ps_rc, expected $expect: $desc"
+      failures=$((failures + 1))
+    fi
+  done
+else
+  echo "  SKIP: verify-completion.ps1 direct replay - no pwsh on PATH, or Windows (covered above)"
+fi
 run_cases "$GRILL_HOOK_NAME" "$GRILL_FIXTURE_DIR" "${GRILL_CASES[@]}"
 run_cases "$MS_GRILL_HOOK_NAME" "$MS_GRILL_FIXTURE_DIR" "${MS_GRILL_CASES[@]}"
 run_cases "$PROVE_HOOK_NAME" "$PROVE_FIXTURE_DIR" "${PROVE_CASES[@]}"

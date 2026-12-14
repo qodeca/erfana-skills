@@ -1,0 +1,3 @@
+{"type":"user","message":{"role":"user","parts":[{"text":"Fix the parser bug."}]}}
+{"type":"assistant","message":{"role":"model","parts":[{"functionCall":{"id":"call_e1","name":"edit","args":{"file_path":"src/parse.js","old_string":"a","new_string":"b"}}}]}}
+{"type":"tool_result","message":{"role":"user","parts":[{"functionResponse":{"id":"call_e1","name":"edit","response":{"output":"ok"}}}]}}
