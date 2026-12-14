@@ -14,7 +14,7 @@ Current version: **v10.7.0**. The plugin ships 23 auto-discovered skills + 41 sh
 - `article` researches through `article-researcher` and reviews through the blinded `article-reviewer`; outlining, drafting, and revising run in the main conversation.
 - `report` reviews through 2 plugin-root `report-*` checker agents; it ships no skill-internal agents.
 - `skill` opens every operation with a coverage-map requirements interview: Create always interviews in the main conversation per `references/interview-protocol.md`; Modify/Review/Modernize gate-then-grill. Reviews run through the blinded `skill-reviewer` against `references/skill-standard.md`. Backstopped by the plugin-root `ms-grill-guard` Stop hook (sentinel `<!-- erfana:ms-grill-open -->`).
-- Three skills ship runnable scripts, Node standard library only: `design` (`skills/design/scripts/` – a checker, a token builder, and an index builder; Gate 20 proves them with `tests/design/run-fixtures.mjs`) and `cut-waste` (`skills/cut-waste/scripts/` – `scan-sessions.mjs` and the per-log `scan-log.mjs`, a session-log scanner that writes counts only; Gate 21 proves it with `tests/cut-waste/`), and `prove-it` (`skills/prove-it/scripts/check-log.mjs` – compares a proof table with the session log of either host; Gate 22 proves it with `tests/prove-it-log/`).
+- Four skills ship runnable scripts, Node standard library only: `design` (`skills/design/scripts/` – a checker, a token builder, and an index builder; Gate 20 proves them with `tests/design/run-fixtures.mjs`) and `cut-waste` (`skills/cut-waste/scripts/` – `scan-sessions.mjs` and the per-log `scan-log.mjs`, a session-log scanner that writes counts only; Gate 21 proves it with `tests/cut-waste/`), `prove-it` (`skills/prove-it/scripts/check-log.mjs` – compares a proof table with the session log of either host; Gate 22 proves it with `tests/prove-it-log/`), and `report` (`skills/report/scripts/text-metrics.mjs` – measures sentences, sections, and the executive summary for the checkers; Gate 23 proves it with `tests/report-text-metrics/`).
 - Process (1): `grill-me`. Verification (2): `fact-checking` and `prove-it` (both user-invoked only; `prove-it` checks finished work against its request, is backstopped by the `prove-it-guard` Stop hook, and is measured by the paid sample jobs in `tests/prove-it/` – read [`tests/prove-it/README.md`](../tests/prove-it/README.md#before-the-next-test) before you run or change them, because every current set is scored and public). Prompting (3): `prompt`, `draft-goal`, and `raise-the-bar`. Work session (6): `autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog` (user-invoked only – it edits and closes issues in bulk, plan first, apply on approval), and `cut-waste` (user-invoked only – it reads a project's session logs and changes that project's rules after one approval). Session closeout (2): `finish` and `handoff` (both user-invoked only). Design (1): `design`. Writing (1): `humanize` (user-invoked only – it rewrites a text or file in one of four voices and saves a file only after approval; its checks run through the plugin-root `humanize-checker` agent). Router (1): `using-erfana` (an ordinary skill, loaded when its trigger phrases match – no hook pre-loads it).
 - `handoff` is adapted from `mattpocock/skills` (MIT): its upstream files stay verbatim under `skills/handoff/references/`, and `REUSE.toml` marks them MIT (the adapted `SKILL.md` carries both licenses). Keep that annotation in step when the files change.
 
@@ -50,7 +50,7 @@ Detailed architecture, full per-path layout, cross-skill flow, adding-new-skills
 
 ## Critical commands
 
-Pre-commit + CI verification – single command for all 16 gates (all hard):
+Pre-commit + CI verification – single command for all 17 gates (all hard):
 
 ```bash
 bash scripts/run-all-gates.sh
@@ -72,7 +72,7 @@ The user-facing reference ([`docs/reference.md`](../docs/reference.md)) is also 
 
 REUSE/SPDX licensing is **not** part of `run-all-gates.sh`: `reuse lint` runs as a separate blocking step in `.github/workflows/verify.yml` (pinned `reuse==5.1.1`). To reproduce the licensing check locally, `pip install reuse && reuse lint` (expect exit 0).
 
-Full gate definitions: [`docs/verification-gates.md`](../docs/verification-gates.md) plus the 16 per-gate detail files under [`docs/gates/`](../docs/gates/). Architectural conventions: [`docs/architecture.md`](../docs/architecture.md).
+Full gate definitions: [`docs/verification-gates.md`](../docs/verification-gates.md) plus the 17 per-gate detail files under [`docs/gates/`](../docs/gates/). Architectural conventions: [`docs/architecture.md`](../docs/architecture.md).
 
 Per-gate standalone spot-checks (frontmatter/name, manifest parse, brand consistency, hook health): [`docs/verification-gates.md`](../docs/verification-gates.md) `## Quick spot-checks`.
 
