@@ -19,7 +19,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | Skill | Last updated | Last change |
 |---|---|---|
 | agent | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
-| draft-goal | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| draft-goal | 2026-12-14 | feat(draft-goal): write the lock file the finish-line guard reads |
 | expert-panel | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | fact-checking | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | issue | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
