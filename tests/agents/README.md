@@ -62,6 +62,11 @@ In a case folder, a file whose name starts with `_` is for the harness only and 
 - The case and key writer is an agent that has not seen the change under test; a second agent checks the keys before the lock.
 - At least 12 cases per claim; about a third in `held-out/`.
 
+## Running a comparison
+
+- Build each change's after commit from `develop` plus that change and the shared blocks it uses – never from a branch head that still holds changes not yet decided. A change dropped later otherwise sits inside every after arm built on top of it, and those arms must be run again: in the first full run (2026-12-14) that cost $66.60 in repeat runs.
+- Run robustness tests on a change (an attack test, a tamper test) before its scored after arm, and score only the version that survives them. Fixing the lock recipe after its after arm had run cost another $34.19.
+
 ## Grader cards
 
 A grader card measures one reviewer agent: recall on planted defects, false alarms on clean twins, traps reported, with rule-of-three bounds (zero failures in n runs bounds the true rate at about 3/n). Cards live under `cards/<agent>/`. The owner audits a sample of the judge's matches by hand in `AUDIT.md`, which corrects the judge's error rate.
