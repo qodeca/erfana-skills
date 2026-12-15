@@ -13,7 +13,7 @@ The plugin is four kinds of parts in one folder:
 | Part | Where it lives | Count today |
 |---|---|---|
 | Skills | `skills/<name>/SKILL.md` | 23 |
-| Agents | `agents/<name>.md` | 41 |
+| Agents | `agents/<name>.md` | 42 |
 | Slash commands | `commands/<name>.md` | 7 |
 | Safety hooks | `hooks/`, wired in `hooks/hooks.json` | 7 |
 

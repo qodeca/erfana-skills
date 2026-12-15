@@ -12,12 +12,12 @@ Thirteen phases, each closed by a quality gate (QG-0 … QG-12), plus three embe
 | 1 Team | The agents for this run are chosen (table below) | QG-1 |
 | 2 Requirements | Every acceptance criterion is understood and testable; the issue's verification step, out-of-scope list, and stop-and-ask points are recorded when it has them; genuine product ambiguities are asked, technical ones are not | QG-2 |
 | 3 Discovery | The files the change touches, their dependencies, and the patterns to follow (a read-only exploration with the brief below) | QG-3 |
-| 4 Design | A plan on disk that meets every criterion (`issue-solution-designer`), reviewed by QG-4a and judged by QG-4b | QG-4, QG-4a, QG-4b |
+| 4 Design | A plan on disk that meets every criterion (`issue-solution-designer`, plan mode, given the `plan_path` it writes to under `.local/issue/`), reviewed by QG-4a and judged by QG-4b (`issue-review-judge`) | QG-4, QG-4a, QG-4b |
 | 5 Build | Acceptance tests written from the plan and locked before any code (`test-writer`), then code and further tests (`software-developer`, `test-writer`, `e2e-test-writer` for UI flows); the detected typecheck and test commands exit 0 | QG-5 |
 | 6 Architecture | No critical structural problem (`architecture-reviewer`) | QG-6 |
 | 7 Security | The secret scan below finds nothing and the dependency audit reports no high or critical issue (`security-auditor` for the deeper review) | QG-7 – **never skipped** |
 | 8 Quality | The change set reviewed and fixed per [embedded-review.md](embedded-review.md); tests and typecheck pass | QG-8 |
-| 9 Verification | The finish-line lock holds (below); every acceptance criterion is met and the change matches the plan (`spec-compliance-checker` when a spec exists, given the changed files, else `issue-solution-designer` verification mode) | QG-9 – **never skipped** |
+| 9 Verification | The finish-line lock holds (below); every acceptance criterion is met and the change matches the plan (`spec-compliance-checker` when a spec exists, given the changed files, else `issue-solution-designer` verify mode) | QG-9 – **never skipped** |
 | 10 Documentation | Docs, changelog, and agent-instruction files that the change affects are updated; every new relative link resolves | QG-10 |
 | 11 Acceptance | QG-11a reviews and fixes the whole change set, then the user tries the result and accepts it (UAT) | QG-11a, QG-11 |
 | 12 Finalize | The re-review gate passes, the user confirms the commit and the branch action, and the commit holds exactly the planned files | QG-12 |
@@ -45,7 +45,8 @@ The user is asked only:
 | Need | Agent |
 |---|---|
 | Codebase discovery | The built-in `Explore` agent on Claude Code; on Qwen Code, a read-only exploration subagent or the main conversation (brief under Recipes) |
-| Design, verification, and the review judge | `issue-solution-designer` (planning, verification, and JUDGE modes) |
+| Design and verification | `issue-solution-designer` (`plan` and `verify` modes) |
+| The review judge | `issue-review-judge` – read-only, and never the agent that wrote the work it judges |
 | Build | `software-developer` (any stack, including React and Nest.js), `test-writer`, `e2e-test-writer` |
 | Review lenses | `architecture-reviewer` (also covers refactoring for the `refactor` label), `solution-reviewer`, `code-reviewer`, `security-auditor`, `ux-reviewer` (UI changes) |
 | Spec conformance | `spec-compliance-checker` |

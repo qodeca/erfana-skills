@@ -22,7 +22,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | draft-goal | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | expert-panel | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | fact-checking | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
-| issue | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| issue | 2026-12-14 | fix(issue): name the plan path the designer writes to |
 | prove-it | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | raise-the-bar | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | skill | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
