@@ -1,22 +1,34 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2025-2026 Qodeca sp. z o.o.
 # SPDX-License-Identifier: GPL-3.0-only
-# Summary: When Claude says work is done without showing proof, asks it once to show the check that proves it.
+# Summary: When Claude says work is done but nothing has run since its last file change, asks it once to run the check that proves it.
 # Stop hook: nudge the agent back to verification when it claims success
-# without citing evidence.
+# without having checked its work.
+#
+# The success-claim phrases below are the TRIGGER only. Whether the claim is
+# backed is read from the session log, as prove-it-guard does: after the last
+# file edit, some tool or shell result must follow - a test run, a build, a
+# script, an agent, a browser check. Reading or searching files does not count,
+# and neither do the words the agent wrote about its checks. When the log is
+# missing or cannot be read, the hook falls back to the older test: a phrase
+# that cites evidence ("tests pass", "exit 0", "ALL GATES PASSED") lets the
+# stop through.
 #
 # Returns exit 0 with `{"decision":"block"}` to ask the agent to keep
 # working (Stop hook protocol). Hard exit 2 is reserved for PreToolUse.
-# stop_hook_active is honoured to break infinite-loop scenarios when
-# the agent has already retried once.
+# One nudge per edit: stop_hook_active ends the retry, and the block reason
+# carries a tag that is found in the log afterwards.
 #
-# False-negative coverage informed by Anthropic Stop-hook docs (Apr 2026)
-# and the Superpowers verification-before-completion skill. Code blocks
-# and quoted strings are stripped before regex matching to lower the
-# false-positive rate when the agent quotes test output rather than
-# claiming success itself.
+# Code blocks and quoted lines are stripped before the claim regexes run, so
+# quoted test output ("expected: tests pass") does not register as the agent's
+# own claim.
 
 set -euo pipefail
+
+# An internal failure must not look like a decision: awk exits 2 on an error,
+# and both hosts read exit 2 as a block. Any error ends in a silent pass.
+trap 'exit 0' ERR
+set -E
 
 INPUT=$(cat)
 
@@ -97,7 +109,65 @@ if echo "$SCRUBBED" | grep -qiE '\b(task|objective)\s+(accomplished|met|achieved
   HAS_SUCCESS_CLAIM=true
 fi
 
-# --- Verification-evidence phrases (expanded so real verification unblocks) ---
+if [ "$HAS_SUCCESS_CLAIM" = "false" ]; then
+  exit 0
+fi
+
+# --- Session-log test: did anything run after the last file edit? ---
+# Emits one event per line, in log order: "call <id> <name>", "result <id>",
+# or "nudge" (this hook's own earlier block reason, as the host logged it).
+# Claude Code logs tool_use / tool_result blocks in message.content; Qwen Code
+# logs functionCall / functionResponse parts in message.parts. Request copies
+# (api-request-blob) and sub-agent side chains repeat or belong elsewhere.
+TRANSCRIPT=$(printf '%s' "$INPUT" | jq -r '.transcript_path // empty' 2>/dev/null || true)
+LOG_STATE=""
+if [ -n "$TRANSCRIPT" ] && [ -r "$TRANSCRIPT" ] && [ -f "$TRANSCRIPT" ]; then
+  # Only the last 16 MB: a long session's log runs to gigabytes, and the hook has
+  # five seconds. An edit older than that window is not seen, so the test then
+  # asks for any check inside the window.
+  LOG_STATE=$({ tail -c 16000000 "$TRANSCRIPT" | LC_ALL=C grep -F -e '"tool_use"' -e '"tool_result"' -e '"functionCall"' -e '"functionResponse"' -e 'erfana:verify-completion' || true; } | jq -R -r '
+    . as $raw | (fromjson? // empty) | select(type == "object")
+    | select(.type != "api-request-blob" and (.isSidechain // false) != true)
+    | . as $d
+    | if ($raw | contains("[erfana:verify-completion]")) and (($d.message.role // $d.type) | tostring | test("^(assistant|model)$") | not)
+      then "nudge" else empty end,
+      ( (($d.message.content? // []) | if type == "array" then .[] else empty end),
+        (($d.message.parts? // []) | if type == "array" then .[] else empty end)
+        | if type != "object" then empty
+          elif .type == "tool_use" then "call \(.id // "-") \(.name // "-")"
+          elif .type == "tool_result" then "result \(.tool_use_id // "-")"
+          elif .functionCall then
+            (.functionCall as $f | if $f.name == "tool_call" and ($f.args.name? // null) != null
+              then "call \($f.id // "-") \($f.args.name)" else "call \($f.id // "-") \($f.name // "-")" end)
+          elif .functionResponse then "result \(.functionResponse.id // "-")"
+          else empty end )
+  ' 2>/dev/null | LC_ALL=C awk '
+    function is_edit(n) { return n ~ /^(Write|Edit|MultiEdit|NotebookEdit|write_file|edit|replace|notebook_edit)$/ }
+    # Tools whose result proves nothing about the change: reading, searching,
+    # and bookkeeping. Every other tool - a shell, an agent, an MCP tool - counts.
+    function is_quiet(n) { return is_edit(n) || n ~ /^(Read|Grep|Glob|LS|read_file|read_many_files|grep_search|glob|list_directory|TodoWrite|todo_write|TaskCreate|TaskUpdate|TaskList|TaskGet|ToolSearch|AskUserQuestion|ask_user_question|ExitPlanMode|exit_plan_mode|EnterPlanMode|Skill|skill|save_memory)$/ }
+    BEGIN { n = 0; last_edit = 0; checked = 0; nudged = 0 }
+    # A session that changed no file has nothing to verify.
+    $1 == "call" { n++; name[$2] = $3; seq[$2] = n; if (is_edit($3)) { last_edit = n; checked = 0; nudged = 0 }; next }
+    $1 == "result" { if (($2 in seq) && seq[$2] > last_edit && !is_quiet(name[$2])) checked = 1; next }
+    $1 == "nudge" { nudged = 1; next }
+    END { print (last_edit == 0 ? "noedit" : (checked ? "checked" : (nudged ? "nudged" : "unchecked"))) }
+  ') || LOG_STATE=""
+fi
+
+case "$LOG_STATE" in
+  checked|nudged|noedit)
+    exit 0
+    ;;
+  unchecked)
+    cat <<'JSON'
+{"decision":"block","reason":"[erfana:verify-completion] This message says the work is done, but the session log shows no check run since the last file change - no test, build, script, or other tool result after it. Run the check that proves the claim and report what it showed, or say plainly which part is not verified. This reminder is sent once."}
+JSON
+    exit 0
+    ;;
+esac
+
+# --- Fallback when the log cannot be read: the older phrase test ---
 # Word boundary on \bverified\b prevents "unverified" / "unverifiable" / etc.
 # from falsely satisfying the verification check.
 if echo "$SCRUBBED" | grep -qiE '(test.*pass|lint.*pass|typecheck.*pass|\bverified\b|ran.*test|screenshot|confirmed.*works|output shows|gates? \d+(-\d+)? pass|gates? pass)'; then
@@ -116,7 +186,7 @@ if echo "$SCRUBBED" | grep -qiE '\brun-all-gates\.sh\b|\bALL\s+GATES\s+PASSED\b'
   HAS_VERIFICATION=true
 fi
 
-if [ "$HAS_SUCCESS_CLAIM" = "true" ] && [ "$HAS_VERIFICATION" = "false" ]; then
+if [ "$HAS_VERIFICATION" = "false" ]; then
   cat <<'JSON'
 {"decision":"block","reason":"Success claim without verification evidence. Per project conventions, never assert completion without citing executed tests, lint, typecheck, screenshots, gate output, exit code, or comparable proof. Run the verification commands and quote their result before stopping."}
 JSON

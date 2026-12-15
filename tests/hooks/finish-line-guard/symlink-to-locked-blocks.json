@@ -1,0 +1,8 @@
+{
+  "tool_name": "Write",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "file_path": "@ROOT@/src/link.js",
+    "content": "x\n"
+  }
+}

@@ -468,4 +468,11 @@ if ($scan -cmatch '>>?\s*(~|\$HOME|\$\{HOME\})/?\.ssh/authorized_keys\b') {
     Block 'BLOCKED: Writing to authorized_keys is a persistence-backdoor pattern'
 }
 
+# --- Finish-line lock (see bash-safety.sh) ---
+$guard = Join-Path $PSScriptRoot 'finish-line-guard.ps1'
+if (Test-Path -LiteralPath $guard) {
+    & $guard -Payload $raw
+    if ($LASTEXITCODE -eq 2) { exit 2 }
+}
+
 exit 0

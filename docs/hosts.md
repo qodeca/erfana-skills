@@ -145,7 +145,7 @@ would live upstream or would cost Claude Code users something.
 - **Agent `effort:` and `capabilities:` are dropped** by the converter, along
   with `type:` and `file_restrictions:`. They stay in the files because Claude
   Code uses them.
-- **The post-compaction reminder runs but its output is discarded.** That includes its pointer to an active `erfana:autopilot` state file, so on Qwen a compacted run resumes only through `/erfana:autopilot resume`.
+- **The post-compaction reminder runs on `SessionStart` with the `compact` matcher**, because Qwen reads a `PostCompact` hook's output back into nothing. Qwen adds `SessionStart` output to the context with `<` and `>` escaped; the reminder uses neither.
 - **`/goal` is Qwen's own command, not Claude Code's.** Qwen Code has a `/goal`
   with `set`, `edit`, `pause`, `resume`, and `clear`, and its turn limits are
   runtime settings rather than words in the goal

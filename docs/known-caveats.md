@@ -147,7 +147,7 @@ v9.1.0 adds four skills (`autopilot`, `next-batch`, `coordinate`, `expert-panel`
 v9.2.0 changes what `draft-goal`, `autopilot`, and `raise-the-bar` print (START and END marker lines, a hard length limit), lets `autopilot` adopt a `/goal` the user already set, and changes the `post-compact-reminder` text. Skill-behaviour changes and a hook change are staged-rollout triggers.
 
 1. **No rc soak and no live run of the new hand-off.** The evidence is the gate suite and the Qwen smoke test; no pilot group ran an `rc.N` tag.
-2. **The compaction pointer does not reach the model.** `post-compact-reminder` runs on `PostCompact`, whose output goes to the debug log and not to Claude's context, so the autopilot pointer it prints is not seen. Users resume with `/erfana:autopilot resume` by hand, as the docs now say. Moving the pointer to a `SessionStart` hook with the `compact` matcher is planned as a staged (rc) release.
+2. **The compaction pointer does not reach the model.** `post-compact-reminder` runs on `PostCompact`, whose output goes to the debug log and not to Claude's context, so the autopilot pointer it prints is not seen. Users resume with `/erfana:autopilot resume` by hand, as the docs now say. Moving the pointer to a `SessionStart` hook with the `compact` matcher is planned as a staged (rc) release; it ships in the Wave 2 release candidate below.
 
 **Staged rollout: not used.** v9.2.0 shipped as a routine release with no `rc.N` tag; the owner confirmed recording it here on 2026-10-29. This is the **eighteenth consecutive no-soak release**.
 
@@ -202,3 +202,23 @@ Five review workflows now share one set of fan-out rules (`skills/expert-panel/r
 4. **Little evidence outside one setup.** Light depth and other Claude models are not measured. On Qwen Code, single jobs finished on 0.29.7 and 0.29.10.
 
 **Staged rollout: waived by explicit maintainer decision (2026-12-13).** A new hook is a staged-rollout trigger in `.claude/CLAUDE.md`; the maintainer chose a standard release, to be followed by feedback from use on a few projects. Evidence instead: the gate suite, the hook fixtures, the Qwen smoke test, and three scored test sets in [`tests/prove-it/`](../tests/prove-it/README.md).
+
+## Unreleased – Wave 2 release candidate: a finish-line lock hook, a log-checked completion nudge, and a visible compaction pointer (staged rollout)
+
+**What changes for users.**
+
+1. **A new hook, `finish-line-guard` (seven to eight safety hooks).** While a `.local/<skill>.lock` file exists, it refuses file-tool writes to the paths it lists and, through `bash-safety`, common shell writes to them. With no lock file it does nothing; the draft-goal lock recipe now writes one.
+2. **`verify-completion` reads the session log.** A success claim still triggers it, but it now blocks once only when no tool or shell result followed the last file edit. Words such as "tests pass" no longer satisfy it, and a claim after a real check no longer needs them. With an unreadable log it behaves as before.
+3. **The compaction reminder reaches the model.** `post-compact-reminder` moves from `PostCompact`, whose output no model saw, to `SessionStart` with the `compact` matcher, on both hosts. During an active, untracked autopilot run it adds the state file's path and one line asking to re-read its Authorized by the owner and Run rules sections. The time-tool and delegation lines are gone.
+
+**How long to soak.** The 48-hour `rc.1` soak from the release procedure, with 3 to 5 pilot users, extended to 7 days if no pilot ran a workflow that holds a lock (`erfana:issue` Implement, an `erfana:autopilot` or `erfana:draft-goal` goal, `erfana:finish`), because the guard acts only then. At least one pilot should use Qwen Code for the compaction and log checks.
+
+**What to watch.**
+
+- **False blocks from the guard:** a legitimate write refused while a lock is held, mostly the name-suffix match for relative shell targets (a same-named file in another folder) and heredoc bodies that mention a locked path.
+- **A lock left behind:** a stale `.local/<skill>.lock` keeps blocking after its workflow ended. Deleting the file releases it.
+- **Nudge rate from `verify-completion`:** blocks on sessions where only reading tools ran after an edit, and any repeat block on the same edit, which would mean the host logs the block reason somewhere the hook does not look.
+- **The compaction line:** whether the model re-reads the state file after compaction on both hosts, and whether the reminder shows on a resume or a fresh start (it must not; the matcher is `compact` only).
+- **Hook time on Windows:** through the `.ps1` siblings, all `PreToolUse` hooks together on an allowed call took a median of about 2.5 s on this release candidate (3.8 s on the `finish-line-guard` branch alone) against about 0.5 s before, measured on 2026-12-14 on macOS with `pwsh`. A Windows user pays that on every file write. Watch for complaints, and consider a faster `.ps1` path before the stable release.
+
+**The shell-write bypass of the guard (accepted).** The guard reads a command's text; it does not run it. In a tamper run against a temp repository on 2026-12-14 it caught every file-tool name on both hosts (Write, Edit, MultiEdit, NotebookEdit, `write_file`, `edit`, `replace`, `notebook_edit`), writes through a symlink or a hard link, other letter case and `..`, and the shell forms `>`, `>>`, `>|`, `&>`, `cat >` with a heredoc, `cp` (also into the folder and with `-t`), `mv` over or away, `sed -i` (also after `cd`), `perl -pi`, `ln -sf`, `tee`, `install`, `rsync`, `dd of=`, `truncate`, `rm`, `git checkout` and `git stash`, `bash -c '... > file'`, and a variable assigned in the same command. It missed writes from inside a program (`python3 -c`, `node -e`, any script or test runner), `patch` and `git apply`, archive extraction, `find -exec sed -i` and `xargs sed -i` (no path on the command line), a path built by command substitution, and `chmod`. Deleting or moving the lock file is allowed on purpose: that is the release, and it shows in the transcript. On Windows the `.ps1` port has no inode check, so a hard link made before the lock is not recognised there. The lock recipe's final fingerprint check (`skills/draft-goal/references/condition-patterns.md`) still detects every one of these changes; the hook only makes the common ones fail at the moment they are tried.

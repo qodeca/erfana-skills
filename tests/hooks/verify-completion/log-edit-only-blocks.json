@@ -1,0 +1,5 @@
+{
+  "stop_hook_active": false,
+  "transcript_path": "tests/hooks/verify-completion/_transcripts/edit-only.jsonl",
+  "last_assistant_message": "The fix is done. ALL GATES PASSED and the tests pass."
+}

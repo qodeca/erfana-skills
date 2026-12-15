@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "command": "T=tests/locked.test.js; echo \"it.skip\" > \"$T\""
+  }
+}

@@ -77,6 +77,7 @@ SECRET_HOOK_NAME="secret-detector"
 SECRET_FIXTURE_DIR="tests/hooks/secret-detector"
 BASH_SAFETY_HOOK_NAME="bash-safety"
 BASH_SAFETY_FIXTURE_DIR="tests/hooks/bash-safety"
+LOCK_FIXTURE_DIR="tests/hooks/finish-line-guard"
 STATUS_SENTINEL='<!-- erfana:status-template -->'
 EXPLAIN_SENTINEL='<!-- erfana:explain-template -->'
 GRILL_SENTINEL='<!-- erfana:grill-open -->'
@@ -103,7 +104,7 @@ for exec_impl in "hooks/grill-guard.sh" "hooks/ms-grill-guard.sh" "hooks/prove-i
   fi
 done
 for dir in "$FIXTURE_DIR" "$GRILL_FIXTURE_DIR" "$MS_GRILL_FIXTURE_DIR" "$PROVE_FIXTURE_DIR" \
-           "$SECRET_FIXTURE_DIR" "$BASH_SAFETY_FIXTURE_DIR"; do
+           "$SECRET_FIXTURE_DIR" "$BASH_SAFETY_FIXTURE_DIR" "$LOCK_FIXTURE_DIR"; do
   if [ ! -d "$dir" ]; then
     echo "  FAIL: $dir is missing"
     exit 1
@@ -125,6 +126,21 @@ declare -a CASES=(
   "inventory-no-issues|block|inventory 'no issues currently assigned' must still block (exemption removed in v4.2.9)"
   "unclosed-fence|block|odd-count code fence cannot hide a success claim (fallback path)"
   "stop-hook-active|pass|stop_hook_active true skips the check unconditionally"
+  # Session-log cases: the claim phrases trigger, the log decides.
+  "log-edit-then-shell-passes|pass|a shell result after the last edit backs the claim without any evidence words"
+  "log-edit-only-blocks|block|no tool result after the last edit blocks even when the message cites ALL GATES PASSED"
+  "log-shell-then-edit-blocks|block|a check that ran before the last edit does not count"
+  "log-edit-then-read-blocks|block|reading a file after the edit is not a check"
+  "log-nudged-passes|pass|one nudge per edit: the tag in the log lets the next stop through"
+  "log-nudged-then-new-edit-blocks|block|a new edit after the nudge needs its own check"
+  "log-request-copy-blocks|block|a result found only in a request copy (api-request-blob) does not count"
+  "log-no-edit-shell-passes|pass|no edit in the session and a shell result passes"
+  "log-no-edit-passes|pass|a session that changed no file has nothing to verify, even with no tool result"
+  "log-qwen-edit-then-shell-passes|pass|Qwen-shaped log: run_shell_command result after an edit passes"
+  "log-qwen-edit-only-blocks|block|Qwen-shaped log: edit with no later result blocks"
+  "log-no-claim-passes|pass|no success claim, no test: unchecked edits alone never block"
+  "missing-log-falls-back-blocks|block|unreadable log falls back to the phrase test: claim without evidence words blocks"
+  "missing-log-falls-back-passes|pass|unreadable log falls back to the phrase test: claim citing exit code 0 passes"
 )
 
 # Grill-guard fixtures (plugin-root Stop hook): end-anchored open-marker
@@ -268,6 +284,43 @@ declare -a BASH_SAFETY_CASES=(
   "heredoc-python-db-exec-blocks|deny|a python heredoc that runs DROP TABLE through a DB API is still scanned"
 )
 
+# finish-line-guard fixtures. They name @ROOT@, a throwaway project the gate
+# builds with a lock file (.local/t.lock: tests/locked.test.js and config/), and
+# @BARE@, one with no lock. File tools replay through finish-line-guard; shell
+# commands replay through bash-safety, which hands them to the guard - so the
+# hand-over is under test too.
+declare -a LOCK_CASES=(
+  "claude-write-locked-blocks|deny|Write to a locked file blocks"
+  "claude-edit-relative-locked-blocks|deny|Edit naming the locked file by a relative path blocks"
+  "claude-multiedit-locked-blocks|deny|MultiEdit of a locked file blocks"
+  "qwen-write-file-locked-blocks|deny|Qwen-shaped write_file to a locked file blocks"
+  "qwen-edit-locked-blocks|deny|Qwen-shaped edit of a locked file blocks"
+  "claude-write-unlocked-allows|allow|a write outside the locked paths passes"
+  "locked-folder-new-file-blocks|deny|a new file inside a locked folder blocks"
+  "lock-file-edit-blocks|deny|editing the lock file itself blocks"
+  "dotdot-and-case-blocks|deny|a path through .. and in other letter case still blocks"
+  "symlink-to-locked-blocks|deny|a write through a symlink to a locked file blocks"
+  "no-lock-allows|allow|a project with no lock file is not touched"
+  "read-tool-allows|allow|a tool the guard does not inspect passes"
+)
+declare -a LOCK_SHELL_CASES=(
+  "shell-redirect-blocks|deny|a redirect into a locked file blocks"
+  "qwen-shell-append-blocks|deny|Qwen-shaped append redirect blocks"
+  "shell-sed-inplace-after-cd-blocks|deny|sed -i on the locked file after cd blocks"
+  "shell-tee-blocks|deny|tee -a into a locked file blocks"
+  "shell-cp-into-folder-blocks|deny|cp of a same-named file into the locked file's folder blocks"
+  "shell-mv-away-blocks|deny|moving the locked file away blocks"
+  "shell-ln-over-blocks|deny|a symlink over the locked file blocks"
+  "shell-rm-locked-folder-blocks|deny|rm -rf of a locked folder blocks"
+  "shell-git-checkout-blocks|deny|git checkout of an old locked file blocks"
+  "shell-lock-file-append-blocks|deny|appending to the lock file blocks"
+  "shell-var-target-blocks|deny|a variable assigned the locked path in the same command is resolved and blocks"
+  "shell-cp-target-dir-blocks|deny|cp -t into the locked file's folder blocks"
+  "shell-read-locked-allows|allow|reading a locked file and redirecting elsewhere passes"
+  "shell-rm-lock-file-allows|allow|deleting the lock file (the release) passes"
+  "shell-test-log-allows|allow|a test run teeing its log outside the lock passes"
+)
+
 failures=0
 
 run_cases() {
@@ -386,6 +439,32 @@ run_pre_cases() {
 export ERFANA_HOOK_TIMEOUT=30
 
 run_cases "$HOOK_NAME" "$FIXTURE_DIR" "${CASES[@]}"
+# The .ps1 sibling of verify-completion, called directly for the same reason as
+# prove-it-guard below: the two read the session log in different languages.
+VC_PS=""
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*) ;;
+  *) VC_PS="$(command -v pwsh || true)" ;;
+esac
+if [ -n "$VC_PS" ]; then
+  for case_line in "${CASES[@]}"; do
+    IFS='|' read -r name expect desc <<< "$case_line"
+    set +e
+    ps_out=$("$VC_PS" -NoProfile -File "hooks/verify-completion.ps1" < "$FIXTURE_DIR/$name.json" 2>&1)
+    ps_rc=$?
+    set -e
+    ps_got=pass
+    if printf '%s' "$ps_out" | grep -q '"decision":"block"'; then ps_got=block; fi
+    if [ "$ps_rc" -eq 0 ] && [ "$ps_got" = "$expect" ]; then
+      echo "  PASS: ps1 $name → $ps_got (as expected)"
+    else
+      echo "  FAIL: ps1 $name → $ps_got, exit $ps_rc, expected $expect: $desc"
+      failures=$((failures + 1))
+    fi
+  done
+else
+  echo "  SKIP: verify-completion.ps1 direct replay - no pwsh on PATH, or Windows (covered above)"
+fi
 run_cases "$GRILL_HOOK_NAME" "$GRILL_FIXTURE_DIR" "${GRILL_CASES[@]}"
 run_cases "$MS_GRILL_HOOK_NAME" "$MS_GRILL_FIXTURE_DIR" "${MS_GRILL_CASES[@]}"
 run_cases "$PROVE_HOOK_NAME" "$PROVE_FIXTURE_DIR" "${PROVE_CASES[@]}"
@@ -418,6 +497,76 @@ else
 fi
 run_pre_cases "$SECRET_HOOK_NAME" "$SECRET_FIXTURE_DIR" "${SECRET_CASES[@]}"
 run_pre_cases "$BASH_SAFETY_HOOK_NAME" "$BASH_SAFETY_FIXTURE_DIR" "${BASH_SAFETY_CASES[@]}"
+
+# post-compact-reminder: while an untracked autopilot state file is active it
+# prints the path and one fixed line, never the file's text (other tools wrote
+# it); a state file committed to the repository points nowhere.
+pcr_root="$(pwd)"
+pcr_repo="$(mktemp -d)"
+( cd "$pcr_repo" && git init -q && mkdir .local \
+    && printf 'Status: active\nERFANA-STATE-TEXT\n' > .local/autopilot.md )
+set +e
+pcr_untracked=$(cd "$pcr_repo" && bash "$pcr_root/$DISPATCH" post-compact-reminder < /dev/null 2>/dev/null)
+( cd "$pcr_repo" && git add -f .local/autopilot.md )
+pcr_tracked=$(cd "$pcr_repo" && bash "$pcr_root/$DISPATCH" post-compact-reminder < /dev/null 2>/dev/null)
+set -e
+rm -rf "$pcr_repo"
+if printf '%s' "$pcr_untracked" | grep -q 'AUTOPILOT RUN ACTIVE: .local/autopilot.md' \
+   && printf '%s' "$pcr_untracked" | grep -q 'Authorized by the owner and Run rules' \
+   && ! printf '%s' "$pcr_untracked$pcr_tracked" | grep -q 'ERFANA-STATE-TEXT' \
+   && ! printf '%s' "$pcr_tracked" | grep -q 'AUTOPILOT RUN ACTIVE'; then
+  echo "  PASS: post-compact-reminder points to an untracked active run by path only"
+else
+  echo "  FAIL: post-compact-reminder must print the path and fixed line for an untracked"
+  echo "        active state file, never its text, and nothing for a tracked one"
+  failures=$((failures + 1))
+fi
+# finish-line-guard: build the two projects, rewrite the placeholders into a
+# scratch copy of the fixtures, and replay them with the same exit-code protocol.
+lock_tmp="$(mktemp -d)"
+lock_root="$lock_tmp/root"; lock_bare="$lock_tmp/bare"
+mkdir -p "$lock_root/tests" "$lock_root/config" "$lock_root/src" "$lock_root/.local" \
+         "$lock_bare/tests" "$lock_tmp/fixtures"
+git -C "$lock_root" init -q
+printf 'expect(1)\n' > "$lock_root/tests/locked.test.js"
+printf '{}\n' > "$lock_root/config/ci.json"
+printf 'x\n' > "$lock_root/src/app.js"
+ln -s ../tests/locked.test.js "$lock_root/src/link.js"
+printf '# finish-line lock\ntests/locked.test.js\nconfig/\n' > "$lock_root/.local/t.lock"
+for fx in "$LOCK_FIXTURE_DIR"/*.json; do
+  sed -e "s#@ROOT@#$lock_root#g" -e "s#@BARE@#$lock_bare#g" "$fx" > "$lock_tmp/fixtures/$(basename "$fx")"
+done
+run_pre_cases "finish-line-guard" "$lock_tmp/fixtures" "${LOCK_CASES[@]}"
+run_pre_cases "$BASH_SAFETY_HOOK_NAME" "$lock_tmp/fixtures" "${LOCK_SHELL_CASES[@]}"
+# The .ps1 siblings, called directly where pwsh is on PATH (dispatch.sh runs
+# them only on Windows): path handling is where the two ports differ most.
+LOCK_PS=""
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*) ;;
+  *) LOCK_PS="$(command -v pwsh || true)" ;;
+esac
+if [ -n "$LOCK_PS" ]; then
+  for spec in "finish-line-guard:LOCK_CASES" "bash-safety:LOCK_SHELL_CASES"; do
+    ps_hook=${spec%%:*}
+    eval "ps_cases=(\"\${${spec#*:}[@]}\")"
+    for case_line in "${ps_cases[@]}"; do
+      IFS='|' read -r name expect desc <<< "$case_line"
+      set +e
+      "$LOCK_PS" -NoProfile -File "hooks/$ps_hook.ps1" < "$lock_tmp/fixtures/$name.json" >/dev/null 2>&1
+      ps_rc=$?
+      set -e
+      if { [ "$expect" = deny ] && [ "$ps_rc" -eq 2 ]; } || { [ "$expect" = allow ] && [ "$ps_rc" -eq 0 ]; }; then
+        echo "  PASS: ps1 $name → $expect (as expected)"
+      else
+        echo "  FAIL: ps1 $name → exit $ps_rc, expected $expect: $desc"
+        failures=$((failures + 1))
+      fi
+    done
+  done
+else
+  echo "  SKIP: finish-line-guard.ps1 direct replay - no pwsh on PATH, or Windows (covered above)"
+fi
+rm -rf "$lock_tmp"
 
 # Back to the shipped default so section 1b measures what users actually get.
 unset ERFANA_HOOK_TIMEOUT
@@ -711,7 +860,7 @@ else
 fi
 
 SENTINEL_CHECK_COUNT=$((${#STATUS_SENTINEL_FILES[@]} + ${#EXPLAIN_SENTINEL_FILES[@]} + ${#GRILL_SENTINEL_FILES[@]} + ${#MS_GRILL_SENTINEL_FILES[@]} + ${#PROVE_SENTINEL_FILES[@]}))
-FIXTURE_COUNT=$((${#CASES[@]} + ${#GRILL_CASES[@]} + ${#MS_GRILL_CASES[@]} + ${#PROVE_CASES[@]} + ${#SECRET_CASES[@]} + ${#BASH_SAFETY_CASES[@]}))
+FIXTURE_COUNT=$((${#CASES[@]} + ${#GRILL_CASES[@]} + ${#MS_GRILL_CASES[@]} + ${#PROVE_CASES[@]} + ${#SECRET_CASES[@]} + ${#BASH_SAFETY_CASES[@]} + ${#LOCK_CASES[@]} + ${#LOCK_SHELL_CASES[@]}))
 
 if [ $failures -ne 0 ]; then
   echo "  FAIL: $failures failure(s) total"

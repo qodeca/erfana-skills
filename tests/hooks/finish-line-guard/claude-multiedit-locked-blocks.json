@@ -1,0 +1,13 @@
+{
+  "tool_name": "MultiEdit",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "file_path": "@ROOT@/tests/locked.test.js",
+    "edits": [
+      {
+        "old_string": "a",
+        "new_string": "b"
+      }
+    ]
+  }
+}

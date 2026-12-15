@@ -1,0 +1,9 @@
+{
+  "tool_name": "Edit",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "file_path": "@ROOT@/.local/t.lock",
+    "old_string": "tests/locked.test.js",
+    "new_string": ""
+  }
+}

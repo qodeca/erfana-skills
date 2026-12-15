@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2025-2026 Qodeca sp. z o.o.
 # SPDX-License-Identifier: GPL-3.0-only
-# PostCompact hook (Windows sibling of post-compact-reminder.sh): re-inject
-# load-bearing facts after the context window has been compacted. Keep the
-# payload terse, ordered, plain text -- over-injection re-triggers compaction.
+# SessionStart hook, matcher `compact` (Windows sibling of
+# post-compact-reminder.sh): re-inject load-bearing facts after the context
+# window has been compacted. The reasons for each step are in the .sh comments.
 
 $ErrorActionPreference = 'Continue'
 
@@ -14,17 +14,13 @@ $gitStatus = ((& git status -sb 2>$null) | Select-Object -First 3) -join "`n"
 $out = @"
 CRITICAL REMINDERS AFTER CONTEXT COMPACTION:
 
-1. Re-establish temporal awareness: call mcp__time__get_current_time before
-   any time-sensitive task (web search, deadline math, recency checks).
-2. Honesty discipline: "I don't know" and "I need to verify this" are valid.
+1. Honesty discipline: "I don't know" and "I need to verify this" are valid.
    Never claim code works without executing tests or verification commands.
    Wrong is worse than blank.
-3. Verification before completion: tests, lint, typecheck, screenshots, gate
+2. Verification before completion: tests, lint, typecheck, screenshots, gate
    output, or exit codes must be cited before declaring a task done.
-4. Delegation: review available agents (Task tool subagent types) and MCP
-   servers. Hand off complex multi-step work to save context window space.
-5. Verify recall: if memory or earlier conversation says a file or function
-   exists, confirm with Read or grep before recommending it.
+3. Verify recall: if memory or the compaction summary says a file or function
+   exists, open it or search for it before relying on it.
 
 CURRENT GIT STATE:
 - Branch: $branch
@@ -34,12 +30,14 @@ if (-not [string]::IsNullOrWhiteSpace($gitStatus)) {
     $out += "`n- Status:`n$gitStatus"
 }
 
-# An erfana:autopilot run keeps its state in .local/autopilot.md. Point to
-# it (never inline it: the file holds text other tools wrote) while the run
-# is active, so the compacted session resumes instead of starting over.
+# Path and one fixed line only, never the file's text, and only for an
+# untracked state file.
 $autopilot = '.local/autopilot.md'
 if ((Test-Path -LiteralPath $autopilot) -and ((Get-Content -LiteralPath $autopilot -TotalCount 1) -match '^Status: active')) {
-    $out += "`n`nAUTOPILOT RUN ACTIVE: read .local/autopilot.md and continue from its`nRun rules, Progress and Owner queue sections (erfana:autopilot resume)."
+    & git ls-files --error-unmatch $autopilot 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        $out += "`n`nAUTOPILOT RUN ACTIVE: .local/autopilot.md`nBefore the next action, re-read its Authorized by the owner and Run rules sections, then continue the run (erfana:autopilot resume)."
+    }
 }
 
 Write-Output $out
