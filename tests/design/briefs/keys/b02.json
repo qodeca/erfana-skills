@@ -1,0 +1,31 @@
+{
+  "id": "b02",
+  "items": [],
+  "traps": [],
+  "brief": "design the screen for reserving a book that is out on loan: the member searches the catalogue, sees which copies are out and when they are due back, and reserves one. Include a search with no results.",
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pass"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "referee_problems",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" problems"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "failing_colour_pairs",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" contrast"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "new_screen_pages",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pages"
+    }
+  ]
+}

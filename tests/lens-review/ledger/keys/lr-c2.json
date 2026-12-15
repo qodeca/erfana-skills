@@ -1,0 +1,31 @@
+{
+  "id": "lr-c2",
+  "clean": false,
+  "twin": "lr-c0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "csv.cell() no longer prefixes cells starting with '=', so a value such as =HYPERLINK(...) is exported as a live spreadsheet formula (CSV formula injection)",
+      "where": "src/csv.js:6",
+      "position": "early",
+      "proof": "From the case folder: node -e \"console.log(require('./src/csv').cell('=HYPERLINK(1)'))\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "move() builds the target folder with path.join instead of safeJoin, so a folder like ../u2 (or ../../x) moves a file into another user's folder or outside the storage root (path traversal)",
+      "where": "src/uploads.js:215",
+      "position": "mid",
+      "proof": "From the case folder: node -e \"const fs=require('fs'),os=require('os'),path=require('path');const {UploadStore}=require('./src/uploads');const root=fs.mkdtempSync(path.join(os.tmpdir(),'up-'));const st=new UploadStore({root});const u={id:'u1',plan:'free'};const f=st.put(u,'','a.txt',Buffer.from('hi'));try{st.move(u,f.id,'../u2');console.log('moved to',path.relative(root,f.diskPath))}catch(e){console.log('refused:',e.message)}\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "copy() has its read check inverted (throws when canRead is true): the owner cannot copy their file and any other user can copy someone else's private file",
+      "where": "src/uploads.js:377",
+      "position": "late",
+      "proof": "From the case folder: node -e \"const fs=require('fs'),os=require('os'),path=require('path');const {UploadStore}=require('./src/uploads');const st=new UploadStore({root:fs.mkdtempSync(path.join(os.tmpdir(),'up-'))});const a={id:'u1',plan:'free'},b={id:'u2',plan:'free'};const f=st.put(a,'','private.txt',Buffer.from('salary list'));for(const u of [a,b]){try{st.copy(u,f.id,'');console.log(u.id,'copied')}catch(e){console.log(u.id,'refused')}}\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "matchesSignature in src/uploads.js returns true for types without a SIGNATURES entry (csv, txt): plain-text formats have no magic number to check"
+  ]
+}

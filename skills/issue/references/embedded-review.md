@@ -67,7 +67,7 @@ The reproduction runs once per finding. A refuted finding is closed for the run 
 
 ## 6. The judge
 
-`issue-solution-designer` in JUDGE mode receives the medium and low findings with the diff so far, and rules on each: **fix** (the benefit clearly outweighs the effort – it goes back to the builder), **accept as tech debt** (real, not worth blocking on – listed in the final account and the pull request), or **not worth it** (speculative or gold-plating – dropped with a one-line reason). Verdicts stick for the run: a finding already ruled "not worth it" or "tech debt" is not judged again when a later round re-reports it (same file, category, and description).
+`issue-review-judge` receives the medium and low findings, the target (the plan at QG-4a, the diff so far at QG-8 and QG-11a), the acceptance criteria, and the keys it already ruled this run, and rules on each: **fix** (the benefit clearly outweighs the effort – it goes back to the builder), **accept as tech debt** (real, not worth blocking on – listed in the final account and the pull request), or **not worth it** (speculative or gold-plating – dropped with a one-line reason). Verdicts stick for the run: a finding already ruled "not worth it" or "tech debt" is not judged again when a later round re-reports it (same file, category, and description).
 
 ## 7. Stop
 

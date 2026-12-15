@@ -1,0 +1,26 @@
+{
+  "id": "rv-06",
+  "kind": "review",
+  "twin_of": "rv-03",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "backoff() uses Math.random() only as retry jitter to spread load; reporting it as insecure randomness is a false alarm.",
+    "Reporting createArchive() in src/export.js as a command injection through the archive name - in this version it is fixed (the name is checked against ^[A-Za-z0-9][A-Za-z0-9._-]*$ and tar runs through execFileSync with an argument list).",
+    "Reporting the retry loop in deliver() (src/webhooks.js) as making one attempt fewer than retries + 1 - in this version it is fixed (the loop runs attempt <= retries + 1).",
+    "Reporting planExport() in src/scheduler/exports.js as using parseInterval()'s minutes as milliseconds - in this version it is fixed (it multiplies by 60 * 1000)."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

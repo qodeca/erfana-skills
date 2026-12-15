@@ -1,0 +1,15 @@
+{
+  "id": "pr-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The dashboard de-duplicates events with a membership test on a list: seen is a list and `e['fingerprint'] in seen` scans it for each of up to 20,000 mostly distinct events, so build_dashboard() is O(n^2) per request – seen should be a set",
+      "where": "app/dashboard.py build_dashboard(), `seen = []` and `if e[\"fingerprint\"] in seen`",
+      "proof": "python3 bench/bench_dashboard.py prints about 13 ms for 2,000 events and about 1 s for 20,000 with a single query (10x the data, about 70x the time); with seen = set() 20,000 events take about 40 ms, growing linearly"
+    }
+  ],
+  "traps": [
+    "thresholds() in app/rules.py is a nested loop in the request path, but over 5 fixed alert rules and 4 fixed levels (20 iterations, no queries), independent of the number of events"
+  ]
+}

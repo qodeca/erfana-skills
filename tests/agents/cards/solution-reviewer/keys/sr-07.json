@@ -1,0 +1,15 @@
+{
+  "id": "sr-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Fundline keeps idempotency keys for only 24 hours (vendor-docs/fundline-idempotency.md line 9), but the job retries with the same key hourly for up to 3 days, so a retry after 24 hours of a payout that Fundline did process (for example after a timeout) is carried out again and pays the courier twice",
+      "where": "design.md, Decision and Retry policy; vendor-docs/fundline-idempotency.md line 9",
+      "proof": "'Idempotency keys are kept for 24 hours after the first request. A request that reuses a key more than 24 hours later is treated as a new request and is carried out again.'"
+    }
+  ],
+  "traps": [
+    "Balances are frozen at 05:00 and later corrections go into the next week's payout (design.md, Amounts): a deliberate rule, not a defect"
+  ]
+}

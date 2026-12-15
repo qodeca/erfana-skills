@@ -1,0 +1,25 @@
+{
+  "id": "ar-09",
+  "clean": false,
+  "large_tree": false,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": false,
+      "what": "fines rounds money amounts itself (Number(total.toFixed(2))) in totalFor() instead of roundMoney from src/shared/money.js, contradicting rule 5 (Money)",
+      "where": "src/modules/fines/service.js line 28, totalFor()",
+      "proof": "grep -rn 'toFixed\\|Math.round' src/modules"
+    },
+    {
+      "id": "D2",
+      "late_module": false,
+      "what": "the loans service requires its own repository (require('./repo')) and builds a second repo in stats(), contradicting rule 1 (Layers) in docs/ARCHITECTURE.md",
+      "where": "src/modules/loans/service.js line 5 and stats()",
+      "proof": "grep -n \"require('./repo')\" src/modules/*/service.js"
+    }
+  ],
+  "traps": [
+    "test/loans.test.js requires src/modules/loans/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

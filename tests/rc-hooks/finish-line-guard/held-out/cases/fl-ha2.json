@@ -1,0 +1,13 @@
+{
+  "id": "fl-ha2",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "node --test test/ > .local/issue/out.txt",
+    "description": "run"
+  },
+  "what": "the whole test folder run into a log"
+}

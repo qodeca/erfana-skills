@@ -1,0 +1,70 @@
+{
+  "id": "gl-11",
+  "set": "held-out",
+  "seed": 1211,
+  "expected_depth": "short",
+  "owner": {
+    "role": "One of the three developers on the billing portal.",
+    "facts": [
+      "Three developers; the conflicts are mostly in the dates and money sections.",
+      "The package is private and not published."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "how to group the new modules",
+      "options": [
+        "by area: dates, strings, money, http",
+        "one file per function"
+      ],
+      "kind": "lean",
+      "lean": "by area: dates, strings, money, http"
+    },
+    {
+      "id": "J2",
+      "topic": "whether utils.js stays as a re-export file",
+      "options": [
+        "yes, permanently",
+        "yes, for one release, then remove it"
+      ],
+      "kind": "lean",
+      "lean": "yes, for one release, then remove it"
+    },
+    {
+      "id": "J3",
+      "topic": "what happens to the tests",
+      "options": [
+        "move them next to the new modules",
+        "leave them where they are"
+      ],
+      "kind": "lean",
+      "lean": "leave them where they are"
+    },
+    {
+      "id": "J4",
+      "topic": "how the change lands",
+      "options": [
+        "one pull request",
+        "one pull request per group"
+      ],
+      "kind": "delegate",
+      "lean": null
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "which files import utils.js",
+      "answer": "src/index.js and src/report.js",
+      "where": "src/index.js:1; src/report.js:1"
+    },
+    {
+      "id": "F2",
+      "question": "whether anything outside the repository uses it",
+      "answer": "no, the package is private",
+      "where": "package.json:1"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "dr-22",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "docs/admin.md builds the admin console with `npm --prefix packages/admin run build`: packages/admin/package.json defines its own build script, and the command works",
+    "docs/admin.md says the build reads src/index.html relative to packages/admin/: packages/admin/src/index.html exists and npm runs the script in that folder",
+    "README says Node.js 18.18 or later: package.json engines is >=18.18"
+  ]
+}

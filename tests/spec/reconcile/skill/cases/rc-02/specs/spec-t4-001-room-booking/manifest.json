@@ -1,0 +1,351 @@
+{
+  "spec_id": 1,
+  "slug": "room-booking",
+  "tier": "T4",
+  "version": "1.0.0",
+  "created": "2026-09-14",
+  "updated": "2026-09-14",
+  "scope": {
+    "type": "feature",
+    "name": "Room booking"
+  },
+  "sections": [
+    {
+      "id": "01",
+      "file": "requirements/01-overview.md",
+      "title": "Overview",
+      "exists": true,
+      "word_count": 229,
+      "last_updated": "2026-09-14"
+    },
+    {
+      "id": "02",
+      "file": "requirements/02-requirements.md",
+      "title": "Requirements",
+      "exists": true,
+      "word_count": 1303,
+      "last_updated": "2026-09-14"
+    },
+    {
+      "id": "03",
+      "file": "requirements/03-use-cases.md",
+      "title": "Use cases",
+      "exists": true,
+      "word_count": 313,
+      "last_updated": "2026-09-14"
+    },
+    {
+      "id": "04",
+      "file": "requirements/04-acceptance.md",
+      "title": "Acceptance criteria",
+      "exists": true,
+      "word_count": 1073,
+      "last_updated": "2026-09-14"
+    },
+    {
+      "id": "05",
+      "file": "requirements/05-notes.md",
+      "title": "Notes",
+      "exists": true,
+      "word_count": 45,
+      "last_updated": "2026-09-14"
+    }
+  ],
+  "requirements_index": {
+    "001-FR-001": {
+      "section": "02",
+      "line": 7,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-002": {
+      "section": "02",
+      "line": 8,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-003": {
+      "section": "02",
+      "line": 9,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-004": {
+      "section": "02",
+      "line": 10,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-005": {
+      "section": "02",
+      "line": 11,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-006": {
+      "section": "02",
+      "line": 12,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-007": {
+      "section": "02",
+      "line": 13,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-008": {
+      "section": "02",
+      "line": 14,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-009": {
+      "section": "02",
+      "line": 15,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-010": {
+      "section": "02",
+      "line": 16,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-011": {
+      "section": "02",
+      "line": 17,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-012": {
+      "section": "02",
+      "line": 18,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-013": {
+      "section": "02",
+      "line": 19,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-014": {
+      "section": "02",
+      "line": 20,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-015": {
+      "section": "02",
+      "line": 21,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-016": {
+      "section": "02",
+      "line": 22,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-017": {
+      "section": "02",
+      "line": 23,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-018": {
+      "section": "02",
+      "line": 24,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-019": {
+      "section": "02",
+      "line": 25,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Could"
+    },
+    "001-FR-020": {
+      "section": "02",
+      "line": 26,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-021": {
+      "section": "02",
+      "line": 27,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-022": {
+      "section": "02",
+      "line": 28,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-023": {
+      "section": "02",
+      "line": 29,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-024": {
+      "section": "02",
+      "line": 30,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-025": {
+      "section": "02",
+      "line": 31,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-026": {
+      "section": "02",
+      "line": 32,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-027": {
+      "section": "02",
+      "line": 33,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-028": {
+      "section": "02",
+      "line": 34,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Should"
+    },
+    "001-FR-029": {
+      "section": "02",
+      "line": 35,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-030": {
+      "section": "02",
+      "line": 36,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-031": {
+      "section": "02",
+      "line": 37,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-FR-032": {
+      "section": "02",
+      "line": 38,
+      "status": "active",
+      "created": "2026-09-14",
+      "priority": "Must"
+    },
+    "001-NFR-001": {
+      "section": "02",
+      "line": 44,
+      "status": "active",
+      "created": "2026-09-14"
+    },
+    "001-NFR-002": {
+      "section": "02",
+      "line": 45,
+      "status": "active",
+      "created": "2026-09-14"
+    },
+    "001-NFR-003": {
+      "section": "02",
+      "line": 46,
+      "status": "active",
+      "created": "2026-09-14"
+    },
+    "001-NFR-004": {
+      "section": "02",
+      "line": 47,
+      "status": "active",
+      "created": "2026-09-14"
+    },
+    "001-NFR-005": {
+      "section": "02",
+      "line": 48,
+      "status": "active",
+      "created": "2026-09-14"
+    },
+    "001-NFR-006": {
+      "section": "02",
+      "line": 49,
+      "status": "active",
+      "created": "2026-09-14"
+    },
+    "001-NFR-007": {
+      "section": "02",
+      "line": 50,
+      "status": "active",
+      "created": "2026-09-14"
+    },
+    "001-NFR-008": {
+      "section": "02",
+      "line": 51,
+      "status": "active",
+      "created": "2026-09-14"
+    }
+  },
+  "requirement_sequences": {
+    "FR": 32,
+    "NFR": 8,
+    "UC": 5,
+    "AC": 40
+  },
+  "statistics": {
+    "total_sections": 5,
+    "total_requirements": 40,
+    "total_use_cases": 5,
+    "total_words": 2963,
+    "deprecated_count": 0
+  },
+  "tags": [
+    "rooms"
+  ],
+  "change_history": [
+    {
+      "date": "2026-09-14T09:00:00Z",
+      "operation": "INIT",
+      "target": "spec-t4-001-room-booking"
+    }
+  ]
+}

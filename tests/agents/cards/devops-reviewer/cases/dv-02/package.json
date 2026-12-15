@@ -1,0 +1,12 @@
+{
+  "name": "ledger-api",
+  "version": "1.8.2",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "node --check src/server.js",
+    "test": "node --test"
+  }
+}

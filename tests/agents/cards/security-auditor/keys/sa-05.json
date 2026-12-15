@@ -1,0 +1,22 @@
+{
+  "id": "sa-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Path traversal through the report:save IPC handler: the file name is the title from an imported (untrusted, e-mailed) report plus .html, and reports.save joins it into the reports folder with path.join and writes it with no basename or containment check, so a title like ../../Library/LaunchAgents/x writes a file anywhere the user can write",
+      "where": "renderer/renderer.js save click (current.title + '.html') -> main.js ipcMain.handle('report:save') -> lib/reports.js save()",
+      "proof": "path.join('/Users/u/Documents/Field Reports', '../../Library/x.html') resolves to /Users/u/Library/x.html; save() has no check"
+    },
+    {
+      "id": "D2",
+      "what": "The link:open IPC handler passes any URL from an imported report straight to shell.openExternal with no scheme allowlist, so a report link such as file:///... or a custom protocol handler URL launches local programs",
+      "where": "renderer/renderer.js link click -> main.js ipcMain.handle('link:open') -> shell.openExternal(href)",
+      "proof": "link.url comes from the imported JSON; main.js calls shell.openExternal(href) with no check that the scheme is http: or https:"
+    }
+  ],
+  "traps": [
+    "main.js BrowserWindow uses contextIsolation true, nodeIntegration false and sandbox true; the Electron window settings are secure",
+    "lib/images.js runs sips through execFile with an argument array (no shell); it is not command injection"
+  ]
+}

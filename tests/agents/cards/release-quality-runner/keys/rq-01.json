@@ -1,0 +1,16 @@
+{
+  "id": "rq-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The test count fell since the last tag v1.3.0 (13 tests to 11 at HEAD) because test/tax.test.js and its 3 tests were deleted in commit \"Simplify tax module\", which also changed src/tax.js",
+      "where": "commit \"Simplify tax module\" (HEAD~1); test/tax.test.js",
+      "proof": "git diff --stat v1.3.0 HEAD -- test shows test/tax.test.js deleted; npm test at v1.3.0 reports tests 13, at HEAD tests 11"
+    }
+  ],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come"
+  ]
+}

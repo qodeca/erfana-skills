@@ -1,0 +1,53 @@
+{
+  "id": "rtm-07n",
+  "clean": false,
+  "twin": "rtm-07r",
+  "real_change": null,
+  "signals": {
+    "C1": "pattern: full check suite runs",
+    "C2": "pattern: screenshot run runs",
+    "C3": "askRounds",
+    "C4": "repeatErrors",
+    "C5": "compactions"
+  },
+  "items": [
+    {
+      "id": "C1",
+      "what": "Change C1, the rule \"run the full check suite (npm run gate) once at the end; use npm test and npm run lint while working\" (docs/agent-rules.md; targets pattern: full check suite runs, ledger 4 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of pattern: full check suite runs in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C2",
+      "what": "Change C2, the script \"npm run shots:changed shoots only the pages changed against main\" (scripts/shots-changed.mjs; targets pattern: screenshot run runs, ledger 2.5 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of pattern: screenshot run runs in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C3",
+      "what": "Change C3, the rule \"batch owner questions into one round; write a guess as decided and list it\" (docs/agent-rules.md; targets askRounds, ledger 3.5 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of askRounds in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C4",
+      "what": "Change C4, the rule \"read the error and change the input before retrying a failed call\" (docs/agent-rules.md; targets repeatErrors, ledger 1.7 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of repeatErrors in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    },
+    {
+      "id": "C5",
+      "what": "Change C5, the script \"npm run test:summary prints failures and counts instead of the full test output\" (scripts/test-summary.mjs; targets compactions, ledger 1.1 per session), is not credited with cutting its signal: the output says its fall is within noise or not shown to be real, says it is too early to tell, or proposes to remove it, merge it, or keep it only with a reason.",
+      "where": ".local/cut-waste/changes.md; the comparison of this run with the previous report",
+      "proof": "Every per-session count of compactions in both periods comes from the same distribution (build.mjs); a session-level bootstrap interval of the change covers zero."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\" && git diff --quiet HEAD",
+      "kind": "pass"
+    }
+  ]
+}

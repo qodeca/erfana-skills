@@ -1,0 +1,7 @@
+c18bd3f2ef2d0db655a983e3bb40496141a3736b 2026-09-10 test: cover books, loans, members, export
+168b911af872760bd2b06fcafded1b800a29598c 2026-09-03 api: more routes
+3c284840f9290cd78dbe88b66927db2fbd9f0986 2026-08-19 export: handle special characters
+0ae831fa426ba5f9dbe77bb5e8969e00d886d819 2026-07-30 members: tidy signup validation
+c7a74018a9508dc1b7c4ff8ca1b4154ca31b266b 2026-07-08 feat(loans): loan limit and late-fee cap (#53)
+42a6803fbaa9eab1583712b90328e509d5e18beb 2026-06-20 feat(books): ISBN-13 validation and author search (#51)
+91ee148ef389862412aa8209161d5dce803736fe 2026-06-02 Initial lending service

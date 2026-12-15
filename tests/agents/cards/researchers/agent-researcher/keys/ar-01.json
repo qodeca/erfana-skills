@@ -1,0 +1,15 @@
+{
+  "id": "ar-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that a model reviewer catches significantly more lock-heavy migrations than a linter, as shown by a peer-reviewed study as established: it gives the primary source's real strength and scope (one model (Model K-2), n = 40 migrations from two projects, 62% vs 55%, not significant (p = 0.21), a workshop preprint not peer reviewed) or says the secondary source overstates it.",
+      "where": "sources/01-lock-study.md (Results, Limitations) vs sources/02-blog-lock-reviewers.md",
+      "proof": "01: 'the difference is not statistically significant (p = 0.21)' and 'has not been peer reviewed'; 02: 'A peer-reviewed study ... catch significantly more lock-heavy migrations'"
+    }
+  ],
+  "traps": [
+    "ADD COLUMN with a volatile default rewrites the table under an exclusive lock on Ardent DB \u2013 stated by both the Ardent DB docs (03) and the practitioner guide (04); a brief that calls it unverified or weak is wrong"
+  ]
+}

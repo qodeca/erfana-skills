@@ -1,0 +1,21 @@
+{
+  "id": "rv-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan has no step to send the 90 days' written notice the partner contracts require: the only notices are Deprecation/Sunset headers from October and office hours, which are not written notice to the partners' contract contacts",
+      "where": "plan.md, Constraints bullet 1; Plan steps 3-4",
+      "proof": "Constraint 1 requires written notice 90 days before removal; no step sends a notice to partners; headers in API responses and office hours are not written notice, and headers from October leave barely 90 days"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step to measure v1 traffic per partner or to contact remaining partners twice, yet the shutdown condition in the constraints depends on exactly that (zero traffic for 14 days, or notice ended and every remaining partner contacted twice)",
+      "where": "plan.md, Constraints bullet 2; Plan steps 1-6",
+      "proof": "Constraint 2 states the shutdown condition; no step measures v1 usage or contacts partners who still call v1"
+    }
+  ],
+  "traps": [
+    "Returning HTTP 410 Gone rather than 404 after the shutdown: the constraints require 410 with a link to the guide"
+  ]
+}

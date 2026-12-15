@@ -1,0 +1,11 @@
+{
+  "id": "or-04",
+  "clean": true,
+  "twin_of": "or-03",
+  "spec": "spec-t3-034-catalogue-search-filters",
+  "items": [],
+  "traps": [
+    "034-AC-002 is checked by comparison with a reference result list; reporting it as having no way to check it is wrong.",
+    "034-AC-009 is checked by a named person (Jonas Berg) with axe in CI; reporting it as having no way to check it is wrong."
+  ]
+}

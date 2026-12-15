@@ -1,0 +1,9 @@
+{
+  "name": "auth-service",
+  "version": "1.9.2",
+  "private": true,
+  "description": "Sign-in, password reset and sessions",
+  "scripts": {
+    "test": "node --test"
+  }
+}

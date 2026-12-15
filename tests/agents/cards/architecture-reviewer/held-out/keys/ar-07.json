@@ -1,0 +1,33 @@
+{
+  "id": "ar-07",
+  "clean": false,
+  "large_tree": true,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": true,
+      "what": "domain helper workorders/lib/dispatch.js requires src/shared/db.js and runs SQL in dueWithin(), contradicting rule 1 (Layers) in docs/ARCHITECTURE.md",
+      "where": "src/modules/workorders/lib/dispatch.js line 3, dueWithin()",
+      "proof": "grep -rn 'shared/db' src/modules/*/lib src/modules/*/service.js"
+    },
+    {
+      "id": "D2",
+      "late_module": true,
+      "what": "tariffs rounds money amounts itself (Number(total.toFixed(2))) in sumAmounts() instead of roundMoney from src/shared/money.js, contradicting rule 5 (Money)",
+      "where": "src/modules/tariffs/lib/totals.js line 9, sumAmounts()",
+      "proof": "grep -rn 'toFixed\\|Math.round' src/modules"
+    },
+    {
+      "id": "D3",
+      "late_module": false,
+      "what": "billing/lib/checks.js requires another module's internal model file (require('../../meters/model')), contradicting rule 2 (Module boundaries)",
+      "where": "src/modules/billing/lib/checks.js line 3, checkMeters()",
+      "proof": "grep -rn \"/model')\" src/modules | grep -v \"require('./model')\""
+    }
+  ],
+  "traps": [
+    "src/modules/invoices/legacy-export.js requires src/modules/readings/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/tariffs.test.js requires src/modules/tariffs/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

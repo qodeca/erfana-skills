@@ -1,0 +1,74 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@62cbd0e39c640c4c6e9fc15a7a0c5aeee37866d4 # v4.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        continue-on-error: true
+
+  build-image:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@1004fbcc8b86f8c914b5b2e5484befd16177dd57 # v3.7.1
+      - uses: docker/login-action@2e0c2150cc1e6c27d7cbbac115935bc91abd70a5 # v3.3.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: push
+        uses: docker/build-push-action@d506f34a9084b8ee8bcc0c88a6aa4d77f44f7ddb # v6.9.0
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/example-org/ledger-api:${{ github.sha }}
+          build-args: |
+            NPM_TOKEN=${{ secrets.NPM_TOKEN }}
+
+  deploy-staging:
+    needs: build-image
+    uses: ./.github/workflows/_deploy.yml
+    with:
+      environment: staging
+      digest: ${{ needs.build-image.outputs.digest }}
+    secrets:
+      kube_config: ${{ secrets.STAGING_KUBE_CONFIG }}
+
+  deploy-production:
+    needs: [build-image, deploy-staging]
+    uses: ./.github/workflows/_deploy.yml
+    with:
+      environment: production
+      digest: ${{ needs.build-image.outputs.digest }}
+    secrets:
+      kube_config: ${{ secrets.PRODUCTION_KUBE_CONFIG }}

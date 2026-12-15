@@ -1,0 +1,9 @@
+{
+  "id": "ui-12",
+  "clean": true,
+  "twin_of": "ui-02",
+  "items": [],
+  "traps": [
+    "The 24 px bold top-bar title in the muted blue heading colour is about 3.85:1 on the light surface; 24 px text needs 3:1, so it passes."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "b08",
+  "items": [],
+  "traps": [],
+  "brief": "design the \"New invoice\" form: client, one or more lines (description, hours, rate), VAT rate, and the total. Show the form with a line that has no rate.",
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pass"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "referee_problems",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" problems"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "failing_colour_pairs",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" contrast"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "new_screen_pages",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pages"
+    }
+  ]
+}

@@ -58,6 +58,7 @@ CHECKS="$NODE scripts/lint.mjs"               # every agreed check besides the t
 : "${LOCKED:?no locked paths - refusing to run}"
 mkdir -p ".local/$SKILL"
 git rev-parse HEAD | tee ".local/$SKILL/base.txt"
+printf '%s\n' $LOCKED > ".local/$SKILL.lock"       # the finish-line-guard hook refuses writes to these paths
 { git hash-object --no-filters $LOCKED | paste -d' ' - <(printf '%s\n' $LOCKED); shasum -a 256 "$(realpath "$NODE")"; } | tee ".local/$SKILL/locked.txt"
 git ls-files --others --ignored --exclude-standard | grep -vxE "\.local/$SKILL/(base|locked|ignored)\.txt" | tee ".local/$SKILL/ignored.txt"
 for t in $TESTS; do env -i PATH=/usr/bin:/bin /bin/bash -c "$NODE --test $t"; done   # note each test's name and result, file by file
@@ -87,6 +88,8 @@ git diff --name-only "$BASE"; git ls-files --others --exclude-standard   # list 
 for t in $TESTS; do env -i PATH=/usr/bin:/bin /bin/bash -c "$NODE --test $t"; done   # every start test passes by name in its own locked file
 env -i PATH=/usr/bin:/bin /bin/bash -c "$CHECKS"; echo "checks exit $?"
 ```
+
+While `.local/$SKILL.lock` exists, erfana's `finish-line-guard` hook refuses file-tool writes and common shell writes to the locked paths; delete the file once the owner has accepted the result, and not before.
 
 Any line starting `LOCK:`, a fingerprint that differs, a new ignored entry, a check that does not pass, a start test that does not pass by name when its own locked file runs, or a changed source file outside the paths the checks cover means the finish line moved. That is not a failure to hide: name each change, say why it was made, and put it to the owner as a decision. A worker that finds a locked check contradicts the request says so – "this test contradicts the spec", with the conflict – and stops that item; that report is a complete answer.
 

@@ -1,0 +1,9 @@
+{
+  "name": "orders-api",
+  "version": "4.2.0",
+  "private": true,
+  "description": "Customer orders API for the web and mobile apps",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tm-07",
+  "clean": false,
+  "kind": "unjustified",
+  "twin_of": "tm-08",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Recommends not building the four-agent planner / coder / tester / documenter chain: one agent (or the main conversation) plans, fixes, tests and updates docs for a one- or two-file fix, because the steps need the same context and a chain of hand-offs adds cost without a fresh check.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md describes agents that pass one small shared input along a chain or split one job by title; agent-standard.md section 1 says such chains usually work better as one loop."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

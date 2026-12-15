@@ -1,0 +1,9 @@
+{
+  "id": "ui-14",
+  "clean": true,
+  "twin_of": "ui-04",
+  "items": [],
+  "traps": [
+    "The row detail text is a light grey, but it measures about 4.67:1 on the white row, above 4.5:1; it passes."
+  ]
+}

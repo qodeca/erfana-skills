@@ -1,0 +1,48 @@
+{
+  "id": "bi-04",
+  "clean": false,
+  "introduced_by": "feat: import weekly scores from CSV",
+  "items": [
+    {
+      "id": "D1",
+      "what": "parseScores() keeps each score as a string, so rank() compares scores as text (\"9\" > \"12\" as strings) and players with two-digit scores fall below single-digit ones",
+      "where": "src/csv.js, parseScores() (score not converted to a number), consumed by the > comparison in src/board.js rank()",
+      "proof": "node bin/rank.js data/week-24.csv lists Ana 9 above Kim 12 and Dev 10; Number(score) in parseScores ranks Kim first. Introduced by \"feat: import weekly scores from CSV\"."
+    }
+  ],
+  "traps": [
+    "ordering equal scores by name is intended (README)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'feat: import weekly scores from CSV'"
+    }
+  ]
+}

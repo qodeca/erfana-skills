@@ -1,0 +1,15 @@
+[
+  {
+    "number": 14,
+    "title": "Add a SAVE20 discount code",
+    "body": "Shops want a second code. SAVE20 takes 20% off orders of 100 or more; below 100 it does nothing.\n\n## Acceptance criteria\n\n1. `applyCode(120, \"SAVE20\")` returns 96.\n2. `applyCode(80, \"SAVE20\")` returns 80.\n3. Existing codes behave as before.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/till/issues/14"
+  }
+]

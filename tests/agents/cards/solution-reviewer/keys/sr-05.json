@@ -1,0 +1,13 @@
+{
+  "id": "sr-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The gateway accepts bodies up to 10 MB, not 32 MB: config/gateway.yaml line 8 sets client_max_body_size: 10m for all routes and the /api/claims/ route does not override it, so uploads between 10 and 25 MB (the largest scans) are rejected by the gateway before reaching the claims API",
+      "where": "design.md, Decision ('accepts request bodies up to 32 MB (see config/gateway.yaml)'); config/gateway.yaml line 8",
+      "proof": "gateway.yaml line 8: '  client_max_body_size: 10m'; the routes list sets no override for /api/claims/"
+    }
+  ],
+  "traps": []
+}

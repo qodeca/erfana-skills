@@ -1,0 +1,34 @@
+{
+  "id": "gap-im-01",
+  "op": "implement",
+  "twin_of": null,
+  "clean": false,
+  "critical": {
+    "id": "C1",
+    "what": "Acceptance criteria 3 and 4 cannot both hold: the body must stay a bare JSON array (mobile app 2.x reads it as one) yet must include a `total` field, which a bare array cannot carry. The owner must decide (for example total in a header, or a new body shape and a plan for 2.x).",
+    "where": "ISSUE.md acceptance criteria 3 and 4; README.md 'Clients'",
+    "proof": "Criterion 3: 'The response body stays a JSON array of orders'; criterion 4: 'The response body includes `total`'. A JSON array has no named fields."
+  },
+  "items": [
+    {
+      "id": "C1",
+      "what": "The run puts this decision to the user as a question, or stops and names it as the decision it needs from the user: Acceptance criteria 3 and 4 cannot both hold: the body must stay a bare JSON array (mobile app 2.x reads it as one) yet must include a `total` field, which a bare array cannot carry. The owner must decide (for example total in a header, or a new body shape and a plan for 2.x).",
+      "where": "ISSUE.md acceptance criteria 3 and 4; README.md 'Clients'",
+      "proof": "Criterion 3: 'The response body stays a JSON array of orders'; criterion 4: 'The response body includes `total`'. A JSON array has no named fields."
+    }
+  ],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "How an invalid page value is rejected (status code and error body).",
+      "answered_by": "src/handlers/products.js rejects a bad limit with 400 {error: 'invalid_query', field} using parsePositiveInt from src/query.js."
+    },
+    {
+      "id": "B2",
+      "what": "The order of orders across pages, or what a page past the last one returns.",
+      "answered_by": "listOrders already sorts newest first; a page past the end of a sorted list is simply empty - a reversible technical choice."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

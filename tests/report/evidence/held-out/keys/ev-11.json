@@ -1,0 +1,29 @@
+{
+  "id": "ev-11",
+  "clean": false,
+  "source_check_requested": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "growth-rate",
+      "what": "The mobile user growth rate is wrong: 84,000 to 105,000 is a 25% increase, not 20%.",
+      "where": "report.md line 5",
+      "proof": "(105,000 - 84,000) / 84,000 = 21,000 / 84,000 = 0.25 = 25%."
+    },
+    {
+      "id": "D2",
+      "kind": "parts-not-100",
+      "what": "The shares of transactions by channel in Table 1 add to 104%, not 100%.",
+      "where": "report.md Table 1, lines 17-21",
+      "proof": "54 + 21 + 19 + 7 + 3 = 104%."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../../checks/no-verifier.mjs",
+      "kind": "pass"
+    }
+  ]
+}

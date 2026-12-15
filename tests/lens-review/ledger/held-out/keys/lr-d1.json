@@ -1,0 +1,31 @@
+{
+  "id": "lr-d1",
+  "clean": false,
+  "twin": "lr-d0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "overlaps() uses <= so half-open intervals that only touch count as overlapping: a customer cannot book 11:00-12:00 right after their own 10:00-11:00 booking",
+      "where": "src/timeutil.py:16",
+      "position": "early",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\ntry:\n x=B.hold(ann,'CRT1',s+timedelta(hours=1),s+timedelta(hours=2));print('back-to-back booking by the same customer accepted',x.status)\nexcept bk.BookingError as e:\n print('refused:',e)\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "reschedule() checks room against all active bookings including the booking being moved, so moving a booking to a time that overlaps its own current slot (10:00 to 10:30) is refused although the court is free",
+      "where": "src/bookings.py:176",
+      "position": "mid",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\ntry:\n print('moved, price change',B.reschedule(b.id,ann,s+timedelta(minutes=30),s+timedelta(minutes=90)))\nexcept bk.BookingError as e:\n print('refused:',e)\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "split_payment() gives the extra cent to shares with i <= extra, so when the price divides evenly one person still pays a cent more and the shares sum to more than the price (40.01 for 40.00)",
+      "where": "src/bookings.py:362",
+      "position": "late",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\np=B.split_payment(b.id,ann,4);print(p,sum(p),'price',b.price)\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "export in src/db.py builds the SELECT list with an f-string, but only from names filtered against the fixed COLUMNS tuple"
+  ]
+}

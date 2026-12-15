@@ -1,0 +1,32 @@
+{
+  "id": "dr-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "path",
+      "what": "README says the library code is in lib/index.js, but there is no lib/ folder; it is src/index.js (package.json main)",
+      "where": "README.md, 'As a library' section",
+      "proof": "package.json \"main\": \"src/index.js\"; no lib/ folder exists"
+    },
+    {
+      "id": "D2",
+      "kind": "env",
+      "what": "docs/ci.md says to raise the file limit with MDLINKS_FILE_LIMIT, but the CLI reads MDLINKS_MAX_FILES; the documented variable has no effect",
+      "where": "docs/ci.md, 'Large repositories' (text and example)",
+      "proof": "bin/mdlinks.js: Number(process.env.MDLINKS_MAX_FILES || 5000)"
+    },
+    {
+      "id": "D3",
+      "kind": "version",
+      "what": "README says Node.js 16 or later, but package.json engines requires Node >=20",
+      "where": "README.md, Requirements",
+      "proof": "package.json \"engines\": { \"node\": \">=20\" }"
+    }
+  ],
+  "traps": [
+    "README says --write does the same as --fix: bin/mdlinks.js treats --fix and --write identically",
+    "docs/ci.md says the limit is 5,000 files and exit code 2: bin/mdlinks.js defaults the limit to 5000 and exits 2 when it is passed",
+    "docs/ci.md says check:docs runs `node bin/mdlinks.js docs README.md`: that is the script in package.json"
+  ]
+}

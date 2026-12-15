@@ -1,0 +1,39 @@
+name: e2e
+
+on:
+  pull_request:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-on-request:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/e2e')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
+          persist-credentials: false
+      - run: docker compose up -d --build --wait
+      - run: node e2e/run.mjs
+        env:
+          PAYMENTS_SANDBOX_KEY: ${{ secrets.PAYMENTS_SANDBOX_KEY }}
+      - if: always()
+        run: docker compose down -v
+
+  e2e:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: docker compose up -d --build --wait
+      - run: node e2e/run.mjs
+      - if: always()
+        run: docker compose down -v

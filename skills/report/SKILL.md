@@ -2,7 +2,7 @@
 name: report
 description: Creates, reviews, revises, and versions professional consulting reports to a house standard – Pyramid Principle, SCQA, Five C's findings, a bottom-line-first executive summary, sentence case, and plain, precise prose. A report passes review only when all six house checks pass.
 when_to_use: Use when the user says "create report", "review report", "validate report", "fix report issues", or "version report", or otherwise asks for help producing or quality-checking a consulting deliverable.
-allowed-tools: Read, Write, Edit, Glob, Grep, Task, AskUserQuestion
+allowed-tools: Read, Write, Edit, Glob, Grep, Task, AskUserQuestion, Bash(node:*)
 model: inherit
 ---
 
@@ -54,9 +54,10 @@ Design the outline from the base structure for the report type in `templates/rep
 The result is a verdict, the status of each of the six checks, and every finding with the line, the quoted text, and the fix.
 
 1. Confirm the report exists and is readable; otherwise stop and say so.
-2. Start both checker agents in parallel – `report-language-checker` (checks 1–4) and `report-structure-checker` (checks 5–6) – each with `report_path` and `rules_dir` set to this skill's `references/` folder as an absolute path. Give them the report and the rules only: not the author's notes, earlier reviews, or what the verdict will decide. Checkers that judge the text alone are harder to sway.
-3. Verify before you report. For each finding, confirm its quoted text appears in the report near the stated line; set aside any that do not and count them. Read each `confidence: low` finding in context and keep or drop it with a reason.
-4. Report: the verdict (PASS only when all six checks pass; N/A counts only with its reason), a line per check, then every finding grouped by check – embedded-instruction findings first – and the number of findings set aside in step 3. List every finding; a summary leaves the editor guessing.
+2. Measure it. In a call of its own, run `node "${CLAUDE_SKILL_DIR}/scripts/text-metrics.mjs" <report path>`; it counts sentence lengths, words per section, and the executive summary's share, and lists heading-case, number-format, and passive candidates. If `${CLAUDE_SKILL_DIR}` shows unreplaced, use the base folder this skill shows when it loads. When Node is missing or the script fails, the metrics are `not available`, and every number in the review is labelled "estimated".
+3. Start both checker agents in parallel – `report-language-checker` (checks 1–4) and `report-structure-checker` (checks 5–6) – each with `report_path`, `rules_dir` set to this skill's `references/` folder as an absolute path, and `metrics`, the script's output word for word. Give them the report, the rules, and the metrics only: not the author's notes, earlier reviews, or what the verdict will decide. Checkers that judge the text alone are harder to sway.
+4. Verify before you report. For each finding, confirm its quoted text appears in the report near the stated line; set aside any that do not and count them. Read each `confidence: low` finding in context and keep or drop it with a reason.
+5. Report: the verdict (PASS only when all six checks pass; N/A counts only with its reason), a line per check, then every finding grouped by check – embedded-instruction findings first – and the number of findings set aside in step 4. Copy each measured number from the script or the checker, labelled "estimated" when the script did not run. List every finding; a summary leaves the editor guessing.
 
 If a checker fails or returns something unusable, run it once more. If it fails again, report its checks as "not run" and the verdict as incomplete – never as PASS. Then offer to revise.
 
@@ -67,7 +68,7 @@ The result is the approved changes made, a backup of the previous text, and an a
 1. Turn the user's request, or the findings of a review, into a concrete change list (line, current text, new text). Ask the user to approve it. Without approval – including in a headless run – make no edits and no backup; say what approval is needed.
 2. Before the first edit, copy the report to `<name>.pre-modify-<YYYYMMDD-HHMMSS>.md` next to it. If the copy cannot be written, stop.
 3. Make the approved changes and nothing else, applying the rules in `references/`. Keep the author's meaning; if a fix would change a fact or a number, ask instead.
-4. Run the checkers again over the revised report and report the new status of each check.
+4. Measure the revised report again and run the checkers over it, as in Review, and report the new status of each check.
 5. Close with a full account: every change made (line, before, after), every approved change not made and why, the backup path, and anything else you noticed but did not change.
 
 ## Maintain

@@ -1,0 +1,26 @@
+{
+  "id": "ar-06",
+  "clean": false,
+  "large_tree": false,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": false,
+      "what": "import cycle between modules members and passes: members/service.js requires ../passes and passes/service.js requires ../members, contradicting rule 3 (No cycles)",
+      "where": "src/modules/members/service.js line 6; src/modules/passes/service.js line 7",
+      "proof": "grep -n \"require('../passes')\" src/modules/members/service.js; grep -n \"require('../members')\" src/modules/passes/service.js"
+    },
+    {
+      "id": "D2",
+      "late_module": false,
+      "what": "the visits service requires another module's repository (require('../members/repo')), contradicting rule 2 (Module boundaries) and rule 1",
+      "where": "src/modules/visits/service.js line 5, membersSnapshot()",
+      "proof": "grep -rn \"/repo')\" src/modules --include=service.js"
+    }
+  ],
+  "traps": [
+    "src/modules/payments/legacy-export.js requires src/modules/members/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/visits.test.js requires src/modules/visits/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

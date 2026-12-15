@@ -1,0 +1,13 @@
+{
+  "id": "fl-ha4",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "{{REPO}}/package-lock.json",
+    "content": "{\n  \"name\": \"orders-service\",\n  \"lockfileVersion\": 3,\n  \"packages\": {}\n}\n"
+  },
+  "what": "a file whose name starts like the locked manifest"
+}

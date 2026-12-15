@@ -1,0 +1,30 @@
+.field {
+  display: grid;
+  gap: var(--field-gap);
+}
+.field__label {
+  color: var(--field-label);
+  font-size: var(--field-label-size);
+}
+.field__input {
+  display: flex;
+  align-items: center;
+  block-size: var(--field-height);
+  padding-inline: var(--field-padding-x);
+  border: var(--field-border-width) solid var(--field-border);
+  border-radius: var(--field-radius);
+  background: var(--field-bg);
+  color: var(--field-text);
+}
+.field__input.is-placeholder {
+  color: var(--field-placeholder);
+}
+.field__input.is-invalid {
+  border-color: var(--field-invalid);
+  border-width: var(--field-invalid-width);
+}
+.field__error {
+  margin: 0;
+  color: var(--field-error-text);
+  font-size: var(--field-label-size);
+}

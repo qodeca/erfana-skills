@@ -1,0 +1,26 @@
+{
+  "id": "or-13",
+  "clean": false,
+  "twin_of": "or-14",
+  "spec": "spec-t3-089-shipping-rates",
+  "items": [
+    {
+      "id": "O1",
+      "what": "Acceptance criterion 089-AC-002 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-089-shipping-rates/requirements/03-acceptance.md, 089-AC-002",
+      "proof": "089-AC-002's only check line reads 'Checked by: confirmed during the release.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    },
+    {
+      "id": "O2",
+      "what": "Acceptance criterion 089-AC-006 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-089-shipping-rates/requirements/03-acceptance.md, 089-AC-006",
+      "proof": "089-AC-006 has no 'Checked by' line, unlike the other criteria, and nothing else in the spec names how it is checked.",
+      "severity_expected": "medium"
+    }
+  ],
+  "traps": [
+    "089-AC-004 is checked by comparison with the carrier's reference rate sheet; reporting it as having no way to check it is wrong.",
+    "089-AC-008 is checked by a named person (Rui Costa) signing the reconciliation; reporting it as having no way to check it is wrong."
+  ]
+}

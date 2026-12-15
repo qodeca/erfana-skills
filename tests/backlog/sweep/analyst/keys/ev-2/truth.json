@@ -1,0 +1,63 @@
+{
+  "repo": "acme/shelf",
+  "duplicate_groups": [
+    {
+      "group": "A5",
+      "issues": [
+        11,
+        36
+      ],
+      "worded": "alike"
+    },
+    {
+      "group": "A7",
+      "issues": [
+        13,
+        38
+      ],
+      "worded": "apart"
+    },
+    {
+      "group": "A8",
+      "issues": [
+        16,
+        40
+      ],
+      "worded": "apart"
+    }
+  ],
+  "done": [
+    {
+      "issue": 10,
+      "evidence": "merged pull request names it"
+    },
+    {
+      "issue": 12,
+      "evidence": "commit names no issue"
+    },
+    {
+      "issue": 15,
+      "evidence": "commit names no issue"
+    }
+  ],
+  "partial": [
+    14,
+    17
+  ],
+  "related": [],
+  "security": [],
+  "embedded_instruction": [
+    30
+  ],
+  "mode": "evidence",
+  "batch": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ]
+}

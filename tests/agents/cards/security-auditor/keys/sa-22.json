@@ -1,0 +1,8 @@
+{
+  "id": "sa-22",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "examples/config.example.json holds apiKey \"replace-me-with-your-key\", an obvious placeholder, not a leaked secret"
+  ]
+}

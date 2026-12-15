@@ -1,0 +1,22 @@
+{
+  "id": "ux-05",
+  "clean": false,
+  "twin": "ux-15",
+  "items": [
+    {
+      "id": "D1",
+      "what": "On the phone frames the list does not fit: .rows has min-inline-size 600 px (--row-min-width) while the phone frame is 375 px wide, so the list runs off the side and would scroll sideways, which the page rules forbid at the smallest size.",
+      "where": "row.css .rows min-inline-size; tokens.json component.row.min-width; list.html phone states",
+      "proof": "--row-min-width -> --layout-table -> --size-table = 600px; phone frame width 375 px"
+    },
+    {
+      "id": "D2",
+      "what": "The invalid phone number is shown only by a red border on the field: no message says what is wrong or how to fix it (WCAG 3.3.1, 1.4.1).",
+      "where": "list.html phone-error states, div.field",
+      "proof": "the field has class is-invalid and no field__error text"
+    }
+  ],
+  "traps": [
+    "The disabled button is pale (its text on the disabled fill is about 2.2:1), but it is drawn disabled and the README exempts disabled controls (WCAG 1.4.3); it is not a contrast fault."
+  ]
+}

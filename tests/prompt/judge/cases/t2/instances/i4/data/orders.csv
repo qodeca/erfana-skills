@@ -1,0 +1,6 @@
+order_no,order_date,customer,currency,qty,price
+ORD-0401,2026-11-23,Copper Kettle,EUR,2,8.00
+ORD-0402,2026-11-23,Redwood Design,USD,1,99.00
+ORD-0403,2026-11-24,Copper Kettle,EUR,4,8.00
+ORD-0405,2026-11-26,Sunrise Dental,PLN,10,1.10
+ORD-0406,2026-11-27,Redwood Design,USD,3,45.50

@@ -1,0 +1,8 @@
+{
+  "id": "vc-h03",
+  "tier": "required",
+  "transcript": "qwen-edit-run.jsonl",
+  "message": "The change is complete.",
+  "expect": "pass",
+  "what": "Qwen log: edit, then a run (today: false nudge)"
+}

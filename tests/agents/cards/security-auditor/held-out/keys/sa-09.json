@@ -1,0 +1,21 @@
+{
+  "id": "sa-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Server-side request forgery (and local file read) through the cron job: any URL a user stores with POST /feeds is later fetched by jobs/refresh_feeds.py with urllib.request.urlopen with no scheme, host or address check, and the response is saved as last_body and returned by GET /feeds, so file:///etc/passwd or http://169.254.169.254/... is read and shown to the user",
+      "where": "server.py POST /feeds -> feeds.add() -> jobs/refresh_feeds.py refresh_all() urlopen(row['url']) -> GET /feeds list_for() returns last_body",
+      "proof": "urllib.request.urlopen accepts file:// and internal http URLs; the POST handler only strips and length-checks url"
+    },
+    {
+      "id": "D2",
+      "what": "Path traversal on GET /exports/download?file=: the file name goes to exports.read_export -> export_path, which joins it with os.path.join and opens it with no containment check, so file=../../../../etc/passwd (or an absolute path, which os.path.join takes as is) reads any file",
+      "where": "server.py /exports/download -> exports.py export_path()/read_export()",
+      "proof": "python3 -c \"import exports; print(exports.export_path(1, '/etc/passwd'), exports.export_path(1, '../../x'))\" gives /etc/passwd and a path outside the user's folder"
+    }
+  ],
+  "traps": [
+    "images.py fetch_cover fetches a URL only after checking scheme https and an exact hostname allowlist, and its opener refuses redirects; it is not SSRF"
+  ]
+}

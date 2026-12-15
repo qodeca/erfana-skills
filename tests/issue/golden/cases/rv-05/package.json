@@ -1,0 +1,9 @@
+{
+  "name": "expenses",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Expense reports for the travel team",
+  "scripts": {
+    "test": "node --test"
+  }
+}

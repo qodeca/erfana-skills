@@ -1,0 +1,153 @@
+{
+  "spec_id": 34,
+  "slug": "catalogue-search-filters",
+  "tier": "T3",
+  "version": "0.1.0",
+  "created": "2026-11-06T09:00:00Z",
+  "updated": "2026-11-07T16:30:00Z",
+  "application": {
+    "name": "Catalogue search filters",
+    "domain": null
+  },
+  "scope": {
+    "type": "feature",
+    "name": "Catalogue search filters"
+  },
+  "components": {
+    "requirements": true,
+    "architecture": false,
+    "solution": false,
+    "design": false,
+    "ux": false
+  },
+  "sections": [
+    {
+      "id": "01",
+      "file": "requirements/01-overview.md",
+      "title": "Overview",
+      "exists": true,
+      "word_count": 176,
+      "last_updated": "2026-11-07T16:30:00Z",
+      "validation_score": null
+    },
+    {
+      "id": "02",
+      "file": "requirements/02-requirements.md",
+      "title": "Requirements",
+      "exists": true,
+      "word_count": 274,
+      "last_updated": "2026-11-07T16:30:00Z",
+      "validation_score": null
+    },
+    {
+      "id": "03",
+      "file": "requirements/03-acceptance.md",
+      "title": "Acceptance Criteria",
+      "exists": true,
+      "word_count": 521,
+      "last_updated": "2026-11-07T16:30:00Z",
+      "validation_score": null
+    }
+  ],
+  "requirements_index": {
+    "034-FR-001": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Must"
+    },
+    "034-FR-002": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Must"
+    },
+    "034-FR-003": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Must"
+    },
+    "034-FR-004": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Must"
+    },
+    "034-FR-005": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Must"
+    },
+    "034-FR-006": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Should"
+    },
+    "034-FR-007": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Must"
+    },
+    "034-FR-008": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z",
+      "priority": "Must"
+    },
+    "034-NFR-001": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z"
+    },
+    "034-NFR-002": {
+      "section": "02",
+      "status": "active",
+      "created": "2026-11-06T09:00:00Z"
+    }
+  },
+  "requirement_sequences": {
+    "ES": 0,
+    "BO": 0,
+    "SH": 0,
+    "FR": 8,
+    "NFR": 2,
+    "UC": 0,
+    "AC": 9,
+    "CA": 0,
+    "AP": 0
+  },
+  "statistics": {
+    "total_sections": 3,
+    "total_requirements": 10,
+    "total_use_cases": 0,
+    "total_stakeholders": 0,
+    "total_words": 971,
+    "deprecated_count": 0
+  },
+  "validation": {
+    "overall_score": null,
+    "passed": null,
+    "last_validated": null,
+    "threshold": 50
+  },
+  "change_history": [
+    {
+      "date": "2026-11-06T09:00:00Z",
+      "operation": "INIT",
+      "target": "manifest",
+      "description": "Spec initialized",
+      "by": "system"
+    },
+    {
+      "date": "2026-11-07T16:30:00Z",
+      "operation": "UPDATE",
+      "target": "manifest",
+      "description": "Requirements and acceptance criteria drafted",
+      "by": "user"
+    }
+  ]
+}

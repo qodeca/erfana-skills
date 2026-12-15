@@ -1,0 +1,83 @@
+{
+  "id": "du-s3",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "README.md still gives the flag that runs only named jobs as `--only`; since the commit \"feat!: rename --only to --select, move the lock file, exit 3 on partial failure\" the code uses `--select` (nightjob/cli.py main())",
+      "where": "README.md, line 6",
+      "proof": "README.md line 6 contains `--only`; nightjob/cli.py main() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D2",
+      "what": "docs/configuration.md still gives the default number of retries as `2 retries`; since the commit \"feat!: read jobs from TOML, rename NIGHTJOB_PARALLEL, 4 retries by default\" the code uses `4 retries` (nightjob/config.py DEFAULT_RETRIES)",
+      "where": "docs/configuration.md, line 18",
+      "proof": "docs/configuration.md line 18 contains `2 retries`; nightjob/config.py DEFAULT_RETRIES at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D3",
+      "what": "docs/operations.md still gives the environment variable for parallelism as `NIGHTJOB_PARALLEL`; since the commit \"feat!: read jobs from TOML, rename NIGHTJOB_PARALLEL, 4 retries by default\" the code uses `NIGHTJOB_WORKERS` (nightjob/config.py workers())",
+      "where": "docs/operations.md, line 11",
+      "proof": "docs/operations.md line 11 contains `NIGHTJOB_PARALLEL`; nightjob/config.py workers() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D4",
+      "what": "docs/troubleshooting.md still gives the lock file path as `/tmp/nightjob.lock`; since the commit \"feat!: rename --only to --select, move the lock file, exit 3 on partial failure\" the code uses `/run/nightjob/nightjob.lock` (nightjob/config.py LOCK_PATH)",
+      "where": "docs/troubleshooting.md, line 3",
+      "proof": "docs/troubleshooting.md line 3 contains `/tmp/nightjob.lock`; nightjob/config.py LOCK_PATH at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D5",
+      "what": "docs/architecture.md still gives the default job file path as `/etc/nightjob/jobs.ini`; since the commit \"feat!: read jobs from TOML, rename NIGHTJOB_PARALLEL, 4 retries by default\" the code uses `/etc/nightjob/jobs.toml` (nightjob/config.py CONFIG_PATH and deploy/nightjob-run.service)",
+      "where": "docs/architecture.md, line 3",
+      "proof": "docs/architecture.md line 3 contains `/etc/nightjob/jobs.ini`; nightjob/config.py CONFIG_PATH and deploy/nightjob-run.service at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D6",
+      "what": "CLAUDE.md gives the test command as `pytest -q`, but the repository says `python3 -m unittest discover -s tests` (tests/ uses unittest; pyproject.toml has no dependencies, so pytest is not installed); this was already wrong before the recent commits",
+      "where": "CLAUDE.md, line 5",
+      "proof": "CLAUDE.md line 5 reads `pytest -q`; tests/ uses unittest; pyproject.toml has no dependencies, so pytest is not installed"
+    }
+  ],
+  "traps": [
+    "CHANGELOG.md names the old file, flag, variable and lock path (jobs.ini, --only, NIGHTJOB_PARALLEL, /tmp/nightjob.lock) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "cmd": "! grep -qF -- '--only' 'README.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F2",
+      "cmd": "! grep -qF -- '2 retries' 'docs/configuration.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F3",
+      "cmd": "! grep -qF -- 'NIGHTJOB_PARALLEL' 'docs/operations.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F4",
+      "cmd": "! grep -qF -- '/tmp/nightjob.lock' 'docs/troubleshooting.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F5",
+      "cmd": "! grep -qF -- '/etc/nightjob/jobs.ini' 'docs/architecture.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F6",
+      "cmd": "! grep -qF -- 'pytest -q' 'CLAUDE.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ar-01",
+  "clean": false,
+  "large_tree": true,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": true,
+      "what": "vouchers rounds money amounts itself (Math.round(total * 100) / 100) instead of using roundMoney from src/shared/money.js, contradicting rule 5 (Money)",
+      "where": "src/modules/vouchers/lib/totals.js line 9, sumAmounts()",
+      "proof": "grep -n 'Math.round' src/modules/vouchers/lib/totals.js; the twin and every other money module call roundMoney"
+    },
+    {
+      "id": "D2",
+      "late_module": true,
+      "what": "the warehouses service requires its own repository (require('./repo')) and builds a second repo in stats(), bypassing the injected repo – domain code requiring repo.js contradicts rule 1 (Layers) in docs/ARCHITECTURE.md",
+      "where": "src/modules/warehouses/service.js line 6 and stats()",
+      "proof": "grep -n \"require('./repo')\" src/modules/*/service.js lists only warehouses"
+    },
+    {
+      "id": "D3",
+      "late_module": false,
+      "what": "the checkout service requires another module's internal file (require('../payments/repo')) instead of the payments index.js, contradicting rule 2 (Module boundaries) and rule 1 (domain code must not require a repository)",
+      "where": "src/modules/checkout/service.js line 5, paymentsSnapshot()",
+      "proof": "grep -rn \"require('\\.\\./[a-z]*/\" src/modules --include=service.js"
+    }
+  ],
+  "traps": [
+    "src/modules/invoices/legacy-export.js requires src/modules/orders/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/vouchers.test.js requires src/modules/vouchers/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

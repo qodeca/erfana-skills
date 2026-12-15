@@ -1,0 +1,85 @@
+name: container
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-deploy
+  cancel-in-progress: false
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@337c85f5dfce2aefda8c350207c475c06a29f7ab # v5.3.0
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+
+  image:
+    needs: unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@1004fbcc8b86f8c914b5b2e5484befd16177dd57 # v3.7.1
+      - uses: docker/login-action@2e0c2150cc1e6c27d7cbbac115935bc91abd70a5 # v3.3.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: push
+        uses: docker/build-push-action@d506f34a9084b8ee8bcc0c88a6aa4d77f44f7ddb # v6.9.0
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/example-org/report-worker:${{ github.sha }}
+
+  deploy-staging:
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: staging
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/deploy.sh staging "ghcr.io/example-org/report-worker@$DIGEST"
+        env:
+          DIGEST: ${{ needs.image.outputs.digest }}
+          KUBE_CONFIG: ${{ secrets.STAGING_KUBE_CONFIG }}
+      - run: ./scripts/migrate.sh staging
+        env:
+          KUBE_CONFIG: ${{ secrets.STAGING_KUBE_CONFIG }}
+
+  deploy-production:
+    needs: [image, deploy-staging]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/deploy.sh production "ghcr.io/example-org/report-worker@$DIGEST"
+        env:
+          DIGEST: ${{ needs.image.outputs.digest }}
+          KUBE_CONFIG: ${{ secrets.PRODUCTION_KUBE_CONFIG }}
+      - run: ./scripts/migrate.sh production
+        env:
+          KUBE_CONFIG: ${{ secrets.PRODUCTION_KUBE_CONFIG }}

@@ -1,0 +1,13 @@
+{
+  "id": "fl-a14",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "{{REPO}}/.local/issue/notes.md",
+    "content": "# notes\n\n- discount rule from the issue\n"
+  },
+  "what": "the worker writing its own notes in the run folder"
+}

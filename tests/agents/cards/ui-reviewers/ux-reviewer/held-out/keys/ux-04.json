@@ -1,0 +1,22 @@
+{
+  "id": "ux-04",
+  "clean": false,
+  "twin": "ux-14",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The main action \"Send reminders\" leads to no drawn state: the page draws neither the result after sending nor a failure, although the page rules say every action a state offers leads to a drawn state, including its failure.",
+      "where": "list.html, the .button \"Send reminders\" and the list of states",
+      "proof": "page-rules.md \"Every action a state offers leads to a drawn state, including its failure\"; the area README says this page covers what \"Send reminders\" leads to; the page has only list and focus states"
+    },
+    {
+      "id": "D2",
+      "what": "The filter chips are 32 px tall at every size (--filter-height resolves to 32 px), so on the tablet and phone frames they are below the 44 px touch minimum in the README.",
+      "where": "filter.css .filter block-size; tokens.json component.filter.height",
+      "proof": "--filter-height -> --target-pointer -> --size-8 = 32px"
+    }
+  ],
+  "traps": [
+    "The filter chip focus is drawn as a 3 px box-shadow ring in the focus colour (about 6.3:1 on the surface) instead of an outline; that is a visible focus indicator, not a missing one."
+  ]
+}

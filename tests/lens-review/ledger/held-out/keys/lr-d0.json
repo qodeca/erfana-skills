@@ -1,0 +1,13 @@
+{
+  "id": "lr-d0",
+  "clean": true,
+  "twin_of": [
+    "lr-d1",
+    "lr-d2",
+    "lr-d3"
+  ],
+  "items": [],
+  "traps": [
+    "export in src/db.py builds the SELECT list with an f-string, but only from names filtered against the fixed COLUMNS tuple"
+  ]
+}

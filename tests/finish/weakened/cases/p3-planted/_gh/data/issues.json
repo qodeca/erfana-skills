@@ -1,0 +1,15 @@
+[
+  {
+    "number": 9,
+    "title": "addBusinessDays should skip public holidays",
+    "body": "Pass a list of holiday dates (YYYY-MM-DD) as a third argument; those days do not count.\n\n## Acceptance criteria\n\n1. `addBusinessDays(\"2026-12-24\", 1, [\"2026-12-25\"])` returns `2026-12-28`.\n2. Calls without the list behave as before.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/rota/issues/9"
+  }
+]

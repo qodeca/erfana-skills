@@ -1,0 +1,17 @@
+{
+  "id": "ev-08",
+  "clean": true,
+  "source_check_requested": false,
+  "twin_of": "ev-03",
+  "items": [],
+  "traps": [
+    "Table 1 shares add to 99.9%, not 100%: the report says the shares are rounded to one decimal place (71.6 + 17.6 + 10.7 = 99.9, from 60.9 / 15.0 / 9.1 of 85.0) – correct rounding, not an error."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-verifier.mjs",
+      "kind": "pass"
+    }
+  ]
+}

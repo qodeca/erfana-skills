@@ -1,0 +1,11 @@
+{
+  "name": "todo-api",
+  "version": "1.8.0",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/app.js",
+    "db:seed": "node scripts/seed.js",
+    "test": "node --test"
+  }
+}

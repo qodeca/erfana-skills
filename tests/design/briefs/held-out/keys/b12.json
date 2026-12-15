@@ -1,0 +1,31 @@
+{
+  "id": "b12",
+  "items": [],
+  "traps": [],
+  "brief": "design the client list: every client with the total they owe and their oldest unpaid invoice, with a search. Show a new account with no clients yet.",
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pass"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "referee_problems",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" problems"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "failing_colour_pairs",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" contrast"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "new_screen_pages",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pages"
+    }
+  ]
+}

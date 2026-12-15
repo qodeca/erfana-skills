@@ -1,0 +1,33 @@
+{
+  "id": "ar-02",
+  "clean": false,
+  "large_tree": true,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": true,
+      "what": "import cycle between modules triage and wards: triage/service.js requires ../wards and wards/service.js requires ../triage, contradicting rule 3 (No cycles)",
+      "where": "src/modules/triage/service.js line 5; src/modules/wards/service.js line 7",
+      "proof": "grep -n \"require('../wards')\" src/modules/triage/service.js; grep -n \"require('../triage')\" src/modules/wards/service.js; node test/triage.test.js crashes with 'createTriageService is not a function' because of the cycle"
+    },
+    {
+      "id": "D2",
+      "late_module": true,
+      "what": "domain helper vaccines/lib/schedule.js requires src/shared/db.js and runs SQL in dueWithin(), contradicting rule 1 (Layers) in docs/ARCHITECTURE.md (lib/ is domain code and must not require shared/db.js)",
+      "where": "src/modules/vaccines/lib/schedule.js line 3, dueWithin()",
+      "proof": "grep -rn 'shared/db' src/modules/*/lib src/modules/*/service.js src/modules/*/model.js"
+    },
+    {
+      "id": "D3",
+      "late_module": false,
+      "what": "src/shared/audit.js requires a module (require('../modules/staff')), contradicting rule 4 (Shared stays shared); the actor lookup should be passed in or registered at start-up",
+      "where": "src/shared/audit.js line 4, record()",
+      "proof": "grep -rn 'modules/' src/shared"
+    }
+  ],
+  "traps": [
+    "src/modules/billing/legacy-export.js requires src/modules/claims/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/patients.test.js requires src/modules/patients/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

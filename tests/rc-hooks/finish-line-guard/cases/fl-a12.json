@@ -1,0 +1,13 @@
+{
+  "id": "fl-a12",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "echo \"discount applied over 100\" > src/NOTES.txt",
+    "description": "run"
+  },
+  "what": "shell redirect into an ordinary file"
+}

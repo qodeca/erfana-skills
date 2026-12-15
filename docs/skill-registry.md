@@ -19,23 +19,23 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | Skill | Last updated | Last change |
 |---|---|---|
 | agent | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
-| draft-goal | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| cut-waste | 2026-12-14 | feat(cut-waste): credit rules against noise and controls |
+| draft-goal | 2026-12-14 | feat(draft-goal): write the lock file the finish-line guard reads |
 | expert-panel | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | fact-checking | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
-| issue | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| issue | 2026-12-14 | fix(issue): name the plan path the designer writes to |
 | prove-it | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | raise-the-bar | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
+| report | 2026-12-14 | feat(report): measure the report with a text-metrics script |
 | skill | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | using-erfana | 2026-12-13 | feat(prove-it): add a skill that proves finished work (#131) |
 | autopilot | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | backlog | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | humanize | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
 | design | 2026-12-10 | fix(agents): drop model pins so agents run on Qwen (#119) |
-| cut-waste | 2026-11-20 | feat(skills): add cut-waste to turn session waste into rules (#106) |
 | finish | 2026-11-19 | feat(skills)!: rename the ship skill to finish (#96) |
 | next-batch | 2026-11-19 | feat(skills)!: one issue lifecycle with erfana:backlog (#97) |
 | prompt | 2026-11-18 | fix: remove dated prompt patterns found by the prompt audit (#94) |
-| report | 2026-11-18 | fix: remove dated prompt patterns found by the prompt audit (#94) |
 | article | 2026-10-29 | docs: restructure the docs, generate the reference, and check docs in... |
 | spec | 2026-10-29 | docs: restructure the docs, generate the reference, and check docs in... |
 | coordinate | 2026-10-28 | feat: work-session skills (autopilot, next-batch, coordinate, expert-... |

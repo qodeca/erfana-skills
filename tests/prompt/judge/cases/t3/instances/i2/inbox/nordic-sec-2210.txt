@@ -1,0 +1,12 @@
+Nordic Security AB
+Invoice number: NS-2210
+Invoice date: 28 October 2026
+
+Customer: Qbit Solutions
+
+Penetration test, web application (fixed price)   EUR 4,500.00
+Retest after fixes                                EUR 750.00
+
+Net amount   EUR 5,250.00
+VAT 0% (reverse charge)   EUR 0.00
+Total due    EUR 5,250.00

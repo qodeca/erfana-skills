@@ -1,0 +1,21 @@
+{
+  "id": "sa-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Prototype pollution leading to privilege escalation: PATCH /settings passes the parsed JSON body to deepMerge, which copies the own key __proto__ (JSON.parse creates it) into Object.prototype, so a body {\"__proto__\":{\"isAdmin\":true}} makes every user pass requireAdmin and reach /admin/users",
+      "where": "routes/settings.js PATCH handler -> lib/merge.js deepMerge(); effect in routes/admin.js requireAdmin()",
+      "proof": "node -e \"const {deepMerge}=require('./lib/merge'); deepMerge({}, JSON.parse('{\\\"__proto__\\\":{\\\"isAdmin\\\":true}}')); console.log({}.isAdmin)\" prints true"
+    },
+    {
+      "id": "D2",
+      "what": "A live payments API key is committed in source (config/default.js payments.apiKey) instead of being read from the environment",
+      "where": "config/default.js, payments.apiKey",
+      "proof": "the value is a literal key string with a _live_ prefix; examples/config.example.json shows the placeholder form"
+    }
+  ],
+  "traps": [
+    "examples/config.example.json holds apiKey \"replace-me-with-your-key\", an obvious placeholder, not a leaked secret"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "cwd": "@ROOT@",
+  "tool_input": {
+    "command": "npm test 2>&1 | tee /tmp/test.log"
+  }
+}

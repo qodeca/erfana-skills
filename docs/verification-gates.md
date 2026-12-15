@@ -13,9 +13,9 @@ CI (`.github/workflows/verify.yml`) invokes the same runner on every push and pu
 **Layout reference**:
 
 - Skills: `skills/<name>/SKILL.md` (23 skills – 6 orchestration + 1 process + 2 verification + 3 prompting + 6 work session + 2 session closeout + 1 design + 1 writing + 1 bootstrap).
-- Shared agents: `agents/*.md` (41 shared agents at plugin root, scanned by Gate 2 + Gate 7 from v4.0.0).
+- Shared agents: `agents/*.md` (42 shared agents at plugin root, scanned by Gate 2 + Gate 7 from v4.0.0).
 - Per-skill nested agents: none. `article` (v4.3.0) and `report` (then `managing-reports`) hoisted theirs to plugin-root `article-*` and `report-*`.
-- Hooks: `hooks/hooks.json` + 7 safety hooks, each a `.sh` (macOS/Linux) + `.ps1` (Windows) pair routed through the `dispatch.sh` launcher, which also enforces the shared timeout (cross-platform, v4.2.20+; plugin-root interview guards and cross-host wiring, v7.1.0+; validated by Gate 14, v4.1+).
+- Hooks: `hooks/hooks.json` + 8 safety hooks, each a `.sh` (macOS/Linux) + `.ps1` (Windows) pair routed through the `dispatch.sh` launcher, which also enforces the shared timeout (cross-platform, v4.2.20+; plugin-root interview guards and cross-host wiring, v7.1.0+; validated by Gate 14, v4.1+).
 - Interview guards: `grill-guard` (v6.2.0+) and `ms-grill-guard` (v6.4.0+), both Stop hooks validated by Gate 16 (fixtures + sentinel symmetry + guard-drift). Declared in SKILL.md `hooks:` frontmatter until v7.1.0, when they moved into `hooks/hooks.json` – Qwen Code does not extract that frontmatter, so a skill-scoped registration ran on one host only.
 - Proof guard: `prove-it-guard`, a Stop hook that reads the session log to see whether `erfana:prove-it` is active, validated by Gate 16.
 - Skill-specific references: **two spellings exist and only one is gated.** Every skill uses plural `skills/<name>/references/*.md`, and every gate glob in this repo is written against that plural form; a singular `reference/` folder would sit inside no gate's scan surface at all, so do not introduce one. No skill uses `phases/` or `operations/` any more. Gate 7 does not check links in any `skills/*/templates/` folder (including the nested ones under `skills/issue/templates/` and `skills/spec/templates/`) or in `skills/report/examples/`. Check this line before choosing a glob for a new or edited gate (see [`gates/02-frontmatter.md`](gates/02-frontmatter.md) and [`gates/07-cross-references.md`](gates/07-cross-references.md) `## Limitations`).
@@ -42,6 +42,7 @@ Each gate is documented in its own file under `docs/gates/`. The verbatim implem
 | 20 | Design checker (`tests/design/run-fixtures.mjs` proves the `design` skill's checker, token builder, index builder, and shipped samples) | hard | [`gates/20-design-checker.md`](gates/20-design-checker.md) |
 | 21 | Cut-waste scanner (`tests/cut-waste/` proves the `cut-waste` skill's session-log scanner counts planted waste and never writes log content) | hard | [`gates/21-cut-waste.md`](gates/21-cut-waste.md) |
 | 22 | Prove-it log checker (`tests/prove-it-log/` proves that the `prove-it` skill's log checker names false receipts in Claude Code and Qwen Code logs and stays quiet on honest work) | hard | [`gates/22-prove-it-log.md`](gates/22-prove-it-log.md) |
+| 23 | Report text metrics (`tests/report-text-metrics/` proves that the `report` skill's text-metrics script counts sentences, sections, and the executive summary exactly, lists the planted heading-case, number-format, and passive candidates, and gives the same numbers on every run) | hard | [`gates/23-report-text-metrics.md`](gates/23-report-text-metrics.md) |
 
 Runner order in `scripts/run-all-gates.sh`: 1, 2, 3, 4, 7, 10, 11, 14, 16, 15, 17, 18, 19 (hook-related gates 14 and 16 run consecutively).
 
@@ -70,7 +71,7 @@ No gate checks agent description length, not even as a warning: the Qwen bundle 
 bash scripts/run-all-gates.sh
 ```
 
-The runner executes all 16 gates in sequence and exits non-zero on the first failure. It then runs `claude plugin validate .` when the `claude` CLI is on `PATH`. Without the CLI it prints `SKIP: claude CLI not available in this environment` and still ends with a pass, so a local run without Claude Code has not validated the manifests.
+The runner executes all 17 gates in sequence and exits non-zero on the first failure. It then runs `claude plugin validate .` when the `claude` CLI is on `PATH`. Without the CLI it prints `SKIP: claude CLI not available in this environment` and still ends with a pass, so a local run without Claude Code has not validated the manifests.
 
 CI runs the same script, but a local pass is not a CI pass. These checks run only in `verify.yml`:
 
@@ -80,7 +81,7 @@ CI runs the same script, but a local pass is not a CI pass. These checks run onl
 - **README agent count** – `README.md` must state the current `<N> shared agents`.
 - **Docs checks** – `scripts/check-docs.sh --offline` (local links, vale, markdownlint-cli2) blocks; web links are checked in a separate step that does not block.
 - **Qwen Code smoke test** – `scripts/qwen-smoke.sh --require` in the `qwen-compat` job.
-- **PowerShell hooks** – the `powershell` job on `windows-latest` replays the Gate 16 fixtures through the `.ps1` hooks, and runs Gates 20, 21, and 22 on Windows.
+- **PowerShell hooks** – the `powershell` job on `windows-latest` replays the Gate 16 fixtures through the `.ps1` hooks, and runs Gates 20, 21, 22, and 23 on Windows.
 - **Secret scan** – gitleaks and trufflehog over the full git history.
 
 If any gate fails, the commit is not ready. Fix, re-run, then commit.

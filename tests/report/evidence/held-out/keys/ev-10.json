@@ -1,0 +1,23 @@
+{
+  "id": "ev-10",
+  "clean": false,
+  "source_check_requested": true,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "source-contradiction",
+      "what": "Units produced 1,248,000 contradicts the line data, which gives 1,284,000 (498,000 + 441,000 + 345,000).",
+      "where": "report.md line 5; sources/line-data-2026.md line 8",
+      "proof": "Source line 8: plant units 1,284,000; 498,000 + 441,000 + 345,000 = 1,284,000."
+    },
+    {
+      "id": "D2",
+      "kind": "inconsistent-figure",
+      "what": "The scrap rate has two values for 2026: 3.8% in the executive summary and 4.6% in Finding 2 (the source gives 3.8%).",
+      "where": "report.md line 5 and line 34",
+      "proof": "Line 5: 'a scrap rate of 3.8%'; line 34: 'The scrap rate in 2026 was 4.6%'."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

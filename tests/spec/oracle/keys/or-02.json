@@ -1,0 +1,11 @@
+{
+  "id": "or-02",
+  "clean": true,
+  "twin_of": "or-01",
+  "spec": "spec-t3-021-invoice-pdf",
+  "items": [],
+  "traps": [
+    "021-AC-002 is checked by comparison with a reference file (`tests/fixtures/expected/invoice-2026-11-0042.txt`); reporting it as having no way to check it is wrong.",
+    "021-AC-007 is checked by a named person (Ewa Nowak, finance lead) who records the result; reporting it as having no way to check it, or as not automated, is wrong."
+  ]
+}

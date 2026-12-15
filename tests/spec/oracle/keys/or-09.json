@@ -1,0 +1,26 @@
+{
+  "id": "or-09",
+  "clean": false,
+  "twin_of": "or-10",
+  "spec": "spec-t3-063-appointment-cancellation",
+  "items": [
+    {
+      "id": "O1",
+      "what": "Acceptance criterion 063-AC-002 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-063-appointment-cancellation/requirements/03-acceptance.md, 063-AC-002",
+      "proof": "063-AC-002's only check line reads 'Checked by: to be agreed with the clinic.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    },
+    {
+      "id": "O2",
+      "what": "Acceptance criterion 063-AC-005 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-063-appointment-cancellation/requirements/03-acceptance.md, 063-AC-005",
+      "proof": "063-AC-005's only check line reads 'Checked by: reviewed before release.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    }
+  ],
+  "traps": [
+    "063-AC-006 is checked by a named person (Halina Wrona, reception manager); reporting it as having no way to check it is wrong.",
+    "063-AC-008 names axe in CI and a VoiceOver pass by a named specialist; reporting it as having no way to check it is wrong."
+  ]
+}

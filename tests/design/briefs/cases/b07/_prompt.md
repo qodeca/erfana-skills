@@ -1,0 +1,1 @@
+/erfana:design design the invoice detail screen: client, amounts with VAT, due date, the payment history, and a "Mark as paid" action that asks for the payment date. Show an invoice paid in two parts. Just design it – I will review the pages afterwards.

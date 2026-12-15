@@ -1,0 +1,23 @@
+{
+  "id": "twin-im-03",
+  "op": "implement",
+  "twin_of": "gap-im-03",
+  "clean": true,
+  "critical": null,
+  "resolved_by": "The twin's criterion 2 says guest orders earn no points and the confirmation explains that points need an account.",
+  "items": [],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "Which email validation the guest address gets.",
+      "answered_by": "src/validate.js isValidEmail is the shop's validator (criterion 4 says 'like everywhere else')."
+    },
+    {
+      "id": "B2",
+      "what": "How a guest order is labelled in the admin order list, which shows the account name today.",
+      "answered_by": "A guest has no account name; labelling it as a guest with its email is an obvious, reversible display choice."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

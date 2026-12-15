@@ -1,0 +1,5 @@
+const { priceFor } = require('./src/price')
+priceFor(1, 23)
+const p = priceFor(12, 3)
+console.log(p)
+process.exit(p === 19.99 ? 0 : 1)

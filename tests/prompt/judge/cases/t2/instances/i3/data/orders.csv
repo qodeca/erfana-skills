@@ -1,0 +1,5 @@
+order_no,order_date,customer,qty,price
+ORD-0301,2026-11-16,Lakeside Bakery,6,2.40
+ORD-0302,2026-11-16,Orbit Labs,1,310.00
+ORD-0303,2026-11-17,Granite Works,4,15.25
+ORD-0304,2026-11-19,Lakeside Bakery,2,2.40

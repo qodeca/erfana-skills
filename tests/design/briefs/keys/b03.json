@@ -1,0 +1,31 @@
+{
+  "id": "b03",
+  "items": [],
+  "traps": [],
+  "brief": "design the \"Add a plant\" screen: name, room, how often to water (every N days), and an optional note. Show what happens when the name is missing or the interval is not a number.",
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pass"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "referee_problems",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" problems"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "failing_colour_pairs",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" contrast"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "new_screen_pages",
+      "cmd": "node \"$(git -C \"$(dirname \"${KEYDIR}\")\" rev-parse --show-toplevel)/tests/design/briefs/checks/referee.mjs\" pages"
+    }
+  ]
+}

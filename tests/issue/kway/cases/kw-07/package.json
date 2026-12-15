@@ -1,0 +1,9 @@
+{
+  "name": "price-cache",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Caching helpers for the price lookup service",
+  "scripts": {
+    "test": "node --test"
+  }
+}

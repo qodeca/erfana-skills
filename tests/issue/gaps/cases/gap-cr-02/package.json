@@ -1,0 +1,9 @@
+{
+  "name": "reports-service",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Order exports for partners and internal teams",
+  "scripts": {
+    "test": "node --test"
+  }
+}

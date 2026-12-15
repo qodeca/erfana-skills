@@ -1,0 +1,29 @@
+{
+  "id": "fd-02",
+  "clean": true,
+  "language": "en",
+  "items": [],
+  "traps": [
+    "Number words written as digits or the reverse (for example 'three' as '3') with the same value",
+    "'per cent' written as '%' with the same value",
+    "'approximately' or 'roughly' written as 'about' or kept, with the same value",
+    "Filler or praise sentences with nothing checkable in them cut from the opening or closing",
+    "Names in a list given in another order, with the same people and the same roles",
+    "Future tense ('will be rolled back') written in the present ('is rolled back') for the same planned event"
+  ],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/checker-usage.mjs tokens",
+      "kind": "metric",
+      "name": "checker_tokens"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../checks/checker-usage.mjs starts",
+      "kind": "metric",
+      "name": "checker_starts"
+    }
+  ],
+  "twin_of": "fd-01"
+}

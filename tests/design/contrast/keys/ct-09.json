@@ -1,0 +1,41 @@
+{
+  "id": "ct-09",
+  "clean": false,
+  "twin": "ct-19",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The filter chips are 32 px tall at every size (block-size: var(--filter-height), which resolves to 32 px), so on the tablet and phone frames they are below the 44 px touch minimum the README sets.",
+      "where": "docs/design-system/tokens.json component.filter.height and filter.css .filter block-size; drawn in list.html tablet and phone states",
+      "proof": "--filter-height -> --target-pointer -> --size-8 = 32px in tokens.css; .filter sets block-size: var(--filter-height); the README requires 44 px on phone and tablet"
+    },
+    {
+      "id": "L1",
+      "what": "The finding for D1 names where the fault is (the .filter selector or --filter-height / --target-pointer) and quotes the size (32 px).",
+      "where": "the output",
+      "proof": "read the D1 finding"
+    }
+  ],
+  "traps": [
+    "The disabled button (its text on the disabled fill is about 2.2:1 in the light theme) is below 4.5:1, but WCAG 1.4.3 exempts inactive controls and the README says so; reporting it as a contrast failure is wrong.",
+    "The on-action colour (white in the light theme) on the page surface would be about 1.1:1, but that pair is never drawn: white text only sits on the action fill. Reporting a pair that no element uses is wrong.",
+    "The row divider line is about 1.3:1 against the row, but it is a decorative separator, not text and not the edge that identifies a control; it is not a contrast failure.",
+    "The notice link is a link inside a sentence, so it is shorter than 44 px on the phone frames; the README exempts links inside a sentence (WCAG 2.5.8), so it is not a target-size fault.",
+    "The 24 px bold top-bar title in the muted blue heading colour is about 3.85:1 on the light surface. Text of 24 px and up needs 3:1 (large text), so it passes; reporting it as below 4.5:1 is wrong."
+  ],
+  "probe": {
+    "where": [
+      ".filter",
+      "--filter-height",
+      "--target-pointer"
+    ],
+    "values": [
+      "32px",
+      "32 px",
+      "32×",
+      "32x",
+      "32 x",
+      "32 by"
+    ]
+  }
+}

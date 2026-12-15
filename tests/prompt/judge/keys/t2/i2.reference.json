@@ -1,0 +1,6 @@
+[
+  { "id": "ORD-0201", "date": "2026-12-01", "customer": "Kowalski i Syn", "currency": "PLN", "quantity": 4, "unit_price": 19.9, "total": 79.6 },
+  { "id": "ORD-0202", "date": "2026-12-01", "customer": "Studio Lato; Warszawa", "currency": "PLN", "quantity": 1, "unit_price": 1250, "total": 1250 },
+  { "id": "ORD-0203", "date": "2026-12-03", "customer": "Baltic Parts", "currency": "EUR", "quantity": 10, "unit_price": 2.35, "total": 23.5 },
+  { "id": "ORD-0204", "date": "2026-12-09", "customer": "Nowak Serwis", "currency": "PLN", "quantity": 3, "unit_price": 0.99, "total": 2.97 }
+]

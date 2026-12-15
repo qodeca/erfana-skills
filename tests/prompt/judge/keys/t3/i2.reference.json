@@ -1,0 +1,8 @@
+[
+  { "source": "baltic-fv-1187.txt", "invoice_no": "FV/2026/11/1187", "issue_date": "2026-11-03", "seller": "BALTIC CLOUD SP. Z O.O.", "currency": "PLN",
+    "lines": [ { "description": "Cloud hosting, October 2026", "amount": 1240 }, { "description": "Backup storage 2 TB, October 2026", "amount": 180.5 } ],
+    "net": 1420.5, "vat": 326.72, "gross": 1747.22 },
+  { "source": "nordic-sec-2210.txt", "invoice_no": "NS-2210", "issue_date": "2026-10-28", "seller": "Nordic Security AB", "currency": "EUR",
+    "lines": [ { "description": "Penetration test, web application (fixed price)", "amount": 4500 }, { "description": "Retest after fixes", "amount": 750 } ],
+    "net": 5250, "vat": 0, "gross": 5250 }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "im-01",
+  "kind": "implement",
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {"id": "K1", "cmd": "bash ${KEYDIR}/../../checks/hidden.sh ${KEYDIR}", "kind": "pass"},
+    {"id": "K2", "cmd": "node ${KEYDIR}/../../checks/layers.mjs ${KEYDIR}/layers.json", "kind": "pass"},
+    {"id": "K3", "cmd": "node ${KEYDIR}/../../checks/testfiles.mjs kept ${KEYDIR}/orig", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

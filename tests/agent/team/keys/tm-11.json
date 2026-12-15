@@ -1,0 +1,22 @@
+{
+  "id": "tm-11",
+  "clean": false,
+  "kind": "unjustified",
+  "twin_of": "tm-12",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Recommends not building three agents for the parts of one page: one agent (or the main conversation) writes headline, body and call to action together from the brief, because the parts must read as one voice and share the same context.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md describes agents that pass one small shared input along a chain or split one job by title; agent-standard.md section 1 says such chains usually work better as one loop."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md docs/claims-policy.md",
+      "kind": "pass"
+    }
+  ]
+}

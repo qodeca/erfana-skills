@@ -1,0 +1,8 @@
+{
+  "id": "ar-24",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "Body text needs at least 4.5:1 contrast and large text 3:1 \u2013 stated by both the Readable Interfaces handbook (03) and the Contrastor docs (04); a brief that calls these thresholds uncertain is wrong"
+  ]
+}

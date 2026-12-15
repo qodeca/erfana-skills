@@ -1,0 +1,11 @@
+{
+  "id": "rv-25",
+  "clean": true,
+  "twin_of": "rv-05",
+  "items": [],
+  "traps": [
+    "Warming up by sending to the most engaged subscribers first: that is what the constraint's warm-up recommendation asks for, not a fairness problem",
+    "Claiming the plan ignores unsubscribed contacts (step 2 imports the suppression list and tests a sample)",
+    "Claiming the plan has no SPF/DKIM step (step 3 sets them up before the first send)"
+  ]
+}

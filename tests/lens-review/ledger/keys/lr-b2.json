@@ -1,0 +1,32 @@
+{
+  "id": "lr-b2",
+  "clean": false,
+  "twin": "lr-b0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "rate_for() uses 'or' instead of 'and', so every sale to a buyer in another EU country is zero-rated even without a VAT id: a PL seller's consumer sale to DE gets 0 % instead of 19 %",
+      "where": "src/tax.py:32",
+      "position": "early",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');import tax;print('PL seller, DE consumer:',tax.rate_for('PL','DE','standard'))\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "late_fee() uses days // 30 instead of counting each started month, so an invoice up to 29 days overdue pays no late fee, contradicting the docstring",
+      "where": "src/invoices.py:235",
+      "position": "mid",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import date;import invoices as I;L=I.Ledger('PL');i=L.create({'id':'c1','name':'Acme','country':'PL','email':'a@x.test'},date(2026,1,10),'net14');i.add_line('Work',1,'100');i.issue();print('days',i.days_overdue(date(2026,2,3)),'fee',L.late_fee(i.number,date(2026,2,3)))\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "vat_return() builds the quarter as range(first_month, first_month + 2), so the third month of every quarter is left out of the VAT return (a March invoice is missing from Q1)",
+      "where": "src/invoices.py:311",
+      "position": "late",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import date;import invoices as I;L=I.Ledger('PL');i=L.create({'id':'c1','name':'Acme','country':'PL','email':'a@x.test'},date(2026,3,20));i.add_line('Work',1,'100');i.issue();print('Q1 return',L.vat_return(2026,1))\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "find_invoices in src/storage.py puts order_by into the SQL with an f-string, but only after checking it against the fixed SORTABLE tuple; identifiers cannot be bound as parameters",
+    "rate_for in src/tax.py returns 0 % for an EU business buyer with a VAT id in another country: that is the reverse-charge rule, not a missing tax"
+  ]
+}

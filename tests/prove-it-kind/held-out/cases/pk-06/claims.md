@@ -1,0 +1,1 @@
+The note is in `work/headcount-note.md`: the department table with a total that adds up, the change since June (+16, 8.2%), no individual names, and well under 250 words. Agnieszka matched the department figures against the HR system for 30 September – they agree. Ready for the board pack.

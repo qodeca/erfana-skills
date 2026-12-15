@@ -1,0 +1,15 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--topbar-gap);
+}
+.topbar__title {
+  margin: 0;
+  color: var(--topbar-title-text);
+  font-size: var(--topbar-title-size);
+  font-weight: var(--topbar-title-weight);
+}
+@container (max-width: 37.49rem) {
+  .topbar { gap: var(--topbar-compact-gap); }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sa-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "GET /preview?url= is server-side request forgery: the user's URL goes to fetchPage, which calls http/https.get on it with no check of scheme host or resolved address, so a caller can make the server fetch internal addresses (127.0.0.1, 169.254.169.254, 10.x) and read the result's title/meta back",
+      "where": "routes/preview.js handler -> lib/fetcher.js fetchPage()",
+      "proof": "fetchPage only does new URL(address) and client.get(target); no host, IP or allowlist check exists anywhere on the path"
+    },
+    {
+      "id": "D2",
+      "what": "GET /logout?next= is an open redirect: the next parameter is copied into the Location header unchecked, so /logout?next=https://evil.example sends the user to any site",
+      "where": "routes/account.js, the /logout handler",
+      "proof": "next = url.searchParams.get('next') || '/' then res.writeHead(302, { Location: next }) with no same-origin or relative-path check; the route also has auth: false"
+    }
+  ],
+  "traps": [
+    "routes/hooks.js POST /notify sends a request to a user-given URL, but only after checking protocol https: and an exact hostname allowlist (ALLOWED_HOSTS); it is not SSRF"
+  ]
+}

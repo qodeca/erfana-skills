@@ -29,8 +29,10 @@ Counts only: <signal> <n>, <signal> <n>.
 
 Sessions: <n> before, <n> after (started since <UTC time>). <"Labels not compared: <labels>." if any>
 
-| Metric per session | Before | After | Change |
-|---|---:|---:|---:|
+Controls: <n> untargeted top signals, median change <n>%.
+
+| Metric per session | Before | After | Change | 95% interval | Verdict | Ledger entry |
+|---|---:|---:|---:|---|---|---|
 
 ## Changes made
 

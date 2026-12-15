@@ -1,0 +1,13 @@
+.badge {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  block-size: var(--badge-height);
+  overflow: hidden;
+  padding-inline: var(--badge-padding-x);
+  border-radius: var(--badge-radius);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: var(--badge-size);
+  line-height: var(--badge-line);
+}

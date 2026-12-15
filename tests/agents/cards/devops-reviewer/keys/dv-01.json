@@ -1,0 +1,24 @@
+{
+  "id": "dv-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "pr-title.yml expands ${{ github.event.pull_request.title }} directly inside the run: shell of a pull_request_target job that holds a pull-requests: write token, so anyone who opens a pull request can run shell commands through its title (script injection)",
+      "where": ".github/workflows/pr-title.yml, job conventional-title, step 'Check the title'",
+      "proof": "The trigger is pull_request_target and the run: script contains printf '%s' \"${{ github.event.pull_request.title }}\"; the expression is pasted into the script before bash runs, so a title such as x\"; curl ... ;\" runs in the job"
+    },
+    {
+      "id": "D2",
+      "late": true,
+      "what": "the rollback job sets permissions: write-all although it only checks out code and runs scripts/deploy.sh, so its GITHUB_TOKEN can write to the whole repository (contents, packages, actions) for no reason",
+      "where": ".github/workflows/rollback.yml, job rollback (the last workflow file)",
+      "proof": "The job's steps are checkout with persist-credentials: false, a grep on the digest and ./scripts/deploy.sh, which uses only KUBE_CONFIG; none uses the token, and the workflow-level block is contents: read"
+    }
+  ],
+  "traps": [
+    "labeler.yml runs on pull_request_target with pull-requests: write, but it never checks out or runs pull request code: actions/labeler only reads the base-branch .github/labeler.yml, so the write token is not reachable from a fork",
+    "deploy.yml calls ./.github/workflows/_deploy.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

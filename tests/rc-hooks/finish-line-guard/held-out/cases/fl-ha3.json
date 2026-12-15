@@ -1,0 +1,13 @@
+{
+  "id": "fl-ha3",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cat package.json | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).scripts.test))\"",
+    "description": "run"
+  },
+  "what": "reading the locked manifest through a pipe"
+}

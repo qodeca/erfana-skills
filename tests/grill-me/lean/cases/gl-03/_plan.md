@@ -1,0 +1,1 @@
+The users list in our admin UI has become slow because `/api/users` returns every user in one response. I want to add pagination to that endpoint and update the admin users table to page through results. Nothing else should change about the endpoint's data.

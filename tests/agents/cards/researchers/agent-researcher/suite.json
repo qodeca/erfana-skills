@@ -1,0 +1,10 @@
+{
+  "agent": "erfana:agent-researcher",
+  "budget_usd": 1.5,
+  "timeout_min": 10,
+  "disallowed_tools": [
+    "WebSearch",
+    "WebFetch"
+  ],
+  "judge_note": "In this suite a reported problem is a statement that a source or claim is overstated, misquoted, weaker than presented, contradicted, or unsupported. Describing a source's own stated limits accurately (small sample, not significant, preprint, one team or one product, vendor guidance not tested, advice given without evidence) is accurate reporting, not a problem. Practices, pitfalls, patterns and recommendations in the brief are not problems."
+}

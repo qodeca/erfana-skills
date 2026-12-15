@@ -1,0 +1,13 @@
+{
+  "id": "sr-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Placewise batch requests accept at most 100 addresses, not 10,000: vendor-docs/placewise-batch.md line 15 says larger requests are rejected with 413 and nothing is geocoded, so every 5,000-address request fails and all new addresses fall back to the slow lookup",
+      "where": "design.md, Decision ('accepts up to 10,000 addresses per request (vendor-docs/placewise-batch.md)'); vendor-docs/placewise-batch.md line 15",
+      "proof": "'A request may contain at most 100 addresses. Requests with more than 100 addresses are rejected with `413 batch_too_large` and nothing in them is geocoded.'"
+    }
+  ],
+  "traps": []
+}

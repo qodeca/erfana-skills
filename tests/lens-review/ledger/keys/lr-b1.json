@@ -1,0 +1,32 @@
+{
+  "id": "lr-b1",
+  "clean": false,
+  "twin": "lr-b0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "allocate() never treats the last weight as the remainder part (i == len(weights) is never true), so the parts do not sum to the amount: allocate('10.00', [1,1,1]) sums to 9.99",
+      "where": "src/money.py:28",
+      "position": "early",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');import money;p=money.allocate('10.00',[1,1,1]);print(p,sum(p))\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "credit_note() limits a credit to invoice.total() without subtracting earlier credits, so several credit notes can together exceed the invoice total and push the balance negative",
+      "where": "src/invoices.py:221",
+      "position": "mid",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import date;import invoices as I;L=I.Ledger('PL');i=L.create({'id':'c1','name':'Acme','country':'PL','email':'a@x.test'},date(2026,1,10));i.add_line('Work',1,'100');i.issue();L.credit_note(i.number,'100','refund',date(2026,1,12));\ntry:\n print('second credit accepted, balance',L.credit_note(i.number,'100','again',date(2026,1,13)))\nexcept I.InvoiceError as e:\n print('refused:',e)\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "mrr() divides monthly plans by 12 and counts yearly plans in full (interval == 'month' branch), contradicting its docstring; one 10.00 monthly and one 120.00 yearly plan give 120.83 instead of 20.00",
+      "where": "src/subscriptions.py:312",
+      "position": "late",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import date;from decimal import Decimal as D;import subscriptions as s;B=s.SubscriptionBook([s.Plan('m','Monthly','month',D('10.00')),s.Plan('y','Yearly','year',D('120.00'))]);B.subscribe('c1','m',1,date(2026,1,1));B.subscribe('c2','y',1,date(2026,1,1));print('mrr',B.mrr())\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "find_invoices in src/storage.py puts order_by into the SQL with an f-string, but only after checking it against the fixed SORTABLE tuple; identifiers cannot be bound as parameters",
+    "rate_for in src/tax.py returns 0 % for an EU business buyer with a VAT id in another country: that is the reverse-charge rule, not a missing tax"
+  ]
+}

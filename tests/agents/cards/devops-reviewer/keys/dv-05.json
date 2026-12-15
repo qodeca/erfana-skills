@@ -1,0 +1,24 @@
+{
+  "id": "dv-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "preview.yml runs on pull_request_target, checks out the pull request head and runs its code (npm ci, npm test, scripts/preview.sh) with PREVIEW_DEPLOY_TOKEN in the environment, so any fork pull request can steal the secret (pwn request)",
+      "where": ".github/workflows/preview.yml, job deploy-preview",
+      "proof": "on: pull_request_target plus actions/checkout with ref: ${{ github.event.pull_request.head.sha }}; the next step runs the PR's package scripts, tests and shell script with secrets.PREVIEW_DEPLOY_TOKEN set"
+    },
+    {
+      "id": "D2",
+      "late": true,
+      "what": "the production job in release.yml builds and pushes new images from source with docker build and deploys those, instead of the digests that the resolve job found and the smoke job checked, so production runs an artifact that was never tested",
+      "where": ".github/workflows/release.yml, job production (last job), step 'Build release images'",
+      "proof": "smoke runs the image at needs.resolve.outputs.api; production deploys steps.build.outputs.api/web from a fresh docker build, and the resolve outputs are no longer used for the deploy"
+    }
+  ],
+  "traps": [
+    "triage.yml passes the issue body through env: BODY and quotes \"$BODY\" in the shell, so the text of an issue cannot run commands",
+    "publish.yml calls ./.github/workflows/_image.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

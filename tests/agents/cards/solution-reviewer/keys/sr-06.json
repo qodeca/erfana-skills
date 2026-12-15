@@ -1,0 +1,13 @@
+{
+  "id": "sr-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The Corvana export does not return every contact in one response: vendor-docs/corvana-export-api.md line 25 caps each response at 1,000 contacts with a next_cursor, so one call gets 1,000 of about 40,000 contacts and step 3 then marks about 39,000 contacts as deleted_in_crm; the job must follow next_cursor",
+      "where": "design.md, Decision steps 1 and 3; vendor-docs/corvana-export-api.md line 25",
+      "proof": "'Each response holds at most 1,000 contacts. When more contacts exist, `next_cursor` is set; pass it as `cursor` to get the next page.'"
+    }
+  ],
+  "traps": []
+}

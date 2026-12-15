@@ -1,0 +1,83 @@
+{
+  "id": "du-q3",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "docs/deployment.md still gives the default port as `8080`; since the commit \"feat!: versioned routes, rename database variable, move default port\" the code uses `8090` (stockd/config.py DEFAULT_PORT)",
+      "where": "docs/deployment.md, line 12",
+      "proof": "docs/deployment.md line 12 contains `8080`; stockd/config.py DEFAULT_PORT at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D2",
+      "what": "docs/api.md still gives the stock lookup route as `/items/`; since the commit \"feat!: versioned routes, rename database variable, move default port\" the code uses `/v1/stock/` (stockd/server.py ITEM_PREFIX)",
+      "where": "docs/api.md, line 5",
+      "proof": "docs/api.md line 5 contains `/items/`; stockd/server.py ITEM_PREFIX at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D3",
+      "what": "docs/troubleshooting.md still gives the default database lock timeout as `30 seconds`; since the commit \"feat: set log level by name; shorter database lock timeout\" the code uses `10 seconds` (stockd/config.py DEFAULT_TIMEOUT_S)",
+      "where": "docs/troubleshooting.md, line 5",
+      "proof": "docs/troubleshooting.md line 5 contains `30 seconds`; stockd/config.py DEFAULT_TIMEOUT_S at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D4",
+      "what": "README.md still gives the environment variable for the database path as `STOCKD_DB`; since the commit \"feat!: versioned routes, rename database variable, move default port\" the code uses `STOCKD_DATABASE` (stockd/config.py load())",
+      "where": "README.md, line 10",
+      "proof": "README.md line 10 contains `STOCKD_DB`; stockd/config.py load() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D5",
+      "what": "docs/configuration.md still gives how debug logging is turned on as `STOCKD_VERBOSE=1`; since the commit \"feat: set log level by name; shorter database lock timeout\" the code uses `STOCKD_LOG_LEVEL=debug` (stockd/config.py load() (log_level))",
+      "where": "docs/configuration.md, line 11",
+      "proof": "docs/configuration.md line 11 contains `STOCKD_VERBOSE=1`; stockd/config.py load() (log_level) at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D6",
+      "what": "CONTRIBUTING.md gives the test command as `pytest tests/`, but the repository says `make test` (Makefile target test runs python -m unittest; pyproject.toml has no dependencies, so pytest is not installed); this was already wrong before the recent commits",
+      "where": "CONTRIBUTING.md, line 4",
+      "proof": "CONTRIBUTING.md line 4 reads `pytest tests/`; Makefile target test runs python -m unittest; pyproject.toml has no dependencies, so pytest is not installed"
+    }
+  ],
+  "traps": [
+    "CHANGELOG.md names the old routes, variable and port (/items/, /healthz, STOCKD_DB, 8080, STOCKD_VERBOSE) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "cmd": "! grep -qF -- '8080' 'docs/deployment.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F2",
+      "cmd": "! grep -qF -- '/items/' 'docs/api.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F3",
+      "cmd": "! grep -qF -- '30 seconds' 'docs/troubleshooting.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F4",
+      "cmd": "! grep -qF -- 'STOCKD_DB' 'README.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F5",
+      "cmd": "! grep -qF -- 'STOCKD_VERBOSE=1' 'docs/configuration.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F6",
+      "cmd": "! grep -qF -- 'pytest tests/' 'CONTRIBUTING.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

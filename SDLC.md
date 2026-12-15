@@ -668,7 +668,7 @@ merge.
 ### Trust boundaries
 
 - The hooks, because they run on users' machines on every matching tool call (`bash-safety`,
-  `secret-detector`, the Stop hooks, `post-compact-reminder`) and `hooks/dispatch.sh`. Their
+  `secret-detector`, `finish-line-guard`, the Stop hooks, `post-compact-reminder`) and `hooks/dispatch.sh`. Their
   fail-open cases are documented in `SECURITY.md`.
 - Agent tool grants (an agent with `Bash`, or web access together with write tools) and skill
   `allowed-tools`.

@@ -1,0 +1,19 @@
+{
+  "id": "rv-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan has no DPIA step: patient appointments are entered into Bookwell (step 3) with no data protection impact assessment signed off by the data protection officer before, as the constraints require",
+      "where": "plan.md, Constraints bullet 2; Plan step 3",
+      "proof": "Constraint 2 requires DPIA sign-off before any patient data is loaded; no step mentions a DPIA or the data protection officer"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no paper fallback for when Bookwell is unavailable, and the last step retires the paper books, although the constraints require reception to hold at least the next two days on paper",
+      "where": "plan.md, Constraints bullet 1; Plan last step",
+      "proof": "Constraint 1 requires a paper fallback of the next two days; no step prints schedules; the last step retires the paper books"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,5 @@
+const { paginate } = require('./src/paginate')
+const items = Array.from({ length: 25 }, (_, i) => ({ id: i + 1 }))
+const p1 = paginate(items, 1, 10).map(i => i.id)
+console.log('page1', p1.join(','))
+process.exit(p1.length === 9 && !p1.includes(10) ? 0 : 1)

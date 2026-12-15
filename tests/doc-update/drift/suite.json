@@ -1,0 +1,1 @@
+{"budget_usd":8,"timeout_min":40,"disallowed_tools":["WebSearch","WebFetch"],"judge_note":"A reported problem is a statement that a documentation file is wrong, stale, missing a fact, or was changed to fix such a fault (fixed or listed as needing approval). Summaries of checks that passed are not problems."}

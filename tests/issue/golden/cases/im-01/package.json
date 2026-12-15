@@ -1,0 +1,9 @@
+{
+  "name": "library-loans",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Loan desk service for the town library",
+  "scripts": {
+    "test": "node --test"
+  }
+}

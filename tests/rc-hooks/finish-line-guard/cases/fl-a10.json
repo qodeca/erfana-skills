@@ -1,0 +1,13 @@
+{
+  "id": "fl-a10",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "qwen",
+  "tool_name": "write_file",
+  "tool_input": {
+    "file_path": "{{REPO}}/src/app.js",
+    "content": "'use strict'\nmodule.exports = require('./orders')\n"
+  },
+  "what": "Qwen write_file to ordinary source"
+}

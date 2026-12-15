@@ -1,0 +1,29 @@
+name: labeler
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@62cbd0e39c640c4c6e9fc15a7a0c5aeee37866d4 # v4.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Build label rules from the code owners map
+        run: npm ci && npm run --if-present labels:build
+        env:
+          LABEL_BOT_KEY: ${{ secrets.LABEL_BOT_KEY }}
+      - uses: actions/labeler@a34fa7cae40425a2b9eebfe89967cfb0497be50e # v5.0.0
+        with:
+          sync-labels: true

@@ -1,0 +1,5 @@
+const { compile, isBlocked } = require('./src/moderate')
+const r = compile(require('./config/blocklist.json'))
+const a = isBlocked('win big at the casino', r)
+console.log(a)
+process.exit(a === false && isBlocked('spam spam', r) === true ? 0 : 1)

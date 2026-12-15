@@ -1,0 +1,9 @@
+{
+  "name": "shop-stock",
+  "version": "3.0.2",
+  "private": true,
+  "description": "Stock levels and reservations for the web shop",
+  "scripts": {
+    "test": "node --test"
+  }
+}

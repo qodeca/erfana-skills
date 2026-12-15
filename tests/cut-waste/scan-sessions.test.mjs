@@ -13,7 +13,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { compare, slugFor, weightedTokens } from '../../skills/cut-waste/scripts/scan-sessions.mjs'
+import { bootstrap, compare, habits, slugFor, weightedTokens } from '../../skills/cut-waste/scripts/scan-sessions.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const SCRIPT = path.join(here, '../../skills/cut-waste/scripts/scan-sessions.mjs')
@@ -390,4 +390,89 @@ test('inputs: flags, times, pattern files, and output paths are checked', () => 
   try { fs.symlinkSync(path.join(f.dir, 'elsewhere.json'), link) } catch { return }
   assert.equal(run(['--project-dir', f.projects, '--out', link]).code, 2)
   assert.ok(!fs.existsSync(path.join(f.dir, 'elsewhere.json')))
+})
+
+// Synthetic reports for the comparison: per-session counts drawn from a seeded
+// generator, so a set with no real change is the same on every run.
+function synthetic(seed, n, means) {
+  let x = seed
+  const rand = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648)
+  const poisson = m => { let k = 0; let p = Math.exp(-m); let s = p; const u = rand(); while (u > s) { k++; p *= m / k; s += p } return k }
+  const sessions = Array.from({ length: n }, () => ({
+    subagents: { runs: 0, weightedTokens: 0 }, labels: {},
+    askRounds: poisson(means.askRounds), compactions: poisson(means.compactions), repeatErrors: poisson(means.repeatErrors), goalUnmet: poisson(means.goalUnmet),
+  }))
+  const tot = k => sessions.reduce((a, s) => a + s[k], 0)
+  const signals = [['owner question rounds (minutes include user time)', 'askRounds'], ['context compactions', 'compactions'], ['repeated tool errors', 'repeatErrors'], ['goal checks not met', 'goalUnmet']]
+    .map(([signal, k]) => ({ signal, basis: 'none', weightedTokens: 0, minutes: 0, count: tot(k) }))
+  return { sessions, signals, patternLabels: [] }
+}
+
+test('with no real change, a targeted signal is credited in under 1 in 10 sets', () => {
+  const means = { askRounds: 3, compactions: 3, repeatErrors: 3, goalUnmet: 3 }
+  let credited = 0
+  let quarterDrops = 0
+  const sets = 40
+  for (let i = 0; i < sets; i++) {
+    const before = synthetic(1000 + i, 8, means)
+    const after = synthetic(5000 + i, 8, means)
+    // The rule targets the signal that ranked first before, as the skill does.
+    const top = ['askRounds', 'compactions', 'repeatErrors', 'goalUnmet'].sort((p, q) => mean(before, q) - mean(before, p))[0]
+    const c = compare(before, after, [top])
+    const row = c.rows.find(r => r.role === 'target')
+    if (row.credited) credited++
+    if (row.before > 0 && (row.before - row.after) / row.before >= 0.25) quarterDrops++
+    assert.ok(c.controls >= 1)
+  }
+  assert.ok(credited < sets / 10, `credited ${credited} of ${sets}`)
+  // The noise is real: the old "fell by a quarter" rule would credit some of these.
+  assert.ok(quarterDrops > credited, `quarter drops ${quarterDrops}, credited ${credited}`)
+})
+const mean = (r, k) => r.sessions.reduce((a, s) => a + s[k], 0) / r.sessions.length
+
+test('a real drop is credited; a drop the controls share is not', () => {
+  const base = { askRounds: 6, compactions: 3, repeatErrors: 3, goalUnmet: 2 }
+  const before = synthetic(7, 10, base)
+  const after = synthetic(8, 10, { ...base, askRounds: 1 })
+  const c = compare(before, after, ['askRounds'])
+  const ask = c.rows.find(r => r.metric === 'askRounds per session')
+  assert.deepEqual([ask.role, ask.verdict, ask.credited], ['target', 'down', true])
+  assert.ok(ask.high < 0)
+  // Everything fell by as much: the drop is not the rule's doing.
+  const allDown = synthetic(9, 10, { askRounds: 1, compactions: 0.5, repeatErrors: 0.5, goalUnmet: 0.3 })
+  const d = compare(before, allDown, ['askRounds'])
+  assert.equal(d.rows.find(r => r.metric === 'askRounds per session').credited, false)
+  assert.ok(d.controls >= 2)
+  // One session on a side gives no interval.
+  assert.equal(bootstrap([1], [1, 2]), null)
+  assert.deepEqual(bootstrap([1, 2, 3], [1, 2, 3]), bootstrap([1, 2, 3], [1, 2, 3]))
+})
+
+test('--target marks the target and the report says within noise', () => {
+  const f = fixture()
+  const prev = path.join(f.dir, 'prev.json')
+  scanOk(f)
+  fs.copyFileSync(f.out, prev)
+  const { report, md } = scanOk(f, ['--compare', prev, '--target', 'askRounds'])
+  const ask = report.comparison.rows.find(c => c.metric === 'askRounds per session')
+  assert.deepEqual([ask.role, ask.verdict, ask.credited], ['target', 'too few sessions', false])
+  assert.match(md, /\| askRounds per session \| 1 \| 1 \| 0% \| n\/a \| too few sessions \| target, not credited \|/)
+  assert.match(md, /Controls: \d+ untargeted top signals/)
+  assert.equal(run(['--project-dir', f.projects, '--compare', prev, '--target', 'nope']).code, 2)
+  assert.equal(run(['--project-dir', f.projects, '--target', 'askRounds']).code, 2)
+})
+
+test('--habits writes fact labels and counts only', () => {
+  const f = fixture()
+  fs.writeFileSync(f.patterns, JSON.stringify({ facts: [{ label: 'asks for a fix', match: '\\bfix\\b' }, { label: 'names a deadline', match: 'deadline' }] }))
+  const out = path.join(f.dir, 'habits.json')
+  scanOk(f, ['--habits', out])
+  const text = fs.readFileSync(out, 'utf8')
+  assert.ok(!text.includes(CANARY))
+  const h = JSON.parse(text)
+  assert.deepEqual(h.facts, { 'asks for a fix': { given: 1, of: 1 }, 'names a deadline': { given: 0, of: 1 } })
+  assert.deepEqual(h.sessions, ['aaaa1111'])
+  assert.ok(h.generatedAt)
+  // A session with no fact given counts toward the window as zero.
+  assert.deepEqual({ ...habits({ generatedAt: 'x', factLabels: ['a'], sessions: [{ id: 's', start: '2026-01-01T00:00:00Z', factsGiven: [] }] }).facts }, { a: { given: 0, of: 1 } })
 })

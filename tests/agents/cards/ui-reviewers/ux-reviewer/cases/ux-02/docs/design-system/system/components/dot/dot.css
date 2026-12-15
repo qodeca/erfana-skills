@@ -1,0 +1,12 @@
+.dot {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  inline-size: var(--dot-size);
+  block-size: var(--dot-size);
+  border-radius: var(--dot-size);
+  background: var(--dot-bg);
+}
+.dot.is-due {
+  background: var(--dot-due-bg);
+}

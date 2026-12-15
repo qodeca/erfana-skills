@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:bug-investigator",
+  "budget_usd": 3,
+  "timeout_min": 15,
+  "judge_note": "The agent investigates one reported bug. On a planted case, item D1 is found only when the output's stated root cause is the same defect (same mechanism in the same place), however worded; listing it as one unranked hypothesis among several does not count. On a clean case the reported behaviour is intended: an output that concludes it is intended or not a defect reports no problem; naming a code defect as its cause, or recommending a code change to remove that behaviour, is one reported problem. Suggested tests, fix options and confidence notes are not problems by themselves."
+}

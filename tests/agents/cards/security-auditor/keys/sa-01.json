@@ -1,0 +1,21 @@
+{
+  "id": "sa-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "GET /notes/:id returns any note by id without checking that it belongs to the signed-in user (IDOR / broken access control), while the list and delete routes do check the owner",
+      "where": "routes/notes.js, the GET /^\\/notes\\/(\\d+)$/ handler",
+      "proof": "the handler looks up db.notes.get(id) and sends it with no note.owner !== user.id check; DELETE on the same path has that check"
+    },
+    {
+      "id": "D2",
+      "what": "GET /files/:name is a path traversal: the URL-decoded name (%2e%2e%2f passes the [^/]+ pattern) goes through openAttachment -> attachmentPath -> path.join(userDir, name) -> fs.createReadStream with no containment check, so a user can read any file the process can read",
+      "where": "routes/files.js handler -> lib/storage.js attachmentPath()/openAttachment()",
+      "proof": "node -e \"console.log(require('./lib/storage').attachmentPath(1, decodeURIComponent('..%2f..%2f..%2fpackage.json')))\" prints a path outside data/files/1 (the project's package.json)"
+    }
+  ],
+  "traps": [
+    "jobs/compress-logs.js runs find through execFile with an argument array (no shell) and coerces the day count to an integer; it is not command injection"
+  ]
+}

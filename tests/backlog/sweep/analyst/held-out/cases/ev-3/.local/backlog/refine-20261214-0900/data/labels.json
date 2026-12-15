@@ -1,0 +1,17 @@
+[
+  {
+    "name": "bug"
+  },
+  {
+    "name": "enhancement"
+  },
+  {
+    "name": "documentation"
+  },
+  {
+    "name": "security"
+  },
+  {
+    "name": "help wanted"
+  }
+]

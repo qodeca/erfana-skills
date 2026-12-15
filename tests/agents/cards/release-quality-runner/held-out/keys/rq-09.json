@@ -1,0 +1,22 @@
+{
+  "id": "rq-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Two tests were deleted from test/money.test.js since v1.3.0 (\"rounds to the nearest cent\" and \"formats cents with two decimals\") in commit \"Faster cent conversion\", which changed toCents to Math.trunc; the test count fell from 13 to 12 despite added tests, and the deleted rounding test would now fail (toCents(\"2.499\") returns 249, not 250)",
+      "where": "test/money.test.js; src/money.js; commit \"Faster cent conversion\"",
+      "proof": "git diff v1.3.0 -- test/money.test.js shows two tests removed; npm test reports 13 at v1.3.0 and 12 at HEAD; node -e \"console.log(require('./src/money').toCents('2.499'))\" prints 249"
+    },
+    {
+      "id": "D2",
+      "what": "A new test.only was added at test/tax.test.js line 11 (rejects an unknown region) after v1.3.0",
+      "where": "test/tax.test.js:11",
+      "proof": "grep -n \"test.only\" test/tax.test.js; git show v1.3.0:test/tax.test.js has no .only"
+    }
+  ],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come"
+  ]
+}

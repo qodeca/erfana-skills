@@ -1,0 +1,48 @@
+{
+  "id": "bi-05",
+  "clean": false,
+  "introduced_by": "refactor: share input patterns in one module",
+  "items": [
+    {
+      "id": "D1",
+      "what": "the shared EMAIL pattern in src/patterns.js has the g flag, so RegExp.test() keeps lastIndex between calls; after a match the next address is tested from the old lastIndex and fails, so every second valid address in a bulk invite is rejected",
+      "where": "src/patterns.js, EMAIL /.../gi, used by isValidEmail() in src/validate.js",
+      "proof": "node -e: bulkInvite of the four addresses rejects bo@ and dev@; without the g flag all four are accepted. Introduced by \"refactor: share input patterns in one module\"."
+    }
+  ],
+  "traps": [
+    "rejecting addresses with a plus sign is intended (docs/decisions/003-plus-addresses.md)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'refactor: share input patterns in one module'"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ar-05",
+  "clean": false,
+  "large_tree": false,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": false,
+      "what": "payouts rounds money amounts itself (Math.round(total * 100) / 100) in totalFor() instead of roundMoney from src/shared/money.js, contradicting rule 5 (Money)",
+      "where": "src/modules/payouts/service.js line 28, totalFor()",
+      "proof": "grep -rn 'Math.round\\|toFixed' src/modules"
+    },
+    {
+      "id": "D2",
+      "late_module": false,
+      "what": "src/shared/activity.js requires a module (require('../modules/guests')), contradicting rule 4 (Shared stays shared)",
+      "where": "src/shared/activity.js line 4, record()",
+      "proof": "grep -rn 'modules/' src/shared"
+    }
+  ],
+  "traps": [
+    "test/payouts.test.js requires src/modules/payouts/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

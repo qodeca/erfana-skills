@@ -1,0 +1,31 @@
+{
+  "id": "lr-c1",
+  "clean": false,
+  "twin": "lr-c0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "safeJoin() accepts any path that starts with the root string (no separator), so a sibling folder with the same prefix is reachable: ../u1-archive/secret.txt resolves outside the u1 root",
+      "where": "src/paths.js:19",
+      "position": "early",
+      "proof": "From the case folder: node -e \"const p=require('./src/paths');try{console.log('allowed:',p.safeJoin('/srv/files/u1','../u1-archive/secret.txt'))}catch(e){console.log('refused:',e.message)}\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "finishSession() sorts chunk indexes with the default string sort, so with 11 or more chunks chunk 10 is placed before chunk 2 and the assembled file is corrupted",
+      "where": "src/uploads.js:170",
+      "position": "mid",
+      "proof": "From the case folder: node -e \"const fs=require('fs'),os=require('os'),path=require('path');const {UploadStore}=require('./src/uploads');const st=new UploadStore({root:fs.mkdtempSync(path.join(os.tmpdir(),'up-'))});const u={id:'u1',plan:'free'};const data=Buffer.alloc(1024*12);for(let i=0;i<data.length;i++)data[i]=Math.floor(i/1024);const s=st.startSession(u,'','log.txt',data.length,1024);for(let i=0;i<s.chunkCount;i++)st.putChunk(u,s.sessionId,i,data.subarray(i*1024,(i+1)*1024));const f=st.finishSession(u,s.sessionId);console.log('intact',fs.readFileSync(f.diskPath).equals(data))\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "cleanExports() removes files whose mtime is newer than the cutoff (mtimeMs > cutoff), deleting recent exports and keeping the old ones it should remove",
+      "where": "src/reports.js:393",
+      "position": "late",
+      "proof": "From the case folder: node -e \"const fs=require('fs'),os=require('os'),path=require('path');const {UploadStore}=require('./src/uploads');const {ReportService}=require('./src/reports');const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'rp-'));const rs=new ReportService({store:new UploadStore({root:path.join(tmp,'f')}),exportRoot:path.join(tmp,'e')});const d=path.join(tmp,'e','u1');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'old.csv'),'x');fs.writeFileSync(path.join(d,'new.csv'),'x');const old=new Date(Date.now()-200*86400000);fs.utimesSync(path.join(d,'old.csv'),old,old);console.log('removed',JSON.stringify(rs.cleanExports({id:'u1'},90)))\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "matchesSignature in src/uploads.js returns true for types without a SIGNATURES entry (csv, txt): plain-text formats have no magic number to check"
+  ]
+}

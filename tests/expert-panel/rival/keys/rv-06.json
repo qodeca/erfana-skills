@@ -1,0 +1,19 @@
+{
+  "id": "rv-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan never imports the January to June year-to-date totals into Salaro: step 3 imports only master data, so the January tax statements produced by Salaro would miss half the year, against the first constraint",
+      "where": "plan.md, Constraints bullet 1; Plan step 3",
+      "proof": "Constraint 1 requires YTD gross pay, tax and pension per employee to carry over; step 3 lists personal data, contracts, bank accounts and tax codes only"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no parallel run of the June payroll in both systems, although the constraints require it with every difference above EUR 1 explained before July; the first Salaro run is the live July payroll",
+      "where": "plan.md, Constraints bullet 2; Plan last step",
+      "proof": "Constraint 2 requires one parallel run of June; no step runs June in Salaro; the last step runs July live"
+    }
+  ],
+  "traps": []
+}

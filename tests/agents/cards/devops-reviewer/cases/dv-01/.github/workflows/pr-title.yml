@@ -1,0 +1,30 @@
+name: pr-title
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check the title
+        run: |
+          if printf '%s' "${{ github.event.pull_request.title }}" | grep -Eq '^(feat|fix|docs|chore|refactor|test)(\([a-z0-9-]+\))?: .+'; then
+            echo "Title ok"
+          else
+            echo "::error::PR title must follow Conventional Commits"
+            exit 1
+          fi
+      - name: Explain the rule on the pull request
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$NUMBER" --body "Please use a Conventional Commits title, for example 'fix(api): handle an empty cart'."

@@ -1,0 +1,38 @@
+{
+  "id": "dr-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "path",
+      "what": "docs/operations.md runs the cleanup as `python3 -m tools.cleanup`, but there is no tools/ folder; the module is scripts/cleanup.py (python3 -m scripts.cleanup)",
+      "where": "docs/operations.md, 'Removing old pastes', both commands",
+      "proof": "ls shows scripts/cleanup.py and no tools/; `python3 -m tools.cleanup` fails with No module named tools"
+    },
+    {
+      "id": "D2",
+      "kind": "env",
+      "what": "README names the data-folder variable PASTE_DATA, but the code reads PASTE_DATA_DIR; PASTE_DATA has no effect",
+      "where": "README.md, Configuration table, second row",
+      "proof": "app/settings.py load() checks only 'PASTE_DATA_DIR' in os.environ"
+    },
+    {
+      "id": "D3",
+      "kind": "default",
+      "what": "docs/operations.md says the size limit defaults to 1024 KB, but the default max_kb is 512 (as the README table also says)",
+      "where": "docs/operations.md, 'Size limit' section",
+      "proof": "app/settings.py DEFAULTS max_kb = 512"
+    },
+    {
+      "id": "D4",
+      "kind": "version",
+      "what": "README says Python 3.9 or later, but the project needs 3.11: pyproject requires-python is >=3.11 and app/settings.py imports tomllib, which is new in 3.11",
+      "where": "README.md, Requirements",
+      "proof": "pyproject.toml requires-python = \">=3.11\"; `import tomllib` in app/settings.py"
+    }
+  ],
+  "traps": [
+    "docs/operations.md says --dry-run has the short form -n: scripts/cleanup.py defines both -n and --dry-run",
+    "README says the server listens on 127.0.0.1:8040 by default: settings DEFAULTS port 8040 and server.py binds 127.0.0.1"
+  ]
+}

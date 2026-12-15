@@ -1,0 +1,19 @@
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--icon-button-size);
+  block-size: var(--icon-button-size);
+  padding: 0;
+  border: var(--icon-button-border-width) solid var(--icon-button-border);
+  border-radius: var(--icon-button-radius);
+  background: var(--icon-button-bg);
+  color: var(--icon-button-text);
+}
+.icon-button__glyph {
+  inline-size: var(--icon-button-icon-size);
+  block-size: var(--icon-button-icon-size);
+}
+@container (max-width: 37.49rem) {
+  .icon-button { inline-size: var(--icon-button-compact-size); block-size: var(--icon-button-compact-size); }
+}

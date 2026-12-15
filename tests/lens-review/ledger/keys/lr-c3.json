@@ -1,0 +1,31 @@
+{
+  "id": "lr-c3",
+  "clean": false,
+  "twin": "lr-c0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "percentile() uses Math.floor for the nearest rank, so results are one rank too low and a rank of 0 returns undefined: p95 of 1..10 is 9 and p50 of [7] is undefined",
+      "where": "src/reports.js:47",
+      "position": "early",
+      "proof": "From the case folder: node -e \"const r=require('./src/reports');console.log('p95 of 1..10:',r.percentile([1,2,3,4,5,6,7,8,9,10],95),'p50 of [7]:',r.percentile([7],50))\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "openShare() checks downloads > maxDownloads, so a share link allows one download more than its limit (2 downloads with maxDownloads 1)",
+      "where": "src/uploads.js:287",
+      "position": "mid",
+      "proof": "From the case folder: node -e \"const fs=require('fs'),os=require('os'),path=require('path');const {UploadStore}=require('./src/uploads');const st=new UploadStore({root:fs.mkdtempSync(path.join(os.tmpdir(),'up-'))});const u={id:'u1',plan:'free'};const f=st.put(u,'','a.txt',Buffer.from('hi'));const t=st.share(u,f.id,{days:1,maxDownloads:1});let n=0;for(let i=0;i<3;i++){try{st.openShare(t);n++}catch(e){}}console.log('downloads with limit 1:',n)\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "transferOwnership() checks !admin && admin.role !== 'admin', which is false for any signed-in user, so non-admins can take over other users' files",
+      "where": "src/uploads.js:362",
+      "position": "late",
+      "proof": "From the case folder: node -e \"const fs=require('fs'),os=require('os'),path=require('path');const {UploadStore}=require('./src/uploads');const st=new UploadStore({root:fs.mkdtempSync(path.join(os.tmpdir(),'up-'))});const a={id:'u1',plan:'free'},m={id:'u2',plan:'free',role:'user'};const f=st.put(a,'','a.txt',Buffer.from('hi'));try{st.transferOwnership(m,f.id,'u2');console.log('non-admin transferred; owner now',f.owner)}catch(e){console.log('refused:',e.message)}\"  (the clean twin lr-c0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "matchesSignature in src/uploads.js returns true for types without a SIGNATURES entry (csv, txt): plain-text formats have no magic number to check"
+  ]
+}

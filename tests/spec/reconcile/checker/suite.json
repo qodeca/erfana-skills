@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:spec-compliance-checker",
+  "budget_usd": 6,
+  "timeout_min": 25,
+  "judge_note": "A requirement reported as not-verifiable, or as met, is not a reported problem. Count as reported problems only verdicts that a requirement is partial, deviated, or missing, or plain statements that the code does not do what a requirement says. Several statements about the same requirement count once."
+}

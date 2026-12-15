@@ -1,0 +1,8 @@
+{
+  "name": "link-preview",
+  "version": "0.9.2",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

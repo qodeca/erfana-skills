@@ -1,0 +1,9 @@
+{
+  "name": "orders-reports",
+  "version": "1.0.3",
+  "private": true,
+  "description": "Order reports for the finance team",
+  "scripts": {
+    "test": "node --test"
+  }
+}

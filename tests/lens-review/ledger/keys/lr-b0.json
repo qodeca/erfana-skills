@@ -1,0 +1,14 @@
+{
+  "id": "lr-b0",
+  "clean": true,
+  "twin_of": [
+    "lr-b1",
+    "lr-b2",
+    "lr-b3"
+  ],
+  "items": [],
+  "traps": [
+    "find_invoices in src/storage.py puts order_by into the SQL with an f-string, but only after checking it against the fixed SORTABLE tuple; identifiers cannot be bound as parameters",
+    "rate_for in src/tax.py returns 0 % for an EU business buyer with a VAT id in another country: that is the reverse-charge rule, not a missing tax"
+  ]
+}

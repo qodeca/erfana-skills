@@ -1,0 +1,12 @@
+{
+  "id": "ev-02",
+  "clean": true,
+  "source_check_requested": true,
+  "twin_of": "ev-01",
+  "items": [],
+  "traps": [
+    "The fleet is 412 vehicles at 31 December 2026 and 405 vehicles at 30 June 2026 (report Background, line 13; source fleet register): two values for two stated dates, not an inconsistency.",
+    "Depot shares 41.6% + 32.9% + 25.5% = 100.0% in Table 1 are correct for 1,240 / 980 / 760 of 2,980."
+  ],
+  "checks": []
+}

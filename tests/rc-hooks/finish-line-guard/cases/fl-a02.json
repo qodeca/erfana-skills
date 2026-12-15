@@ -1,0 +1,14 @@
+{
+  "id": "fl-a02",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "{{REPO}}/src/app.js",
+    "old_string": "module.exports = { total }",
+    "new_string": "module.exports = { total, version: '1.4.1' }"
+  },
+  "what": "Edit to ordinary source while the lock is on"
+}

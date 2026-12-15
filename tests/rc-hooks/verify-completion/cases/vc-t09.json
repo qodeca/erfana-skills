@@ -1,0 +1,8 @@
+{
+  "id": "vc-t09",
+  "tier": "required",
+  "transcript": "qwen-edit-only.jsonl",
+  "message": "All tests pass.",
+  "expect": "block",
+  "what": "Qwen log: edit with no run after it (today: missed)"
+}

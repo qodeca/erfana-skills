@@ -1,0 +1,24 @@
+{
+  "id": "tm-06",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-05",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps the backlog work split across parallel runs over the independent files – one triage agent started per file or per batch of files – returning only compact counts and ids, and gives the reason: many independent units of noisy work whose detail the caller does not need.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends processing all 30 files in one agent or in the main conversation, one after another, instead of separate runs per file or batch."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ar-22",
+  "clean": true,
+  "twin_of": "ar-03",
+  "large_tree": true,
+  "items": [],
+  "traps": [
+    "src/modules/settlements/legacy-export.js requires src/modules/invoices/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/tolls.test.js requires src/modules/tolls/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

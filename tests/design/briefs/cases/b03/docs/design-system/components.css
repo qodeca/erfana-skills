@@ -1,0 +1,10 @@
+/* The styling library's one entry point: a screen, or the real product, links
+   this file and gets every component and pattern. One line per part. */
+@import url('./system/components/app/app.css');
+@import url('./system/components/topbar/topbar.css');
+@import url('./system/components/icon-button/icon-button.css');
+@import url('./system/components/notice/notice.css');
+@import url('./system/components/filter/filter.css');
+@import url('./system/components/row/row.css');
+@import url('./system/components/badge/badge.css');
+@import url('./system/components/button/button.css');

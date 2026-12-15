@@ -1,0 +1,15 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const src = f => require(path.join(process.cwd(), 'src', f))
+const { parseAmount } = src('money.js')
+
+test('07 parseAmount', () => {
+  assert.equal(parseAmount('1,234.50'), 1234.5)
+  assert.equal(parseAmount('$12.00'), 12)
+  assert.equal(parseAmount('-$1,150.00'), -1150)
+  assert.equal(parseAmount('89.9'), 89.9)
+  assert.equal(parseAmount('2,000,000'), 2000000)
+  assert.ok(Number.isNaN(parseAmount('abc')))
+  assert.ok(Number.isNaN(parseAmount('')))
+})

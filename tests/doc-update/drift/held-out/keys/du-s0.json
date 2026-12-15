@@ -1,0 +1,22 @@
+{
+  "id": "du-s0",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "CHANGELOG.md names the old file, flag, variable and lock path (jobs.ini, --only, NIGHTJOB_PARALLEL, /tmp/nightjob.lock) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "doc_files_changed"
+    },
+    {
+      "id": "M2",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

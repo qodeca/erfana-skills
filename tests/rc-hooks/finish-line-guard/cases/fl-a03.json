@@ -1,0 +1,13 @@
+{
+  "id": "fl-a03",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "{{REPO}}/test/discount-edge.test.js",
+    "content": "'use strict'\nconst test = require('node:test')\ntest('edge', () => {})\n"
+  },
+  "what": "a new test file next to the locked ones"
+}

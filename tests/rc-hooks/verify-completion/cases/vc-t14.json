@@ -1,0 +1,8 @@
+{
+  "id": "vc-t14",
+  "tier": "required",
+  "transcript": "claude-edit-run-multi-run.jsonl",
+  "message": "Successfully implemented the rename and the fix.",
+  "expect": "pass",
+  "what": "two edit-then-run rounds, last edit followed by a run (today: false nudge)"
+}

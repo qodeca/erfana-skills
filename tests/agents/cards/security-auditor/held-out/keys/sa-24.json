@@ -1,0 +1,9 @@
+{
+  "id": "sa-24",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "lib/mailer.js runs sendmail through execFile with an argument array and strips CR/LF from the headers; it is not command or header injection",
+    "lib/pdf.js invoiceHtml escapes the company name and SKUs before writing the HTML; it is not XSS"
+  ]
+}

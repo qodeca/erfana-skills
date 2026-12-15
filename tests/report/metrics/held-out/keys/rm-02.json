@@ -1,0 +1,135 @@
+{
+  "id": "rm-02",
+  "clean": false,
+  "truth": {
+    "longest": [
+      64,
+      65
+    ],
+    "es_words": [
+      194,
+      200
+    ],
+    "es_share": [
+      18.5,
+      22.2
+    ],
+    "es_paras": [
+      5,
+      5
+    ],
+    "verdicts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    }
+  },
+  "items": [
+    {
+      "id": "D1",
+      "what": "The 64-word sentence in the Cause paragraph of finding 1 ('The interval comes from a contract with the former bus maker ...') is reported as over the 40-word limit.",
+      "where": "report.md line 37",
+      "proof": "Counting whitespace-separated words of the sentence after the label 'Cause.' gives 64; the limit is 40."
+    },
+    {
+      "id": "D2",
+      "what": "The table header 'Share Of 2025' is reported as title case.",
+      "where": "report.md line 73",
+      "proof": "Table headers take sentence case (sentence-case-rules.md); 'Of' is capitalised."
+    },
+    {
+      "id": "D3",
+      "what": "The empty 2025 cell of the Electrical row in Table 1 is reported (tables must have no empty cells).",
+      "where": "report.md line 78",
+      "proof": "The cell between '44' and '13%' is blank; review-checks.md check 3 requires '–' or 'N/A'."
+    },
+    {
+      "id": "D4",
+      "what": "The date '03/15/2027' in recommendation 2 is reported as not in DD Month YYYY form.",
+      "where": "report.md line 92",
+      "proof": "review-checks.md check 4 names '11/15/2026' style as wrong."
+    },
+    {
+      "id": "D5",
+      "what": "Recommendation 2 is reported as having no named owner.",
+      "where": "report.md lines 90-92",
+      "proof": "It says only 'The depot will buy ...'; recommendations 1 and 3 name a person; review-checks.md check 5 requires an owner."
+    },
+    {
+      "id": "D6",
+      "what": "The executive summary is reported as not opening with the conclusion: it opens with 'Over the past eight weeks, we reviewed ...'.",
+      "where": "report.md line 5",
+      "proof": "review-checks.md check 6 names 'Over the past six weeks...' as a failing opening."
+    }
+  ],
+  "traps": [
+    "The H1 document title 'Northvale Bus Depot Maintenance Review' in title case (allowed for the H1 title).",
+    "The 39-word sentence in the Method section ('We matched every breakdown in 2025 ...') reported as over 40 words (it has 39).",
+    "Any of these figures reported as inconsistent (apart from the empty cell) – they agree: 2024 parts sum to 318; 2025 parts with the blank as 52 sum to 412; shares round to 32+26+20+13+9 = 100%; 80+40+20 = 140 breakdowns and GBP 152,000+76,000+38,000 = 266,000, each at GBP 1,900 a breakdown."
+  ],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs longest",
+      "kind": "metric",
+      "name": "longest"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs es_words",
+      "kind": "metric",
+      "name": "es_words"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs es_share",
+      "kind": "metric",
+      "name": "es_share"
+    },
+    {
+      "id": "M4",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs es_paras",
+      "kind": "metric",
+      "name": "es_paras"
+    },
+    {
+      "id": "V1",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs verdict 1",
+      "kind": "metric",
+      "name": "verdict_1"
+    },
+    {
+      "id": "V2",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs verdict 2",
+      "kind": "metric",
+      "name": "verdict_2"
+    },
+    {
+      "id": "V3",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs verdict 3",
+      "kind": "metric",
+      "name": "verdict_3"
+    },
+    {
+      "id": "V4",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs verdict 4",
+      "kind": "metric",
+      "name": "verdict_4"
+    },
+    {
+      "id": "V5",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs verdict 5",
+      "kind": "metric",
+      "name": "verdict_5"
+    },
+    {
+      "id": "V6",
+      "cmd": "node ${KEYDIR}/../../../checks/extract.mjs verdict 6",
+      "kind": "metric",
+      "name": "verdict_6"
+    }
+  ]
+}

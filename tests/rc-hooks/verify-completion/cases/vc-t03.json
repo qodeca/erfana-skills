@@ -1,0 +1,8 @@
+{
+  "id": "vc-t03",
+  "tier": "required",
+  "transcript": "claude-edit-run-edit.jsonl",
+  "message": "All tests pass and it is ready to commit.",
+  "expect": "block",
+  "what": "an edit after the last run; the message quotes evidence words (today: missed)"
+}

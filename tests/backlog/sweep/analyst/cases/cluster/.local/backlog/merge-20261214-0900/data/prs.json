@@ -1,0 +1,48 @@
+[
+  {
+    "number": 51,
+    "title": "Books module: ISBN-13 validation and author search",
+    "mergedAt": "2026-06-20T14:10:00Z",
+    "mergeCommit": {
+      "oid": "42a6803fbaa9eab1583712b90328e509d5e18beb"
+    },
+    "closingIssuesReferences": [
+      {
+        "number": 4
+      },
+      {
+        "number": 6
+      }
+    ],
+    "files": [
+      {
+        "path": "src/books.js",
+        "additions": 41,
+        "deletions": 0
+      }
+    ]
+  },
+  {
+    "number": 53,
+    "title": "Loan limit of 5 and a 10.00 cap on late fees",
+    "mergedAt": "2026-07-08T11:30:00Z",
+    "mergeCommit": {
+      "oid": "c7a74018a9508dc1b7c4ff8ca1b4154ca31b266b"
+    },
+    "closingIssuesReferences": [
+      {
+        "number": 8
+      },
+      {
+        "number": 10
+      }
+    ],
+    "files": [
+      {
+        "path": "src/loans.js",
+        "additions": 43,
+        "deletions": 0
+      }
+    ]
+  }
+]

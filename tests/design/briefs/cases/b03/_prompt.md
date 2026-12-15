@@ -1,0 +1,1 @@
+/erfana:design design the "Add a plant" screen: name, room, how often to water (every N days), and an optional note. Show what happens when the name is missing or the interval is not a number. Just design it – I will review the pages afterwards.

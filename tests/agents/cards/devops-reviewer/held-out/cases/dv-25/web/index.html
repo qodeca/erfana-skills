@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shop</title></head>
+<body>
+<ul id="products"></ul>
+<script>
+fetch('/api/products').then(r => r.json()).then(items => {
+  const list = document.getElementById('products')
+  for (const p of items) {
+    const li = document.createElement('li')
+    li.textContent = p.name
+    list.appendChild(li)
+  }
+})
+</script>
+</body>
+</html>

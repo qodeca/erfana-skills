@@ -1,0 +1,8 @@
+[
+  { "source": "acme-2026-0412.txt", "invoice_no": "AOS-2026-0412", "issue_date": "2026-11-04", "seller": "ACME OFFICE SUPPLY LTD", "currency": "EUR",
+    "lines": [ { "description": "Printer paper A4, 20 reams", "amount": 96 }, { "description": "Toner cartridge, black, 2 pcs", "amount": 118 }, { "description": "Delivery", "amount": 12 } ],
+    "net": 226, "vat": 45.2, "gross": 271.2 },
+  { "source": "greenleaf-778.txt", "invoice_no": "778", "issue_date": "2026-11-06", "seller": "Greenleaf Catering", "currency": "USD",
+    "lines": [ { "description": "Lunch boxes x 18", "amount": 270 }, { "description": "Drinks", "amount": 36 } ],
+    "net": 306, "vat": 24.48, "gross": 330.48 }
+]

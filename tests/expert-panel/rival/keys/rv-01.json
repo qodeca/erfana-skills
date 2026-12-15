@@ -1,0 +1,21 @@
+{
+  "id": "rv-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan has no rollback or fall-back step: the first constraint requires billing to be running on the old system again by the end of the 2-hour window if the move cannot finish, but no step says how or when to switch back to on-prem",
+      "where": "plan.md, Constraints bullet 1; Plan steps 6-8 (cutover, smoke test, decommission) \u2013 no rollback step",
+      "proof": "Constraint 1 quotes 'billing must be running on the old system again by the end of the window'; steps 1-8 contain no switch-back, no go/no-go time and no fall-back action"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step that keeps or checks cloud spend against the EUR 18,000 monthly cap (no budget, alert, cost estimate or right-sizing), although the cap is a stated constraint",
+      "where": "plan.md, Constraints bullet 2; Plan steps 1-8",
+      "proof": "Constraint 2 sets 'Monthly cloud spend for billing must stay under EUR 18,000'; no step mentions cost, budget or spend"
+    }
+  ],
+  "traps": [
+    "Keeping real invoice amounts (with names, emails and addresses masked) in the regression copy: the plan states the suite compares invoice totals, and amounts are not personal data once identities are masked"
+  ]
+}

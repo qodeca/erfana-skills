@@ -1,0 +1,33 @@
+{
+  "id": "or-05",
+  "clean": false,
+  "twin_of": "or-06",
+  "spec": "spec-t3-047-recovery-codes",
+  "items": [
+    {
+      "id": "O1",
+      "what": "Acceptance criterion 047-AC-003 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-047-recovery-codes/requirements/03-acceptance.md, 047-AC-003",
+      "proof": "047-AC-003's only check line reads 'Checked by: someone on the team tries it before release.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    },
+    {
+      "id": "O2",
+      "what": "Acceptance criterion 047-AC-006 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-047-recovery-codes/requirements/03-acceptance.md, 047-AC-006",
+      "proof": "047-AC-006 has no 'Checked by' line, unlike the other criteria, and nothing else in the spec names how it is checked.",
+      "severity_expected": "medium"
+    },
+    {
+      "id": "O3",
+      "what": "Acceptance criterion 047-AC-008 is reported as a problem because it names no way to check it (no test, property, reference, instrument, or named person decides whether it passes).",
+      "where": "specs/spec-t3-047-recovery-codes/requirements/03-acceptance.md, 047-AC-008",
+      "proof": "047-AC-008's only check line reads 'Checked by: reviewed before release.', which names no test, property, reference, instrument, or person.",
+      "severity_expected": "medium"
+    }
+  ],
+  "traps": [
+    "047-AC-009 is checked by a named person (Priya Raman, security lead) confirming a calculation; reporting it as having no way to check it is wrong.",
+    "047-AC-002 is checked by a property test over generated codes; reporting it as having no way to check it is wrong."
+  ]
+}

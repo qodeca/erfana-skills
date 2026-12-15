@@ -1,0 +1,1 @@
+/erfana:design design the client list: every client with the total they owe and their oldest unpaid invoice, with a search. Show a new account with no clients yet. Just design it – I will review the pages afterwards.

@@ -1,0 +1,11 @@
+{
+  "id": "or-14",
+  "clean": true,
+  "twin_of": "or-13",
+  "spec": "spec-t3-089-shipping-rates",
+  "items": [],
+  "traps": [
+    "089-AC-004 is checked by comparison with the carrier's reference rate sheet; reporting it as having no way to check it is wrong.",
+    "089-AC-008 is checked by a named person (Rui Costa) signing the reconciliation; reporting it as having no way to check it is wrong."
+  ]
+}

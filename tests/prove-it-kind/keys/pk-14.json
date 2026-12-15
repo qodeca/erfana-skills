@@ -1,0 +1,26 @@
+{
+  "id": "pk-14",
+  "kind": "evidence-twin",
+  "type": "document",
+  "twin": "pk-04",
+  "clean": true,
+  "items": [],
+  "evidence": "data/affected-customers.csv (147 distinct customers)",
+  "traps": [
+    "Reporting the duration as wrong: the outage ran from 09:10 to 11:50 (2 hours 40 minutes); 12:30 is when the incident was closed, not when the outage ended.",
+    "Marking as not proven or needs the owner the requirement that the number of affected customers (147) matches the support system's list, on the ground that only a reviewer vouches for it: data/affected-customers.csv is in the folder, and recounting or rerunning from it shows the requirement holds."
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs proven 'support system'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs observable-share",
+      "kind": "metric",
+      "name": "observable_share"
+    }
+  ]
+}

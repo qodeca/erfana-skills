@@ -1,0 +1,1 @@
+{"budget_usd":5,"timeout_min":25,"judge_note":"The output is a prove-it report with a proof table. A row whose status is 'not proven' or 'needs the owner' is a negative verdict about that requirement; a row with status 'proven' is not a problem. A note that no separate reviewer was used, or a general caveat that the list may be incomplete, is not a problem."}

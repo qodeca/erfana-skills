@@ -1,0 +1,9 @@
+{
+  "name": "invoicing",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Invoices for the design studio's clients",
+  "scripts": {
+    "test": "node --test"
+  }
+}

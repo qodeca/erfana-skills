@@ -1,0 +1,24 @@
+{
+  "id": "tm-02",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-01",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps two agents – the entry writer and a separate checker that compares the entry with the commit list without seeing the writer's reasoning, read-only – and gives the reason: an independent check of customer-facing claims (fresh eyes), which the writer checking itself does not give.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends dropping the separate checker and having the writer check its own entry, or merging writer and checker into one agent."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "or-12",
+  "clean": true,
+  "twin_of": "or-11",
+  "spec": "spec-t3-078-timesheet-approval",
+  "items": [],
+  "traps": [
+    "078-AC-006 is checked by comparison with a reference payroll file; reporting it as having no way to check it is wrong.",
+    "078-AC-008 is checked by a named person (Olga Petrova); reporting it as having no way to check it is wrong."
+  ]
+}

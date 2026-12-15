@@ -1,0 +1,27 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--filter-gap);
+}
+.filter {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--filter-height);
+  min-inline-size: var(--filter-height);
+  padding-inline: var(--filter-padding-x);
+  border: var(--filter-border-width) solid var(--filter-border);
+  border-radius: var(--filter-radius);
+  background: var(--filter-bg);
+  color: var(--filter-text);
+  font-size: var(--filter-size);
+}
+.filter.is-selected {
+  border-color: var(--filter-selected-bg);
+  background: var(--filter-selected-bg);
+  color: var(--filter-selected-text);
+}
+.filter:focus-visible,
+.filter.is-focus {
+  outline: var(--filter-focus-width) solid var(--filter-focus);
+  outline-offset: var(--filter-focus-offset);
+}

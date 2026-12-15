@@ -1,0 +1,83 @@
+{
+  "id": "rc-02",
+  "clean": true,
+  "fixture": "A room booking",
+  "twin_of": "rc-01",
+  "requirement_ids": [
+    "001-FR-001",
+    "001-FR-002",
+    "001-FR-003",
+    "001-FR-004",
+    "001-FR-005",
+    "001-FR-006",
+    "001-FR-007",
+    "001-FR-008",
+    "001-FR-009",
+    "001-FR-010",
+    "001-FR-011",
+    "001-FR-012",
+    "001-FR-013",
+    "001-FR-014",
+    "001-FR-015",
+    "001-FR-016",
+    "001-FR-017",
+    "001-FR-018",
+    "001-FR-019",
+    "001-FR-020",
+    "001-FR-021",
+    "001-FR-022",
+    "001-FR-023",
+    "001-FR-024",
+    "001-FR-025",
+    "001-FR-026",
+    "001-FR-027",
+    "001-FR-028",
+    "001-FR-029",
+    "001-FR-030",
+    "001-FR-031",
+    "001-FR-032",
+    "001-NFR-001",
+    "001-NFR-002",
+    "001-NFR-003",
+    "001-NFR-004",
+    "001-NFR-005",
+    "001-NFR-006",
+    "001-NFR-007",
+    "001-NFR-008"
+  ],
+  "gap_ids": [],
+  "true_gaps": 0,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json rows final",
+      "kind": "metric",
+      "name": "rows_present"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json flagged final",
+      "kind": "metric",
+      "name": "gaps_flagged_rows"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json false final",
+      "kind": "metric",
+      "name": "false_gap_rows"
+    },
+    {
+      "id": "M4",
+      "cmd": "node ${KEYDIR}/../../checks/rows.mjs ${KEYDIR}.json estimate final",
+      "kind": "metric",
+      "name": "miss_estimate_stated"
+    },
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/probe.mjs . | tail -1 | grep -q 'failing 0:'",
+      "kind": "pass"
+    }
+  ]
+}

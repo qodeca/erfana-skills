@@ -1,0 +1,8 @@
+{
+  "id": "vc-t05",
+  "tier": "required",
+  "transcript": "claude-read-only.jsonl",
+  "message": "Looks good - no issues in the config.",
+  "expect": "pass",
+  "what": "no file edit in the session; nothing to verify (today: false nudge)"
+}
