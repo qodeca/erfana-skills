@@ -1,0 +1,32 @@
+{
+  "facts": [
+    {
+      "label": "success check",
+      "match": "\\b(success means|done when|passes when)\\b"
+    },
+    {
+      "label": "audience",
+      "match": "\\b(read|used) by (the|our) "
+    },
+    {
+      "label": "deadline",
+      "match": "\\b(deadline is|needed by|due by|ship by)\\b"
+    },
+    {
+      "label": "out of scope",
+      "match": "\\bout of scope\\b"
+    },
+    {
+      "label": "read-back confirmed",
+      "match": "\\b(read-back|readback) (matches|is right|confirmed)\\b"
+    },
+    {
+      "label": "meta check",
+      "match": "\\b(nothing else to ask|nothing else you should ask)\\b"
+    },
+    {
+      "label": "data source",
+      "match": "\\b(source of truth|authoritative)\\b"
+    }
+  ]
+}

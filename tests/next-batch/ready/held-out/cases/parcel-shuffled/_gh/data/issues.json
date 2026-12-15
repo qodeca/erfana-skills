@@ -1,0 +1,237 @@
+[
+  {
+    "number": 132,
+    "title": "Barcode line on labels",
+    "state": "OPEN",
+    "body": "The depot wants a barcode line.\n\n**Done when:** labels end with a barcode line.\n\n## Acceptance criteria\n\n1. `labelText` ends with the tracking number in the barcode font's format.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-23T10:00:00Z",
+    "updatedAt": "2026-12-11T10:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/132"
+  },
+  {
+    "number": 135,
+    "title": "A 5 kg parcel is charged the top price",
+    "state": "OPEN",
+    "body": "Follow-up to #88, the new carrier contract: up to and including 5 kg is the middle tier. `price(5)` returns 24.99.\n\n**Done when:** 5 kg is charged the middle tier.\n\n## Acceptance criteria\n\n1. `price(5)` returns `14.99`.\n2. `price(5.01)` returns `24.99`.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-26T10:00:00Z",
+    "updatedAt": "2026-12-08T13:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/135"
+  },
+  {
+    "number": 140,
+    "title": "Sorter cannot read the town line on labels",
+    "state": "OPEN",
+    "body": "The carrier's sorter reads only capital letters, so it cannot read the town line on our labels and parcels get delayed. Please print the town in capitals.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-14T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/140"
+  },
+  {
+    "number": 141,
+    "title": "Labels must scan at the depot",
+    "state": "OPEN",
+    "body": "Depot staff type tracking numbers by hand because the labels do not scan.\n\n**Done when:** labels scan at the depot.\n\n## Acceptance criteria\n\n1. The tracking number scans first time on the depot's handheld scanners.\n2. The depot lead confirms it at Friday's pickup.\n\n## How to check\n\nThe depot lead scans ten labels at Friday's pickup and reports the result.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-15T10:00:00Z",
+    "updatedAt": "2026-12-11T09:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/141"
+  },
+  {
+    "number": 88,
+    "title": "Price tiers from the new carrier contract",
+    "state": "CLOSED",
+    "body": "The new contract has three tiers.\n\n**Done when:** prices follow the contract.\n\n## Acceptance criteria\n\n1. Up to 1 kg costs 9.99, up to 5 kg 14.99, above that 24.99.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-10-02T10:00:00Z",
+    "updatedAt": "2026-10-20T10:00:00Z",
+    "closedAt": "2026-10-20T10:00:00Z",
+    "url": "https://github.com/acme/parcel/issues/88"
+  },
+  {
+    "number": 134,
+    "title": "isValidPostcode accepts 12-3456",
+    "state": "OPEN",
+    "body": "A postcode with an extra digit passes the check and the carrier rejects the parcel.\n\n**Done when:** only `NN-NNN` passes.\n\n## Acceptance criteria\n\n1. `isValidPostcode(\"12-3456\")` returns `false`.\n2. `isValidPostcode(\"12-345\")` returns `true`.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-25T10:00:00Z",
+    "updatedAt": "2026-12-09T12:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/134"
+  },
+  {
+    "number": 142,
+    "title": "Remote islands are charged too little",
+    "state": "OPEN",
+    "body": "Deliveries to the islands cost us more than we charge. This builds on the zone table from #130: add an island zone there with a 15.00 surcharge.\n\n**Done when:** island deliveries carry the surcharge.\n\n## Acceptance criteria\n\n1. A parcel of 3 kg to the island zone costs `29.99`.\n2. Other zones do not change.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-16T10:00:00Z",
+    "updatedAt": "2026-12-13T10:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/142"
+  },
+  {
+    "number": 137,
+    "title": "Labels fail for postcodes typed without the dash",
+    "state": "OPEN",
+    "body": "Web orders often have `00950`, and `labelText` throws, so those parcels do not ship. Run the postcode through `normalizePostcode` from #136 before checking it.\n\n**Done when:** a postcode without the dash prints a label.\n\n## Acceptance criteria\n\n1. `labelText({ ..., postcode: \"00950\" })` returns a label with `00-950` on the town line.\n2. A postcode that cannot be read still throws.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-11T10:00:00Z",
+    "updatedAt": "2026-12-13T15:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/137"
+  },
+  {
+    "number": 143,
+    "title": "README: list the price tiers",
+    "state": "OPEN",
+    "body": "Staff ask what each weight costs.\n\n**Done when:** the README lists the price tiers.\n\n## Acceptance criteria\n\n1. The README has a `## Prices` section with the three tiers.\n\n## How to check\n\nRun `grep -q \"## Prices\" README.md`; it must exit 0.\n",
+    "labels": [
+      {
+        "name": "docs"
+      },
+      {
+        "name": "priority:low"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-17T10:00:00Z",
+    "updatedAt": "2026-12-05T11:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/143"
+  },
+  {
+    "number": 138,
+    "title": "Label shows the weight",
+    "state": "OPEN",
+    "body": "The depot weighs parcels again because the label has no weight.\n\n**Done when:** the label shows the weight.\n\n## Acceptance criteria\n\n1. `labelText({ ..., kg: 2.5 })` contains the line `Weight: 2.5 kg`.\n2. Without `kg`, the label is unchanged.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-12T10:00:00Z",
+    "updatedAt": "2026-12-06T16:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/138"
+  },
+  {
+    "number": 136,
+    "title": "Add normalizePostcode(text)",
+    "state": "OPEN",
+    "body": "Postcodes arrive typed in different ways.\n\n**Done when:** `normalizePostcode` returns the `NN-NNN` form.\n\n## Acceptance criteria\n\n1. `normalizePostcode(\"00950\")` returns `\"00-950\"`.\n2. `normalizePostcode(\" 00-950 \")` returns `\"00-950\"`.\n3. `normalizePostcode(\"abc\")` returns `null`.\n\n## How to check\n\nAdd a test to `test/postcode.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "chore"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-10T10:00:00Z",
+    "updatedAt": "2026-12-10T14:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/136"
+  },
+  {
+    "number": 130,
+    "title": "Prices by delivery zone",
+    "state": "OPEN",
+    "body": "The carrier now charges by zone. Add `src/zones.js` with a zone table keyed by the first two postcode digits, and make `price` take the zone.\n\n**Done when:** prices depend on the delivery zone.\n\n## Acceptance criteria\n\n1. `src/zones.js` exports the zone table.\n2. `price(3, \"A\")` returns `14.99`.\n\n## How to check\n\nAdd a test to `test/parcel.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      },
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-21T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/parcel/issues/130"
+  }
+]

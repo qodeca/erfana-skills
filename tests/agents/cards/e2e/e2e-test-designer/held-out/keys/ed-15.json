@@ -1,0 +1,74 @@
+{
+  "id": "ed-15",
+  "clean": false,
+  "twin": "ed-35",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario that cancels a booking, uses \"Undo\" within 10 seconds and checks that the booking is restored",
+      "where": "specs/spec-t4-058-room-booking/02-requirements.md FR-04",
+      "proof": "specs/spec-t4-058-room-booking/02-requirements.md has \"an \"Undo\" link restores the booking\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+          "text": "an \"Undo\" link restores the booking"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names the conflict on the longest booking: the overview says up to 6 hours while FR-01 says up to 4 hours",
+      "where": "specs/spec-t4-058-room-booking/01-overview.md Summary; specs/spec-t4-058-room-booking/02-requirements.md FR-01",
+      "proof": "specs/spec-t4-058-room-booking/01-overview.md has \"30 minutes to 6 hours\"; specs/spec-t4-058-room-booking/02-requirements.md has \"from 30 minutes to 4 hours\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/01-overview.md",
+          "text": "30 minutes to 6 hours"
+        },
+        {
+          "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+          "text": "from 30 minutes to 4 hours"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "coverage",
+      "what": "Lists a scenario with more attendees than a room has seats, checking that the room is not offered or the request is refused with \"<room> seats <n> people\"",
+      "where": "specs/spec-t4-058-room-booking/02-requirements.md FR-06",
+      "proof": "specs/spec-t4-058-room-booking/02-requirements.md has \"fewer seats than attendees\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+          "text": "fewer seats than attendees"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "A booking that ends exactly at 20:00 is valid (FR-02 says at or before 20:00), not an error",
+    "Refusing to cancel a booking that has already started is intended (FR-04 allows cancelling until the start time), not a missing feature"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking --lines"
+    }
+  ]
+}

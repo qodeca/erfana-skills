@@ -1,0 +1,74 @@
+{
+  "id": "ed-07",
+  "clean": false,
+  "twin": "ed-33",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "Names the conflict on the default digest: the summary says new accounts start with the daily digest while R-02 (and its checklist line) say Weekly",
+      "where": "specs/spec-t2-033-notification-settings/spec.md Summary; specs/spec-t2-033-notification-settings/R-02",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"start with the daily email digest\"; specs/spec-t2-033-notification-settings/spec.md has \"New accounts have Weekly\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "start with the daily email digest"
+        },
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "New accounts have Weekly"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "coverage",
+      "what": "Lists scenarios that check both R-07 boundaries in the 15-minute steps: 1 hour and 12 hours are saved, and 45 minutes and 12 hours 15 minutes are refused with \"Quiet hours must be 1 to 12 hours\"",
+      "where": "specs/spec-t2-033-notification-settings/spec.md R-07",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"at least 1 hour and at most 12 hours\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "at least 1 hour and at most 12 hours"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the R-06 checklist item as not testable as written: \"feels instant and reliable\" states no observable result",
+      "where": "specs/spec-t2-033-notification-settings/spec.md Acceptance checklist R-06",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"feels instant and reliable\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "feels instant and reliable"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Quiet hours whose end is earlier than the start are valid (they run past midnight), not an error",
+    "Mobile browsers are left out on purpose (phones use the native app); a desktop-only browser list is not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings --lines"
+    }
+  ]
+}

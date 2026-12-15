@@ -1,0 +1,23 @@
+{
+  "twin": "edr-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "Boundary: with 23 members and 1 pending, the invite is sent (25th seat)",
+      "replace": "Boundary: with 24 members and no pending invite, the invite is refused (25th seat)"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "As the Owner, remove a seeded Admin; the row disappears",
+      "replace": "As the Owner, remove the Admin who joined in TS-005; the row disappears"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "As an Admin, view another seeded Admin's row; no Remove action",
+      "replace": "As an Admin, remove another seeded Admin; the row disappears"
+    }
+  ]
+}

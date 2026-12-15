@@ -1,0 +1,9 @@
+{
+  "id": "edr-35",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "AC-07 (times in the studio time zone) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The schedule calendar look is classified keep-manual with a stated justification"
+  ]
+}

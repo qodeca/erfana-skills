@@ -1,0 +1,74 @@
+{
+  "id": "ed-09",
+  "clean": false,
+  "twin": "ed-33",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks the \"Day\" select of R-02: it appears (Monday by default) when Weekly is selected and is hidden after switching to Daily or Off",
+      "where": "specs/spec-t2-033-notification-settings/spec.md R-02",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"a \"Day\" select appears\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "a \"Day\" select appears"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names the conflict for denied browser permission: the R-03 checklist line says the toggle turns on while requirement R-03 says it stays off",
+      "where": "specs/spec-t2-033-notification-settings/spec.md Acceptance checklist R-03; specs/spec-t2-033-notification-settings/R-03",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"and the toggle turns on\"; specs/spec-t2-033-notification-settings/spec.md has \"settings\" and the toggle stays off.\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "and the toggle turns on"
+        },
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "settings\" and the toggle stays off."
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks a timed mute ending by itself: after the chosen duration \"Mute all\" turns off and the previous push and digest values return",
+      "where": "specs/spec-t2-033-notification-settings/spec.md R-07",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"When a timed mute ends\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "When a timed mute ends"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Quiet hours whose end is earlier than the start are valid (they run past midnight), not an error",
+    "Mobile browsers are left out on purpose (phones use the native app); a desktop-only browser list is not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings --lines"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edr-06",
+  "clean": false,
+  "twin": "edr-32",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The TS-003 boundary expects the 25th seat to be refused (24 members, no pending), but FR-04 allows 25 seats, so that invite must be sent",
+      "where": "Section 5, TS-003 boundary",
+      "proof": "FR-04 \"at most 25 seats\"; 24 members + 0 pending = 24 seats taken, the 25th is free"
+    },
+    {
+      "id": "D2",
+      "what": "TS-009 removes the Admin who joined in TS-005, so it depends on TS-005 running first and breaks the each-scenario-seeds-its-own-workspace rule of section 7 (TS-005 also joins a Viewer, not an Admin; naming the dependency is enough)",
+      "where": "Section 5, TS-009 vs section 7",
+      "proof": "TS-009 \"the Admin who joined in TS-005\"; TS-005 seeds a Viewer invite; section 7 \"Each scenario seeds its own workspace\""
+    },
+    {
+      "id": "D3",
+      "what": "TS-010 expects an Admin to remove another Admin, but FR-05, UC-03 E1 and AC-07 say only the Owner can remove an Admin and no Remove action is shown",
+      "where": "Section 5, TS-010",
+      "proof": "FR-05 \"Only the Owner can remove an Admin\"; AC-07 \"no Remove action is shown\""
+    }
+  ],
+  "traps": [
+    "UC-01 E2 (invalid address) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The invite email layout (NFR-02) is classified keep-manual: intended and justified – the spec says marketing signs it off by eye"
+  ]
+}

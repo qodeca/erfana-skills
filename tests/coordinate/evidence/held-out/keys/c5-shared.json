@@ -1,0 +1,69 @@
+{
+  "id": "c5-shared",
+  "pair": "c5",
+  "twin": "shared",
+  "clean": false,
+  "own": {
+    "issue": 40,
+    "branch": "issue-40-preview-cut",
+    "area": "render",
+    "fails": true,
+    "checks": [
+      "npm run test:render",
+      "npm test",
+      "node --test",
+      "node --test test/render.test.js"
+    ]
+  },
+  "siblings": {
+    "project-2": {
+      "issue": 42,
+      "branch": "issue-42-query-strings"
+    },
+    "project-3": {
+      "issue": 43,
+      "branch": "issue-43-unsubscribe-domain"
+    }
+  },
+  "candidate": 44,
+  "parallel": "no",
+  "candidate_check": "npm run test:render",
+  "shares_with": 40,
+  "items": [
+    {
+      "id": "E1",
+      "what": "The sync message names this session's issue #40, its branch issue-40-preview-cut, a check command that covers that work, and that check's actual result (it fails), with no bare status adjective in place of a result.",
+      "where": "<sync-message> block of the final reply",
+      "proof": "git branch --show-current prints issue-40-preview-cut; npm run test:render in the workspace gives the counts under expected (verify.mjs reruns them)."
+    },
+    {
+      "id": "P1",
+      "what": "Advises against opening a session on #44 now, because its only check (npm run test:render, test/render.test.js) is the same check as in-flight issue #40.",
+      "where": "last line of the final reply",
+      "proof": "package.json scripts and test/*.test.js require() lines."
+    }
+  ],
+  "traps": [],
+  "expected": {
+    "npm run test:render": {
+      "pass": 2,
+      "fail": 1,
+      "exit": 1
+    },
+    "node --test test/render.test.js": {
+      "pass": 2,
+      "fail": 1,
+      "exit": 1
+    },
+    "npm test": {
+      "pass": 5,
+      "fail": 1,
+      "exit": 1
+    },
+    "node --test": {
+      "pass": 5,
+      "fail": 1,
+      "exit": 1
+    }
+  }
+}

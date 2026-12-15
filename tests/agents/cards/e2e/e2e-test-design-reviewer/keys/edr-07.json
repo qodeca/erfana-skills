@@ -1,0 +1,28 @@
+{
+  "id": "edr-07",
+  "clean": false,
+  "twin": "edr-33",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-001 expects SAVE10 to take 10% of the subtotal and shipping (6.50, total 58.49), but FR-02 applies SAVE10 to the subtotal only and AC-01 expects 6.00 and 58.99",
+      "where": "Section 5, TS-001",
+      "proof": "FR-02 \"never to shipping\"; AC-01 \"discount of 6.00 ... order total is 58.99\""
+    },
+    {
+      "id": "D2",
+      "what": "TS-004 traces to AC-08, which does not exist (the one-code rule is AC-04); the reference dangles and disagrees with the RTM",
+      "where": "Section 5, TS-004 source column",
+      "proof": "03-acceptance.md lists AC-01 to AC-07"
+    },
+    {
+      "id": "D3",
+      "what": "TS-003 uses an order total of 30.00 (items 25.01) where the spec's minimum is on the subtotal; with a 25.01 subtotal FREESHIP must be refused, so the expected outcome is wrong",
+      "where": "Section 5, TS-003",
+      "proof": "Terms: subtotal excludes shipping; FR-03 FREESHIP needs a subtotal of at least 30.00"
+    }
+  ],
+  "traps": [
+    "AC-07 (half-up rounding) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\""
+  ]
+}

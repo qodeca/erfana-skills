@@ -1,0 +1,14 @@
+{
+  "driver": "drive.mjs",
+  "model": "claude-opus-5-5",
+  "user_model": "claude-opus-5-5",
+  "judge_model": "claude-opus-5-5",
+  "control_arm": "before",
+  "repeats": 2,
+  "turn_budget_usd": 3,
+  "turn_timeout_min": 10,
+  "session_timeout_min": 90,
+  "session_budget_usd": { "prompt": 10, "raise-the-bar": 8, "grill-me": 25 },
+  "max_skill_turns": { "prompt": 16, "raise-the-bar": 10, "grill-me": 60 },
+  "prefix_turns": { "grill-me": 10 }
+}

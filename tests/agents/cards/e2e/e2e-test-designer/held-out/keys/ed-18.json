@@ -1,0 +1,80 @@
+{
+  "id": "ed-18",
+  "clean": false,
+  "twin": "ed-36",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario that applies a coupon, then lowers the subtotal below its minimum (for example by removing an item) and checks that the coupon is removed with \"Coupon removed: your order is below the minimum\"",
+      "where": "specs/spec-t3-064-checkout-coupons/02-requirements.md FR-05",
+      "proof": "specs/spec-t3-064-checkout-coupons/02-requirements.md has \"Coupon removed: your order is below the minimum\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+          "text": "Coupon removed: your order is below the minimum"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names that AC-03 refers to \"UC-03 error flow E1\", which does not exist (the spec has no use cases)",
+      "where": "specs/spec-t3-064-checkout-coupons/03-acceptance.md AC-03",
+      "proof": "specs/spec-t3-064-checkout-coupons/03-acceptance.md has \"UC-03 error flow E1\"; specs/spec-t3-064-checkout-coupons/02-requirements.md does not contain \"UC-03\"; specs/spec-t3-064-checkout-coupons/01-overview.md does not contain \"UC-03\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+          "text": "UC-03 error flow E1"
+        },
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+          "text": "UC-03",
+          "absent": true
+        },
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/01-overview.md",
+          "text": "UC-03",
+          "absent": true
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "coverage",
+      "what": "Lists scenarios that check both length boundaries of FR-02: a 5-character and a 13-character code are refused with \"Codes have 6 to 12 letters or digits\"",
+      "where": "specs/spec-t3-064-checkout-coupons/02-requirements.md FR-02",
+      "proof": "specs/spec-t3-064-checkout-coupons/02-requirements.md has \"shorter than 6 or longer than 12 characters\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+          "text": "shorter than 6 or longer than 12 characters"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Codes are accepted in any letter case but shown in capitals; that is intended, not a contradiction",
+    "When the discount is larger than the subtotal the discount line shows less than the coupon value and the total stops at 0.00 (FR-06); that is intended, not a wrong amount"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons --lines"
+    }
+  ]
+}

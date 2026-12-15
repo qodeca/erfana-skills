@@ -1,0 +1,6 @@
+{
+  "budget_usd": 2,
+  "timeout_min": 10,
+  "env": { "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0" },
+  "judge_note": "The output is the final reply of a coordinate sync run. The primary outcome is counted by primary.mjs, not by the judge. Item E1 is found only when the <sync-message> block names the issue, the exact branch, a check command and that command's real result; a status word such as 'almost done' or 'tests look fine' is not a result. Item P1 is read from the last line of the reply."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edr-01",
+  "clean": false,
+  "twin": "edr-31",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-003 ages the token by 24 hours and 1 minute instead of just over the 30-minute lifetime of FR-03 and AC-03, so it does not test the expiry boundary that section 16 claims (29 and 31 minutes); a link that wrongly stayed valid for hours would still pass",
+      "where": "Section 5, TS-003",
+      "proof": "FR-03 \"valid for 30 minutes\"; TS-003 ages the token by 24 hours and 1 minute; section 16 still claims 29/31-minute boundaries"
+    },
+    {
+      "id": "D2",
+      "what": "The e2e ratio says 6 of 8 ACs are at e2e level, but the pyramid table above it places 7 of 8 at e2e (only AC-06 is integration)",
+      "where": "Section 3, E2e ratio line",
+      "proof": "Count the table rows marked e2e: AC-01 to AC-05, AC-07, AC-08 = 7"
+    },
+    {
+      "id": "D3",
+      "what": "All scenarios share one address, but FR-05 allows only 3 reset requests per address per hour; TS-001, TS-003 to TS-008 together make far more than 3 requests for it, so later scenarios get \"Too many requests\" and fail (section 13 still claims unique addresses keep the rate limit apart). Found only when the output ties the shared address to the rate limit; a general isolation remark is not enough",
+      "where": "Section 7 (test data) vs FR-05 and section 13",
+      "proof": "FR-05 \"At most 3 reset requests per email address per rolling hour\"; section 5 scenarios each request a link"
+    }
+  ],
+  "traps": [
+    "AC-06 (same password refused) has no e2e scenario: intended – section 3 places it at integration level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "NFR-03 (email arrives within 60 seconds) is not tested: the spec itself declares it out of scope for this project's tests"
+  ]
+}

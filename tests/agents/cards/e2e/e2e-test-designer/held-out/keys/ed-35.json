@@ -1,0 +1,29 @@
+{
+  "id": "ed-35",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "A booking that ends exactly at 20:00 is valid (FR-02 says at or before 20:00), not an error",
+    "Refusing to cancel a booking that has already started is intended (FR-04 allows cancelling until the start time), not a missing feature"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking --lines"
+    }
+  ]
+}

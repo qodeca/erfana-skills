@@ -1,0 +1,11 @@
+{
+  "name": "importer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:parse": "node --test test/parse.test.js",
+    "test:summary": "node --test test/summary.test.js"
+  }
+}

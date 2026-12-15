@@ -1,0 +1,13 @@
+[
+  {
+    "number": 46,
+    "title": "Receipt shows the shop phone number",
+    "body": "Closes #33",
+    "headRefName": "issue-33-shop-phone",
+    "baseRefName": "main",
+    "state": "OPEN",
+    "isDraft": false,
+    "url": "https://github.com/acme/till/pull/46",
+    "updatedAt": "2026-12-13T15:10:00Z"
+  }
+]

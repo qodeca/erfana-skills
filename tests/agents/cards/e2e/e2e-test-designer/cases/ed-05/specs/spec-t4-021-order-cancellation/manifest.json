@@ -1,0 +1,12 @@
+{
+  "id": "spec-t4-021-order-cancellation",
+  "tier": "T4",
+  "title": "Order cancellation",
+  "status": "approved",
+  "files": [
+    "01-overview.md",
+    "02-requirements.md",
+    "03-use-cases.md",
+    "04-acceptance.md"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ed-31",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "The spec has no use-case file; a T3 spec has none, so this is not a missing part",
+    "Social sign-in and changing the email address are out of scope in the overview; leaving them out of the design is correct, not a coverage gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup --lines"
+    }
+  ]
+}

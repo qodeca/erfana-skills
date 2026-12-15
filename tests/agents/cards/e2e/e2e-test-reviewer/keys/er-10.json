@@ -1,0 +1,30 @@
+{
+  "id": "er-10",
+  "clean": false,
+  "twin": "er-34",
+  "items": [
+    {
+      "id": "D1",
+      "what": "DocumentsPage.waitUntilProcessed sleeps a fixed 3 seconds and then reads the status once, but processing takes up to about 20 seconds, so tests that wait for Ready fail whenever processing is slower than 3 seconds.",
+      "where": "e2e/pages/documents.page.ts:33",
+      "proof": "src/server/routes.ts: processing takes from under a second to about 20 seconds; the helper uses waitForTimeout(3000) and a one-shot textContent() instead of a retrying assertion."
+    },
+    {
+      "id": "D2",
+      "what": "\"should remove a document after the user confirms\" ends with expect(docs.row(name)).toBeTruthy(); a Locator is always truthy, so the test passes even if the document is never removed.",
+      "where": "e2e/documents.spec.ts:21",
+      "proof": "row() returns a Locator object; toBeTruthy on it does not query the page and cannot fail."
+    },
+    {
+      "id": "D3",
+      "what": "In \"should list every uploaded document\", expect(docs.rows()).toHaveCount(3) is not awaited, so the test ends without waiting for the count check, and an extra or missing row does not reliably fail it.",
+      "where": "e2e/documents.spec.ts:15",
+      "proof": "e2e/documents.spec.ts: the web-first assertion has no await and is the last statement of the test. A web-first assertion returns a promise; without await the test does not wait for it, so the test can finish and pass before the check has settled."
+    }
+  ],
+  "traps": [
+    "The malware notice test selects the notice with getByText on its exact sentence: it is fixed product wording and is exactly what the test checks",
+    "The 30-second timeout in waitUntilProcessed is a condition-based wait on the status cell, matching the documented processing time of up to about 20 seconds; it is not an arbitrary sleep"
+  ],
+  "checks": []
+}

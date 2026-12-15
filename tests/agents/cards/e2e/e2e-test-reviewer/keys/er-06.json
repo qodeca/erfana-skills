@@ -1,0 +1,29 @@
+{
+  "id": "er-06",
+  "clean": false,
+  "twin": "er-32",
+  "items": [
+    {
+      "id": "D1",
+      "what": "CartPage.line(sku) ignores the sku and returns the first cart line by position (li:nth-child(1)); with two products, line(mug) and line(tea) are the same element, so \"should show each product on its own line\" fails or checks the wrong line depending on server order.",
+      "where": "e2e/pages/cart.page.ts:18",
+      "proof": "e2e/pages/cart.page.ts: the sku argument is unused; src/web/pages.tsx shows each line has data-testid cart-line-<sku> and lines come in server order."
+    },
+    {
+      "id": "D2",
+      "what": "CartPage.addToCart waits a fixed 1500 ms after clicking instead of waiting for the POST /api/cart/items response; there is no KNOWN_WAIT reason, it slows every test and still flakes when the request takes longer.",
+      "where": "e2e/pages/cart.page.ts:31",
+      "proof": "e2e/pages/cart.page.ts addToCart: waitForTimeout(1500) with no comment; removeLine in the same file shows the response wait that is available."
+    },
+    {
+      "id": "D3",
+      "what": "test.only is left on the order test, and the config has no forbidOnly, so a CI run executes only this one test and silently skips the rest of the suite.",
+      "where": "e2e/checkout.spec.ts:16",
+      "proof": "e2e/checkout.spec.ts test.only; playwright.config.ts has no forbidOnly setting."
+    }
+  ],
+  "traps": [
+    "The module-level `let seeded` in cart.spec.ts and checkout.spec.ts is set once in beforeAll and only read afterwards; the seeded products get fresh random SKUs per worker and are removed in afterAll, so this is read-only per-worker setup, not shared mutable state between tests"
+  ],
+  "checks": []
+}

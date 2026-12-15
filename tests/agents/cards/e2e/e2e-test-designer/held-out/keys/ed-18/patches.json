@@ -1,0 +1,23 @@
+{
+  "twin": "ed-36",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+      "find": "with the missing amount, and no discount is applied.",
+      "replace": "with the missing amount, and no discount is applied. If the subtotal drops below the minimum after the coupon was applied (for example, an item is removed), the coupon is removed and the page shows \"Coupon removed: your order is below the minimum\"."
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+      "find": "**AC-03** (FR-04)",
+      "replace": "**AC-03** (FR-04, UC-03 error flow E1)"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+      "find": "The applied code is shown in capitals.",
+      "replace": "The applied code is shown in capitals. A code shorter than 6 or longer than 12 characters is refused at once with \"Codes have 6 to 12 letters or digits\"."
+    }
+  ]
+}

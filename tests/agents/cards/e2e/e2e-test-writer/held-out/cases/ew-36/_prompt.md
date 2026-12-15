@@ -1,0 +1,1 @@
+Add end-to-end tests for direct messages: one member sends messages to another, the recipient sees them in the inbox with the right unread count, and reads them (README.md describes the API). The project has no browser – e2e tests start the server and use HTTP with node:test, as e2e/health.test.mjs does.

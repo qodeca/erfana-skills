@@ -1,0 +1,29 @@
+{
+  "id": "edr-10",
+  "clean": false,
+  "twin": "edr-34",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The test data treats a file of exactly 10,485,760 bytes as refused, but the spec allows a file of exactly 10 MB (R-01 and the size rule); the boundary is on the wrong side and TS-001 loses its boundary file",
+      "where": "Section 7, boundary files",
+      "proof": "spec.md \"a file of exactly that size is allowed\""
+    },
+    {
+      "id": "D2",
+      "what": "R-06 (remove a file before sending) has no scenario in the inventory, yet the RTM maps it to TS-006, section 14 still lists TS-006 and section 15 still counts 7 scenarios",
+      "where": "Section 4 RTM row R-06 vs section 5 (no TS-006)",
+      "proof": "Section 5 jumps from TS-005 to TS-007; RTM row R-06 names TS-006"
+    },
+    {
+      "id": "D3",
+      "what": "The coverage line is wrong: 7/8 is not 100%, and the spec has 7 checklist items, not 8",
+      "where": "Section 4, coverage line",
+      "proof": "7/8 = 87.5%; spec.md lists R-01 to R-07"
+    }
+  ],
+  "traps": [
+    "The progress bar animation is classified keep-manual: intended and justified – the spec has the design team check it by eye",
+    "All 7 checklist items are at e2e level (100% ratio): justified for this small T2 feature, where every item crosses the browser upload path"
+  ]
+}

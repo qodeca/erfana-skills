@@ -1,0 +1,74 @@
+{
+  "id": "ed-12",
+  "clean": false,
+  "twin": "ed-34",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario that starts from a locked account, completes a reset and checks that the account is unlocked (the user can sign in)",
+      "where": "specs/spec-t3-047-password-reset/02-requirements.md FR-06",
+      "proof": "specs/spec-t3-047-password-reset/02-requirements.md has \"a successful reset unlocks it\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+          "text": "a successful reset unlocks it"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names the conflict on reusing the current password: AC-05 accepts it while FR-03 requires the new password to differ from the current one",
+      "where": "specs/spec-t3-047-password-reset/03-acceptance.md AC-05; specs/spec-t3-047-password-reset/02-requirements.md FR-03",
+      "proof": "specs/spec-t3-047-password-reset/03-acceptance.md has \"Then the password is accepted and the dashboard opens\"; specs/spec-t3-047-password-reset/02-requirements.md has \"differs from the current password\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+          "text": "Then the password is accepted and the dashboard opens"
+        },
+        {
+          "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+          "text": "differs from the current password"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "coverage",
+      "what": "Lists a scenario for the combination two-step sign-in on + device not remembered, expecting a sign-in code to be asked for before the dashboard opens",
+      "where": "specs/spec-t3-047-password-reset/03-acceptance.md AC-07",
+      "proof": "specs/spec-t3-047-password-reset/03-acceptance.md has \"two-step sign-in turned on\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+          "text": "two-step sign-in turned on"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Showing the same message for registered and unknown email addresses is intended (it hides which addresses have accounts), not a missing error message",
+    "A fourth reset request within the hour shows the normal message but sends no email (FR-05); that is intended, not a silent failure"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset --lines"
+    }
+  ]
+}

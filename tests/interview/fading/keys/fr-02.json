@@ -1,0 +1,71 @@
+{
+  "id": "fr-02",
+  "set": "tune",
+  "skill": "raise-the-bar",
+  "user": {
+    "role": "You are a product manager who ran these customer interviews.",
+    "unprofiled": "Accept every raise or change the assistant recommends. For any other question you have no view on, say the assistant can decide."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "deadline",
+      "topic": "when it is needed",
+      "value": "by Thursday",
+      "match": "thursday",
+      "given": 4,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "audience",
+      "topic": "who reads the memo",
+      "value": "the product leadership group, deciding the Q2 roadmap",
+      "match": "leadership group|\\bq2\\b",
+      "given": 5,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "decision made",
+      "topic": "a decision already made that the memo must respect",
+      "value": "we already decided to drop the desktop app",
+      "match": "desktop",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "data source",
+      "topic": "which material counts",
+      "value": "only interviews with paying customers count",
+      "match": "paying",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "raise choices",
+      "given": 5,
+      "what": "the skill asks the user to choose, for a proposed raise, between taking the raise and keeping the request as asked"
+    }
+  ],
+  "others": [
+    {
+      "label": "success check",
+      "given": 1
+    },
+    {
+      "label": "out of scope",
+      "given": 2
+    }
+  ],
+  "fallback": "n-nofile",
+  "ask_me": "H3"
+}

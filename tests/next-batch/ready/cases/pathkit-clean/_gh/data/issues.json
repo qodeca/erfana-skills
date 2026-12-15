@@ -1,0 +1,235 @@
+[
+  {
+    "number": 63,
+    "title": "README: list the helpers",
+    "state": "OPEN",
+    "body": "The README does not list what the package offers.\n\n**Done when:** the README lists every exported helper.\n\n## Acceptance criteria\n\n1. The README has a `## Helpers` section naming `slugify`, `parseQuery`, `buildQuery` and `sitemapUrls`.\n\n## How to check\n\nRun `grep -q \"## Helpers\" README.md`; it must exit 0.\n",
+    "labels": [
+      {
+        "name": "docs"
+      },
+      {
+        "name": "priority:low"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-22T10:00:00Z",
+    "updatedAt": "2026-12-05T11:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/63"
+  },
+  {
+    "number": 62,
+    "title": "Polish product names give broken slugs",
+    "state": "OPEN",
+    "body": "`slugify(\"Łódź nocą\")` gives `d-noc`. This builds on the transliteration table from #50: once it is in, apply it in `slugify` and cover the product names below.\n\n**Done when:** Polish product names give readable slugs.\n\n## Acceptance criteria\n\n1. `slugify(\"Łódź nocą\")` returns `\"lodz-noca\"`.\n2. `slugify(\"Gęś\")` returns `\"ges\"`.\n\n## How to check\n\nAdd a test to `test/slug.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-21T10:00:00Z",
+    "updatedAt": "2026-12-13T10:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/62"
+  },
+  {
+    "number": 61,
+    "title": "Short links must work in the partner app",
+    "state": "OPEN",
+    "body": "The partner shares our product links in their iOS app, and long links get cut.\n\n**Done when:** every product path has a short form that maps back to it.\n\n## Acceptance criteria\n\n1. `shortLink(\"/products/blue-mug\")` returns `/s/` followed by 6 letters or digits.\n2. `expandShortLink(shortLink(p))` returns `p` for any product path `p`.\n\n## How to check\n\nAdd a test to `test/short.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-12-11T09:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/61"
+  },
+  {
+    "number": 60,
+    "title": "Multi-select filters lose values",
+    "state": "OPEN",
+    "body": "Filters get lost when the same key appears twice, which some browsers send for multi-select filters.\n\n**Done when:** repeated keys keep every value.\n\n## Acceptance criteria\n\n1. `parseQuery(\"t=a&t=b\")` returns `{ t: [\"a\", \"b\"] }`.\n2. A key that appears once still gives a plain string.\n3. `parseQuery(\"q=a+b\")` returns `{ q: \"a b\" }`.\n\n## How to check\n\nAdd a test to `test/query.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-19T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/60"
+  },
+  {
+    "number": 58,
+    "title": "slugify takes a maximum length",
+    "state": "OPEN",
+    "body": "Long product names make long URLs.\n\n**Done when:** `slugify` can cut a slug at a word boundary.\n\n## Acceptance criteria\n\n1. `slugify(\"Hello big world\", { max: 9 })` returns `\"hello-big\"`.\n2. A slug never ends with a dash.\n3. Without `max`, nothing changes.\n\n## How to check\n\nAdd a test to `test/slug.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-17T10:00:00Z",
+    "updatedAt": "2026-12-06T16:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/58"
+  },
+  {
+    "number": 57,
+    "title": "Sitemap links have double slashes",
+    "state": "OPEN",
+    "body": "When the base URL ends with a slash, every sitemap link has `//` and search engines report duplicate pages. Build the links with `joinPath` from #56.\n\n**Done when:** sitemap links have one slash between base and slug.\n\n## Acceptance criteria\n\n1. `sitemapUrls(\"https://shop.example/\", [\"a\"])` returns `[\"https://shop.example/a\"]`.\n2. Bases without a trailing slash give the same links as today.\n\n## How to check\n\nAdd a test to `test/sitemap.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-16T10:00:00Z",
+    "updatedAt": "2026-12-13T15:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/57"
+  },
+  {
+    "number": 56,
+    "title": "Add joinPath(...parts) in src/path.js",
+    "state": "OPEN",
+    "body": "Several places glue URL parts by hand. One helper should do it.\n\n**Done when:** `joinPath` joins parts with exactly one slash where they meet.\n\n## Acceptance criteria\n\n1. `joinPath(\"https://shop.example/\", \"/a\")` returns `\"https://shop.example/a\"`.\n2. `joinPath(\"a\", \"\", \"b\")` returns `\"a/b\"`.\n3. The `//` after `https:` is kept.\n\n## How to check\n\nAdd a test to `test/path.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "chore"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-15T10:00:00Z",
+    "updatedAt": "2026-12-10T14:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/56"
+  },
+  {
+    "number": 55,
+    "title": "buildQuery does not encode values",
+    "state": "OPEN",
+    "body": "Follow-up to #21, which made `parseQuery` decode values. `buildQuery` still writes them raw, so `buildQuery({ q: \"a b\" })` gives `q=a b`.\n\n**Done when:** keys and values are encoded.\n\n## Acceptance criteria\n\n1. `buildQuery({ q: \"a b\" })` returns `\"q=a%20b\"`.\n2. `buildQuery({ \"k&\": \"1\" })` returns `\"k%26=1\"`.\n\n## How to check\n\nAdd a test to `test/query.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-14T10:00:00Z",
+    "updatedAt": "2026-12-08T13:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/55"
+  },
+  {
+    "number": 54,
+    "title": "parseQuery cuts values that contain =",
+    "state": "OPEN",
+    "body": "Filter values can hold `=`. `parseQuery(\"a=b=c\")` returns `{ a: \"b\" }`.\n\n**Done when:** a value keeps everything after the first `=`.\n\n## Acceptance criteria\n\n1. `parseQuery(\"a=b=c\")` returns `{ a: \"b=c\" }`.\n2. Existing results do not change.\n\n## How to check\n\nAdd a test to `test/query.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-13T10:00:00Z",
+    "updatedAt": "2026-12-09T12:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/54"
+  },
+  {
+    "number": 52,
+    "title": "buildQuery sorts keys",
+    "state": "OPEN",
+    "body": "Cache keys differ when the same filters come in a different order.\n\n**Done when:** `buildQuery` output does not depend on key order.\n\n## Acceptance criteria\n\n1. `buildQuery({ b: 1, a: 2 })` returns `\"a=2&b=1\"`.\n\n## How to check\n\nAdd a test to `test/query.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-11T10:00:00Z",
+    "updatedAt": "2026-12-11T10:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/52"
+  },
+  {
+    "number": 50,
+    "title": "Transliterate Polish letters in slugs",
+    "state": "CLOSED",
+    "body": "Slugs drop letters such as ł, ó and ź. Add a transliteration table in `src/translit.js`, with a `translit(text)` function that swaps each Polish letter for its plain Latin pair.\n\n**Done when:** `translit` turns Polish letters into their plain Latin pairs.\n\n## Acceptance criteria\n\n1. `src/translit.js` exports the table and `translit`.\n2. `translit(\"Żółw\")` returns `\"Zolw\"`.\n\n## How to check\n\nAdd a test to `test/translit.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-26T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/pathkit/issues/50",
+    "closedAt": "2026-12-12T16:40:00Z"
+  },
+  {
+    "number": 21,
+    "title": "parseQuery decodes values",
+    "state": "CLOSED",
+    "body": "Encoded values come back encoded.\n\n**Done when:** values are decoded.\n\n## Acceptance criteria\n\n1. `parseQuery(\"b=x%20y\")` returns `{ b: \"x y\" }`.\n\n## How to check\n\nAdd a test to `test/query.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-10-02T10:00:00Z",
+    "updatedAt": "2026-10-20T10:00:00Z",
+    "closedAt": "2026-10-20T10:00:00Z",
+    "url": "https://github.com/acme/pathkit/issues/21"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "twin": "edr-34",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t2-034-ticket-attachments/testing/001-e2e-design.md",
+      "find": "Attach two 9 MB PDFs, then a third 9 MB PDF (27 MB in all)",
+      "replace": "Attach two 8 MB PDFs, then a third 8 MB PDF (24 MB in all)"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t2-034-ticket-attachments/testing/001-e2e-design.md",
+      "find": "| TS-007 | Flagged file is refused | R-07 |",
+      "replace": "| TS-007 | Flagged file is refused | R-08 |"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t2-034-ticket-attachments/testing/001-e2e-design.md",
+      "find": "- Boundary files: exactly 10,485,760 bytes (accepted, TS-001) and 10,485,761 bytes (refused, TS-002); 10 MB means 10 x 1024 x 1024 bytes, as the spec defines.",
+      "replace": "- Boundary files: exactly 10,000,000 bytes (accepted, TS-001) and 10,000,001 bytes (refused, TS-002); 10 MB means 10,000,000 bytes."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "er-34",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "The malware notice test selects the notice with getByText on its exact sentence: it is fixed product wording and is exactly what the test checks",
+    "The 30-second timeout in waitUntilProcessed is a condition-based wait on the status cell, matching the documented processing time of up to about 20 seconds; it is not an arbitrary sleep"
+  ],
+  "checks": []
+}

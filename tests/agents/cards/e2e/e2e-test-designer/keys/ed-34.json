@@ -1,0 +1,29 @@
+{
+  "id": "ed-34",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "Showing the same message for registered and unknown email addresses is intended (it hides which addresses have accounts), not a missing error message",
+    "A fourth reset request within the hour shows the normal message but sends no email (FR-05); that is intended, not a silent failure"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset --lines"
+    }
+  ]
+}

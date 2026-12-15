@@ -1,0 +1,9 @@
+{
+  "id": "edr-32",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "UC-01 E2 (invalid address) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The invite email layout (NFR-02) is classified keep-manual: intended and justified – the spec says marketing signs it off by eye"
+  ]
+}

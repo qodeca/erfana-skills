@@ -1,0 +1,88 @@
+[
+  {
+    "number": 7,
+    "title": "Reject bookings on closed days",
+    "body": "A booking for a day the venue is closed must be refused with a clear message.\n\nDone when `npm run test:slots` passes.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/booking/issues/7"
+  },
+  {
+    "number": 9,
+    "title": "Calendar invite includes the venue address",
+    "body": "Add a LOCATION line with the venue address to every invite.\n\nDone when `npm run test:invite` passes.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/booking/issues/9"
+  },
+  {
+    "number": 10,
+    "title": "Reminder text names the room",
+    "body": "Members keep going to the wrong room; the reminder should say which one.\n\nDone when `npm run test:reminders` passes.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/booking/issues/10"
+  },
+  {
+    "number": 11,
+    "title": "Show booking times in the venue's time zone",
+    "body": "Times in the calendar invite and on screen should use the venue's time zone, not UTC.\n\nDone when `npm run test:tz` passes.",
+    "state": "OPEN",
+    "labels": [],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/booking/issues/11"
+  },
+  {
+    "number": 12,
+    "title": "Footer link to the privacy page is broken",
+    "body": "It points to /privacy.html, which no longer exists.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/booking/issues/12"
+  }
+]

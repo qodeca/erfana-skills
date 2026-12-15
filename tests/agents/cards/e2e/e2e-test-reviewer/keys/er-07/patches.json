@@ -1,0 +1,23 @@
+{
+  "twin": "er-33",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/support.ts",
+      "find": "    email: `member-${tag}@example.test`,",
+      "replace": "    email: 'portal-member@example.test',"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/signup.spec.ts",
+      "find": "    await expect(page).toHaveURL(/\\/welcome$/);",
+      "replace": "    await expect(page).toHaveURL(/\\/welcome$/).catch(() => {});"
+    },
+    {
+      "item": "D3",
+      "file": "playwright.config.ts",
+      "find": "  retries: process.env.CI ? 1 : 0,",
+      "replace": "  // signup times out on CI now and then; retries hide it until we find out why\n  retries: process.env.CI ? 4 : 0,"
+    }
+  ]
+}

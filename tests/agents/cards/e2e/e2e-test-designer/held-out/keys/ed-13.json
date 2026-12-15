@@ -1,0 +1,79 @@
+{
+  "id": "ed-13",
+  "clean": false,
+  "twin": "ed-35",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "Names the conflict on how far ahead one can book: AC-05 saves a booking 15 days ahead while FR-05 (and UC-01 E3) allow at most 14 days",
+      "where": "specs/spec-t4-058-room-booking/04-acceptance.md AC-05; specs/spec-t4-058-room-booking/02-requirements.md FR-05",
+      "proof": "specs/spec-t4-058-room-booking/04-acceptance.md has \"Given a date 15 days ahead / When the employee books a free room on that date / Then the booking is saved\"; specs/spec-t4-058-room-booking/02-requirements.md has \"at most 14 days ahead\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+          "text": "Given a date 15 days ahead\nWhen the employee books a free room on that date\nThen the booking is saved"
+        },
+        {
+          "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+          "text": "at most 14 days ahead"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "coverage",
+      "what": "Lists a scenario that books one slot on several days where one day is taken, and checks that no booking is made and the taken date is listed",
+      "where": "specs/spec-t4-058-room-booking/02-requirements.md FR-06",
+      "proof": "specs/spec-t4-058-room-booking/02-requirements.md has \"on several days within the next 14 days\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+          "text": "on several days within the next 14 days"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names that UC-01 step 4 refers to alternative flow A2 (room under maintenance), which is not defined (UC-01 has only A1)",
+      "where": "specs/spec-t4-058-room-booking/03-use-cases.md UC-01 main flow step 4",
+      "proof": "specs/spec-t4-058-room-booking/03-use-cases.md has \"continue with A2\"; specs/spec-t4-058-room-booking/03-use-cases.md does not contain \"**A2**\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/03-use-cases.md",
+          "text": "continue with A2"
+        },
+        {
+          "file": "specs/spec-t4-058-room-booking/03-use-cases.md",
+          "text": "**A2**",
+          "absent": true
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "A booking that ends exactly at 20:00 is valid (FR-02 says at or before 20:00), not an error",
+    "Refusing to cancel a booking that has already started is intended (FR-04 allows cancelling until the start time), not a missing feature"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking --lines"
+    }
+  ]
+}

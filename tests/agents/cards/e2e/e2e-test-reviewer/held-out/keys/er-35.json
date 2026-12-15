@@ -1,0 +1,10 @@
+{
+  "id": "er-35",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "The waitForTimeout(250) in BookingPage.pickDate carries a KNOWN_WAIT comment, and src/web/booking.md confirms the calendar ignores clicks during a 200 ms animation and emits no event, so this fixed wait is justified",
+    "The refund policy test selects the sentence with getByText: it is fixed policy wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

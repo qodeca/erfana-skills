@@ -1,0 +1,23 @@
+{
+  "twin": "er-31",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/pages/notes.page.ts",
+      "find": "    this.page.once('dialog', dialog => dialog.accept());\n    await this.item(title).getByTestId('delete-note').click();",
+      "replace": "    await this.item(title).getByTestId('delete-note').click();\n    this.page.once('dialog', dialog => dialog.accept());"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/pages/notes.page.ts",
+      "find": "      this.page.waitForResponse(r => r.url().endsWith('/api/notes') && r.request().method() === 'POST'),",
+      "replace": "      this.page.waitForResponse('**/api/note'),"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/notes.spec.ts",
+      "find": "  test('should remove a note after the user confirms', async ({ notes }) => {",
+      "replace": "  test.skip('should remove a note after the user confirms', async ({ notes }) => {"
+    }
+  ]
+}

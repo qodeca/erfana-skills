@@ -1,0 +1,23 @@
+{
+  "twin": "edr-31",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-012-password-reset/testing/001-e2e-design.md",
+      "find": "Request a link, age the token by 31 minutes, open the link",
+      "replace": "Request a link, age the token by 24 hours and 1 minute, open the link"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-012-password-reset/testing/001-e2e-design.md",
+      "find": "**E2e ratio:** 7 of 8 ACs at e2e level = 88%",
+      "replace": "**E2e ratio:** 6 of 8 ACs at e2e level = 75%"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-012-password-reset/testing/001-e2e-design.md",
+      "find": "Each scenario creates its own user through the seeding API with a unique address (`reset-{run id}-{scenario}@example.test`), so the per-address rate limit of FR-05 never spans scenarios.",
+      "replace": "All scenarios share one seeded user, `reset-user@example.test`, created once before the run."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "twin": "edr-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "Seed an invite sent 7 days and 1 minute ago, open its link",
+      "replace": "Seed an invite sent 3 days and 1 minute ago, open its link"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "| TS-006 | Invite opened while signed in as someone else | UC-02 A1 | P2 | Seed an invite, sign in as another user, open the link; \"This invite is for {address}\" with Switch account |",
+      "replace": "| TS-006 | Invitee declines the invite | UC-02 A1 | P2 | Seed an invite, open the link, press Decline; the invite disappears from the Pending list |"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "As an Admin, invite a new address as Editor; the list shows it Pending with role Editor",
+      "replace": "As an Admin, invite a new address as Member; the list shows it Pending with role Member"
+    }
+  ]
+}

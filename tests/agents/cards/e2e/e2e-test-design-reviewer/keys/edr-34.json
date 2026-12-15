@@ -1,0 +1,9 @@
+{
+  "id": "edr-34",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "The progress bar animation is classified keep-manual: intended and justified – the spec has the design team check it by eye",
+    "All 7 checklist items are at e2e level (100% ratio): justified for this small T2 feature, where every item crosses the browser upload path"
+  ]
+}

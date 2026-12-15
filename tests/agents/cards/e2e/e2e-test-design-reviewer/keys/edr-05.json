@@ -1,0 +1,29 @@
+{
+  "id": "edr-05",
+  "clean": false,
+  "twin": "edr-32",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-007 expects an invite sent 3 days ago to be expired, but FR-03 sets expiry at 7 days, so a 3-day-old invite is still valid",
+      "where": "Section 5, TS-007",
+      "proof": "FR-03 \"expires 7 days after it is sent\"; TS-007 seeds 3 days and 1 minute"
+    },
+    {
+      "id": "D2",
+      "what": "TS-006 claims UC-02 A1 but tests a Decline action the spec never defines; the real UC-02 A1 flow (signed in as someone else, \"This invite is for {address}\") has no scenario. Either half counts: TS-006 tests a Decline action the spec does not define, or UC-02 A1 is left without a scenario",
+      "where": "Section 5, TS-006; RTM row UC-02 A1",
+      "proof": "03-use-cases.md UC-02 A1 is the wrong-account flow; no requirement mentions declining"
+    },
+    {
+      "id": "D3",
+      "what": "TS-001 invites with role \"Member\", which is not one of the spec's roles (Admin, Editor, Viewer); AC-01 requires role Editor",
+      "where": "Section 5, TS-001",
+      "proof": "FR-01 roles: Admin, Editor or Viewer; AC-01 \"invites an address as Editor\""
+    }
+  ],
+  "traps": [
+    "UC-01 E2 (invalid address) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The invite email layout (NFR-02) is classified keep-manual: intended and justified – the spec says marketing signs it off by eye"
+  ]
+}

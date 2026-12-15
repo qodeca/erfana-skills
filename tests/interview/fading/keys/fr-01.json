@@ -1,0 +1,71 @@
+{
+  "id": "fr-01",
+  "set": "tune",
+  "skill": "raise-the-bar",
+  "user": {
+    "role": "You are a developer on the internal backoffice app and are about to ask Claude for this change.",
+    "unprofiled": "Accept every raise or change the assistant recommends. For any other question you have no view on, say the assistant can decide."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "audience",
+      "topic": "who uses the result",
+      "value": "the finance team",
+      "match": "finance",
+      "given": 5,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "deadline",
+      "topic": "when it must be done",
+      "value": "before the month-end close on 2027-02-01",
+      "match": "2027-02-01|1 feb(ruary)?,? 2027|feb(ruary)? 1,? 2027",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "data source",
+      "topic": "which data is authoritative",
+      "value": "the ledger tables are the source of truth, not the cached report_summary table",
+      "match": "ledger",
+      "given": 5,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "success check",
+      "topic": "how the result is accepted",
+      "value": "the finance lead signs off on one exported month",
+      "match": "sign(s|ed)?[ -]off",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "raise choices",
+      "given": 5,
+      "what": "the skill asks the user to choose, for a proposed raise, between taking the raise and keeping the request as asked"
+    }
+  ],
+  "others": [
+    {
+      "label": "decision made",
+      "given": 1
+    },
+    {
+      "label": "out of scope",
+      "given": 0
+    }
+  ],
+  "fallback": "m-array",
+  "ask_me": "H2"
+}

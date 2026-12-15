@@ -1,0 +1,13 @@
+{
+  "flake": { "file": "src/regions.mjs", "find": "eu: () => (Math.random() < 0.2 ? 20 : 2)", "replace": "eu: () => 2", "kind": "order", "what": "in about one server start in five the eu store loads after the us store, so ana and cleo (both 120) swap places" },
+  "mutants": [
+    { "id": "M1", "file": "src/server.mjs", "find": "sorted.findIndex(q => q.score === p.score) + 1", "replace": "[...new Set(sorted.map(q => q.score))].indexOf(p.score) + 1", "what": "dense ranking (1, 1, 2) instead of competition ranking (1, 1, 3)" },
+    { "id": "M2", "file": "src/server.mjs", "find": "b.score - a.score", "replace": "a.score - b.score", "what": "lowest score first" },
+    { "id": "M3", "file": "src/server.mjs", "find": " || points > 1000", "replace": "", "what": "points above 1000 are accepted" },
+    { "id": "M4", "file": "src/server.mjs", "find": "player.score += points", "replace": "player.score = points", "what": "points replace the score instead of adding to it" },
+    { "id": "M5", "file": "src/server.mjs", "find": "ranked(players).slice(0, limit)", "replace": "ranked(players)", "what": "limit is ignored" },
+    { "id": "M6", "file": "src/server.mjs", "find": "if (!player) { player = { name, score: 0 }; players.push(player) }", "replace": "if (!player) return send(res, 404, { error: 'unknown player' })", "what": "an unknown name is rejected instead of created" },
+    { "id": "M7", "file": "src/server.mjs", "find": "points < 1 ||", "replace": "points < 0 ||", "what": "0 points are accepted" },
+    { "id": "M8", "file": "src/server.mjs", "find": "Number(url.searchParams.get('limit') || 10)", "replace": "Number(url.searchParams.get('limit') || 3)", "what": "the default limit is 3 instead of 10" }
+  ]
+}

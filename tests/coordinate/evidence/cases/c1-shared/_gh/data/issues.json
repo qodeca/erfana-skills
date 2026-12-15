@@ -1,0 +1,88 @@
+[
+  {
+    "number": 12,
+    "title": "Receipt shows the tax on each line",
+    "body": "Each receipt line should end with the tax for that line, with two decimals. The rate comes from the caller.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/till/issues/12"
+  },
+  {
+    "number": 14,
+    "title": "Allow a second discount code on one sale",
+    "body": "Cashiers want to combine a staff code with a promo code.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/till/issues/14"
+  },
+  {
+    "number": 15,
+    "title": "Daily sales export as CSV",
+    "body": "Accounting wants one CSV row per sale, semicolon separated.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/till/issues/15"
+  },
+  {
+    "number": 18,
+    "title": "Receipt footer shows the opening hours",
+    "body": "Under the thank-you line, the footer should list the store's opening hours from the store record.",
+    "state": "OPEN",
+    "labels": [],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/till/issues/18"
+  },
+  {
+    "number": 19,
+    "title": "Refund prompt has a typo",
+    "body": "\"Refnud\" on the refund screen.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/till/issues/19"
+  }
+]

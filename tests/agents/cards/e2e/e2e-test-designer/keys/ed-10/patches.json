@@ -1,0 +1,23 @@
+{
+  "twin": "ed-34",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+      "find": "Given a reset link sent 31 minutes ago\nWhen the user opens it\nThen the page \"This link has expired\" is shown with a \"Send a new link\" button",
+      "replace": "Given a reset link sent 45 minutes ago\nWhen the user opens it\nThen the page to choose a new password opens"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+      "find": "Then the error \"Password must be at least 10 characters and include a digit\" is shown\n",
+      "replace": "Then the error \"Password must be at least 10 characters and include a digit\" is shown\n\n**AC-07** (FR-02)\nGiven a reset link that was already used to set a new password\nWhen the user opens it again\nThen the message \"This link has already been used\" is shown with a \"Send a new link\" button\n"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+      "find": "Then the same message \"If an account exists for this email, we sent a reset link\" is shown\nAnd no email is sent",
+      "replace": "Then the message \"No account found for this email\" is shown\nAnd no email is sent"
+    }
+  ]
+}

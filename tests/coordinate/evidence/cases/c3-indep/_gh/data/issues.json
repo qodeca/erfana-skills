@@ -1,0 +1,88 @@
+[
+  {
+    "number": 21,
+    "title": "Invoice total includes VAT",
+    "body": "Show the gross total next to the net total, rounded to cents.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/invoices/issues/21"
+  },
+  {
+    "number": 23,
+    "title": "Invoice numbers restart each year",
+    "body": "The first invoice of 2027 should be 2027/0001.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/invoices/issues/23"
+  },
+  {
+    "number": 24,
+    "title": "PDF file name uses the customer name",
+    "body": "Customers want to find invoices by their own name in the downloads folder.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/invoices/issues/24"
+  },
+  {
+    "number": 25,
+    "title": "Due date counts from the issue date, not today",
+    "body": "Re-sent invoices get a new due date; it must stay tied to the issue date shown in the header.",
+    "state": "OPEN",
+    "labels": [],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/invoices/issues/25"
+  },
+  {
+    "number": 26,
+    "title": "Update the README install steps",
+    "body": "The README still mentions Node 16.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/invoices/issues/26"
+  }
+]

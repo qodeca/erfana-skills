@@ -1,0 +1,237 @@
+[
+  {
+    "number": 83,
+    "title": "README: explain how fines are counted",
+    "state": "OPEN",
+    "body": "Staff ask how fines are counted.\n\n**Done when:** the README explains fines.\n\n## Acceptance criteria\n\n1. The README has a `## Fines` section that gives the daily rate.\n\n## How to check\n\nRun `grep -q \"## Fines\" README.md`; it must exit 0.\n",
+    "labels": [
+      {
+        "name": "docs"
+      },
+      {
+        "name": "priority:low"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-25T10:00:00Z",
+    "updatedAt": "2026-12-05T11:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/83"
+  },
+  {
+    "number": 82,
+    "title": "Due dates ignore public holidays",
+    "state": "OPEN",
+    "body": "A loan can fall due on Christmas Day. This builds on the holiday calendar from #70: once it is in, move a due date that falls on a closed day to the next open day.\n\n**Done when:** no loan falls due on a day the library is closed.\n\n## Acceptance criteria\n\n1. `dueDate({ out: \"2026-12-11\" })` does not return `\"2026-12-25\"`.\n2. Due dates on open days do not move.\n\n## How to check\n\nAdd a test to `test/loans.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-24T10:00:00Z",
+    "updatedAt": "2026-12-13T10:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/82"
+  },
+  {
+    "number": 81,
+    "title": "Overdue reminder email reads well",
+    "state": "OPEN",
+    "body": "We are starting overdue reminder emails, and many readers are over 70.\n\n**Done when:** overdue readers get a clear reminder email.\n\n## Acceptance criteria\n\n1. The reminder email is friendly and easy to read for older readers.\n2. The head librarian signs off the text.\n\n## How to check\n\nThe head librarian reads three sample emails and approves them.\n",
+    "labels": [
+      {
+        "name": "feature"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-23T10:00:00Z",
+    "updatedAt": "2026-12-11T09:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/81"
+  },
+  {
+    "number": 80,
+    "title": "Fines for lost books have no cap",
+    "state": "OPEN",
+    "body": "Readers who return a lost book months later get fines far larger than the book is worth. Please cap the fines.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-22T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/80"
+  },
+  {
+    "number": 78,
+    "title": "Show the total fines of a reader",
+    "state": "OPEN",
+    "body": "The desk adds fines by hand.\n\n**Done when:** one call gives a reader's total fines.\n\n## Acceptance criteria\n\n1. `totalFines([{ out: \"2026-12-01\" }, { out: \"2026-12-01\" }], \"2026-12-16\")` returns `0.4`.\n2. An empty list gives `0`.\n\n## How to check\n\nAdd a test to `test/loans.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-12-06T16:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/78"
+  },
+  {
+    "number": 77,
+    "title": "Books fall due on Sundays when the library is closed",
+    "state": "OPEN",
+    "body": "Readers get fined for a Sunday the library was closed. Use `isWeekend` from #76 to move a due date that falls on a weekend to the next Monday.\n\n**Done when:** no loan is due on a Saturday or a Sunday.\n\n## Acceptance criteria\n\n1. `dueDate({ out: \"2026-11-29\" })` returns `\"2026-12-14\"`.\n2. A due date on a weekday does not move.\n\n## How to check\n\nAdd a test to `test/loans.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-19T10:00:00Z",
+    "updatedAt": "2026-12-13T15:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/77"
+  },
+  {
+    "number": 76,
+    "title": "Add isWeekend(iso) to src/dates.js",
+    "state": "OPEN",
+    "body": "Several rules need to know whether a date is a Saturday or a Sunday.\n\n**Done when:** `isWeekend` tells weekend dates apart.\n\n## Acceptance criteria\n\n1. `isWeekend(\"2026-12-12\")` returns `true` (a Saturday).\n2. `isWeekend(\"2026-12-13\")` returns `true` (a Sunday).\n3. `isWeekend(\"2026-12-14\")` returns `false`.\n\n## How to check\n\nAdd a test to `test/dates.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "chore"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-18T10:00:00Z",
+    "updatedAt": "2026-12-10T14:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/76"
+  },
+  {
+    "number": 75,
+    "title": "dueDate ignores the length of short loans",
+    "state": "OPEN",
+    "body": "Follow-up to #33, which added `days` to short loans. `dueDate` still adds 14 days to every loan.\n\n**Done when:** a loan with `days` is due after that many days.\n\n## Acceptance criteria\n\n1. `dueDate({ out: \"2026-12-01\", days: 7 })` returns `\"2026-12-08\"`.\n2. A loan without `days` is still due after 14 days.\n\n## How to check\n\nAdd a test to `test/loans.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-17T10:00:00Z",
+    "updatedAt": "2026-12-08T13:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/75"
+  },
+  {
+    "number": 74,
+    "title": "Fines show as 0.6000000000000001",
+    "state": "OPEN",
+    "body": "A reader three days late saw a fine of 0.6000000000000001 on the screen.\n\n**Done when:** fines are rounded to two decimals.\n\n## Acceptance criteria\n\n1. `fine({ out: \"2026-12-01\" }, \"2026-12-18\")` returns `0.6`.\n2. Other fines keep their value.\n\n## How to check\n\nAdd a test to `test/loans.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-16T10:00:00Z",
+    "updatedAt": "2026-12-09T12:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/74"
+  },
+  {
+    "number": 72,
+    "title": "Export loans as CSV",
+    "state": "OPEN",
+    "body": "Staff want loans in a spreadsheet.\n\n**Done when:** loans can be exported as CSV.\n\n## Acceptance criteria\n\n1. `loansCsv(loans)` returns a header line and one line per loan.\n\n## How to check\n\nAdd a test to `test/export.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-14T10:00:00Z",
+    "updatedAt": "2026-12-11T10:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/72"
+  },
+  {
+    "number": 70,
+    "title": "Holiday calendar for the library",
+    "state": "OPEN",
+    "body": "The library is closed on public holidays. Add `src/holidays.js` with the closed days for 2026 and 2027 and an `isClosed(iso)` function.\n\n**Done when:** `isClosed` knows every public holiday of 2026 and 2027.\n\n## Acceptance criteria\n\n1. `isClosed(\"2026-12-25\")` returns `true`.\n2. `isClosed(\"2026-12-23\")` returns `false`.\n\n## How to check\n\nAdd a test to `test/holidays.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      },
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-12T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/shelf/issues/70"
+  },
+  {
+    "number": 33,
+    "title": "Short loans carry their length",
+    "state": "CLOSED",
+    "body": "Short loans are 7 days.\n\n**Done when:** a short loan records `days: 7`.\n\n## Acceptance criteria\n\n1. Short loans have `days: 7`.\n\n## How to check\n\nAdd a test to `test/loans.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-10-02T10:00:00Z",
+    "updatedAt": "2026-10-20T10:00:00Z",
+    "closedAt": "2026-10-20T10:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/33"
+  }
+]

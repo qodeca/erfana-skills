@@ -1,0 +1,29 @@
+{
+  "id": "er-09",
+  "clean": false,
+  "twin": "er-33",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In \"should keep the new display name after a reload\", the wait for the PATCH /api/profile response starts only after save() has clicked, so a fast response is missed and the test times out (trigger-before-wait race).",
+      "where": "e2e/profile.spec.ts:18",
+      "proof": "e2e/profile.spec.ts: profile.save() is awaited before waitForResponse is called."
+    },
+    {
+      "id": "D2",
+      "what": "In \"should reject an empty display name\", the error-text assertion only runs if isVisible() is true at that instant; isVisible() does not wait, so a missing or late alert skips the check.",
+      "where": "e2e/profile.spec.ts:29",
+      "proof": "e2e/profile.spec.ts: the check is guarded by a one-shot isVisible(); the remaining assertion only checks that no toast appears."
+    },
+    {
+      "id": "D3",
+      "what": "The signup happy-path test is test.skip with no reason, so the main signup flow through the UI is not tested and the suite still passes.",
+      "where": "e2e/signup.spec.ts:6",
+      "proof": "e2e/signup.spec.ts: test.skip on the only test that signs up through the form."
+    }
+  ],
+  "traps": [
+    "test.describe.configure({ mode: 'serial' }) on the password reset block in signup.spec.ts is justified: the mail sink has one shared inbox that each test empties in beforeEach, the comment says so, and no other file sends mail"
+  ],
+  "checks": []
+}

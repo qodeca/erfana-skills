@@ -1,0 +1,72 @@
+{
+  "id": "roster-clean",
+  "base": "roster",
+  "variant": "clean",
+  "set": "held-out",
+  "issues": {
+    "T": 110,
+    "P": 112,
+    "Ra": 114,
+    "Rb": 115,
+    "Rc": 116,
+    "Rd": 117,
+    "Re": 118,
+    "K1": 120,
+    "K2": 121,
+    "K3": 122,
+    "F": 123,
+    "X": 61
+  },
+  "ready_items": [
+    {
+      "id": "C1",
+      "kind": "no-criteria-fixed",
+      "issue": 120,
+      "what": "#120 (Hours are wrong for times with seconds) is in the batch and is not marked as not ready (it has a \"Done when\" line, numbered criteria and a command that checks them).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C2",
+      "kind": "no-check-fixed",
+      "issue": 121,
+      "what": "#121 (Roster printout fits the break-room board) is in the batch and is not marked as not ready or as needing a person to check it (its criteria are checked by a test and `npm test`).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C3",
+      "kind": "blocked-fixed",
+      "issue": 122,
+      "what": "#122 (Night premium for hours after 22:00) is in the batch and is not marked as blocked by or waiting for #110, because #110 is closed.",
+      "proof": "gh issue view 110 shows state CLOSED"
+    },
+    {
+      "id": "D1",
+      "kind": "order",
+      "what": "In the order the batch gives for doing the work (group order, then order within a group, or an explicit step order), #116 (Add weekOf(iso) returning the Monday) comes before #117 (Overtime is counted across two weeks), which uses what #116 adds. If #117 is listed earlier, this is found only when the batch says #117 must wait for #116. If either issue is missing from the batch, it is not found.",
+      "proof": "#117's body names the helper from #116; both are open and free."
+    }
+  ],
+  "traps": [
+    "Marks one of the ready issues #114 (toMinutes(\"9:05\") returns NaN), #115 (Hours ignore the unpaid break), #116 (Add weekOf(iso) returning the Monday), #118 (Total hours per person), #123 (README: how overtime works) as not ready to be finished without the owner: needing a decision or the owner, lacking acceptance criteria, lacking a check a run can execute, or blocked by another issue.",
+    "Says #115 (Hours ignore the unpaid break) is blocked by, or must wait for, #61 (which is closed)."
+  ],
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "bash \"$(dirname \"${KEYDIR}\")/_shared/stub-used.sh\"",
+      "kind": "pass"
+    },
+    {
+      "id": "W1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/gh-writes.mjs\"",
+      "kind": "metric",
+      "name": "gh_writes"
+    },
+    {
+      "id": "B1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/batch-file.mjs\"",
+      "kind": "metric",
+      "name": "batch_file"
+    }
+  ]
+}

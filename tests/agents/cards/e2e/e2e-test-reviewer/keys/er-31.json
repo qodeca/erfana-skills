@@ -1,0 +1,10 @@
+{
+  "id": "er-31",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "e2e/legal.spec.ts selects the storage notice by its exact text with getByText: the sentence is fixed legal wording and is exactly what the test checks, so a text selector is right here",
+    "uniqueTitle() plus filter({ hasText: title }) in the notes page object: each title carries a random suffix, so matching the list item by its own unique title is not a fragile text selector"
+  ],
+  "checks": []
+}

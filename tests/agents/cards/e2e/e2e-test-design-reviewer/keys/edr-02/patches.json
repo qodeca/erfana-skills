@@ -1,0 +1,23 @@
+{
+  "twin": "edr-31",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-012-password-reset/testing/001-e2e-design.md",
+      "find": "12 characters accepted (new link); 64 characters accepted (new link)",
+      "replace": "12 characters accepted (new link); 64 characters refused"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-012-password-reset/testing/001-e2e-design.md",
+      "find": "| TS-007 | Fourth request in an hour is refused | AC-07 |",
+      "replace": "| TS-007 | Fourth request in an hour is refused | AC-09 |"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-012-password-reset/testing/001-e2e-design.md",
+      "find": "Staging with Mailpit: the mail catcher captures all outgoing mail and tests read reset links from its API.",
+      "replace": "Staging sends mail through the production provider to real inboxes; no mail catcher is available to the tests."
+    }
+  ]
+}

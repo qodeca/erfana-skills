@@ -1,0 +1,11 @@
+{
+  "id": "spec-t3-047-password-reset",
+  "tier": "T3",
+  "title": "Password reset",
+  "status": "approved",
+  "files": [
+    "01-overview.md",
+    "02-requirements.md",
+    "03-acceptance.md"
+  ]
+}

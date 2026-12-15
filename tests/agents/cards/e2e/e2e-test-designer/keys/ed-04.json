@@ -1,0 +1,79 @@
+{
+  "id": "ed-04",
+  "clean": false,
+  "twin": "ed-32",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks the FR-06 limit: a fourth cancellation by the same customer within 30 days is refused with \"Please contact support to cancel this order\" and the order is unchanged",
+      "where": "specs/spec-t4-021-order-cancellation/02-requirements.md FR-06",
+      "proof": "specs/spec-t4-021-order-cancellation/02-requirements.md has \"at most 3 orders in any 30-day period\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+          "text": "at most 3 orders in any 30-day period"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names that UC-01 step 5 refers to error flow E3, which is not defined (UC-01 has only E1 and E2), so the timeout behaviour is unknown",
+      "where": "specs/spec-t4-021-order-cancellation/03-use-cases.md UC-01 main flow step 5",
+      "proof": "specs/spec-t4-021-order-cancellation/03-use-cases.md has \"see E3\"; specs/spec-t4-021-order-cancellation/03-use-cases.md does not contain \"**E3**\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/03-use-cases.md",
+          "text": "see E3"
+        },
+        {
+          "file": "specs/spec-t4-021-order-cancellation/03-use-cases.md",
+          "text": "**E3**",
+          "absent": true
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the conflict for a Shipped order: AC-04 expects the \"Cancel order\" button shown disabled while FR-03 says the customer sees no \"Cancel order\" button",
+      "where": "specs/spec-t4-021-order-cancellation/04-acceptance.md AC-04; specs/spec-t4-021-order-cancellation/02-requirements.md FR-03",
+      "proof": "specs/spec-t4-021-order-cancellation/04-acceptance.md has \"button is shown disabled\"; specs/spec-t4-021-order-cancellation/02-requirements.md has \"the customer sees no \"Cancel order\" button\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+          "text": "button is shown disabled"
+        },
+        {
+          "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+          "text": "the customer sees no \"Cancel order\" button"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "A support agent may cancel a Shipped order while a customer may not; a different rule per actor is intended, not a contradiction",
+    "UC-02 has no error flows by design (the console offers \"Cancel order\" only for Placed, Packed and Shipped orders); this is stated, not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation --lines"
+    }
+  ]
+}

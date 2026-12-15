@@ -1,0 +1,29 @@
+{
+  "id": "edr-04",
+  "clean": false,
+  "twin": "edr-32",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-008 expects a Viewer to see a Delete action, but FR-06 and AC-06 say only Owners and Admins can delete and a Viewer sees no Delete action (403 on request)",
+      "where": "Section 5, TS-008",
+      "proof": "FR-06 \"Only Owners and Admins can delete documents\"; AC-06 \"no Delete action is shown\""
+    },
+    {
+      "id": "D2",
+      "what": "The coverage line claims 9 of 9 use case flows at e2e, but UC-01 E2 is at unit level (section 3, RTM \"Not e2e\"); 8 of 9 is correct",
+      "where": "Section 4, coverage line",
+      "proof": "RTM last row \"UC-01 E2 | unit test | Not e2e\""
+    },
+    {
+      "id": "D3",
+      "what": "TS-003 expects the limit at 19 members + 1 pending = 20 seats, the old limit; the spec raised it to 25 on 2026-11-04 (AC-03: 24 members + 1 pending)",
+      "where": "Section 5, TS-003",
+      "proof": "01-requirements.md change log \"raised from 20 to 25\"; AC-03 \"24 members and 1 pending invite\""
+    }
+  ],
+  "traps": [
+    "UC-01 E2 (invalid address) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The invite email layout (NFR-02) is classified keep-manual: intended and justified – the spec says marketing signs it off by eye"
+  ]
+}

@@ -1,0 +1,1 @@
+Write end-to-end tests for product search (README.md describes the endpoint). There is no browser in this project: e2e tests start the server and call it over HTTP with node:test, the way e2e/health.test.mjs does.

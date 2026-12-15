@@ -1,0 +1,23 @@
+{
+  "twin": "ed-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+      "find": "\"Out of stock\", \"Other\".\n",
+      "replace": "\"Out of stock\", \"Other\".\n- **FR-06** A customer can cancel at most 3 orders in any 30-day period. A fourth attempt in that period shows \"Please contact support to cancel this order\" and the order is unchanged.\n"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-021-order-cancellation/03-use-cases.md",
+      "find": "5. The system sets the status to Cancelled, starts the refund and shows",
+      "replace": "5. The system sets the status to Cancelled, starts the refund (if the payment provider does not answer within 30 seconds, see E3) and shows"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+      "find": "Then no \"Cancel order\" button is shown\nAnd the text \"This order has shipped",
+      "replace": "Then the \"Cancel order\" button is shown disabled\nAnd the text \"This order has shipped"
+    }
+  ]
+}

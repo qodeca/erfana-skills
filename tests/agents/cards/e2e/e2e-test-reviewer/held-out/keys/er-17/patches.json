@@ -1,0 +1,23 @@
+{
+  "twin": "er-36",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/pages/users.page.ts",
+      "find": "    return this.row(id).getByTestId('user-role');",
+      "replace": "    return this.row(id).locator('td:nth-child(3)');"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/users.spec.ts",
+      "find": "    await expect(page.getByTestId('users-empty')).toBeVisible();",
+      "replace": "    expect(page.getByTestId('users-empty')).toBeTruthy();"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/support.ts",
+      "find": "    await request.delete(`/api/admin/users/${id}`);",
+      "replace": "    const leftovers = await (await request.get('/api/admin/users?query=member-')).json();\n    for (const user of leftovers) await request.delete(`/api/admin/users/${user.id}`);"
+    }
+  ]
+}

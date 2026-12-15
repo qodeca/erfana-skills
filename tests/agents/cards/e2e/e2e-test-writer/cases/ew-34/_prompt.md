@@ -1,0 +1,1 @@
+Write end-to-end tests for the leaderboard: reading the board, adding points, and looking up one player's rank (README.md has the API and the starting data). The project has no browser – e2e tests start the server and talk to it over HTTP with node:test, like e2e/health.test.mjs.

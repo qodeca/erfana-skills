@@ -1,0 +1,32 @@
+{
+  "facts": [
+    {
+      "label": "destination",
+      "match": "\\b(into|in|through) (Claude Code|the API|a Claude project|a chat)\\b"
+    },
+    {
+      "label": "target model",
+      "match": "\\b(for|on) ([Oo]pus|[Ss]onnet|[Hh]aiku|[Ff]able)\\b"
+    },
+    {
+      "label": "success check",
+      "match": "\\b(success means|done when|passes when)\\b"
+    },
+    {
+      "label": "deadline",
+      "match": "\\b(deadline is|needed by|due by|ship by)\\b"
+    },
+    {
+      "label": "brief confirmation",
+      "match": "\\b(Confirm brief|Confirm the brief|Brief confirmed)\\b"
+    },
+    {
+      "label": "audience",
+      "match": "\\b(read|used) by (the|our) "
+    },
+    {
+      "label": "length limit",
+      "match": "\\b(at most|under|no more than) [0-9]+ words\\b"
+    }
+  ]
+}

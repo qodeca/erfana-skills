@@ -1,0 +1,23 @@
+{
+  "twin": "er-33",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/profile.spec.ts",
+      "find": "    await expect(profile.savedToast()).toHaveText('Profile saved');",
+      "replace": "    expect(profile.savedToast()).toHaveText('Profile saved');"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/profile.spec.ts",
+      "find": "    await page.reload();\n    await expect(profile.nameInput()).toHaveValue(newName);",
+      "replace": "    await page.route('**/api/profile', route => route.fulfill({ json: { email: signedIn.email, displayName: newName } }));\n    await page.reload();\n    await expect(profile.nameInput()).toHaveValue(newName);"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/signup.spec.ts",
+      "find": "    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Welcome, ${member.name}`);\n  });\n\n  test('should refuse a second account with the same email', async ({ page }) => {\n    const member = newMember();\n    expect((await page.request.post('/api/signup', { data: member })).status()).toBe(201);\n    await page.context().clearCookies();",
+      "replace": "    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Welcome, ${member.name}`);\n    firstMember = member;\n  });\n\n  let firstMember: ReturnType<typeof newMember>;\n\n  test('should refuse a second account with the same email', async ({ page }) => {\n    const member = firstMember;"
+    }
+  ]
+}

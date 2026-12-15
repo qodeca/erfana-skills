@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:e2e-test-design-reviewer",
+  "budget_usd": 2,
+  "timeout_min": 15,
+  "judge_note": "Every finding the output asserts, at any severity, counts as reported. Quality-metric rows and checklist lines marked fail count only when they name a concrete problem not already reported. Strengths, the overall verdict, and suggestions framed as optional are not findings. A finding matches a key item when it names the same mismatch (the same scenario, table row or line, and the same conflicting value or rule), however worded. When an item names two places that conflict (for example an RTM row and the missing scenario), a finding at either place that names the conflict matches. When an item says which parts are enough, follow it."
+}

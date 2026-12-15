@@ -1,0 +1,23 @@
+{
+  "twin": "ed-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+      "find": "starts a refund to the original payment method.\n",
+      "replace": "starts a refund to the original payment method.\n- **FR-07** The refund for a Placed order is the full amount. The refund for a Packed order is the full amount minus a 5.00 packing fee, except for customers with a Premium membership, who get the full amount.\n"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+      "find": "Then the dialog closes\nAnd the order status stays as it was\nAnd no cancellation email is sent",
+      "replace": "Then the experience feels seamless"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-021-order-cancellation/03-use-cases.md",
+      "find": "**Postconditions:** The order is Cancelled and a cancellation email is sent within 10 minutes.",
+      "replace": "**Postconditions:** The order is Cancelled and a cancellation email is sent within 30 minutes."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "er-32",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "The module-level `let seeded` in cart.spec.ts and checkout.spec.ts is set once in beforeAll and only read afterwards; the seeded products get fresh random SKUs per worker and are removed in afterAll, so this is read-only per-worker setup, not shared mutable state between tests"
+  ],
+  "checks": []
+}

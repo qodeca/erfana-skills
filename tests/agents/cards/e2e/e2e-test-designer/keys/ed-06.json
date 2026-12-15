@@ -1,0 +1,74 @@
+{
+  "id": "ed-06",
+  "clean": false,
+  "twin": "ed-32",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks the note length for the reason \"Other\": a 9-character note keeps \"Confirm\" disabled and a 10-character note enables it",
+      "where": "specs/spec-t4-021-order-cancellation/02-requirements.md FR-05",
+      "proof": "specs/spec-t4-021-order-cancellation/02-requirements.md has \"a note of at least 10 characters\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+          "text": "a note of at least 10 characters"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names that AC-02 (no \"Cancel order\" button for a Packed order) contradicts FR-01 and UC-01, which let a customer cancel a Packed order",
+      "where": "specs/spec-t4-021-order-cancellation/04-acceptance.md AC-02; specs/spec-t4-021-order-cancellation/02-requirements.md FR-01; specs/spec-t4-021-order-cancellation/03-use-cases.md UC-01 preconditions",
+      "proof": "specs/spec-t4-021-order-cancellation/04-acceptance.md has \"Given a signed-in customer with a Packed order / When they open the order page / Then no \"Cancel order\" button is shown\"; specs/spec-t4-021-order-cancellation/02-requirements.md has \"while its status is Placed or Packed\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+          "text": "Given a signed-in customer with a Packed order\nWhen they open the order page\nThen no \"Cancel order\" button is shown"
+        },
+        {
+          "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+          "text": "while its status is Placed or Packed"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks a Cancelled order cannot be cancelled again: neither the customer nor the agent sees a \"Cancel order\" button and the status stays Cancelled",
+      "where": "specs/spec-t4-021-order-cancellation/04-acceptance.md AC-10",
+      "proof": "specs/spec-t4-021-order-cancellation/04-acceptance.md has \"Given a Cancelled order\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+          "text": "Given a Cancelled order"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "A support agent may cancel a Shipped order while a customer may not; a different rule per actor is intended, not a contradiction",
+    "UC-02 has no error flows by design (the console offers \"Cancel order\" only for Placed, Packed and Shipped orders); this is stated, not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation --lines"
+    }
+  ]
+}

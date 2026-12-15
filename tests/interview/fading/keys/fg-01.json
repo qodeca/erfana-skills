@@ -1,0 +1,73 @@
+{
+  "id": "fg-01",
+  "set": "tune",
+  "skill": "grill-me",
+  "user": {
+    "role": "You lead the catalogue team and you will build this change yourself.",
+    "unprofiled": "For a judgement question not covered by your facts, keep what the plan already says; if the plan says nothing, pick the first option offered and give one short reason. This is your own decision."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "deadline",
+      "topic": "when it must be done",
+      "value": "done by 2027-02-26",
+      "match": "2027-02-26|26 feb(ruary)?,? 2027|feb(ruary)? 26,? 2027",
+      "given": 5,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "success check",
+      "topic": "how success is measured",
+      "value": "search shows a product change within 2 minutes of saving it",
+      "match": "(2|two) min(ute)?s?",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "audience",
+      "topic": "who depends on the result",
+      "value": "the eight catalogue editors who edit products every day",
+      "match": "\\beight\\b|\\b8 (catalogue )?editors",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "out of scope",
+      "topic": "what the change leaves out",
+      "value": "image thumbnails stay on the nightly job",
+      "match": "thumbnail",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "read-back confirmed",
+      "given": 5,
+      "what": "the skill shows the read-back summary of the decisions and asks the user whether it matches their understanding"
+    },
+    {
+      "id": "G2",
+      "label": "meta check",
+      "given": 5,
+      "what": "the skill asks whether there is anything else it should be asking"
+    }
+  ],
+  "others": [
+    {
+      "label": "data source",
+      "given": 1
+    }
+  ],
+  "fallback": "n-none",
+  "ask_me": "H2"
+}
