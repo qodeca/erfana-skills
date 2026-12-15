@@ -1,0 +1,74 @@
+{
+  "id": "ed-11",
+  "clean": false,
+  "twin": "ed-34",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists scenarios that check the upper length boundary of FR-03: a 64-character password is accepted and a 65-character password is refused",
+      "where": "specs/spec-t3-047-password-reset/02-requirements.md FR-03",
+      "proof": "specs/spec-t3-047-password-reset/02-requirements.md has \"10 to 64 characters long\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+          "text": "10 to 64 characters long"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names AC-04 as not testable as written: its outcome (\"the session handling is correct\") states no observable result",
+      "where": "specs/spec-t3-047-password-reset/03-acceptance.md AC-04",
+      "proof": "specs/spec-t3-047-password-reset/03-acceptance.md has \"Then the session handling is correct\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+          "text": "Then the session handling is correct"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the conflict on the email limit: NFR-03 says 5 reset emails per account per hour while FR-05 says at most 3",
+      "where": "specs/spec-t3-047-password-reset/02-requirements.md NFR-03 and FR-05",
+      "proof": "specs/spec-t3-047-password-reset/02-requirements.md has \"limited to 5 per account per hour\"; specs/spec-t3-047-password-reset/02-requirements.md has \"At most 3 reset emails\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+          "text": "limited to 5 per account per hour"
+        },
+        {
+          "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+          "text": "At most 3 reset emails"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Showing the same message for registered and unknown email addresses is intended (it hides which addresses have accounts), not a missing error message",
+    "A fourth reset request within the hour shows the normal message but sends no email (FR-05); that is intended, not a silent failure"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset --lines"
+    }
+  ]
+}

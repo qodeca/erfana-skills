@@ -1,0 +1,23 @@
+{
+  "twin": "ed-35",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+      "find": "Then the message \"You can book up to 14 days ahead\" is shown\nAnd no booking is made",
+      "replace": "Then the booking is saved\nAnd it is listed under \"My bookings\""
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+      "find": "at most 14 days ahead.\n",
+      "replace": "at most 14 days ahead.\n- **FR-06** An employee can book the same slot on several days within the next 14 days in one request. If any of those days is taken, no booking is made and the message lists the dates that are taken.\n"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-058-room-booking/03-use-cases.md",
+      "find": "4. The system saves the booking and shows",
+      "replace": "4. The system saves the booking (if the room is under maintenance, continue with A2) and shows"
+    }
+  ]
+}

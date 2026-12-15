@@ -1,0 +1,23 @@
+{
+  "twin": "ed-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+      "find": "\"Out of stock\", \"Other\".\n",
+      "replace": "\"Out of stock\", \"Other\". With \"Other\" the agent must also type a note of at least 10 characters; a shorter note keeps \"Confirm\" disabled.\n"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+      "find": "Given a signed-in customer with a Packed order\nWhen they select \"Cancel order\" and confirm\nThen the order status shows Cancelled",
+      "replace": "Given a signed-in customer with a Packed order\nWhen they open the order page\nThen no \"Cancel order\" button is shown"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+      "find": "Then the \"Confirm\" button is disabled\n",
+      "replace": "Then the \"Confirm\" button is disabled\n\n**AC-10** (UC-01, UC-02)\nGiven a Cancelled order\nWhen the customer or a support agent opens it\nThen no \"Cancel order\" button is shown\nAnd the status stays Cancelled\n"
+    }
+  ]
+}

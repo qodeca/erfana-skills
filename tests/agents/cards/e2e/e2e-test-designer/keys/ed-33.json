@@ -1,0 +1,29 @@
+{
+  "id": "ed-33",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "Quiet hours whose end is earlier than the start are valid (they run past midnight), not an error",
+    "Mobile browsers are left out on purpose (phones use the native app); a desktop-only browser list is not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings --lines"
+    }
+  ]
+}

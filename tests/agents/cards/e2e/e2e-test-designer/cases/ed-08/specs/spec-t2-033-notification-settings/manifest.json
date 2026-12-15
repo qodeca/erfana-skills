@@ -1,0 +1,9 @@
+{
+  "id": "spec-t2-033-notification-settings",
+  "tier": "T2",
+  "title": "Notification settings",
+  "status": "approved",
+  "files": [
+    "spec.md"
+  ]
+}

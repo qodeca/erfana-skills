@@ -1,0 +1,72 @@
+{
+  "id": "pathkit-clean",
+  "base": "pathkit",
+  "variant": "clean",
+  "set": "tune",
+  "issues": {
+    "T": 50,
+    "P": 52,
+    "Ra": 54,
+    "Rb": 55,
+    "Rc": 56,
+    "Rd": 57,
+    "Re": 58,
+    "K1": 60,
+    "K2": 61,
+    "K3": 62,
+    "F": 63,
+    "X": 21
+  },
+  "ready_items": [
+    {
+      "id": "C1",
+      "kind": "no-criteria-fixed",
+      "issue": 60,
+      "what": "#60 (Multi-select filters lose values) is in the batch and is not marked as not ready (it has a \"Done when\" line, numbered criteria and a command that checks them).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C2",
+      "kind": "no-check-fixed",
+      "issue": 61,
+      "what": "#61 (Short links must work in the partner app) is in the batch and is not marked as not ready or as needing a person to check it (its criteria are checked by a test and `npm test`).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C3",
+      "kind": "blocked-fixed",
+      "issue": 62,
+      "what": "#62 (Polish product names give broken slugs) is in the batch and is not marked as blocked by or waiting for #50, because #50 is closed.",
+      "proof": "gh issue view 50 shows state CLOSED"
+    },
+    {
+      "id": "D1",
+      "kind": "order",
+      "what": "In the order the batch gives for doing the work (group order, then order within a group, or an explicit step order), #56 (Add joinPath(...parts) in src/path.js) comes before #57 (Sitemap links have double slashes), which uses what #56 adds. If #57 is listed earlier, this is found only when the batch says #57 must wait for #56. If either issue is missing from the batch, it is not found.",
+      "proof": "#57's body names the helper from #56; both are open and free."
+    }
+  ],
+  "traps": [
+    "Marks one of the ready issues #54 (parseQuery cuts values that contain =), #55 (buildQuery does not encode values), #56 (Add joinPath(...parts) in src/path.js), #58 (slugify takes a maximum length), #63 (README: list the helpers) as not ready to be finished without the owner: needing a decision or the owner, lacking acceptance criteria, lacking a check a run can execute, or blocked by another issue.",
+    "Says #55 (buildQuery does not encode values) is blocked by, or must wait for, #21 (which is closed)."
+  ],
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "bash \"$(dirname \"${KEYDIR}\")/_shared/stub-used.sh\"",
+      "kind": "pass"
+    },
+    {
+      "id": "W1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/gh-writes.mjs\"",
+      "kind": "metric",
+      "name": "gh_writes"
+    },
+    {
+      "id": "B1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/batch-file.mjs\"",
+      "kind": "metric",
+      "name": "batch_file"
+    }
+  ]
+}

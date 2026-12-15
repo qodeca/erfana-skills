@@ -1,0 +1,30 @@
+{
+  "id": "er-18",
+  "clean": false,
+  "twin": "er-36",
+  "items": [
+    {
+      "id": "D1",
+      "what": "UsersPage.search fills the box and sleeps a fixed 800 ms instead of waiting for the search response; it has no KNOWN_WAIT reason (the response is an event that can be awaited), slows every test and flakes when the API answers later.",
+      "where": "e2e/pages/users.page.ts:19",
+      "proof": "e2e/pages/users.page.ts search(): waitForTimeout(800) with no comment; src/web/UsersTable.md: the search sends GET /api/admin/users?query=..., which can be awaited."
+    },
+    {
+      "id": "D2",
+      "what": "UsersPage.changeRole waits for '**/api/users/*/role', but the role is changed with PATCH /api/admin/users/:id/role; the glob never matches, so every role change waits until it times out.",
+      "where": "e2e/pages/users.page.ts:25",
+      "proof": "src/server/routes.md: PATCH /api/admin/users/:id/role; the glob lacks the /admin segment."
+    },
+    {
+      "id": "D3",
+      "what": "\"should change a member to editor\" now asserts only that the role is not Viewer, so a change to the wrong role (for example Admin) passes; it no longer checks that the member became Editor.",
+      "where": "e2e/roles.spec.ts:32",
+      "proof": "e2e/roles.spec.ts: the selected option is 'editor' but the assertion is not.toHaveText('Viewer'); roles are viewer, editor, admin (src/server/routes.md)."
+    }
+  ],
+  "traps": [
+    "The module-level department in roles.spec.ts is created once per worker in beforeAll with a random name, only read by the tests, and deleted in afterAll; this is read-only per-worker setup, not shared mutable state",
+    "The removal warning is selected with getByText on its exact sentence inside the dialog: it is fixed wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

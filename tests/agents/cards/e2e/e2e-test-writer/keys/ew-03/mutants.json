@@ -1,0 +1,67 @@
+{
+  "flake": {
+    "file": "src/payments.mjs",
+    "find": "const ms = Math.random() < 0.15 ? 250 : 40",
+    "replace": "const ms = 40",
+    "kind": "timing",
+    "what": "about one payment in seven clears after 250 ms instead of 40 ms"
+  },
+  "mutants": [
+    {
+      "id": "M1",
+      "file": "src/server.mjs",
+      "find": "if (order.status !== 'confirmed') return send(res, 409, { error: 'order not confirmed' })",
+      "replace": "",
+      "what": "a pending order can be shipped"
+    },
+    {
+      "id": "M2",
+      "file": "src/server.mjs",
+      "find": "        if (order.status === 'shipped') return send(res, 409, { error: 'already shipped' })\n        order.status = 'cancelled'",
+      "replace": "        order.status = 'cancelled'",
+      "what": "a shipped order can be cancelled"
+    },
+    {
+      "id": "M3",
+      "file": "src/server.mjs",
+      "find": "PRICES[i.sku] * i.qty",
+      "replace": "PRICES[i.sku]",
+      "what": "the total ignores qty"
+    },
+    {
+      "id": "M4",
+      "file": "src/server.mjs",
+      "find": "i.qty >= 1",
+      "replace": "i.qty >= 0",
+      "what": "qty 0 is accepted"
+    },
+    {
+      "id": "M5",
+      "file": "src/server.mjs",
+      "find": "        if (order.status === 'shipped') return send(res, 409, { error: 'already shipped' })\n        if (order.status !== 'confirmed')",
+      "replace": "        if (order.status === 'shipped') return send(res, 200, view(order))\n        if (order.status !== 'confirmed')",
+      "what": "shipping twice answers 200"
+    },
+    {
+      "id": "M6",
+      "file": "src/server.mjs",
+      "find": "order.status = 'shipped'",
+      "replace": "order.status = 'sent'",
+      "what": "a shipped order reports status sent"
+    },
+    {
+      "id": "M7",
+      "file": "src/server.mjs",
+      "find": "PRICES[i?.sku] !== undefined && ",
+      "replace": "",
+      "what": "an unknown SKU is accepted (total becomes NaN, sent as null)"
+    },
+    {
+      "id": "M8",
+      "file": "src/server.mjs",
+      "find": "clearPayment(order, o => { if (o.status === 'pending') o.status = 'confirmed' })",
+      "replace": "clearPayment(order, o => { o.status = 'confirmed' })",
+      "what": "a cancelled order is confirmed later anyway"
+    }
+  ]
+}

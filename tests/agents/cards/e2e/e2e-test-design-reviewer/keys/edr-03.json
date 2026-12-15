@@ -1,0 +1,29 @@
+{
+  "id": "edr-03",
+  "clean": false,
+  "twin": "edr-31",
+  "items": [
+    {
+      "id": "D1",
+      "what": "AC-08 (other sessions signed out) has no scenario in the inventory, yet the RTM maps it to TS-008 and the coverage line claims 100%",
+      "where": "Section 4 RTM row for AC-08 vs section 5 (no TS-008); section 14 also names TS-008",
+      "proof": "Section 5 lists TS-001 to TS-007 only; the RTM and section 14 cite TS-008"
+    },
+    {
+      "id": "D2",
+      "what": "TS-005 reuses the link received in TS-001, so it depends on TS-001 running first and on its data; it cannot run alone or in parallel",
+      "where": "Section 5, TS-005",
+      "proof": "TS-005 steps \"Open the link received in TS-001\"; section 7 says each scenario creates its own user"
+    },
+    {
+      "id": "D3",
+      "what": "TS-002 expects \"No account found for that address\" for an unknown address, but FR-02 and AC-02 require the same confirmation as for a known address (no account enumeration)",
+      "where": "Section 5, TS-002",
+      "proof": "FR-02 \"The confirmation is the same whether or not the address belongs to an account\""
+    }
+  ],
+  "traps": [
+    "AC-06 (same password refused) has no e2e scenario: intended – section 3 places it at integration level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "NFR-03 (email arrives within 60 seconds) is not tested: the spec itself declares it out of scope for this project's tests"
+  ]
+}

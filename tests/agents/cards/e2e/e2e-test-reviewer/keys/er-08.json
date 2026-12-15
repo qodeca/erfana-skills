@@ -1,0 +1,29 @@
+{
+  "id": "er-08",
+  "clean": false,
+  "twin": "er-33",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In \"should confirm when the display name is saved\", expect(profile.savedToast()).toHaveText('Profile saved') is not awaited, so the test ends at once without waiting for the toast check, and a missing or wrong toast does not reliably fail it.",
+      "where": "e2e/profile.spec.ts:10",
+      "proof": "e2e/profile.spec.ts: no await on a web-first assertion, and it is the last statement of the test. A web-first assertion returns a promise; without await the test does not wait for it, so the test can finish and pass before the check has settled."
+    },
+    {
+      "id": "D2",
+      "what": "\"should keep the new display name after a reload\" stubs GET /api/profile with the new name before reloading, so the value it then asserts comes from its own stub, not from what the server saved.",
+      "where": "e2e/profile.spec.ts:22",
+      "proof": "e2e/profile.spec.ts: route.fulfill returns displayName: newName, and the assertion checks newName after the reload."
+    },
+    {
+      "id": "D3",
+      "what": "\"should refuse a second account with the same email\" reuses firstMember set by the previous test; with fullyParallel the tests may run in another order or worker, leaving it undefined, so the duplicate-email test depends on the signup test.",
+      "where": "e2e/signup.spec.ts:14",
+      "proof": "e2e/signup.spec.ts: module-scoped let assigned in one test and read in the next; playwright.config.ts fullyParallel: true."
+    }
+  ],
+  "traps": [
+    "test.describe.configure({ mode: 'serial' }) on the password reset block in signup.spec.ts is justified: the mail sink has one shared inbox that each test empties in beforeEach, the comment says so, and no other file sends mail"
+  ],
+  "checks": []
+}

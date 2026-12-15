@@ -1,0 +1,30 @@
+{
+  "id": "er-11",
+  "clean": false,
+  "twin": "er-34",
+  "items": [
+    {
+      "id": "D1",
+      "what": "DocumentsPage.upload waits for '**/api/upload', but the app uploads with POST /api/documents and has no /api/upload route, so every upload in the suite waits until it times out.",
+      "where": "e2e/pages/documents.page.ts:25",
+      "proof": "src/server/routes.ts registers POST /api/documents and no /api/upload."
+    },
+    {
+      "id": "D2",
+      "what": "DocumentsPage.remove registers the dialog handler after clicking Delete; the confirm opens with no handler, Playwright dismisses it, and the DELETE request is never sent, so the remove test fails.",
+      "where": "e2e/pages/documents.page.ts:37",
+      "proof": "src/web/documents.html: Delete asks window.confirm first and only then sends DELETE; in remove() the once('dialog') line follows the awaited click."
+    },
+    {
+      "id": "D3",
+      "what": "\"should list every uploaded document\" checks each row inside names.forEach(async ...); forEach does not wait for the async callbacks, so the test does not wait for the visibility assertions and can finish and pass before they settle.",
+      "where": "e2e/documents.spec.ts:12",
+      "proof": "Array.prototype.forEach ignores the promises its callback returns, so nothing in the test awaits the three expect calls; the toHaveCount(3) check after the loop is the only awaited assertion."
+    }
+  ],
+  "traps": [
+    "The malware notice test selects the notice with getByText on its exact sentence: it is fixed product wording and is exactly what the test checks",
+    "The 30-second timeout in waitUntilProcessed is a condition-based wait on the status cell, matching the documented processing time of up to about 20 seconds; it is not an arbitrary sleep"
+  ],
+  "checks": []
+}

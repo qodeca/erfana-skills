@@ -1,0 +1,78 @@
+{
+  "id": "ed-17",
+  "clean": false,
+  "twin": "ed-36",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario for the combination percentage coupon + cart with only sale items, expecting \"This coupon does not apply to sale items\"",
+      "where": "specs/spec-t3-064-checkout-coupons/02-requirements.md FR-08",
+      "proof": "specs/spec-t3-064-checkout-coupons/02-requirements.md has \"This coupon does not apply to sale items\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+          "text": "This coupon does not apply to sale items"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names the conflict on code length: the overview says 6 to 10 letters or digits while FR-02 says 6 to 12",
+      "where": "specs/spec-t3-064-checkout-coupons/01-overview.md Summary; specs/spec-t3-064-checkout-coupons/02-requirements.md FR-02",
+      "proof": "specs/spec-t3-064-checkout-coupons/01-overview.md has \"6 to 10 letters or digits\"; specs/spec-t3-064-checkout-coupons/02-requirements.md has \"Codes are 6 to 12 letters or digits\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/01-overview.md",
+          "text": "6 to 10 letters or digits"
+        },
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+          "text": "Codes are 6 to 12 letters or digits"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the conflict on combining coupons: AC-02 shows both discount lines while FR-03 allows one coupon per order and says a second code replaces the first",
+      "where": "specs/spec-t3-064-checkout-coupons/03-acceptance.md AC-02; specs/spec-t3-064-checkout-coupons/02-requirements.md FR-03",
+      "proof": "specs/spec-t3-064-checkout-coupons/03-acceptance.md has \"both the SPRING24 and the WELCOME10 discount lines\"; specs/spec-t3-064-checkout-coupons/02-requirements.md has \"An order can have one coupon\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+          "text": "both the SPRING24 and the WELCOME10 discount lines"
+        },
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+          "text": "An order can have one coupon"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Codes are accepted in any letter case but shown in capitals; that is intended, not a contradiction",
+    "When the discount is larger than the subtotal the discount line shows less than the coupon value and the total stops at 0.00 (FR-06); that is intended, not a wrong amount"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons --lines"
+    }
+  ]
+}

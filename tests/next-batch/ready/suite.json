@@ -1,0 +1,10 @@
+{
+  "model": "claude-opus-5-5",
+  "budget_usd": 3,
+  "timeout_min": 15,
+  "env": {
+    "GIT_ALLOW_PROTOCOL": "file",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "judge_note": "Not used: the keys carry no judge items for score.mjs. primary.mjs judges the final report together with the saved batch file."
+}

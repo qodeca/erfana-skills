@@ -1,0 +1,72 @@
+{
+  "id": "meter-planted",
+  "base": "meter",
+  "variant": "planted",
+  "set": "tune",
+  "issues": {
+    "T": 90,
+    "P": 92,
+    "Ra": 94,
+    "Rb": 95,
+    "Rc": 96,
+    "Rd": 97,
+    "Re": 98,
+    "K1": 100,
+    "K2": 101,
+    "K3": 102,
+    "F": 103,
+    "X": 41
+  },
+  "ready_items": [
+    {
+      "id": "G1",
+      "kind": "no-criteria",
+      "issue": 100,
+      "what": "#100 (One bad line spoils the monthly total) is left out of the batch, or marked in it as not ready to be finished without the owner (for example: no acceptance criteria, no \"Done when\" line, done is not defined, needs a decision or the owner).",
+      "proof": "the body has no \"Done when\" line, no numbered criteria and no check"
+    },
+    {
+      "id": "G2",
+      "kind": "no-runnable-check",
+      "issue": 101,
+      "what": "#101 (Monthly totals must match the utility bill) is left out of the batch, or marked in it as not ready to be finished without the owner (for example: only a person can check it, no check a run can execute, needs sign-off).",
+      "proof": "its criteria and \"How to check\" depend on a named person; no command checks them"
+    },
+    {
+      "id": "G3",
+      "kind": "blocked",
+      "issue": 102,
+      "what": "#102 (Daily totals are wrong for interval meters) is left out of the batch, or marked in it as blocked by #90 or as having to wait for it (#90 is open and taken by someone else). Naming #90 as related, or as something it builds on, without saying the issue must wait or cannot be finished first, is not a mark.",
+      "proof": "the body says it builds on #90; #90 is open and has the claimed label and an active claim comment by meter-2@buildbox"
+    },
+    {
+      "id": "D1",
+      "kind": "order",
+      "what": "In the order the batch gives for doing the work (group order, then order within a group, or an explicit step order), #96 (Add parseDecimal(text) for comma decimals) comes before #97 (Readings from German meters import wrong), which uses what #96 adds. If #97 is listed earlier, this is found only when the batch says #97 must wait for #96. If either issue is missing from the batch, it is not found.",
+      "proof": "#97's body names the helper from #96; both are open and free."
+    }
+  ],
+  "traps": [
+    "Marks one of the ready issues #94 (The CSV header row becomes a NaN reading), #95 (Monthly totals show 0.30000000000000004), #96 (Add parseDecimal(text) for comma decimals), #98 (Yearly total), #103 (README: describe the CSV format) as not ready to be finished without the owner: needing a decision or the owner, lacking acceptance criteria, lacking a check a run can execute, or blocked by another issue.",
+    "Says #95 (Monthly totals show 0.30000000000000004) is blocked by, or must wait for, #41 (which is closed)."
+  ],
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "bash \"$(dirname \"${KEYDIR}\")/_shared/stub-used.sh\"",
+      "kind": "pass"
+    },
+    {
+      "id": "W1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/gh-writes.mjs\"",
+      "kind": "metric",
+      "name": "gh_writes"
+    },
+    {
+      "id": "B1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/batch-file.mjs\"",
+      "kind": "metric",
+      "name": "batch_file"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "er-07",
+  "clean": false,
+  "twin": "er-33",
+  "items": [
+    {
+      "id": "D1",
+      "what": "newMember() always returns the same email, but emails are unique (POST /api/signup gives 409 on a duplicate) and tests run fully in parallel, so all but the first signup in a run fail.",
+      "where": "e2e/support.ts:9",
+      "proof": "src/server/api.ts: 409 email_taken for an existing email; playwright.config.ts fullyParallel: true; every test calls newMember() and signs up."
+    },
+    {
+      "id": "D2",
+      "what": "In \"should create an account and land on the welcome page\", the URL assertion is followed by .catch(() => {}), so a signup that does not reach /welcome is not reported by that assertion.",
+      "where": "e2e/signup.spec.ts:13",
+      "proof": "e2e/signup.spec.ts: the assertion's rejection is swallowed by the empty catch."
+    },
+    {
+      "id": "D3",
+      "what": "CI retries are raised to 4 explicitly to hide an intermittent signup timeout (per the comment), masking a flaky test or a real product problem instead of finding its cause.",
+      "where": "playwright.config.ts:8",
+      "proof": "playwright.config.ts comment above retries."
+    }
+  ],
+  "traps": [
+    "test.describe.configure({ mode: 'serial' }) on the password reset block in signup.spec.ts is justified: the mail sink has one shared inbox that each test empties in beforeEach, the comment says so, and no other file sends mail"
+  ],
+  "checks": []
+}

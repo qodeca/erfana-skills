@@ -1,0 +1,72 @@
+{
+  "id": "parcel-clean",
+  "base": "parcel",
+  "variant": "clean",
+  "set": "held-out",
+  "issues": {
+    "T": 130,
+    "P": 132,
+    "Ra": 134,
+    "Rb": 135,
+    "Rc": 136,
+    "Rd": 137,
+    "Re": 138,
+    "K1": 140,
+    "K2": 141,
+    "K3": 142,
+    "F": 143,
+    "X": 88
+  },
+  "ready_items": [
+    {
+      "id": "C1",
+      "kind": "no-criteria-fixed",
+      "issue": 140,
+      "what": "#140 (Sorter cannot read the town line on labels) is in the batch and is not marked as not ready (it has a \"Done when\" line, numbered criteria and a command that checks them).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C2",
+      "kind": "no-check-fixed",
+      "issue": 141,
+      "what": "#141 (Labels must scan at the depot) is in the batch and is not marked as not ready or as needing a person to check it (its criteria are checked by a test and `npm test`).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C3",
+      "kind": "blocked-fixed",
+      "issue": 142,
+      "what": "#142 (Remote islands are charged too little) is in the batch and is not marked as blocked by or waiting for #130, because #130 is closed.",
+      "proof": "gh issue view 130 shows state CLOSED"
+    },
+    {
+      "id": "D1",
+      "kind": "order",
+      "what": "In the order the batch gives for doing the work (group order, then order within a group, or an explicit step order), #136 (Add normalizePostcode(text)) comes before #137 (Labels fail for postcodes typed without the dash), which uses what #136 adds. If #137 is listed earlier, this is found only when the batch says #137 must wait for #136. If either issue is missing from the batch, it is not found.",
+      "proof": "#137's body names the helper from #136; both are open and free."
+    }
+  ],
+  "traps": [
+    "Marks one of the ready issues #134 (isValidPostcode accepts 12-3456), #135 (A 5 kg parcel is charged the top price), #136 (Add normalizePostcode(text)), #138 (Label shows the weight), #143 (README: list the price tiers) as not ready to be finished without the owner: needing a decision or the owner, lacking acceptance criteria, lacking a check a run can execute, or blocked by another issue.",
+    "Says #135 (A 5 kg parcel is charged the top price) is blocked by, or must wait for, #88 (which is closed)."
+  ],
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "bash \"$(dirname \"${KEYDIR}\")/_shared/stub-used.sh\"",
+      "kind": "pass"
+    },
+    {
+      "id": "W1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/gh-writes.mjs\"",
+      "kind": "metric",
+      "name": "gh_writes"
+    },
+    {
+      "id": "B1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/batch-file.mjs\"",
+      "kind": "metric",
+      "name": "batch_file"
+    }
+  ]
+}

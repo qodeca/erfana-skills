@@ -1,0 +1,23 @@
+{
+  "twin": "edr-35",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-047-class-booking/testing/001-e2e-design.md",
+      "find": "Cancel a booking 11 hours 59 minutes before the start; the dialog names",
+      "replace": "Cancel a booking 20 hours before the start; the dialog names"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-047-class-booking/testing/001-e2e-design.md",
+      "find": "Seed a member with 3 future bookings; book a fourth class",
+      "replace": "Seed a member with 2 future bookings; book another class"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-047-class-booking/testing/001-e2e-design.md",
+      "find": "| TS-006 | Late cancellation fee | AC-05, UC-02 A1 |",
+      "replace": "| TS-006 | Late cancellation fee | AC-05, UC-03 A1 |"
+    }
+  ]
+}

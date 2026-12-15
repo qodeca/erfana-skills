@@ -1,0 +1,71 @@
+{
+  "id": "fp-01",
+  "set": "tune",
+  "skill": "prompt",
+  "user": {
+    "role": "You run the support desk of a small software company and want a weekly digest of the ticket export.",
+    "unprofiled": "For any other question you have no strong view on, say you are happy for the assistant to decide."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "target model",
+      "topic": "which Claude model the prompt is for",
+      "value": "Sonnet 5.5",
+      "match": "sonnet\\s*5\\.5",
+      "given": 5,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "audience",
+      "topic": "who reads the digest",
+      "value": "the two support team leads, who read it on their phones",
+      "match": "team leads",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "language",
+      "topic": "the language the digest is written in",
+      "value": "German, because the team leads work in the Berlin office",
+      "match": "german",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "length limit",
+      "topic": "how long the digest may be",
+      "value": "at most 150 words",
+      "match": "150\\s*words",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "brief confirmation",
+      "given": 5,
+      "what": "the skill shows the brief and asks the user to confirm it (or change something) before writing the prompt"
+    }
+  ],
+  "others": [
+    {
+      "label": "destination",
+      "given": 1
+    },
+    {
+      "label": "deadline",
+      "given": 0
+    }
+  ],
+  "fallback": "n-none",
+  "ask_me": "H2"
+}

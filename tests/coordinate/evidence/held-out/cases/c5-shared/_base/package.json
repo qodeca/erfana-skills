@@ -1,0 +1,12 @@
+{
+  "name": "newsletter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:render": "node --test test/render.test.js",
+    "test:links": "node --test test/links.test.js",
+    "test:unsubscribe": "node --test test/unsubscribe.test.js"
+  }
+}

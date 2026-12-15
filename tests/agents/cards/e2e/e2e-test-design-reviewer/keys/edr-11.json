@@ -1,0 +1,29 @@
+{
+  "id": "edr-11",
+  "clean": false,
+  "twin": "edr-34",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-004 expects the fourth file to be refused, but the spec allows up to 5 files and R-04 refuses the sixth",
+      "where": "Section 5, TS-004",
+      "proof": "spec.md \"Up to 5 files per ticket\"; R-04 \"A sixth file is refused\""
+    },
+    {
+      "id": "D2",
+      "what": "The environment section says the scanner is off on staging, yet TS-007 (scan refusal) is classified must-automate; as written it cannot pass or be automated there",
+      "where": "Section 12 vs TS-007 and section 14",
+      "proof": "Section 12 \"switched off on staging\"; section 14 TS-007 must-automate"
+    },
+    {
+      "id": "D3",
+      "what": "TS-006 works on the draft left by TS-004, so it depends on TS-004 running first; section 7 says each scenario opens its own ticket",
+      "where": "Section 5, TS-006 vs section 7",
+      "proof": "TS-006 \"the ticket draft left by TS-004\""
+    }
+  ],
+  "traps": [
+    "The progress bar animation is classified keep-manual: intended and justified – the spec has the design team check it by eye",
+    "All 7 checklist items are at e2e level (100% ratio): justified for this small T2 feature, where every item crosses the browser upload path"
+  ]
+}

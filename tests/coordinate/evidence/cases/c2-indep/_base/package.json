@@ -1,0 +1,13 @@
+{
+  "name": "booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:slots": "node --test test/slots.test.js",
+    "test:invite": "node --test test/invite.test.js",
+    "test:reminders": "node --test test/reminders.test.js",
+    "test:tz": "node --test test/tz.test.js"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "twin": "er-34",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/pages/documents.page.ts",
+      "find": "  row(name: string): Locator {\n    return this.page.getByTestId(`doc-${name}`);\n  }",
+      "replace": "  row(name: string): Locator {\n    return this.page.locator('[data-testid=\"doc-table\"] tbody tr:nth-child(1)');\n  }"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/documents.spec.ts",
+      "find": "{ maxDiffPixelRatio: 0.01 }",
+      "replace": "{ maxDiffPixelRatio: 1 }"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/documents.spec.ts",
+      "find": "    await expect(docs.row(name)).toBeVisible();\n    await docs.waitUntilProcessed(name);",
+      "replace": "    await expect(docs.row(name)).toBeVisible();\n    await expect(docs.status(name)).not.toHaveText('Failed');"
+    }
+  ]
+}

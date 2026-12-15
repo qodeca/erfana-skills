@@ -1,0 +1,23 @@
+{
+  "twin": "er-35",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/booking.spec.ts",
+      "find": "    await expect(booking.confirmation()).toHaveText(`Booked ${room.name} at 10:00`);",
+      "replace": "    if (await booking.confirmation().isVisible()) {\n      await expect(booking.confirmation()).toHaveText(`Booked ${room.name} at 10:00`);\n    }"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/booking.spec.ts",
+      "find": "  test('should show a slot booked by someone else as taken', async ({ page, request, booking, room }) => {",
+      "replace": "  test.only('should show a slot booked by someone else as taken', async ({ page, request, booking, room }) => {"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/booking.spec.ts",
+      "find": "    await page.reload();\n    await expect(booking.slot('11:00')).toBeDisabled();",
+      "replace": "    await page.route('**/api/rooms/*/slots*', route => route.fulfill({ json: [{ start: '11:00', free: false }] }));\n    await page.reload();\n    await expect(booking.slot('11:00')).toBeDisabled();"
+    }
+  ]
+}

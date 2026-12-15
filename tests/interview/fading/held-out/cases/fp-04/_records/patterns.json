@@ -1,0 +1,32 @@
+{
+  "facts": [
+    {
+      "label": "destination",
+      "match": "\\b(into|in|through) (Claude Code|the API|a Claude project|a chat)\\b"
+    },
+    {
+      "label": "audience",
+      "match": "\\b(read|used) by (the|our) "
+    },
+    {
+      "label": "target model",
+      "match": "\\b(for|on) ([Oo]pus|[Ss]onnet|[Hh]aiku|[Ff]able)\\b"
+    },
+    {
+      "label": "out of scope",
+      "match": "\\bout of scope\\b"
+    },
+    {
+      "label": "brief confirmation",
+      "match": "\\b(Confirm brief|Confirm the brief|Brief confirmed)\\b"
+    },
+    {
+      "label": "deadline",
+      "match": "\\b(deadline is|needed by|due by|ship by)\\b"
+    },
+    {
+      "label": "language",
+      "match": "\\b(in|into) (Polish|English|German)\\b"
+    }
+  ]
+}

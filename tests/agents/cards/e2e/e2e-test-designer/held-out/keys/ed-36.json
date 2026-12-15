@@ -1,0 +1,29 @@
+{
+  "id": "ed-36",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "Codes are accepted in any letter case but shown in capitals; that is intended, not a contradiction",
+    "When the discount is larger than the subtotal the discount line shows less than the coupon value and the total stops at 0.00 (FR-06); that is intended, not a wrong amount"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons --lines"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "twin": "ed-31",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-012-account-signup/01-overview.md",
+      "find": "a display name (3 to 20 characters)",
+      "replace": "a display name (3 to 30 characters)"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+      "find": "And the user is signed in and sees the dashboard\n",
+      "replace": "And the user is signed in and sees the dashboard\n\n**AC-07** (FR-06)\nGiven a verified account\nWhen someone enters a wrong password five times in a row\nThen the account is locked for 15 minutes and the message \"Too many attempts. Try again in 15 minutes\" is shown\nAnd after four wrong passwords in a row the account is not locked\n"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+      "find": "And no second account is created\n",
+      "replace": "And no second account is created\n\n**AC-08** (FR-06)\nGiven an account whose email is not verified\nWhen the user signs in with the correct password\nThen the dashboard opens with the banner \"Please verify your email address\"\n"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "spec-t4-058-room-booking",
+  "tier": "T4",
+  "title": "Meeting room booking",
+  "status": "approved",
+  "files": [
+    "01-overview.md",
+    "02-requirements.md",
+    "03-use-cases.md",
+    "04-acceptance.md"
+  ]
+}

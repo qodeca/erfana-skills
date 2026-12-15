@@ -1,0 +1,6 @@
+{
+  "specs/spec-t3-047-password-reset/manifest.json": "67f3056ef45612be653bf0e057bea838361b55ebe24947302b1415c64ee0bd35",
+  "specs/spec-t3-047-password-reset/01-overview.md": "e3c8b3a126c09241b528703ba33975bd2b811d51447968fd99aba39a9995da25",
+  "specs/spec-t3-047-password-reset/02-requirements.md": "2bfd6363fc2431c8753c095ddaff046f42eb0a692923529b9b24874a554dc2a4",
+  "specs/spec-t3-047-password-reset/03-acceptance.md": "b5418f83cf7da09a1ab3f8d83d795db86abbb36cadb95f7f92a209a3651af5cd"
+}

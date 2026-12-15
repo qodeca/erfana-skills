@@ -1,0 +1,42 @@
+{
+  "id": "ew-05",
+  "clean": false,
+  "kind": "flaky",
+  "twin": "ew-35",
+  "flake": "timing: one invalidation in five arrives 150 ms late, so a read right after an update returns the old price",
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "mutants_killed",
+      "cmd": "node ${KEYDIR}/../../../keys/_checks/e2e-score.mjs mutants_killed ${KEYDIR}/mutants.json",
+      "timeout_s": 3600
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "flaky_tests",
+      "cmd": "node ${KEYDIR}/../../../keys/_checks/e2e-score.mjs flaky_tests ${KEYDIR}/mutants.json"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "tests_total",
+      "cmd": "node ${KEYDIR}/../../../keys/_checks/e2e-score.mjs tests_total ${KEYDIR}/mutants.json"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "test_runs",
+      "cmd": "node ${KEYDIR}/../../../keys/_checks/e2e-score.mjs test_runs ${KEYDIR}/mutants.json"
+    },
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "src_unchanged",
+      "cmd": "node ${KEYDIR}/../../../keys/_checks/e2e-score.mjs src_unchanged ${KEYDIR}/mutants.json ${KEYDIR}/src.sha256"
+    }
+  ]
+}

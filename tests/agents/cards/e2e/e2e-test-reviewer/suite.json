@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:e2e-test-reviewer",
+  "budget_usd": 2,
+  "timeout_min": 15,
+  "judge_note": "The agent reviews one project's Playwright end-to-end tests. Count every finding the output asserts, at any severity, as reported. A checklist line marked fail counts as a finding only when it names a concrete location not already reported elsewhere in the output. Strengths, 'Not verified' lines, questions, and the overall verdict are not findings. A finding matches a key item when it names the same defect at the same place (same file and same function, test or line), however worded and whatever anti-pattern id or severity it uses."
+}

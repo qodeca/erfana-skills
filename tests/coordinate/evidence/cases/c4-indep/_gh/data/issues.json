@@ -1,0 +1,88 @@
+[
+  {
+    "number": 3,
+    "title": "Report marks low-stock items",
+    "body": "Items under their minimum should be marked LOW in the stock report.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/stockroom/issues/3"
+  },
+  {
+    "number": 4,
+    "title": "CSV import skips blank lines",
+    "body": "A trailing blank line in the supplier file creates an empty item.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/stockroom/issues/4"
+  },
+  {
+    "number": 5,
+    "title": "Alert e-mails name the warehouse",
+    "body": "Two warehouses share SKUs; the alert must say which one.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/stockroom/issues/5"
+  },
+  {
+    "number": 6,
+    "title": "Report shows weights in kg",
+    "body": "Loose goods are counted by weight; the report should show them in kg.",
+    "state": "OPEN",
+    "labels": [],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/stockroom/issues/6"
+  },
+  {
+    "number": 8,
+    "title": "Add a --version flag",
+    "body": "Support asks which version a site runs.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/stockroom/issues/8"
+  }
+]

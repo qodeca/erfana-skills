@@ -1,0 +1,30 @@
+{
+  "id": "er-01",
+  "clean": false,
+  "twin": "er-31",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In \"should list a note after it is saved\", expect(notes.item(title)).toBeVisible() is not awaited, so the test does not wait for the check and can finish and pass without the new note's visibility having been confirmed.",
+      "where": "e2e/notes.spec.ts:15",
+      "proof": "e2e/notes.spec.ts:15 has no await. A web-first assertion returns a promise; without await the test does not wait for it, so the test can finish and pass before the check has settled. The only other assertion in the test checks that the empty state is hidden, not that this note is listed."
+    },
+    {
+      "id": "D2",
+      "what": "The account set-up uses one fixed email for every test, but emails are unique (POST /api/users returns 409 on a duplicate) and the config runs tests fully in parallel, so every test after the first in a run fails at the expect(...).toBe(201) on account creation.",
+      "where": "e2e/support.ts:8",
+      "proof": "src/server/routes.ts: duplicate email returns 409; playwright.config.ts: fullyParallel: true; support.ts creates the account in every test with the same literal email."
+    },
+    {
+      "id": "D3",
+      "what": "CI retries are raised to 5 to hide a known intermittent failure of the delete test (the comment says so), which masks a flaky test or product bug instead of fixing its cause.",
+      "where": "playwright.config.ts:8",
+      "proof": "playwright.config.ts: the comment states the retries exist to keep the pipeline green while the delete test fails every few runs."
+    }
+  ],
+  "traps": [
+    "e2e/legal.spec.ts selects the storage notice by its exact text with getByText: the sentence is fixed legal wording and is exactly what the test checks, so a text selector is right here",
+    "uniqueTitle() plus filter({ hasText: title }) in the notes page object: each title carries a random suffix, so matching the list item by its own unique title is not a fragile text selector"
+  ],
+  "checks": []
+}

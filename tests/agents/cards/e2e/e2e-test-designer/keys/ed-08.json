@@ -1,0 +1,78 @@
+{
+  "id": "ed-08",
+  "clean": false,
+  "twin": "ed-33",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "Names that R-08 and R-05 cannot both hold: R-05 disables the push control while \"Mute all\" is on, but R-08 says the push toggle can always be changed, also while \"Mute all\" is on",
+      "where": "specs/spec-t2-033-notification-settings/spec.md R-05 and R-08",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"can always be changed, also while \"Mute all\" is on\"; specs/spec-t2-033-notification-settings/spec.md has \"disables both controls\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "can always be changed, also while \"Mute all\" is on"
+        },
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "disables both controls"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "coverage",
+      "what": "Lists a scenario for the combination push on, Mute all off, current time inside quiet hours, expecting \"Quiet hours\" (not \"Test sent\") from \"Send test notification\"",
+      "where": "specs/spec-t2-033-notification-settings/spec.md R-07",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"Send test notification\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "Send test notification"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the conflict on the time step: the UI notes say the pickers offer 30-minute steps while R-04 says quiet hours are chosen in 15-minute steps",
+      "where": "specs/spec-t2-033-notification-settings/spec.md UI notes; specs/spec-t2-033-notification-settings/R-04",
+      "proof": "specs/spec-t2-033-notification-settings/spec.md has \"30-minute steps\"; specs/spec-t2-033-notification-settings/spec.md has \"chosen in 15-minute steps\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "30-minute steps"
+        },
+        {
+          "file": "specs/spec-t2-033-notification-settings/spec.md",
+          "text": "chosen in 15-minute steps"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Quiet hours whose end is earlier than the start are valid (they run past midnight), not an error",
+    "Mobile browsers are left out on purpose (phones use the native app); a desktop-only browser list is not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t2-033-notification-settings --lines"
+    }
+  ]
+}

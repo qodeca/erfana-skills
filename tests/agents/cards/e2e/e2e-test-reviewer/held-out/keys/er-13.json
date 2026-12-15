@@ -1,0 +1,30 @@
+{
+  "id": "er-13",
+  "clean": false,
+  "twin": "er-35",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The room set-up no longer creates a room per test: every test uses a fixed id 'room-a' that nothing in the suite creates, and no booking is removed afterwards (the deleted DELETE /api/rooms/:id was what removed the room's bookings), so a retry or re-run of a booking test on the same TEST_DATE gets 409 slot_taken for the slot it booked before, and tests are no longer isolated from each other.",
+      "where": "e2e/support.ts:24",
+      "proof": "e2e/support.ts room set-up returns { id: 'room-a' } with no POST /api/rooms and no clean-up; src/server/api.md: one booking per room slot, 409 slot_taken, DELETE /api/rooms/:id removes the room's bookings; playwright.config.ts: retries 1 on CI; TEST_DATE is the same for the whole run."
+    },
+    {
+      "id": "D2",
+      "what": "In \"should explain when the slot was taken while the page was open\", the alert assertion is not awaited, so the test ends without waiting for the message check, and a missing or wrong message does not reliably fail it.",
+      "where": "e2e/booking.spec.ts:21",
+      "proof": "e2e/booking.spec.ts: web-first assertion with no await, last statement of the test. A web-first assertion returns a promise; without await the test does not wait for it, so the test can finish and pass before the check has settled."
+    },
+    {
+      "id": "D3",
+      "what": "BookingPage.cancel attaches the dialog handler after clicking Cancel; the confirm opens with no handler and Playwright dismisses it, so DELETE is never sent and the cancel test fails.",
+      "where": "e2e/pages/booking.page.ts:34",
+      "proof": "src/web/booking.md: Cancel asks window.confirm first and only then sends DELETE; the once('dialog') line follows the awaited click."
+    }
+  ],
+  "traps": [
+    "The waitForTimeout(250) in BookingPage.pickDate carries a KNOWN_WAIT comment, and src/web/booking.md confirms the calendar ignores clicks during a 200 ms animation and emits no event, so this fixed wait is justified",
+    "The refund policy test selects the sentence with getByText: it is fixed policy wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

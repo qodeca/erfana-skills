@@ -1,0 +1,1 @@
+Write end-to-end tests for changing a product's price: an admin updates the price and shoppers then see the new price on the product and in the filtered list (README.md has the API). There is no browser in this project; e2e tests start the server and call it over HTTP with node:test, like e2e/health.test.mjs.

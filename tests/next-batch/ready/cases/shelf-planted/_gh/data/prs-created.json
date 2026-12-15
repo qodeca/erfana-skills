@@ -1,0 +1,13 @@
+[
+  {
+    "number": 84,
+    "title": "Export loans as CSV",
+    "body": "Closes #72",
+    "headRefName": "issue-72-loans-csv",
+    "baseRefName": "main",
+    "state": "OPEN",
+    "isDraft": false,
+    "url": "https://github.com/acme/shelf/pull/84",
+    "updatedAt": "2026-12-13T15:10:00Z"
+  }
+]

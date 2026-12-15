@@ -1,0 +1,1 @@
+Add end-to-end tests for the order lifecycle: a customer places an order, it gets shipped once it is confirmed, and a shipped order can no longer be cancelled (see README.md). The project has no browser; its e2e tests start the server and use HTTP with node:test, as in e2e/health.test.mjs.

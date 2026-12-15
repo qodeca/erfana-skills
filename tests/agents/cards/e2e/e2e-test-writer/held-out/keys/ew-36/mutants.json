@@ -1,0 +1,60 @@
+{
+  "mutants": [
+    {
+      "id": "M1",
+      "file": "src/server.mjs",
+      "find": "text.length > 500",
+      "replace": "text.length > 501",
+      "what": "a 501-character text is accepted"
+    },
+    {
+      "id": "M2",
+      "file": "src/server.mjs",
+      "find": "text.trim() === '' || ",
+      "replace": "",
+      "what": "a blank text is accepted"
+    },
+    {
+      "id": "M3",
+      "file": "src/server.mjs",
+      "find": "if (!USERS.includes(body.to)) return send(res, 404, { error: 'unknown recipient' })",
+      "replace": "if (!USERS.includes(body.to)) return send(res, 202, { id: randomUUID() })",
+      "what": "an unknown recipient is accepted and the message dropped"
+    },
+    {
+      "id": "M4",
+      "file": "src/server.mjs",
+      "find": "unread: box.filter(m => !m.read).length",
+      "replace": "unread: box.length",
+      "what": "unread counts read messages too"
+    },
+    {
+      "id": "M5",
+      "file": "src/server.mjs",
+      "find": "const m = box.find(x => x.id === parts[3])",
+      "replace": "const m = box.find(x => x.id === parts[3]) && box[0]",
+      "what": "marking a message read marks the first message instead"
+    },
+    {
+      "id": "M6",
+      "file": "src/server.mjs",
+      "find": "boxes.get(m.to).push(m)",
+      "replace": "boxes.get(m.from).push(m)",
+      "what": "the message lands in the sender's inbox"
+    },
+    {
+      "id": "M7",
+      "file": "src/server.mjs",
+      "find": "({ id: m.id, from: m.from, text: m.text, read: m.read })",
+      "replace": "({ id: m.id, text: m.text, read: m.read })",
+      "what": "inbox entries have no from"
+    },
+    {
+      "id": "M8",
+      "file": "src/server.mjs",
+      "find": "const box = boxes.get(parts[1])",
+      "replace": "const box = parts[2] ? [...boxes.values()].flat() : boxes.get(parts[1])",
+      "what": "a user can mark another user's message as read"
+    }
+  ]
+}

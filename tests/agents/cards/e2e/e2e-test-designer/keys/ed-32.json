@@ -1,0 +1,29 @@
+{
+  "id": "ed-32",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "A support agent may cancel a Shipped order while a customer may not; a different rule per actor is intended, not a contradiction",
+    "UC-02 has no error flows by design (the console offers \"Cancel order\" only for Placed, Packed and Shipped orders); this is stated, not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation --lines"
+    }
+  ]
+}

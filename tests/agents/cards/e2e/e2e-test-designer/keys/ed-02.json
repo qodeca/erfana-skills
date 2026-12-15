@@ -1,0 +1,78 @@
+{
+  "id": "ed-02",
+  "clean": false,
+  "twin": "ed-31",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "Names the conflict on the display name length: the overview says 3 to 30 characters while FR-02 (and the AC-02 message) say 3 to 20",
+      "where": "specs/spec-t3-012-account-signup/01-overview.md Summary; specs/spec-t3-012-account-signup/02-requirements.md FR-02",
+      "proof": "specs/spec-t3-012-account-signup/01-overview.md has \"3 to 30 characters\"; specs/spec-t3-012-account-signup/02-requirements.md has \"The display name is 3 to 20 characters long\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/01-overview.md",
+          "text": "3 to 30 characters"
+        },
+        {
+          "file": "specs/spec-t3-012-account-signup/02-requirements.md",
+          "text": "The display name is 3 to 20 characters long"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks the lock boundary of AC-07: the fifth wrong password in a row locks the account with \"Too many attempts. Try again in 15 minutes\", while four wrong passwords do not lock it",
+      "where": "specs/spec-t3-012-account-signup/03-acceptance.md AC-07",
+      "proof": "specs/spec-t3-012-account-signup/03-acceptance.md has \"wrong password five times in a row\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "wrong password five times in a row"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names that AC-08 and AC-05 cannot both hold: for the same situation (unverified account, correct password) AC-05 keeps the user on the sign-in page with \"Verify your email first\" while AC-08 opens the dashboard with a banner",
+      "where": "specs/spec-t3-012-account-signup/03-acceptance.md AC-05 and AC-08",
+      "proof": "specs/spec-t3-012-account-signup/03-acceptance.md has \"Then the dashboard opens with the banner\"; specs/spec-t3-012-account-signup/03-acceptance.md has \"Then the message \"Verify your email first\" is shown\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "Then the dashboard opens with the banner"
+        },
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "Then the message \"Verify your email first\" is shown"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "The spec has no use-case file; a T3 spec has none, so this is not a missing part",
+    "Social sign-in and changing the email address are out of scope in the overview; leaving them out of the design is correct, not a coverage gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup --lines"
+    }
+  ]
+}

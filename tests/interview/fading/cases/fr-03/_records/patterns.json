@@ -1,0 +1,32 @@
+{
+  "facts": [
+    {
+      "label": "success check",
+      "match": "\\b(success means|done when|passes when)\\b"
+    },
+    {
+      "label": "deadline",
+      "match": "\\b(deadline is|needed by|due by|ship by)\\b"
+    },
+    {
+      "label": "decision made",
+      "match": "\\b(we already decided|already agreed)\\b"
+    },
+    {
+      "label": "audience",
+      "match": "\\b(read|used) by (the|our) "
+    },
+    {
+      "label": "raise choices",
+      "match": "\\b(keep as asked|take the raise|accept the raise)\\b"
+    },
+    {
+      "label": "data source",
+      "match": "\\b(source of truth|authoritative)\\b"
+    },
+    {
+      "label": "out of scope",
+      "match": "\\bout of scope\\b"
+    }
+  ]
+}

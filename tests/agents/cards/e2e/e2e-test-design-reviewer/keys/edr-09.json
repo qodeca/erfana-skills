@@ -1,0 +1,28 @@
+{
+  "id": "edr-09",
+  "clean": false,
+  "twin": "edr-33",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The decision table has no rule for SAVE10 with sale items in the cart (FR-04); the combination is missing, and TS-006 is left without a rule",
+      "where": "Section 6 decision table",
+      "proof": "Rules list R1, R2, R4 to R6 only; FR-04 sale exclusion appears in no rule"
+    },
+    {
+      "id": "D2",
+      "what": "TS-004 expects the second code to replace the first, but FR-06 and AC-04 say \"Only one code per order\" shows and the first code stays",
+      "where": "Section 5, TS-004",
+      "proof": "FR-06 \"keeps the first code\"; AC-04 \"SAVE10 stays\""
+    },
+    {
+      "id": "D3",
+      "what": "The coverage line counts 7 e2e-eligible ACs covered, but AC-07 is unit level (section 3, RTM \"Not e2e\") and only 6 scenarios exist",
+      "where": "Section 4, coverage line",
+      "proof": "Section 3 AC-07 unit; section 5 has TS-001 to TS-006"
+    }
+  ],
+  "traps": [
+    "AC-07 (half-up rounding) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\""
+  ]
+}

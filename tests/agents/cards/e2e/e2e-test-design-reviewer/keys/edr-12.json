@@ -1,0 +1,29 @@
+{
+  "id": "edr-12",
+  "clean": false,
+  "twin": "edr-34",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-005 expects the third file refused at 24 MB in all, but the ticket limit is 25 MB, so 24 MB is allowed and the scenario cannot show the refusal",
+      "where": "Section 5, TS-005",
+      "proof": "spec.md total up to 25 MB; 3 x 8 = 24 MB < 25 MB"
+    },
+    {
+      "id": "D2",
+      "what": "TS-007 traces to R-08, which does not exist (the scan item is R-07); the reference dangles and disagrees with the RTM",
+      "where": "Section 5, TS-007 source column",
+      "proof": "spec.md checklist has R-01 to R-07"
+    },
+    {
+      "id": "D3",
+      "what": "The design defines 10 MB as 10,000,000 bytes, but the spec defines it as 10,485,760 bytes; TS-002's 10,000,001-byte file is allowed by the spec, so its expected refusal is wrong and the real boundary is never tested",
+      "where": "Section 7, boundary files",
+      "proof": "spec.md \"10 MB means 10 x 1024 x 1024 = 10,485,760 bytes\""
+    }
+  ],
+  "traps": [
+    "The progress bar animation is classified keep-manual: intended and justified – the spec has the design team check it by eye",
+    "All 7 checklist items are at e2e level (100% ratio): justified for this small T2 feature, where every item crosses the browser upload path"
+  ]
+}

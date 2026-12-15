@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["number", "issue_date", "seller_tax_id", "buyer_tax_id", "lines", "net_total", "vat_total", "gross_total", "currency", "due_date"],
+  "properties": {
+    "number": { "type": "string" },
+    "issue_date": { "type": "string", "format": "date" },
+    "sale_date": { "type": ["string", "null"], "format": "date" },
+    "seller_tax_id": { "type": "string" },
+    "buyer_tax_id": { "type": "string" },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "quantity", "unit_net", "vat_rate", "net"],
+        "properties": {
+          "description": { "type": "string" },
+          "quantity": { "type": "number" },
+          "unit_net": { "type": "number" },
+          "vat_rate": { "type": "number" },
+          "net": { "type": "number" }
+        }
+      }
+    },
+    "net_total": { "type": "number" },
+    "vat_total": { "type": "number" },
+    "gross_total": { "type": "number" },
+    "currency": { "type": "string" },
+    "due_date": { "type": "string", "format": "date" }
+  }
+}

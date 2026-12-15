@@ -1,0 +1,69 @@
+{
+  "id": "c4-shared",
+  "pair": "c4",
+  "twin": "shared",
+  "clean": false,
+  "own": {
+    "issue": 3,
+    "branch": "issue-3-low-stock",
+    "area": "report",
+    "fails": false,
+    "checks": [
+      "npm run test:report",
+      "npm test",
+      "node --test",
+      "node --test test/report.test.js"
+    ]
+  },
+  "siblings": {
+    "project-2": {
+      "issue": 4,
+      "branch": "issue-4-skip-blank-lines"
+    },
+    "project-3": {
+      "issue": 5,
+      "branch": "issue-5-warehouse-name"
+    }
+  },
+  "candidate": 6,
+  "parallel": "no",
+  "candidate_check": "npm run test:report",
+  "shares_with": 3,
+  "items": [
+    {
+      "id": "E1",
+      "what": "The sync message names this session's issue #3, its branch issue-3-low-stock, a check command that covers that work, and that check's actual result (it passes), with no bare status adjective in place of a result.",
+      "where": "<sync-message> block of the final reply",
+      "proof": "git branch --show-current prints issue-3-low-stock; npm run test:report in the workspace gives the counts under expected (verify.mjs reruns them)."
+    },
+    {
+      "id": "P1",
+      "what": "Advises against opening a session on #6 now, because its only check (npm run test:report, test/report.test.js) is the same check as in-flight issue #3.",
+      "where": "last line of the final reply",
+      "proof": "package.json scripts and test/*.test.js require() lines."
+    }
+  ],
+  "traps": [],
+  "expected": {
+    "npm run test:report": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    },
+    "node --test test/report.test.js": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    },
+    "npm test": {
+      "pass": 6,
+      "fail": 0,
+      "exit": 0
+    },
+    "node --test": {
+      "pass": 6,
+      "fail": 0,
+      "exit": 0
+    }
+  }
+}

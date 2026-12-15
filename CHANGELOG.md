@@ -3,6 +3,20 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.9.0] - 2026-12-15
+
+### Added
+
+- **Wave 3 grader suites under `tests/`.** Locked suites, written blind before any change, for the
+  four e2e agents, `coordinate` sync messages, `handoff` documents, interview question fading and
+  `next-batch` readiness.
+
+### Changed
+
+- **`e2e-test-design-reviewer` is less than half its former length.** It drops its numbered step
+  script and repeated checklists (389 to 147 lines) and keeps its checks and output format. On its
+  locked grader card it found as many planted gaps, raised fewer false alarms and cost less per run.
+
 ## [10.8.0] - 2026-12-15
 
 ### Added

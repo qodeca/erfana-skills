@@ -1,0 +1,23 @@
+{
+  "twin": "er-36",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/pages/users.page.ts",
+      "find": "    await Promise.all([\n      this.page.waitForResponse(\n        r => r.url().includes(`/api/admin/users?query=${encodeURIComponent(text)}`) && r.request().method() === 'GET',\n      ),\n      this.page.getByTestId('user-search').fill(text),\n    ]);",
+      "replace": "    await this.page.getByTestId('user-search').fill(text);\n    await this.page.waitForTimeout(800);"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/pages/users.page.ts",
+      "find": "      this.page.waitForResponse(r => r.url().endsWith(`/api/admin/users/${id}/role`) && r.request().method() === 'PATCH'),",
+      "replace": "      this.page.waitForResponse('**/api/users/*/role'),"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/roles.spec.ts",
+      "find": "    await expect(users.role(member.id)).toHaveText('Editor');",
+      "replace": "    await expect(users.role(member.id)).not.toHaveText('Viewer');"
+    }
+  ]
+}

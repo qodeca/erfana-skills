@@ -1,0 +1,9 @@
+{
+  "id": "edr-31",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "AC-06 (same password refused) has no e2e scenario: intended – section 3 places it at integration level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "NFR-03 (email arrives within 60 seconds) is not tested: the spec itself declares it out of scope for this project's tests"
+  ]
+}

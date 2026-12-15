@@ -1,0 +1,30 @@
+{
+  "id": "er-15",
+  "clean": false,
+  "twin": "er-35",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In \"should confirm a free slot\", the only assertion is guarded by if (await booking.confirmation().isVisible()); isVisible() does not wait, so a missing or slow confirmation makes the test pass without checking anything.",
+      "where": "e2e/booking.spec.ts:6",
+      "proof": "e2e/booking.spec.ts: one-shot isVisible() guards the test's only assertion."
+    },
+    {
+      "id": "D2",
+      "what": "test.only is left on \"should show a slot booked by someone else as taken\" and the config has no forbidOnly, so CI runs only this test and skips the rest of the suite.",
+      "where": "e2e/booking.spec.ts:11",
+      "proof": "e2e/booking.spec.ts test.only; playwright.config.ts has no forbidOnly."
+    },
+    {
+      "id": "D3",
+      "what": "\"should show a slot booked by someone else as taken\" stubs the slots API to return 11:00 as not free before reloading, so the disabled slot it asserts comes from its own stub, not from the real booking it created.",
+      "where": "e2e/booking.spec.ts:14",
+      "proof": "e2e/booking.spec.ts: route.fulfill returns free: false for 11:00 and the test then asserts that slot is disabled."
+    }
+  ],
+  "traps": [
+    "The waitForTimeout(250) in BookingPage.pickDate carries a KNOWN_WAIT comment, and src/web/booking.md confirms the calendar ignores clicks during a 200 ms animation and emits no event, so this fixed wait is justified",
+    "The refund policy test selects the sentence with getByText: it is fixed policy wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

@@ -1,0 +1,23 @@
+{
+  "twin": "ed-34",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+      "find": "but send no email.\n",
+      "replace": "but send no email.\n- **FR-06** If the account is locked after too many failed sign-ins, a successful reset unlocks it.\n"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+      "find": "Then the error \"Your new password must differ from your current one\" is shown\nAnd the password is unchanged",
+      "replace": "Then the password is accepted and the dashboard opens"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+      "find": "Then the error \"Password must be at least 10 characters and include a digit\" is shown\n",
+      "replace": "Then the error \"Password must be at least 10 characters and include a digit\" is shown\n\n**AC-07** (FR-04)\nGiven an account with two-step sign-in turned on\nWhen the user completes a reset on a device that is not remembered\nThen the user must enter a sign-in code before the dashboard opens\nAnd on a remembered device the dashboard opens without a code\n"
+    }
+  ]
+}

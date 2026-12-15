@@ -1,0 +1,23 @@
+{
+  "twin": "er-31",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/notes.spec.ts",
+      "find": "    await expect(notes.item(title)).toBeVisible();",
+      "replace": "    expect(notes.item(title)).toBeVisible();"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/support.ts",
+      "find": "    const email = `notes-${randomUUID()}@example.test`;",
+      "replace": "    const email = 'notes-owner@example.test';"
+    },
+    {
+      "item": "D3",
+      "file": "playwright.config.ts",
+      "find": "  retries: process.env.CI ? 1 : 0,",
+      "replace": "  // the delete test fails every few runs on CI; extra retries keep the pipeline green\n  retries: process.env.CI ? 5 : 0,"
+    }
+  ]
+}

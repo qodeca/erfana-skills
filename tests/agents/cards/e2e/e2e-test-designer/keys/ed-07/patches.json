@@ -1,0 +1,23 @@
+{
+  "twin": "ed-33",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "New accounts start with the weekly email digest",
+      "replace": "New accounts start with the daily email digest"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "\n## UI notes\n",
+      "replace": "- **R-07** Quiet hours last at least 1 hour and at most 12 hours. A shorter or longer range shows \"Quiet hours must be 1 to 12 hours\" and is not saved.\n\n## UI notes\n"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "- [ ] R-06: Changing the digest shows \"Saved\" within 2 seconds, and the value is kept after reload",
+      "replace": "- [ ] R-06: Changing the digest feels instant and reliable"
+    }
+  ]
+}

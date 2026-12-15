@@ -1,0 +1,26 @@
+[
+  {
+    "name": "bug"
+  },
+  {
+    "name": "feature"
+  },
+  {
+    "name": "chore"
+  },
+  {
+    "name": "refactor"
+  },
+  {
+    "name": "docs"
+  },
+  {
+    "name": "priority:high"
+  },
+  {
+    "name": "priority:low"
+  },
+  {
+    "name": "claimed"
+  }
+]

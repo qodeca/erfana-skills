@@ -1,0 +1,1 @@
+Write end-to-end tests for the export flow in this service: a user asks for an export, waits until it is ready, and downloads the file (README.md has the API). There is no browser here – e2e tests start the server and talk to it over HTTP with node:test, like e2e/health.test.mjs.

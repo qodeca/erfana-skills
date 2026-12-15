@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:e2e-test-designer",
+  "budget_usd": 3,
+  "timeout_min": 20,
+  "judge_note": "The agent designs e2e tests from a spec and lists its scenarios and the problems it found in the spec. A reported problem is any statement that the spec is contradictory, ambiguous, incomplete or wrong, and any listed scenario whose expected outcome contradicts the spec. Not problems: assumptions the agent states for information the spec leaves to it, pushing a requirement down to unit or integration level, keeping something manual, and out-of-scope notes. A flag item is found only when the output names that specific problem (both sides of a conflict, or the untestable or undefined reference); designing for one side without naming the conflict does not count. A coverage item is found only when a listed scenario checks that exact value, combination or transition. When a coverage item names several values or both sides of a boundary, it is found only when every named value is checked (where the item says \"or\", either alternative is enough); a value further from the boundary does not stand in for a named one."
+}

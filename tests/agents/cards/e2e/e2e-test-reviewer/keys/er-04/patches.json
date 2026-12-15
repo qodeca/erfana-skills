@@ -1,0 +1,23 @@
+{
+  "twin": "er-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/support.ts",
+      "find": "    data: { email: process.env.E2E_ADMIN_EMAIL, password: process.env.E2E_ADMIN_PASSWORD },",
+      "replace": "    data: { email: process.env.E2E_ADMIN_EMAIL, password: 'Plum-Kettle-42' },"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/cart.spec.ts",
+      "find": "    await expect(cart.emptyMessage()).toBeVisible();\n    await expect(cart.lines()).toHaveCount(0);",
+      "replace": "    if (await cart.emptyMessage().isVisible()) {\n      await expect(cart.lines()).toHaveCount(0);\n    }"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/checkout.spec.ts",
+      "find": "    const response = await placed;\n    expect(response.status()).toBe(201);",
+      "replace": "    page.on('response', r => {\n      if (r.url().endsWith('/api/orders')) expect(r.status()).toBe(201);\n    });\n    await placed;"
+    }
+  ]
+}

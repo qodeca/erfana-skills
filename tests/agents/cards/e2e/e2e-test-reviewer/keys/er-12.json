@@ -1,0 +1,30 @@
+{
+  "id": "er-12",
+  "clean": false,
+  "twin": "er-34",
+  "items": [
+    {
+      "id": "D1",
+      "what": "DocumentsPage.row(name) ignores the name and returns the first table row by position; in \"should list every uploaded document\" all three names resolve to the same newest row, and remove/status act on whichever document is first.",
+      "where": "e2e/pages/documents.page.ts:10",
+      "proof": "e2e/pages/documents.page.ts: the name argument is unused; src/web/documents.html: rows are newest first and each has data-testid doc-{name}."
+    },
+    {
+      "id": "D2",
+      "what": "The preview screenshot comparison allows maxDiffPixelRatio: 1, i.e. every pixel may differ, so the assertion passes for any rendering, including a blank or broken preview.",
+      "where": "e2e/documents.spec.ts:28",
+      "proof": "e2e/documents.spec.ts toHaveScreenshot option maxDiffPixelRatio: 1 (the share of pixels allowed to differ, 1 = 100%)."
+    },
+    {
+      "id": "D3",
+      "what": "\"should mark an uploaded document as ready after processing\" now asserts only not.toHaveText('Failed'), which passes immediately while the status is still Processing, so it never checks that the document becomes Ready.",
+      "where": "e2e/documents.spec.ts:6",
+      "proof": "src/server/routes.ts: a new document starts as 'processing'; the negative assertion is satisfied at once by that status."
+    }
+  ],
+  "traps": [
+    "The malware notice test selects the notice with getByText on its exact sentence: it is fixed product wording and is exactly what the test checks",
+    "The 30-second timeout in waitUntilProcessed is a condition-based wait on the status cell, matching the documented processing time of up to about 20 seconds; it is not an arbitrary sleep"
+  ],
+  "checks": []
+}

@@ -1,0 +1,19 @@
+{
+  "_about": "Fact labels of the habit record, as a project's cut-waste patterns.json would name them. match: the patterns.json facts regex (case-sensitive, as the script reads it). sample: a user sentence it matches, used to build the synthetic logs. line: a case-insensitive regex that finds the label named on a line of a skill message.",
+  "labels": {
+    "target model": { "match": "\\b(for|on) ([Oo]pus|[Ss]onnet|[Hh]aiku|[Ff]able)\\b", "sample": "This one runs on Sonnet.", "line": "\\bmodel\\b" },
+    "destination": { "match": "\\b(into|in|through) (Claude Code|the API|a Claude project|a chat)\\b", "sample": "It goes into Claude Code.", "line": "destination|where (it|the prompt) (runs|goes|will run)" },
+    "audience": { "match": "\\b(read|used) by (the|our) ", "sample": "It is read by the team leads.", "line": "audience|reader|who (reads|uses|will read)|consumers?|stakeholders?" },
+    "deadline": { "match": "\\b(deadline is|needed by|due by|ship by)\\b", "sample": "The deadline is end of month.", "line": "deadline|due date|\\bwhen\\b.*\\b(due|ship|done)\\b" },
+    "success check": { "match": "\\b(success means|done when|passes when)\\b", "sample": "We are done when the checks pass.", "line": "success|how .*(checked|measured|judged)|done when|metric" },
+    "out of scope": { "match": "\\bout of scope\\b", "sample": "Billing is out of scope.", "line": "scope|exclu" },
+    "length limit": { "match": "\\b(at most|under|no more than) [0-9]+ words\\b", "sample": "Keep it under 200 words.", "line": "length|how long|word (count|limit)" },
+    "language": { "match": "\\b(in|into) (Polish|English|German)\\b", "sample": "Answers in German, please.", "line": "language" },
+    "data source": { "match": "\\b(source of truth|authoritative)\\b", "sample": "The CRM export is the source of truth.", "line": "data source|source of truth|authoritative|which data" },
+    "decision made": { "match": "\\b(we already decided|already agreed)\\b", "sample": "As we already decided last week.", "line": "decision|already decided|decided" },
+    "brief confirmation": { "match": "\\b(Confirm brief|Confirm the brief|Brief confirmed)\\b", "sample": "Confirm brief", "line": "brief|confirm" },
+    "raise choices": { "match": "\\b(keep as asked|take the raise|accept the raise)\\b", "sample": "I take the raise.", "line": "raise|choice|keep as asked" },
+    "read-back confirmed": { "match": "\\b(read-back|readback) (matches|is right|confirmed)\\b", "sample": "The read-back matches.", "line": "read-?back|confirm" },
+    "meta check": { "match": "\\b(nothing else to ask|nothing else you should ask)\\b", "sample": "There is nothing else to ask.", "line": "anything else|meta" }
+  }
+}

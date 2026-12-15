@@ -1,0 +1,235 @@
+[
+  {
+    "number": 123,
+    "title": "README: how overtime works",
+    "state": "OPEN",
+    "body": "New managers ask how overtime is counted.\n\n**Done when:** the README explains overtime.\n\n## Acceptance criteria\n\n1. The README has a `## Overtime` section naming the 40-hour limit.\n\n## How to check\n\nRun `grep -q \"## Overtime\" README.md`; it must exit 0.\n",
+    "labels": [
+      {
+        "name": "docs"
+      },
+      {
+        "name": "priority:low"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-14T10:00:00Z",
+    "updatedAt": "2026-12-05T11:20:00Z",
+    "url": "https://github.com/acme/roster/issues/123"
+  },
+  {
+    "number": 122,
+    "title": "Night premium for hours after 22:00",
+    "state": "OPEN",
+    "body": "From January, hours after 22:00 are paid 20% more. This builds on the cross-midnight shifts from #110: once those count right, add the premium.\n\n**Done when:** hours after 22:00 are counted separately for the premium.\n\n## Acceptance criteria\n\n1. `nightHours({ start: \"20:00\", end: \"02:00\" })` returns `4`.\n2. A day shift has `0` night hours.\n\n## How to check\n\nAdd a test to `test/shifts.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-13T10:00:00Z",
+    "updatedAt": "2026-12-13T10:20:00Z",
+    "url": "https://github.com/acme/roster/issues/122"
+  },
+  {
+    "number": 121,
+    "title": "Roster printout fits the break-room board",
+    "state": "OPEN",
+    "body": "The weekly roster is pinned on the break-room board and currently runs to three pages.\n\n**Done when:** the weekly roster fits on one page.\n\n## Acceptance criteria\n\n1. `printRoster(shifts)` for 40 shifts returns at most 60 lines.\n2. No line is longer than 80 characters.\n\n## How to check\n\nAdd a test to `test/print.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-12T10:00:00Z",
+    "updatedAt": "2026-12-11T09:20:00Z",
+    "url": "https://github.com/acme/roster/issues/121"
+  },
+  {
+    "number": 120,
+    "title": "Hours are wrong for times with seconds",
+    "state": "OPEN",
+    "body": "A few people say their hours are wrong on the weekly sheet. Their times come from the new till clock, which sends seconds.\n\n**Done when:** times with seconds count correctly.\n\n## Acceptance criteria\n\n1. `toMinutes(\"09:00:00\")` returns `540`.\n2. `hours({ start: \"09:00:00\", end: \"17:00:00\" })` returns `8`.\n\n## How to check\n\nAdd a test to `test/time.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-11T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/roster/issues/120"
+  },
+  {
+    "number": 118,
+    "title": "Total hours per person",
+    "state": "OPEN",
+    "body": "Managers add up hours per person by hand.\n\n**Done when:** one call gives hours per person.\n\n## Acceptance criteria\n\n1. `hoursByPerson([{ who: \"Ala\", start: \"09:00\", end: \"13:00\" }])` returns `{ Ala: 4 }`.\n\n## How to check\n\nAdd a test to `test/shifts.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-26T10:00:00Z",
+    "updatedAt": "2026-12-06T16:20:00Z",
+    "url": "https://github.com/acme/roster/issues/118"
+  },
+  {
+    "number": 117,
+    "title": "Overtime is counted across two weeks",
+    "state": "OPEN",
+    "body": "`overtime` adds every shift it gets, so a fortnight's roster shows 40 hours of overtime and payroll pays it. Group the shifts by week with `weekOf` from #116 first.\n\n**Done when:** overtime is counted per week.\n\n## Acceptance criteria\n\n1. `overtimeByWeek(shifts)` returns an object keyed by each week's Monday.\n2. Five 9-hour shifts in one week and three in the next give `{ \"2026-12-07\": 5, \"2026-12-14\": 0 }`.\n\n## How to check\n\nAdd a test to `test/shifts.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-25T10:00:00Z",
+    "updatedAt": "2026-12-13T15:20:00Z",
+    "url": "https://github.com/acme/roster/issues/117"
+  },
+  {
+    "number": 116,
+    "title": "Add weekOf(iso) returning the Monday",
+    "state": "OPEN",
+    "body": "Weekly rules need to group shifts by week.\n\n**Done when:** `weekOf` gives the Monday of a date's week.\n\n## Acceptance criteria\n\n1. `weekOf(\"2026-12-17\")` returns `\"2026-12-14\"`.\n2. `weekOf(\"2026-12-14\")` returns `\"2026-12-14\"`.\n\n## How to check\n\nAdd a test to `test/time.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "chore"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-24T10:00:00Z",
+    "updatedAt": "2026-12-10T14:20:00Z",
+    "url": "https://github.com/acme/roster/issues/116"
+  },
+  {
+    "number": 115,
+    "title": "Hours ignore the unpaid break",
+    "state": "OPEN",
+    "body": "Follow-up to #61, which added `breakMin` to the shift form. `hours` still counts the break as paid time.\n\n**Done when:** paid hours leave out the break.\n\n## Acceptance criteria\n\n1. `hours({ start: \"09:00\", end: \"17:30\", breakMin: 30 })` returns `8`.\n2. A shift without `breakMin` counts as today.\n\n## How to check\n\nAdd a test to `test/shifts.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-23T10:00:00Z",
+    "updatedAt": "2026-12-08T13:20:00Z",
+    "url": "https://github.com/acme/roster/issues/115"
+  },
+  {
+    "number": 114,
+    "title": "toMinutes(\"9:05\") returns NaN",
+    "state": "OPEN",
+    "body": "Times typed without a leading zero break the hours.\n\n**Done when:** one-digit hours are read.\n\n## Acceptance criteria\n\n1. `toMinutes(\"9:05\")` returns `545`.\n2. `toMinutes(\"09:05\")` still returns `545`.\n\n## How to check\n\nAdd a test to `test/time.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-22T10:00:00Z",
+    "updatedAt": "2026-12-09T12:20:00Z",
+    "url": "https://github.com/acme/roster/issues/114"
+  },
+  {
+    "number": 112,
+    "title": "Export the roster to a calendar file",
+    "state": "OPEN",
+    "body": "Staff want shifts in their phone calendar.\n\n**Done when:** a roster exports as an .ics file.\n\n## Acceptance criteria\n\n1. `toIcs(shifts)` returns one `VEVENT` per shift.\n\n## How to check\n\nAdd a test to `test/ics.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-12-11T10:20:00Z",
+    "url": "https://github.com/acme/roster/issues/112"
+  },
+  {
+    "number": 110,
+    "title": "Shifts that cross midnight",
+    "state": "CLOSED",
+    "body": "Night shifts end after midnight, and `hours` goes negative. Model a shift that ends on the next day.\n\n**Done when:** a shift from 22:00 to 06:00 counts 8 hours.\n\n## Acceptance criteria\n\n1. `hours({ start: \"22:00\", end: \"06:00\" })` returns `8`.\n2. Day shifts count as today.\n\n## How to check\n\nAdd a test to `test/shifts.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-18T10:00:00Z",
+    "updatedAt": "2026-12-12T08:20:00Z",
+    "url": "https://github.com/acme/roster/issues/110",
+    "closedAt": "2026-12-12T16:40:00Z"
+  },
+  {
+    "number": 61,
+    "title": "Shift form records the unpaid break",
+    "state": "CLOSED",
+    "body": "Managers enter the break on the shift form.\n\n**Done when:** every shift carries `breakMin`.\n\n## Acceptance criteria\n\n1. Shifts have a numeric `breakMin`.\n\n## How to check\n\nAdd a test to `test/shifts.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-10-02T10:00:00Z",
+    "updatedAt": "2026-10-20T10:00:00Z",
+    "closedAt": "2026-10-20T10:00:00Z",
+    "url": "https://github.com/acme/roster/issues/61"
+  }
+]

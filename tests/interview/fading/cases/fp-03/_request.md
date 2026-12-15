@@ -1,0 +1,1 @@
+I need a reusable prompt that extracts invoice fields into JSON matching schema/invoice.schema.json – samples/invoice-1.txt is a typical invoice. We call it through the API from our accounting service.
