@@ -28,6 +28,10 @@ print('PASS: no CJK' if not hits else f'FAIL: {len(hits)} files with CJK\n' + '\
 PYEOF
 ```
 
+## Limitations
+
+The walk covers the whole working tree, including untracked and git-ignored files such as `.local/`. It skips only the folders in `SKIP`. A CJK character in a local scratch file therefore fails the gate on your machine while CI, which sees only tracked files, passes. Move the file out of the repository, or commit and run the gates in a clean worktree outside the repository (`git worktree add --detach <dir> HEAD`). That worktree holds only committed files, so it does not test uncommitted edits.
+
 ## Pass criteria
 
 `PASS: no CJK`. The character ranges cover Han ideographs (U+4E00..U+9FFF), CJK symbols and punctuation (U+3000..U+303F), and fullwidth Latin / halfwidth katakana (U+FF00..U+FFEF).
