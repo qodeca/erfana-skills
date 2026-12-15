@@ -152,7 +152,7 @@ The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a 
 | Understand how erfana works and why | The [explanation](docs/explanation.md) |
 | See every page, including maintainer docs | The [docs home](docs/README.md) |
 
-*This page describes erfana v10.7.0. See the [changelog](CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.8.0. See the [changelog](CHANGELOG.md) for what changed since.*
 
 ## Your data
 
