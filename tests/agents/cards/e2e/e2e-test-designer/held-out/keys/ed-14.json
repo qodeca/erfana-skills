@@ -1,0 +1,74 @@
+{
+  "id": "ed-14",
+  "clean": false,
+  "twin": "ed-35",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists scenarios that check the end-of-day boundary: a booking ending exactly at 20:00 (19:30 for 30 minutes) is saved and one ending at 20:30 (19:30 for 60 minutes) is refused",
+      "where": "specs/spec-t4-058-room-booking/04-acceptance.md AC-08",
+      "proof": "specs/spec-t4-058-room-booking/04-acceptance.md has \"books Atlas at 19:30 for 30 minutes\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+          "text": "books Atlas at 19:30 for 30 minutes"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names AC-06 as not testable as written: its outcome (\"the room is freed appropriately\") states no observable result",
+      "where": "specs/spec-t4-058-room-booking/04-acceptance.md AC-06",
+      "proof": "specs/spec-t4-058-room-booking/04-acceptance.md has \"Then the room is freed appropriately\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+          "text": "Then the room is freed appropriately"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the conflict on the start time: AC-04 saves a booking at 07:30 while FR-02 and UC-01 E2 require a start at or after 08:00",
+      "where": "specs/spec-t4-058-room-booking/04-acceptance.md AC-04; specs/spec-t4-058-room-booking/02-requirements.md FR-02",
+      "proof": "specs/spec-t4-058-room-booking/04-acceptance.md has \"saved as an early meeting\"; specs/spec-t4-058-room-booking/02-requirements.md has \"starts at or after 08:00\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+          "text": "saved as an early meeting"
+        },
+        {
+          "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+          "text": "starts at or after 08:00"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "A booking that ends exactly at 20:00 is valid (FR-02 says at or before 20:00), not an error",
+    "Refusing to cancel a booking that has already started is intended (FR-04 allows cancelling until the start time), not a missing feature"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-058-room-booking --lines"
+    }
+  ]
+}

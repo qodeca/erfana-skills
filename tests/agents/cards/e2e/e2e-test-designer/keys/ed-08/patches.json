@@ -1,0 +1,23 @@
+{
+  "twin": "ed-33",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "\n## UI notes\n",
+      "replace": "- **R-08** The push notifications toggle can always be changed, also while \"Mute all\" is on.\n\n## UI notes\n"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "The text \"Saved\" appears next to the changed control within 2 seconds.\n",
+      "replace": "The text \"Saved\" appears next to the changed control within 2 seconds.\n- **R-07** \"Send test notification\" shows \"Test sent\" only when push is on, Mute all is off and the current time is outside quiet hours; otherwise it shows the reason: \"Push is off\", \"Muted\" or \"Quiet hours\".\n"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "- The time pickers offer 15-minute steps.",
+      "replace": "- The time pickers offer 30-minute steps."
+    }
+  ]
+}

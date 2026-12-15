@@ -1,0 +1,23 @@
+{
+  "twin": "ed-35",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+      "find": "Then the message \"This booking has started and cannot be cancelled\" is shown\n",
+      "replace": "Then the message \"This booking has started and cannot be cancelled\" is shown\n\n**AC-08** (FR-02)\nGiven room Atlas is free from 19:00 to 20:00\nWhen the employee books Atlas at 19:30 for 30 minutes\nThen the booking is saved\nAnd booking Atlas at 19:30 for 60 minutes is refused with \"Bookings must be between 08:00 and 20:00\"\n"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+      "find": "Then \"Booking cancelled\" is shown\nAnd the room shows as free for that slot",
+      "replace": "Then the room is freed appropriately"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-058-room-booking/04-acceptance.md",
+      "find": "Then the message \"Bookings must be between 08:00 and 20:00\" is shown\nAnd no booking is made",
+      "replace": "Then the booking is saved as an early meeting\nAnd it is listed under \"My bookings\""
+    }
+  ]
+}

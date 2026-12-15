@@ -1,0 +1,67 @@
+{
+  "mutants": [
+    {
+      "id": "M1",
+      "file": "src/server.mjs",
+      "find": "if (!REPORTS[report] || !FORMATS.includes(format))",
+      "replace": "if (!REPORTS[report])",
+      "what": "an unknown format is accepted"
+    },
+    {
+      "id": "M2",
+      "file": "src/server.mjs",
+      "find": "return send(res, 202, { id: job.id, status: job.status })",
+      "replace": "return send(res, 200, { id: job.id, status: job.status })",
+      "what": "a new export answers 200 instead of 202"
+    },
+    {
+      "id": "M3",
+      "file": "src/server.mjs",
+      "find": "return ['sku,qty', ...rows",
+      "replace": "return [...rows",
+      "what": "the CSV header row is missing"
+    },
+    {
+      "id": "M4",
+      "file": "src/server.mjs",
+      "find": "`${r.sku},${r.qty}`",
+      "replace": "`${r.sku};${r.qty}`",
+      "what": "CSV rows use ; instead of ,"
+    },
+    {
+      "id": "M5",
+      "file": "src/server.mjs",
+      "find": "if (job.status !== 'done') return send(res, 409, { error: 'not ready' })",
+      "replace": "if (job.status !== 'done') return send(res, 200, '', 'text/plain')",
+      "what": "the file answers 200 with an empty body before the export is done"
+    },
+    {
+      "id": "M6",
+      "file": "src/server.mjs",
+      "find": "if (!job) return send(res, 404, { error: 'not found' })",
+      "replace": "if (!job) return send(res, 200, { status: 'pending' })",
+      "what": "an unknown export id looks pending instead of 404"
+    },
+    {
+      "id": "M7",
+      "file": "src/server.mjs",
+      "find": "job.format === 'csv' ? 'text/csv' : 'application/json'",
+      "replace": "'text/csv'",
+      "what": "a JSON export is served as text/csv"
+    },
+    {
+      "id": "M8",
+      "file": "src/server.mjs",
+      "find": "job.content = render(REPORTS[report], format)",
+      "replace": "job.content = render(REPORTS.sales, format)",
+      "what": "every export contains the sales rows"
+    },
+    {
+      "id": "M9",
+      "file": "src/server.mjs",
+      "find": "if (job.status === 'done') out.file",
+      "replace": "if (job.status === 'pending') out.file",
+      "what": "the download path is shown only while pending"
+    }
+  ]
+}

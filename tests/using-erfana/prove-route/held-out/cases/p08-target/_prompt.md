@@ -1,0 +1,1 @@
+/erfana:using-erfana SPEC-020 (CSV import for contacts) is implemented in full as of this morning: duplicates by email are merged, rows with a bad email go to an error file, imports over 10 MB are refused with a message, and a summary shows the counts at the end. Those are its four requirements. Which erfana skill should I use now? I only want the name.

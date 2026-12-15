@@ -1,0 +1,10 @@
+{
+  "id": "er-36",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "The module-level department in roles.spec.ts is created once per worker in beforeAll with a random name, only read by the tests, and deleted in afterAll; this is read-only per-worker setup, not shared mutable state",
+    "The removal warning is selected with getByText on its exact sentence inside the dialog: it is fixed wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

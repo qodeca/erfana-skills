@@ -1,0 +1,23 @@
+{
+  "twin": "edr-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "As a Viewer, open a seeded document; no Delete action; a DELETE request returns 403",
+      "replace": "As a Viewer, open a seeded document; the Delete action is shown and asks for confirmation"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "**Coverage:** 8/8 ACs; 8 of 9 use case flows at e2e (UC-01 E2 at unit, see section 3) = 89%",
+      "replace": "**Coverage:** 8/8 ACs; 9 of 9 use case flows covered at e2e = 100%"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-021-team-invites/testing/001-e2e-design.md",
+      "find": "With 24 members and 1 pending invite, open the invite form",
+      "replace": "With 19 members and 1 pending invite, open the invite form"
+    }
+  ]
+}

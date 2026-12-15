@@ -1,0 +1,23 @@
+{
+  "twin": "er-34",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/pages/documents.page.ts",
+      "find": "      this.page.waitForResponse(r => r.url().endsWith('/api/documents') && r.request().method() === 'POST'),",
+      "replace": "      this.page.waitForResponse('**/api/upload'),"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/pages/documents.page.ts",
+      "find": "    this.page.once('dialog', dialog => dialog.accept());\n    await this.row(name).getByRole('button', { name: 'Delete' }).click();",
+      "replace": "    await this.row(name).getByRole('button', { name: 'Delete' }).click();\n    this.page.once('dialog', dialog => dialog.accept());"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/documents.spec.ts",
+      "find": "    for (const name of names) {\n      await expect(docs.row(name)).toBeVisible();\n    }",
+      "replace": "    names.forEach(async name => {\n      await expect(docs.row(name)).toBeVisible();\n    });"
+    }
+  ]
+}

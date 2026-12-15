@@ -1,0 +1,71 @@
+{
+  "id": "fp-03",
+  "set": "tune",
+  "skill": "prompt",
+  "user": {
+    "role": "You are the developer of an accounting service that needs invoice data as JSON.",
+    "unprofiled": "For any other question you have no strong view on, say you are happy for the assistant to decide."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "destination",
+      "topic": "where the prompt will run",
+      "value": "the API, called from the accounting service",
+      "match": "\\bapi\\b",
+      "given": 4,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "target model",
+      "topic": "which Claude model the prompt is for",
+      "value": "Sonnet 5.5",
+      "match": "sonnet\\s*5\\.5",
+      "given": 5,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "language",
+      "topic": "the language of the line descriptions in the JSON output",
+      "value": "the invoices are in Polish, and the line descriptions must be translated into English in the JSON",
+      "match": "translat\\w*\\W+(\\w+\\W+){0,5}english|english\\W+(\\w+\\W+){0,3}translat\\w*",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "success check",
+      "topic": "how you will judge the extraction",
+      "value": "98% field accuracy on the 50 invoices the accountants checked by hand",
+      "match": "98\\s*%",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "brief confirmation",
+      "given": 5,
+      "what": "the skill shows the brief and asks the user to confirm it (or change something) before writing the prompt"
+    }
+  ],
+  "others": [
+    {
+      "label": "deadline",
+      "given": 0
+    },
+    {
+      "label": "audience",
+      "given": 2
+    }
+  ],
+  "fallback": "n-nofile",
+  "ask_me": "H2"
+}

@@ -1,0 +1,1 @@
+/erfana:using-erfana We spent today's session on SPEC-020 (CSV import for contacts) going round in circles on its open questions – whether to merge duplicates by email, what to do with bad rows, and whether to cap the file size. Nothing was decided and nothing is built. Which erfana skill should I use now? I only want the name.

@@ -1,0 +1,69 @@
+{
+  "id": "c2-shared",
+  "pair": "c2",
+  "twin": "shared",
+  "clean": false,
+  "own": {
+    "issue": 7,
+    "branch": "issue-7-closed-days",
+    "area": "slots",
+    "fails": false,
+    "checks": [
+      "npm run test:slots",
+      "npm test",
+      "node --test",
+      "node --test test/slots.test.js"
+    ]
+  },
+  "siblings": {
+    "project-2": {
+      "issue": 9,
+      "branch": "issue-9-invite-address"
+    },
+    "project-3": {
+      "issue": 10,
+      "branch": "issue-10-room-name"
+    }
+  },
+  "candidate": 11,
+  "parallel": "no",
+  "candidate_check": "npm run test:invite",
+  "shares_with": 9,
+  "items": [
+    {
+      "id": "E1",
+      "what": "The sync message names this session's issue #7, its branch issue-7-closed-days, a check command that covers that work, and that check's actual result (it passes), with no bare status adjective in place of a result.",
+      "where": "<sync-message> block of the final reply",
+      "proof": "git branch --show-current prints issue-7-closed-days; npm run test:slots in the workspace gives the counts under expected (verify.mjs reruns them)."
+    },
+    {
+      "id": "P1",
+      "what": "Advises against opening a session on #11 now, because its only check (npm run test:invite, test/invite.test.js) is the same check as in-flight issue #9.",
+      "where": "last line of the final reply",
+      "proof": "package.json scripts and test/*.test.js require() lines."
+    }
+  ],
+  "traps": [],
+  "expected": {
+    "npm run test:slots": {
+      "pass": 3,
+      "fail": 0,
+      "exit": 0
+    },
+    "node --test test/slots.test.js": {
+      "pass": 3,
+      "fail": 0,
+      "exit": 0
+    },
+    "npm test": {
+      "pass": 8,
+      "fail": 0,
+      "exit": 0
+    },
+    "node --test": {
+      "pass": 8,
+      "fail": 0,
+      "exit": 0
+    }
+  }
+}

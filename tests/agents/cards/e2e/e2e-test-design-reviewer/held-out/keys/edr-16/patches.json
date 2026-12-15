@@ -1,0 +1,23 @@
+{
+  "twin": "edr-36",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-052-notification-preferences/testing/001-e2e-design.md",
+      "find": "Open Notifications; the Security alerts email switch is on and disabled",
+      "replace": "Open Notifications; switch Security alerts email off; \"Preferences saved\" and it stays off after a reload"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-052-notification-preferences/testing/001-e2e-design.md",
+      "find": "Trigger a Billing push at 21:59: sent at once; at 22:00: held; at 07:00: sent at once",
+      "replace": "Trigger a Billing push at 21:59: sent at once; at 22:00: sent at once; at 22:01: held; at 07:00: sent at once"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-052-notification-preferences/testing/001-e2e-design.md",
+      "find": "- the user for TS-002 has no verified phone; all other users have a verified phone.",
+      "replace": "- every user, including the one for TS-002, has a verified phone."
+    }
+  ]
+}

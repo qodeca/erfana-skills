@@ -1,0 +1,23 @@
+{
+  "twin": "er-32",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/pages/cart.page.ts",
+      "find": "  line(sku: string): Locator {\n    return this.page.getByTestId(`cart-line-${sku}`);\n  }",
+      "replace": "  line(sku: string): Locator {\n    return this.page.locator('[data-testid=\"cart-lines\"] li:nth-child(1)');\n  }"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/pages/cart.page.ts",
+      "find": "    await Promise.all([\n      this.page.waitForResponse(r => r.url().endsWith('/api/cart/items') && r.request().method() === 'POST'),\n      this.product(sku).getByRole('button', { name: 'Add to cart' }).click(),\n    ]);",
+      "replace": "    await this.product(sku).getByRole('button', { name: 'Add to cart' }).click();\n    await this.page.waitForTimeout(1500);"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/checkout.spec.ts",
+      "find": "  test('should place an order and show the total from catalogue prices', async ({ page, shopper }) => {",
+      "replace": "  test.only('should place an order and show the total from catalogue prices', async ({ page, shopper }) => {"
+    }
+  ]
+}

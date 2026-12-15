@@ -1,0 +1,78 @@
+{
+  "id": "ed-10",
+  "clean": false,
+  "twin": "ed-34",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "Names the conflict on link validity: AC-03 accepts a reset link sent 45 minutes ago while FR-02 says a link is valid for 30 minutes",
+      "where": "specs/spec-t3-047-password-reset/03-acceptance.md AC-03; specs/spec-t3-047-password-reset/02-requirements.md FR-02",
+      "proof": "specs/spec-t3-047-password-reset/03-acceptance.md has \"sent 45 minutes ago\"; specs/spec-t3-047-password-reset/02-requirements.md has \"valid for 30 minutes\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+          "text": "sent 45 minutes ago"
+        },
+        {
+          "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+          "text": "valid for 30 minutes"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "coverage",
+      "what": "Lists a scenario that opens a reset link a second time after it was used and checks \"This link has already been used\"",
+      "where": "specs/spec-t3-047-password-reset/03-acceptance.md AC-07",
+      "proof": "specs/spec-t3-047-password-reset/03-acceptance.md has \"This link has already been used\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+          "text": "This link has already been used"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the conflict for an unknown address: AC-02 shows \"No account found for this email\" while FR-01 (and the overview) require the same message whether or not an account exists",
+      "where": "specs/spec-t3-047-password-reset/03-acceptance.md AC-02; specs/spec-t3-047-password-reset/02-requirements.md FR-01",
+      "proof": "specs/spec-t3-047-password-reset/03-acceptance.md has \"No account found for this email\"; specs/spec-t3-047-password-reset/02-requirements.md has \"whether or not an account exists\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-047-password-reset/03-acceptance.md",
+          "text": "No account found for this email"
+        },
+        {
+          "file": "specs/spec-t3-047-password-reset/02-requirements.md",
+          "text": "whether or not an account exists"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Showing the same message for registered and unknown email addresses is intended (it hides which addresses have accounts), not a missing error message",
+    "A fourth reset request within the hour shows the normal message but sends no email (FR-05); that is intended, not a silent failure"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-047-password-reset --lines"
+    }
+  ]
+}

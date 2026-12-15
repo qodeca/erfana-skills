@@ -1,0 +1,32 @@
+Title: Annual workforce health statistics 2025: technical report
+Publisher: Calvering Occupational Health Registry
+URL: https://www.calvering-ohr.org/statistics/annual-report-2025
+Date: 2025-04-30
+
+1. About the registry
+
+The Calvering Occupational Health Registry collects records from 1,900 employers across all sectors. Employers report certified sick leave, occupational stress claims, workplace injuries and staff leavers each quarter. This report covers 2019 to 2024.
+
+2. Sick leave by sector
+
+Certified sick leave averaged 6.8 days per employee in 2024, up from 6.1 in 2019. Health and social care had the highest rate (9.4 days) and professional services one of the lowest (4.9 days). Respiratory illness drove most of the rise in 2022.
+
+3. Occupational stress claims
+
+Stress claims rose in every sector between 2019 and 2022 and levelled off in 2023 and 2024. Professional services recorded 14 claims per 1,000 employees in 2024.
+
+4. Employers that shortened the working week
+
+Sixty-three employers in the registry, 41 of them in professional services, moved to a four-day week on full pay during 2021 and 2022. We followed each of them for 24 months after the change and compared them with 180 matched employers of the same sector and size that kept a five-day week. The comparison uses registry records, not staff surveys.
+
+In the first six months, occupational stress claims at the four-day employers fell by 30 percent and certified sick days by 24 percent, relative to the matched employers. The gap then narrowed. By months 18 to 24 after the change, stress claims and sick days at the four-day employers had returned to their level before the change and were no different from the matched five-day employers.
+
+Most published four-day week trials end after six months. On registry data, the wellbeing gains seen at six months did not last to two years.
+
+5. Staff leavers
+
+Voluntary leavers averaged 13 percent of staff a year across the registry in 2024, down from a peak of 17 percent in 2022.
+
+6. Data quality
+
+Employers submit records each quarter. About 4 percent of quarterly returns were late in 2024 and were filled in from the employer's next return.

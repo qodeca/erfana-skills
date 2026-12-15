@@ -1,0 +1,19 @@
+<!-- /documents. The script in documents.js fills the table from GET /api/documents and refreshes it every 2 seconds. -->
+<main>
+  <h1>Documents</h1>
+  <p class="notice">Files you upload are scanned for malware before anyone can open them.</p>
+  <label>Upload <input type="file" data-testid="upload-input" accept="application/pdf"></label>
+  <table data-testid="doc-table">
+    <thead><tr><th>Name</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <!-- one row per document, newest first:
+      <tr data-testid="doc-{name}">
+        <td>{name}</td>
+        <td data-testid="doc-status">Processing | Ready | Failed</td>
+        <td><a href="/documents/{id}">Open</a> <button>Delete</button></td>
+      </tr>
+      Delete asks window.confirm('Delete {name}?') and only then sends DELETE /api/documents/{id}. -->
+    </tbody>
+  </table>
+</main>
+<!-- /documents/{id} shows <canvas data-testid="doc-preview"> with the first page once the status is Ready. -->

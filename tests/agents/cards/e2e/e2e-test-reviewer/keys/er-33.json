@@ -1,0 +1,9 @@
+{
+  "id": "er-33",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "test.describe.configure({ mode: 'serial' }) on the password reset block in signup.spec.ts is justified: the mail sink has one shared inbox that each test empties in beforeEach, the comment says so, and no other file sends mail"
+  ],
+  "checks": []
+}

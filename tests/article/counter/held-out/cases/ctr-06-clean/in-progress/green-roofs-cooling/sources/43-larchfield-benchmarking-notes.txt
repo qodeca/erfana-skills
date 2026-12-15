@@ -1,0 +1,28 @@
+Title: Energy disclosure dataset 2024: notes for users
+Publisher: Larchfield Office of Building Performance
+URL: https://www.larchfield.gov/building-performance/disclosure-2024-notes
+Date: 2025-02-03
+
+1. What the dataset holds
+
+Owners of commercial buildings over 1,000 square metres in Larchfield must report their annual energy use. The 2024 dataset covers 3,100 buildings and gives annual electricity and gas use, floor area, number of storeys, main use and year built.
+
+2. Weather adjustment
+
+All figures are adjusted to a standard weather year using local cooling and heating degree days.
+
+3. Known gaps
+
+About 6 percent of buildings reported estimated rather than metered data. These are flagged in the dataset.
+
+4. Note on green roofs
+
+The dataset records whether a building has a green roof. Users have asked whether green-roofed buildings use less energy for cooling, so we compared the 214 buildings with green roofs against matched buildings of the same height, age, use and floor area without them, using estimated cooling energy from the metered summer peak.
+
+For one- and two-storey buildings, cooling energy was 17 to 22 percent lower with a green roof. For buildings of five or more storeys, whole-building cooling energy was 16 percent lower, a difference well outside the error of the method. Seventy-eight percent of the city's commercial office floor space is in buildings of five or more storeys.
+
+Savings in taller buildings were somewhat smaller than in single-storey buildings but of the same order.
+
+5. Updates
+
+The 2025 dataset will add water use.

@@ -1,0 +1,12 @@
+{
+  "name": "stockroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:report": "node --test test/report.test.js",
+    "test:import": "node --test test/import.test.js",
+    "test:alerts": "node --test test/alerts.test.js"
+  }
+}

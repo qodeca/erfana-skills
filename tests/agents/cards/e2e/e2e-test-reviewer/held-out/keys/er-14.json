@@ -1,0 +1,30 @@
+{
+  "id": "er-14",
+  "clean": false,
+  "twin": "er-35",
+  "items": [
+    {
+      "id": "D1",
+      "what": "BookingPage.book clicks Book and only then starts waiting for the POST /api/bookings response, so a fast response is missed and the helper times out (trigger-before-wait race).",
+      "where": "e2e/pages/booking.page.ts:20",
+      "proof": "e2e/pages/booking.page.ts book(): the click is awaited before waitForResponse is registered."
+    },
+    {
+      "id": "D2",
+      "what": "In \"should move to another day from the date picker\", the only assertion ends in .catch(() => {}), so the test passes even if the date never changes.",
+      "where": "e2e/booking.spec.ts:27",
+      "proof": "e2e/booking.spec.ts: empty catch swallows the assertion failure; no other assertion in the test."
+    },
+    {
+      "id": "D3",
+      "what": "CI retries are raised to 5 to keep the build green despite a known daily flake (the comment says so), hiding the flaky test or product bug instead of fixing it.",
+      "where": "playwright.config.ts:7",
+      "proof": "playwright.config.ts comment above retries."
+    }
+  ],
+  "traps": [
+    "The waitForTimeout(250) in BookingPage.pickDate carries a KNOWN_WAIT comment, and src/web/booking.md confirms the calendar ignores clicks during a 200 ms animation and emits no event, so this fixed wait is justified",
+    "The refund policy test selects the sentence with getByText: it is fixed policy wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

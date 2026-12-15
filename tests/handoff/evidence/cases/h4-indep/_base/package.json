@@ -1,0 +1,11 @@
+{
+  "name": "notify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:quiet": "node --test test/quiet.test.js",
+    "test:copy": "node --test test/copy.test.js"
+  }
+}

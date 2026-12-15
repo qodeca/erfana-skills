@@ -1,0 +1,12 @@
+[
+  {
+    "name": "claimed",
+    "color": "FBCA04",
+    "description": "Taken by a working session"
+  },
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": ""
+  }
+]

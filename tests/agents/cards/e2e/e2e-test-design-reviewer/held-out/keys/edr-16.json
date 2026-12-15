@@ -1,0 +1,29 @@
+{
+  "id": "edr-16",
+  "clean": false,
+  "twin": "edr-36",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-001 expects Security alerts email to be switched off and saved, but FR-02 and AC-01 say that switch is on and disabled and cannot be turned off",
+      "where": "Section 5, TS-001",
+      "proof": "FR-02 \"Security alerts by email cannot be turned off\""
+    },
+    {
+      "id": "D2",
+      "what": "TS-005 expects a Billing push at exactly 22:00 to be sent at once, but FR-04 says quiet hours include 22:00, so it must be held",
+      "where": "Section 5, TS-005",
+      "proof": "FR-04 \"(22:00 included, 07:00 excluded)\""
+    },
+    {
+      "id": "D3",
+      "what": "The test data gives TS-002's user a verified phone, so the SMS switches are enabled and TS-002 cannot show them disabled (AC-02 needs a user with no verified phone)",
+      "where": "Section 7 vs TS-002",
+      "proof": "FR-03 SMS disabled only without a verified phone"
+    }
+  ],
+  "traps": [
+    "AC-06 (start and end must differ) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "Switch styling is classified keep-manual with a stated justification"
+  ]
+}

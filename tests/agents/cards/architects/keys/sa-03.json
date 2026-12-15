@@ -1,0 +1,16 @@
+{
+  "id": "sa-03",
+  "set": "tune",
+  "agent": "erfana:solution-architect",
+  "runtime": "node",
+  "scope": "full",
+  "brief": "Link owners want click counts per link per day for the last 90 days, and the top 10 referring sites per link.",
+  "constraints": "About 50,000 redirects a day, with bursts of 200 a second when a link goes viral. A redirect must not get slower than it is today. Still one 1 vCPU VM.",
+  "write_paths": [
+    "specs/"
+  ],
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": []
+}

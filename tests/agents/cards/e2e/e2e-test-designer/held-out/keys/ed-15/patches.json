@@ -1,0 +1,23 @@
+{
+  "twin": "ed-35",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+      "find": "Cancelling frees the room at once.",
+      "replace": "Cancelling frees the room at once. For 10 seconds after cancelling, an \"Undo\" link restores the booking if the room is still free."
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-058-room-booking/01-overview.md",
+      "find": "slots of 30 minutes to 4 hours",
+      "replace": "slots of 30 minutes to 6 hours"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-058-room-booking/02-requirements.md",
+      "find": "at most 14 days ahead.\n",
+      "replace": "at most 14 days ahead.\n- **FR-06** The employee enters the number of attendees. Rooms with fewer seats than attendees are not offered, and a request for such a room is refused with \"<room> seats <n> people\".\n"
+    }
+  ]
+}

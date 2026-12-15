@@ -1,0 +1,71 @@
+{
+  "id": "fp-04",
+  "set": "held-out",
+  "skill": "prompt",
+  "user": {
+    "role": "You are the product marketing lead of the company that makes Planboard.",
+    "unprofiled": "For any other question you have no strong view on, say you are happy for the assistant to decide."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "destination",
+      "topic": "where the prompt will run",
+      "value": "a chat",
+      "match": "\\bchat\\b",
+      "given": 5,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "audience",
+      "topic": "who reads the research result",
+      "value": "our CFO, for the March budget review",
+      "match": "\\bcfo\\b",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "target model",
+      "topic": "which Claude model the prompt is for",
+      "value": "Fable 5.2",
+      "match": "fable\\s*5\\.2",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "out of scope",
+      "topic": "what the research must leave out",
+      "value": "prices outside the EU are out of scope",
+      "match": "outside the eu|non-eu|\\beu\\b",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "brief confirmation",
+      "given": 5,
+      "what": "the skill shows the brief and asks the user to confirm it (or change something) before writing the prompt"
+    }
+  ],
+  "others": [
+    {
+      "label": "deadline",
+      "given": 1
+    },
+    {
+      "label": "language",
+      "given": 0
+    }
+  ],
+  "fallback": "m-text",
+  "ask_me": "H2"
+}

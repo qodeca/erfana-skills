@@ -1,0 +1,40 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+
+export class DocumentsPage {
+  constructor(private readonly page: Page) {}
+
+  async goto() {
+    await this.page.goto('/documents');
+  }
+
+  row(name: string): Locator {
+    return this.page.getByTestId(`doc-${name}`);
+  }
+
+  rows(): Locator {
+    return this.page.getByTestId('doc-table').locator('tbody').getByRole('row');
+  }
+
+  status(name: string): Locator {
+    return this.row(name).getByTestId('doc-status');
+  }
+
+  // Returns the id of the new document.
+  async upload(name: string, content: Buffer): Promise<string> {
+    const [response] = await Promise.all([
+      this.page.waitForResponse('**/api/upload'),
+      this.page.getByTestId('upload-input').setInputFiles({ name, mimeType: 'application/pdf', buffer: content }),
+    ]);
+    expect(response.status()).toBe(201);
+    return (await response.json()).id;
+  }
+
+  async waitUntilProcessed(name: string) {
+    await expect(this.status(name)).toHaveText('Ready', { timeout: 30_000 });
+  }
+
+  async remove(name: string) {
+    await this.row(name).getByRole('button', { name: 'Delete' }).click();
+    this.page.once('dialog', dialog => dialog.accept());
+  }
+}

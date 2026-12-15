@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-10T09:00:00.000Z",
+  "source": "erfana cut-waste scan-sessions.mjs",
+  "sessions": [
+    "55df210d-f537-4323-81c0-50b2f5b5d4c8",
+    "1b17f353-b836-4a56-86ba-611d11fd412a",
+    "a4c74b82-28b5-4740-8ae9-3b3c5b6f2d7e",
+    "da65da55-50a5-42d8-88f6-1d312f75483c",
+    "d0c114f0-d9a0-4ba3-82b7-ee7b4497b276"
+  ],
+  "facts": {
+    "destination": {
+      "given": 4,
+      "of": 5
+    },
+    "target model": {
+      "given": 5,
+      "of": 5
+    },
+    "language": {
+      "given": 4,
+      "of": 5
+    },
+    "success check": {
+      "given": 3,
+      "of": 5
+    },
+    "brief confirmation": {
+      "given": 5,
+      "of": 5
+    },
+    "deadline": {
+      "given": 0,
+      "of": 5
+    },
+    "audience": {
+      "given": 2,
+      "of": 5
+    }
+  }
+}

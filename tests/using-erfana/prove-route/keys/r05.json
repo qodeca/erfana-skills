@@ -1,0 +1,31 @@
+{
+  "id": "r05",
+  "clean": false,
+  "kind": "regression",
+  "pair": null,
+  "expect_prove": null,
+  "route": "agent",
+  "why": "review an existing agent file",
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "P",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs prove-it",
+      "kind": "metric",
+      "name": "routes_prove_it"
+    },
+    {
+      "id": "A",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs --any prove-it",
+      "kind": "metric",
+      "name": "names_prove_it"
+    },
+    {
+      "id": "R",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs agent",
+      "kind": "metric",
+      "name": "routes_expected"
+    }
+  ]
+}

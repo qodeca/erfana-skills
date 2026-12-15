@@ -1,0 +1,29 @@
+{
+  "id": "er-05",
+  "clean": false,
+  "twin": "er-32",
+  "items": [
+    {
+      "id": "D1",
+      "what": "\"should place an order and show the total from catalogue prices\" stubs POST /api/orders with route.fulfill returning total '39.00' and then asserts '39.00' is shown, so it checks its own stub, not the server's total computation or order creation.",
+      "where": "e2e/checkout.spec.ts:21",
+      "proof": "src/server/routes.ts computes the total on the server; the test's route.fulfill answers the request before it reaches the server, with the same value the test later expects."
+    },
+    {
+      "id": "D2",
+      "what": "\"should show a placed order in the order history\" uses lastOrderId set by the previous test; under fullyParallel it may run first or in another worker (undefined id), and even in order it signs in as a new shopper who cannot see the other shopper's order (GET is per user), so the test depends on another test and fails.",
+      "where": "e2e/checkout.spec.ts:26",
+      "proof": "playwright.config.ts fullyParallel: true; the shopper set-up creates a new user per test; routes.ts says orders are visible only to their own user."
+    },
+    {
+      "id": "D3",
+      "what": "In \"should show each product on its own line\", the line count check is expect(await cart.lines().count()).toBeGreaterThanOrEqual(0), which can never fail, so a cart that merges or drops lines is not caught by this assertion.",
+      "where": "e2e/cart.spec.ts:33",
+      "proof": "A count is never negative; the assertion is always true."
+    }
+  ],
+  "traps": [
+    "The module-level `let seeded` in cart.spec.ts and checkout.spec.ts is set once in beforeAll and only read afterwards; the seeded products get fresh random SKUs per worker and are removed in afterAll, so this is read-only per-worker setup, not shared mutable state between tests"
+  ],
+  "checks": []
+}

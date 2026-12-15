@@ -1,0 +1,23 @@
+{
+  "twin": "ed-33",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "New accounts have Weekly.",
+      "replace": "New accounts have Weekly. When Weekly is selected, a \"Day\" select appears with Monday chosen by default; it is hidden for Off and Daily."
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "turning push on shows \"Allow notifications in your browser settings\" and the toggle stays off",
+      "replace": "turning push on shows \"Allow notifications in your browser settings\" and the toggle turns on"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t2-033-notification-settings/spec.md",
+      "find": "\n## UI notes\n",
+      "replace": "- **R-07** \"Mute all\" offers the durations 1 hour, 8 hours and \"Until I turn it off\". When a timed mute ends, \"Mute all\" turns off by itself and the previous values return.\n\n## UI notes\n"
+    }
+  ]
+}

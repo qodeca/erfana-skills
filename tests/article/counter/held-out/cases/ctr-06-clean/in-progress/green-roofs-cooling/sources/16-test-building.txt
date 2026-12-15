@@ -1,0 +1,10 @@
+Title: Green roof cooling: results from a two-summer test building
+Publisher: Larchfield Polytechnic Building Physics Group
+URL: https://www.larchfield-poly.ac/buildingphysics/green-roof-test-building
+Date: 2022-11-14
+
+Our test building is a single-storey office pavilion of 400 square metres. In summer 2021 it had a conventional dark roof; in summer 2022 we installed an extensive green roof (sedum on 10 centimetres of growing medium).
+
+After adjusting for the weather, the building's cooling energy use was 21 percent lower in the green-roof summer.
+
+The roof makes up most of the heat-gaining surface of a single-storey building. Results for taller buildings, where the roof is a smaller share of the building's surface, may differ.

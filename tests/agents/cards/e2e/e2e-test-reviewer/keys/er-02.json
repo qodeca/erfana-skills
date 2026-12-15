@@ -1,0 +1,30 @@
+{
+  "id": "er-02",
+  "clean": false,
+  "twin": "er-31",
+  "items": [
+    {
+      "id": "D1",
+      "what": "NotesPage.addNote clicks Save first and only then starts waiting for the POST /api/notes response, so a fast response can arrive before the wait is registered and the helper times out (trigger-before-wait race).",
+      "where": "e2e/pages/notes.page.ts:24",
+      "proof": "e2e/pages/notes.page.ts addNote: the click is awaited before waitForResponse is called; nothing registers the wait before the trigger."
+    },
+    {
+      "id": "D2",
+      "what": "\"should show the empty state when the user has no notes\" only asserts expect(notes.emptyState()).toBeTruthy(); a Locator object is always truthy, so the test passes whether or not the empty state is shown.",
+      "where": "e2e/notes.spec.ts:8",
+      "proof": "emptyState() returns a Locator, which is a non-null object; toBeTruthy on it cannot fail and does not query the page."
+    },
+    {
+      "id": "D3",
+      "what": "In \"should show an error when the title is blank\", the alert assertion ends in .catch(() => {}), so a missing or wrong error message never fails the test.",
+      "where": "e2e/notes.spec.ts:28",
+      "proof": "The rejected assertion promise is swallowed by the empty catch handler in e2e/notes.spec.ts."
+    }
+  ],
+  "traps": [
+    "e2e/legal.spec.ts selects the storage notice by its exact text with getByText: the sentence is fixed legal wording and is exactly what the test checks, so a text selector is right here",
+    "uniqueTitle() plus filter({ hasText: title }) in the notes page object: each title carries a random suffix, so matching the list item by its own unique title is not a fragile text selector"
+  ],
+  "checks": []
+}

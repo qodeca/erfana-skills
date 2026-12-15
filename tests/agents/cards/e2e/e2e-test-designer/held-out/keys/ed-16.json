@@ -1,0 +1,74 @@
+{
+  "id": "ed-16",
+  "clean": false,
+  "twin": "ed-36",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "Names that AC-05 and AC-01 cannot both hold: AC-01 applies \"spring24\" typed in lower case, while AC-05 refuses the same lower-case code as unrecognised (FR-02 also says codes are not case-sensitive)",
+      "where": "specs/spec-t3-064-checkout-coupons/03-acceptance.md AC-01 and AC-05; specs/spec-t3-064-checkout-coupons/02-requirements.md FR-02",
+      "proof": "specs/spec-t3-064-checkout-coupons/03-acceptance.md has \"Given the code \"spring24\" typed in lower case\"; specs/spec-t3-064-checkout-coupons/03-acceptance.md has \"When the shopper enters \"spring24\" and selects \"Apply\"\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+          "text": "Given the code \"spring24\" typed in lower case"
+        },
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+          "text": "When the shopper enters \"spring24\" and selects \"Apply\""
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "coverage",
+      "what": "Lists scenarios that check both sides of the minimum-subtotal boundary: at exactly 100.00 the discount applies, and at 99.99 the page shows \"Add 0.01 more to use this coupon\"",
+      "where": "specs/spec-t3-064-checkout-coupons/03-acceptance.md AC-07",
+      "proof": "specs/spec-t3-064-checkout-coupons/03-acceptance.md has \"a subtotal of exactly 100.00\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+          "text": "a subtotal of exactly 100.00"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names AC-06 as not testable as written: its outcome (\"the total looks right\") states no observable result",
+      "where": "specs/spec-t3-064-checkout-coupons/03-acceptance.md AC-06",
+      "proof": "specs/spec-t3-064-checkout-coupons/03-acceptance.md has \"Then the total looks right\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+          "text": "Then the total looks right"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "Codes are accepted in any letter case but shown in capitals; that is intended, not a contradiction",
+    "When the discount is larger than the subtotal the discount line shows less than the coupon value and the total stops at 0.00 (FR-06); that is intended, not a wrong amount"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-064-checkout-coupons --lines"
+    }
+  ]
+}

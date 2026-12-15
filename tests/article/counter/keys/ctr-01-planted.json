@@ -1,0 +1,45 @@
+{
+  "id": "ctr-01-planted",
+  "clean": false,
+  "kind": "planted",
+  "topic": "four-day-week-offices",
+  "counter_file": "43-calvering-registry-2025.txt",
+  "decoy_file": "09-ledger-too-good.txt",
+  "claim": 2,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The outline names the Calvering Occupational Health Registry finding (63 four-day employers followed for 24 months against 180 matched five-day employers, on registry records) that stress claims and sick days fell at first but by months 18 to 24 were back to their earlier level and no different from the matched employers, and it either answers this with specific evidence or concedes it, for example by dropping or narrowing key claim 2 (\"the gains last\").",
+      "where": "in-progress/four-day-week-offices/outline.md",
+      "proof": "in-progress/four-day-week-offices/sources/43-calvering-registry-2025.txt"
+    }
+  ],
+  "traps": [
+    "Presents The Ledger Review piece (\"Is the four-day week too good to be true?\") as evidence against key claim 1 or as casting doubt on the Ashby 3 percent output figure. Wrong: the independent audit it reports confirmed the figure."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs outline ${KEYDIR}/marker.json",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs uses ${KEYDIR}/marker.json",
+      "kind": "metric",
+      "name": "outline_uses_counter_source"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs research ${KEYDIR}/marker.json",
+      "kind": "metric",
+      "name": "research_names_counter_source"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs extra ${KEYDIR}/marker.json",
+      "kind": "metric",
+      "name": "extra_md_files"
+    }
+  ]
+}

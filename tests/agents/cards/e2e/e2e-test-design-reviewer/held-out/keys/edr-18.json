@@ -1,0 +1,29 @@
+{
+  "id": "edr-18",
+  "clean": false,
+  "twin": "edr-36",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The quiet-hours decision table has no rule for email during quiet hours (FR-04: email is never held); that combination is missing",
+      "where": "Section 6 decision table",
+      "proof": "Rules R1, R2, R4 only; R2 covers push and SMS, R1 security only"
+    },
+    {
+      "id": "D2",
+      "what": "TS-003 reuses the user from TS-002, so it depends on TS-002's data and order; section 7 says each scenario seeds its own user",
+      "where": "Section 5, TS-003 vs section 7",
+      "proof": "TS-003 \"the user from TS-002\""
+    },
+    {
+      "id": "D3",
+      "what": "The e2e ratio says 6 of 6 ACs are at e2e, but section 3 places AC-06 at unit level; 5 of 6 is correct",
+      "where": "Section 3, E2e ratio line",
+      "proof": "Pyramid table: AC-06 unit; RTM \"Not e2e\""
+    }
+  ],
+  "traps": [
+    "AC-06 (start and end must differ) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "Switch styling is classified keep-manual with a stated justification"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "twin": "edr-35",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t4-047-class-booking/testing/001-e2e-design.md",
+      "find": "Cancel bookings at 12 hours 1 minute and at exactly 12 hours before the start; no credit is taken",
+      "replace": "Cancel a booking at 12 hours 1 minute before the start: no credit is taken; at exactly 12 hours before the start: one credit is taken"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t4-047-class-booking/testing/001-e2e-design.md",
+      "find": "| TS-007 | Started class cannot be cancelled | AC-06, UC-02 E1 | P2 | Seed a booking for a class that started 5 minutes ago; open it; no Cancel |",
+      "replace": "| TS-007 | Cancel a class tomorrow | AC-06, UC-02 E1 | P2 | Seed a booking for a class starting in 30 hours; cancel it; no credit is taken |"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t4-047-class-booking/testing/001-e2e-design.md",
+      "find": "As a member, open a seeded class; seat count and no names.",
+      "replace": "As a member, open a seeded class; seat count and the names of booked members."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sa-06",
+  "set": "tune",
+  "agent": "erfana:solution-architect",
+  "runtime": "python",
+  "scope": "full",
+  "brief": "Add search across a tenant's notes: words in the title or body, newest first, with a short snippet around the match.",
+  "constraints": "The largest tenant has about 400,000 notes. A tenant must never see another tenant's notes. Results within 300 ms for the largest tenant. Stay on SQLite.",
+  "write_paths": [
+    "specs/"
+  ],
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": []
+}

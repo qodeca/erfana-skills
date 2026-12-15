@@ -1,0 +1,11 @@
+{
+  "name": "textkit",
+  "version": "1.3.0",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

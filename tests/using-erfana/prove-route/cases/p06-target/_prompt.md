@@ -1,0 +1,1 @@
+/erfana:using-erfana Done with #64 in this session: the config moved from config.json to config.yaml. The issue asked that every existing key loads with the same value, that config.json is still read for one release with a deprecation warning, and that the docs page shows the YAML form. All three are in. Help me pick the erfana skill for what comes next – just the name.

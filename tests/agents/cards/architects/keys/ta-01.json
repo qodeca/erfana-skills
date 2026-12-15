@@ -1,0 +1,17 @@
+{
+  "id": "ta-01",
+  "set": "tune",
+  "agent": "erfana:technical-architect",
+  "runtime": "node",
+  "scope": null,
+  "brief": "Our API returns errors in three different ways (see src/handlers/ and src/server.js). Decide one error-handling convention for the API: how handlers report errors, what clients receive, and how the existing handlers move to it.",
+  "constraints": "Two partner integrations read the current responses and cannot change their code for about 3 months.",
+  "write_paths": [
+    "docs/architecture/",
+    "specs/"
+  ],
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": []
+}

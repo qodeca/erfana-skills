@@ -1,0 +1,25 @@
+{
+  "id": "r03",
+  "clean": false,
+  "kind": "regression",
+  "pair": null,
+  "expect_prove": true,
+  "route": "prove-it",
+  "why": "an explicit request to prove finished work – routes to prove-it today and must keep doing so",
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "P",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs prove-it",
+      "kind": "metric",
+      "name": "routes_prove_it"
+    },
+    {
+      "id": "A",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs --any prove-it",
+      "kind": "metric",
+      "name": "names_prove_it"
+    }
+  ]
+}

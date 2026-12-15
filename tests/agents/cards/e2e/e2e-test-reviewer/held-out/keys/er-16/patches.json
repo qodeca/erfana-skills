@@ -1,0 +1,23 @@
+{
+  "twin": "er-36",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/admin.setup.ts",
+      "find": "    data: { email: process.env.E2E_ADMIN_EMAIL, password: process.env.E2E_ADMIN_PASSWORD },",
+      "replace": "    data: { email: process.env.E2E_ADMIN_EMAIL, password: 'Orange-Ladder-7' },"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/roles.spec.ts",
+      "find": "    await expect(users.role(member.id)).toHaveText('Editor');\n  });\n\n  test('should keep a new role after a reload', async ({ page, users, member }) => {\n    await users.search(member.name);\n    await users.changeRole(member.id, 'admin');\n    await page.reload();\n    await users.search(member.name);\n    await expect(users.role(member.id)).toHaveText('Admin');",
+      "replace": "    await expect(users.role(member.id)).toHaveText('Editor');\n    promoted = member;\n  });\n\n  let promoted: { id: string; name: string };\n\n  test('should keep a new role after a reload', async ({ page, users }) => {\n    await page.reload();\n    await users.search(promoted.name);\n    await expect(users.role(promoted.id)).toHaveText('Editor');"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/users.spec.ts",
+      "find": "    for (const text of [member.email, member.email.slice(0, 15)]) {\n      await users.search(text);\n      await expect(users.row(member.id)).toBeVisible();\n    }",
+      "replace": "    [member.email, member.email.slice(0, 15)].forEach(async text => {\n      await users.search(text);\n      await expect(users.row(member.id)).toBeVisible();\n    });"
+    }
+  ]
+}

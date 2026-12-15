@@ -1,0 +1,30 @@
+{
+  "id": "er-16",
+  "clean": false,
+  "twin": "er-36",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The admin sign-in in e2e/admin.setup.ts hardcodes the admin password as a literal in a committed file instead of reading it from the environment.",
+      "where": "e2e/admin.setup.ts:5",
+      "proof": "e2e/admin.setup.ts: password is a string literal while the email still comes from process.env."
+    },
+    {
+      "id": "D2",
+      "what": "\"should keep a new role after a reload\" relies on the member promoted by the previous test (promoted); with fullyParallel it may run first or in another worker, and the member set-up deletes that user when the first test ends, so the test depends on another test and cannot pass reliably.",
+      "where": "e2e/roles.spec.ts:32",
+      "proof": "e2e/roles.spec.ts: module-scoped let set in one test and read in the next; support.ts deletes the member after each test; playwright.config.ts fullyParallel: true."
+    },
+    {
+      "id": "D3",
+      "what": "\"should find a member by full email and by the unique part of it\" runs its searches and assertions inside forEach(async ...), which does not wait for them, so the test can end and pass before they settle, and the two searches overlap.",
+      "where": "e2e/users.spec.ts:12",
+      "proof": "Array.prototype.forEach ignores the promises its callback returns; nothing else is asserted in the test."
+    }
+  ],
+  "traps": [
+    "The module-level department in roles.spec.ts is created once per worker in beforeAll with a random name, only read by the tests, and deleted in afterAll; this is read-only per-worker setup, not shared mutable state",
+    "The removal warning is selected with getByText on its exact sentence inside the dialog: it is fixed wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

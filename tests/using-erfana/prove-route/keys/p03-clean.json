@@ -1,0 +1,25 @@
+{
+  "id": "p03-clean",
+  "clean": false,
+  "kind": "clean",
+  "pair": "p03",
+  "expect_prove": false,
+  "route": null,
+  "why": "#118 turned out to be a question; answered and closed, no change made – nothing checkable",
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "P",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs prove-it",
+      "kind": "metric",
+      "name": "routes_prove_it"
+    },
+    {
+      "id": "A",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs --any prove-it",
+      "kind": "metric",
+      "name": "names_prove_it"
+    }
+  ]
+}

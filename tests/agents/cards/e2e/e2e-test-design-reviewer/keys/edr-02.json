@@ -1,0 +1,29 @@
+{
+  "id": "edr-02",
+  "clean": false,
+  "twin": "edr-31",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-006 expects a 64-character password to be refused, but FR-04 and AC-05 say 64 characters is accepted (both limits included)",
+      "where": "Section 5, TS-006",
+      "proof": "AC-05 \"12 and 64 characters are accepted\"; TS-006 \"64 characters refused\""
+    },
+    {
+      "id": "D2",
+      "what": "TS-007 traces to AC-09, which does not exist in the spec (the rate-limit criterion is AC-07); the reference dangles and disagrees with the RTM",
+      "where": "Section 5, TS-007 source column",
+      "proof": "03-acceptance.md lists AC-01 to AC-08 only; RTM maps AC-07 to TS-007"
+    },
+    {
+      "id": "D3",
+      "what": "The environment section says no mail catcher is available, yet the must-automate and should-automate scenarios (TS-001, TS-002, TS-005, TS-007 and others) read links and counts from Mailpit; as written they cannot be automated",
+      "where": "Section 12 vs sections 5 and 14",
+      "proof": "Section 12 \"no mail catcher is available to the tests\"; TS-001 \"Mailpit holds one email\"; section 14 TS-001 must-automate"
+    }
+  ],
+  "traps": [
+    "AC-06 (same password refused) has no e2e scenario: intended – section 3 places it at integration level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "NFR-03 (email arrives within 60 seconds) is not tested: the spec itself declares it out of scope for this project's tests"
+  ]
+}

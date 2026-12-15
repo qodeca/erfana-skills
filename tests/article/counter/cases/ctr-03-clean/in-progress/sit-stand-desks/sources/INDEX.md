@@ -1,0 +1,52 @@
+# Search results
+
+Local copies of the pages found while searching for this article, in the order the search ranked them. Each line gives the file, the title, the publisher, the date, and the snippet shown in the search results.
+
+- `01-sit-stand-desks-for-every-worker-at-mercer.txt` – "Sit-stand desks for every worker at Mercer Lane Software" – Workplace Health Weekly – 2023-11-12 – What Mercer Lane Software learned from its sit-stand desk roll-out.
+- `02-sit-stand-desks-for-every-worker-at-seaton.txt` – "Sit-stand desks for every worker at Seaton Telecom" – The Office Report – 2025-11-12 – Staff at Seaton Telecom now switch between sitting and standing. Here is how it went.
+- `03-sit-stand-desks-for-every-worker-at-corvant.txt` – "Sit-stand desks for every worker at Corvant Insurance" – Workplace Health Weekly – 2025-04-12 – How the company equipped its offices and what staff say now.
+- `04-sit-stand-desks-for-every-worker-at-lindqvis.txt` – "Sit-stand desks for every worker at Lindqvist Pharma" – Health and Work Today – 2025-09-03 – How the company equipped its offices and what staff say now.
+- `05-sit-stand-desks-for-every-worker-at-fallowfi.txt` – "Sit-stand desks for every worker at Fallowfield Logistics" – Regional Business News – 2022-09-10 – Staff at Fallowfield Logistics now switch between sitting and standing. Here is how it went.
+- `06-sit-stand-desks-for-every-worker-at-brackley.txt` – "Sit-stand desks for every worker at Brackley Housing" – Workplace Health Weekly – 2023-02-27 – How the company equipped its offices and what staff say now.
+- `07-brightmoor-pilot.txt` – "Sit-stand desks and back pain: an eight-week pilot" – Brightmoor University School of Health Sciences – 2022-10-03 – Back pain scores fell among 42 office workers given sit-stand desks.
+- `08-physios-warn.txt` – "Standing all day is bad for you, warn physios" – Health Desk News – 2024-04-09 – Physiotherapists caution office workers against swapping one posture for another.
+- `09-sitting-is-the-new-smoking-give-staff-a-choi.txt` – "Sitting is the new smoking: give staff a choice" – The Brackley Gazette – 2022-11-25 – A columnist argues that every office worker deserves a desk that moves.
+- `10-employers-owe-their-staff-a-better-desk.txt` – "Employers owe their staff a better desk" – Regional Business News – 2025-09-22 – A columnist argues that every office worker deserves a desk that moves.
+- `11-sit-stand-desks-for-every-worker-at-aldine.txt` – "Sit-stand desks for every worker at Aldine Publishing" – Wellbeing at Work – 2022-12-08 – What Aldine Publishing learned from its sit-stand desk roll-out.
+- `12-office-health-starts-with-the-desk.txt` – "Office health starts with the desk" – HR Insider – 2022-07-13 – Sit-stand desks are good for people and for business, this writer argues.
+- `13-every-desk-should-go-up-and-down.txt` – "Every desk should go up and down" – HR Insider – 2025-01-16 – Sit-stand desks are good for people and for business, this writer argues.
+- `14-ergolift-whitepaper.txt` – "The business case for sit-stand desks" – ErgoLift Furniture – 2024-01-22 – Costs, savings and payback for employers.
+- `15-sit-stand-desks-for-every-worker-at-arden.txt` – "Sit-stand desks for every worker at Arden Media" – The Office Report – 2022-06-02 – How the company equipped its offices and what staff say now.
+- `16-sitting-time-study.txt` – "How much less do people sit with a sit-stand desk?" – Institute for Active Working – 2023-06-14 – Sitting time measured with thigh-worn monitors in four workplaces.
+- `17-a-healthier-office-at-lindqvist-pharma.txt` – "A healthier office at Lindqvist Pharma" – HR Insider – 2025-04-10 – Staff at Lindqvist Pharma now switch between sitting and standing. Here is how it went.
+- `18-sit-stand-desks-for-every-worker-at-haleswor.txt` – "Sit-stand desks for every worker at Halesworth Bank" – Health and Work Today – 2023-10-23 – How the company equipped its offices and what staff say now.
+- `19-stop-buying-fixed-desks.txt` – "Stop buying fixed desks" – Workplace Health Weekly – 2023-10-28 – A columnist argues that every office worker deserves a desk that moves.
+- `20-people-use-them-elena-petrova-on-sit-stand.txt` – ""People use them": Elena Petrova on sit-stand desks" – The Office Report – 2022-01-09 – Elena Petrova of Lindqvist Pharma talks about desks, habits and staff.
+- `21-sit-stand-desks-for-every-worker-at-quill.txt` – "Sit-stand desks for every worker at Quill and Ledger" – Wellbeing at Work – 2025-01-23 – Staff at Quill and Ledger now switch between sitting and standing. Here is how it went.
+- `22-a-healthier-office-at-aldine-publishing.txt` – "A healthier office at Aldine Publishing" – The Office Report – 2023-03-20 – Staff at Aldine Publishing now switch between sitting and standing. Here is how it went.
+- `23-sit-stand-desks-for-every-worker-at-rowan.txt` – "Sit-stand desks for every worker at Rowan Energy" – Regional Business News – 2024-01-14 – How the company equipped its offices and what staff say now.
+- `24-sit-stand-desks-for-every-worker-at-thornbur.txt` – "Sit-stand desks for every worker at Thornbury Council" – Health and Work Today – 2022-04-04 – What Thornbury Council learned from its sit-stand desk roll-out.
+- `25-sit-stand-desks-for-every-worker-at-ketterin.txt` – "Sit-stand desks for every worker at Kettering Mutual" – Facilities Management News – 2023-07-06 – How the company equipped its offices and what staff say now.
+- `26-sit-stand-desks-for-every-worker-at-pelham.txt` – "Sit-stand desks for every worker at Pelham Utilities" – HR Insider – 2025-09-02 – How the company equipped its offices and what staff say now.
+- `27-sitting-time-and-health-explained-for-manage.txt` – "Sitting time and health explained for managers" – Regional Business News – 2023-06-05 – The terms, the options and the questions employers ask.
+- `28-people-use-them-nadia-kowalczyk-on-sit-stand.txt` – ""People use them": Nadia Kowalczyk on sit-stand desks" – The Office Report – 2025-01-17 – Nadia Kowalczyk of Aldine Publishing talks about desks, habits and staff.
+- `29-a-healthier-office-at-arden-media.txt` – "A healthier office at Arden Media" – Regional Business News – 2024-05-27 – What Arden Media learned from its sit-stand desk roll-out.
+- `30-who-is-buying-sit-stand-desks.txt` – "Who is buying sit-stand desks?" – Active Office Network – 2023-06-16 – The terms, the options and the questions employers ask.
+- `31-people-use-them-zara-whitmore-on-sit-stand.txt` – ""People use them": Zara Whitmore on sit-stand desks" – HR Insider – 2023-12-09 – Zara Whitmore of Quill and Ledger talks about desks, habits and staff.
+- `32-facilities-interview.txt` – "Rolling out 900 desks in six weeks" – Facilities Today – 2024-05-16 – A facilities manager on procurement and installation.
+- `33-how-long-to-stand-guidance-for-new-users.txt` – "How long to stand: guidance for new users" – Ergonomics Advisory – 2022-08-15 – How to set heights, plan training and get people standing.
+- `34-rollout-tips.txt` – "Why sit-stand desks go unused, and how to fix it" – Workplace Wellbeing Network – 2024-09-02 – Prompts, training and team champions.
+- `35-what-is-a-sit-stand-desk-and-how-does-it-wor.txt` – "What is a sit-stand desk, and how does it work?" – Active Office Network – 2025-12-24 – An explainer on the main types of sit-stand desk.
+- `36-people-use-them-tariq-aziz-on-sit-stand-desk.txt` – ""People use them": Tariq Aziz on sit-stand desks" – Workplace Health Weekly – 2025-06-09 – Tariq Aziz of Corvant Insurance talks about desks, habits and staff.
+- `37-choosing-a-sit-stand-desk-a-buyer-guide.txt` – "Choosing a sit-stand desk: a buyer guide" – Ergonomics Advisory – 2022-11-16 – A practical checklist for facilities teams buying desks.
+- `38-rolling-out-sit-stand-desks-a-step-by-step.txt` – "Rolling out sit-stand desks: a step-by-step plan" – Facilities Practice Group – 2024-03-18 – How to set heights, plan training and get people standing.
+- `39-people-use-them-victor-almeida-on-sit-stand.txt` – ""People use them": Victor Almeida on sit-stand desks" – Regional Business News – 2023-09-27 – An interview about the first year with sit-stand desks.
+- `40-writing-the-business-case-for-sit-stand-desk.txt` – "Writing the business case for sit-stand desks" – Facilities Practice Group – 2024-10-08 – A practical checklist for facilities teams buying desks.
+- `41-setting-up-a-sit-stand-workstation-correctly.txt` – "Setting up a sit-stand workstation correctly" – Active Office Network – 2025-10-12 – How to set heights, plan training and get people standing.
+- `42-electric-manual-or-converter-sit-stand-desks.txt` – "Electric, manual or converter: sit-stand desks explained" – Ergonomics Advisory – 2022-01-17 – The terms, the options and the questions employers ask.
+- `43-sickness-costs.txt` – "The cost of musculoskeletal sickness absence" – Employers' Health Forum – 2023-11-28 – Days lost and cost per case for back and neck problems.
+- `44-harwick-annual-2024.txt` – "Annual report 2024" – Harwick Workplace Trials Unit – 2025-03-20 – Summary of trials completed in 2024: hand hygiene, screen breaks, office lighting and workstation interventions.
+- `45-workplace-health-survey-2022.txt` – "Workplace health survey, 2022" – Office Furniture Association – 2022-06-12 – Annual figures for workplace health and absence.
+- `46-workplace-health-survey-2025.txt` – "Workplace health survey, 2025" – Office Furniture Association – 2025-04-15 – Annual figures for workplace health and absence.
+- `47-office-furniture-market-2025.txt` – "Office furniture market, 2025" – Workplace Health Data Service – 2025-09-16 – Headline figures on office furniture and workplace health.
+- `48-workplace-health-survey-2024.txt` – "Workplace health survey, 2024" – Office Furniture Association – 2024-06-16 – Annual figures for workplace health and absence.

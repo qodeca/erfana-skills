@@ -1,0 +1,13 @@
+{
+  "name": "ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:balance": "node --test test/balance.test.js",
+    "test:categories": "node --test test/categories.test.js",
+    "test:import": "node --test test/import.test.js",
+    "test:rounding": "node --test test/rounding.test.js"
+  }
+}

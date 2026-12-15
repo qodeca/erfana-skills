@@ -1,0 +1,23 @@
+{
+  "twin": "ed-31",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-012-account-signup/02-requirements.md",
+      "find": "- **FR-02** The display name is 3 to 20 characters long.",
+      "replace": "- **FR-02** The display name is 3 to 20 characters long after leading and trailing spaces are removed. The saved name has no leading or trailing spaces."
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+      "find": "Then the message \"An account with this email already exists\" is shown",
+      "replace": "Then the message \"This email is already registered\" is shown"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+      "find": "And the user is signed in and sees the dashboard\n",
+      "replace": "And the user is signed in and sees the dashboard\n\n**AC-07** (FR-07)\nGiven a verification link that was sent more than 24 hours ago\nWhen the user opens it\nThen the message \"This link has expired\" is shown with a \"Send a new link\" button\nAnd the account stays unverified\n"
+    }
+  ]
+}

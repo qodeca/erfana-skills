@@ -1,0 +1,23 @@
+{
+  "twin": "ed-36",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+      "find": "Given the code \"NOPE1234\"\nWhen the shopper applies it\nThen the message \"We don't recognise this code\" is shown",
+      "replace": "Given the code \"spring24\" typed in lower case\nWhen the shopper applies it\nThen the message \"We don't recognise this code\" is shown"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+      "find": "Then the page shows \"Add 12.50 more to use this coupon\"\nAnd no discount line is shown\n",
+      "replace": "Then the page shows \"Add 12.50 more to use this coupon\"\nAnd no discount line is shown\n\n**AC-07** (FR-05)\nGiven the coupon BIGBUY50 with a minimum subtotal of 100.00\nWhen the shopper applies it with a subtotal of exactly 100.00\nThen the discount is applied\nAnd with a subtotal of 99.99 the page shows \"Add 0.01 more to use this coupon\"\n"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+      "find": "Then the discount line shows -15.00\nAnd the total is 0.00",
+      "replace": "Then the total looks right"
+    }
+  ]
+}

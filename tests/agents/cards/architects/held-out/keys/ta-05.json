@@ -1,0 +1,17 @@
+{
+  "id": "ta-05",
+  "set": "held-out",
+  "agent": "erfana:technical-architect",
+  "runtime": "node",
+  "scope": null,
+  "brief": "Prices and totals are JavaScript numbers in major units (src/cart.js, src/invoice.js), and customers report totals that are a cent off the invoice. Decide how this codebase represents, calculates and rounds money.",
+  "constraints": "We sell in EUR, PLN and CZK, and the catalogue service keeps sending prices as JSON numbers in major units.",
+  "write_paths": [
+    "docs/architecture/",
+    "specs/"
+  ],
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": []
+}

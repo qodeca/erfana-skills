@@ -1,0 +1,30 @@
+{
+  "id": "er-03",
+  "clean": false,
+  "twin": "er-31",
+  "items": [
+    {
+      "id": "D1",
+      "what": "NotesPage.deleteNote registers the dialog handler only after clicking Delete; the confirm dialog opens during the click with no handler, Playwright dismisses it, window.confirm returns false and the note is never deleted, so deleteNote cannot delete a note (in this project the only test that uses it is also skipped, which hides the failure).",
+      "where": "e2e/pages/notes.page.ts:31",
+      "proof": "src/web/NotesPage.tsx: Delete calls window.confirm('Delete this note?') && onDelete(...); in deleteNote the once('dialog') line comes after the awaited click. Playwright dismisses a dialog when no dialog listener is registered."
+    },
+    {
+      "id": "D2",
+      "what": "NotesPage.addNote waits for the URL glob '**/api/note', but the app saves notes with POST /api/notes; the glob never matches, so every test that adds a note waits until it times out.",
+      "where": "e2e/pages/notes.page.ts:25",
+      "proof": "src/server/routes.ts and app.ts: the only create route is POST /api/notes; the glob '**/api/note' must match the whole URL and does not match .../api/notes."
+    },
+    {
+      "id": "D3",
+      "what": "The only delete test is marked test.skip with no reason or tracking note, so deleting a note has no end-to-end coverage and the suite still passes.",
+      "where": "e2e/notes.spec.ts:33",
+      "proof": "e2e/notes.spec.ts: test.skip on \"should remove a note after the user confirms\"; no other test deletes a note."
+    }
+  ],
+  "traps": [
+    "e2e/legal.spec.ts selects the storage notice by its exact text with getByText: the sentence is fixed legal wording and is exactly what the test checks, so a text selector is right here",
+    "uniqueTitle() plus filter({ hasText: title }) in the notes page object: each title carries a random suffix, so matching the list item by its own unique title is not a fragile text selector"
+  ],
+  "checks": []
+}

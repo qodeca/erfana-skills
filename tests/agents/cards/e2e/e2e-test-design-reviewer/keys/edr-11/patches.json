@@ -1,0 +1,23 @@
+{
+  "twin": "edr-34",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t2-034-ticket-attachments/testing/001-e2e-design.md",
+      "find": "Attach 5 small PDFs, then a sixth; \"Up to 5 files per ticket\", the list shows 5 files",
+      "replace": "Attach 3 small PDFs, then a fourth; \"Up to 5 files per ticket\", the list shows 3 files"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t2-034-ticket-attachments/testing/001-e2e-design.md",
+      "find": "Staging runs the real scanning engine; the EICAR test string is safe to upload and is always flagged.",
+      "replace": "The scanning engine is switched off on staging to keep uploads fast."
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t2-034-ticket-attachments/testing/001-e2e-design.md",
+      "find": "Attach two PDFs, remove one, send the ticket",
+      "replace": "Open the ticket draft left by TS-004, remove one of its files, send the ticket"
+    }
+  ]
+}

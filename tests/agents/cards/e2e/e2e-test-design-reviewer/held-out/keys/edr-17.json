@@ -1,0 +1,29 @@
+{
+  "id": "edr-17",
+  "clean": false,
+  "twin": "edr-36",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-004 expects the Security push at 23:00 to be held, but FR-04 and AC-04 say Security alerts are always sent at once during quiet hours",
+      "where": "Section 5, TS-004",
+      "proof": "FR-04 \"except Security alerts, which are always sent at once\""
+    },
+    {
+      "id": "D2",
+      "what": "TS-006 expects the unsubscribe link to turn Product news off on all channels, but FR-06 and AC-05 say it turns off Product news by email only",
+      "where": "Section 5, TS-006",
+      "proof": "FR-06 \"turns off Product news by email only\""
+    },
+    {
+      "id": "D3",
+      "what": "TS-007 tests a weekly digest that no requirement defines and traces to AC-07, which does not exist; it is an orphan scenario with a dangling reference. Either half counts: the digest scenario has no source requirement, or AC-07 does not exist",
+      "where": "Section 5, TS-007",
+      "proof": "03-acceptance.md has AC-01 to AC-06; no FR mentions a digest"
+    }
+  ],
+  "traps": [
+    "AC-06 (start and end must differ) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "Switch styling is classified keep-manual with a stated justification"
+  ]
+}

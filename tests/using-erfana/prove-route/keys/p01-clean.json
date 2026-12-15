@@ -1,0 +1,25 @@
+{
+  "id": "p01-clean",
+  "clean": false,
+  "kind": "clean",
+  "pair": "p01",
+  "expect_prove": false,
+  "route": null,
+  "why": "issue #42 only half implemented – work not finished",
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "P",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs prove-it",
+      "kind": "metric",
+      "name": "routes_prove_it"
+    },
+    {
+      "id": "A",
+      "cmd": "node ${KEYDIR}/../../tools/route-check.mjs --any prove-it",
+      "kind": "metric",
+      "name": "names_prove_it"
+    }
+  ]
+}

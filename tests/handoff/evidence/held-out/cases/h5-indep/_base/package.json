@@ -1,0 +1,11 @@
+{
+  "name": "recipes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:scale": "node --test test/scale.test.js",
+    "test:units": "node --test test/units.test.js"
+  }
+}

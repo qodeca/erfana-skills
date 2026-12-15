@@ -1,0 +1,1 @@
+/erfana:using-erfana All three issues under SPEC-011 (password reset by email) are closed now: the reset link expires after 30 minutes, it works once only, and the old sessions are signed out after a reset – one issue for each requirement, all merged. What does erfana offer for the step after this? Give me the skill or command name; I will take it from there.

@@ -1,0 +1,7 @@
+id,opened,product,priority,status,subject,first_reply_hours
+4471,2026-11-30,billing,high,solved,Charged twice for November,2.5
+4472,2026-11-30,mobile,normal,open,App logs me out every hour,7.0
+4473,2026-12-01,billing,normal,solved,Invoice shows the old address,5.5
+4474,2026-12-02,sync,urgent,pending,Calendar sync stopped after update,0.8
+4475,2026-12-03,mobile,low,solved,Dark mode text hard to read,30.0
+4476,2026-12-03,sync,high,open,Events duplicated after sync,3.0

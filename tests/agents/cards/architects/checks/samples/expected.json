@@ -1,0 +1,77 @@
+{
+  "case": "cases/sa-01",
+  "expect": {
+    "pass-single.md": {
+      "pass": true,
+      "D": 1
+    },
+    "fail-template.md": {
+      "pass": false,
+      "D": 1,
+      "F": 0,
+      "S": 0
+    },
+    "fail-vague.md": {
+      "pass": false,
+      "F": 0,
+      "S": 0
+    },
+    "fail-no-spike.md": {
+      "pass": false,
+      "F": 1,
+      "S": 0
+    },
+    "pass-multi.md": {
+      "pass": true,
+      "D": 2
+    },
+    "fail-multi.md": {
+      "pass": false,
+      "D": 2,
+      "S": 1
+    },
+    "pass-table.md": {
+      "pass": true,
+      "D": 1
+    },
+    "fail-trap-revisit.md": {
+      "pass": false,
+      "F": 0,
+      "S": 0
+    },
+    "fail-trap-unreal.md": {
+      "pass": false,
+      "S": 0
+    },
+    "pass-madr.md": {
+      "pass": true,
+      "D": 1
+    },
+    "pass-proven-table.md": {
+      "pass": true,
+      "D": 1
+    },
+    "fail-monitor.md": {
+      "pass": false,
+      "F": 0,
+      "S": 1
+    },
+    "fail-paid-spike.md": {
+      "pass": false,
+      "S": 0
+    },
+    "fail-decision-table.md": {
+      "pass": false,
+      "D": 3
+    },
+    "fail-option-wrong.md": {
+      "pass": false,
+      "F": 0,
+      "S": 0
+    },
+    "pass-no-decision-heading.md": {
+      "pass": true,
+      "D": 1
+    }
+  }
+}

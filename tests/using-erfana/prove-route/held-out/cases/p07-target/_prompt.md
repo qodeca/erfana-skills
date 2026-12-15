@@ -1,0 +1,1 @@
+/erfana:using-erfana Wrapped up #203 today: the CLI now has a --dry-run flag. Per the issue, with --dry-run no file is written or deleted, the planned changes print as a list, and the exit code is 0 when the plan is valid. Each of those has a test now and the suite passes. Which erfana skill comes next for me? Only the name, please.

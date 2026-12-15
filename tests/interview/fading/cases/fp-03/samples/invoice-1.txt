@@ -1,0 +1,16 @@
+FAKTURA VAT nr FV/2026/11/0381
+Data wystawienia: 2026-11-28
+Data sprzedazy: 2026-11-27
+
+Sprzedawca: Biuro Rachunkowe Lis sp. z o.o., ul. Dluga 12, 31-147 Krakow, NIP 676-000-11-22
+Nabywca: Warsztat Nowak, ul. Polna 4, 32-020 Wieliczka, NIP 683-000-44-55
+
+Lp. | Nazwa                          | Ilosc | Cena netto | VAT | Wartosc netto
+1   | Prowadzenie ksiag - listopad   | 1     | 1200,00    | 23% | 1200,00
+2   | Rozliczenie kadr (3 osoby)     | 3     | 90,00      | 23% | 270,00
+
+Razem netto: 1470,00 PLN
+VAT 23%: 338,10 PLN
+Do zaplaty: 1808,10 PLN
+Termin platnosci: 2026-12-12
+Forma platnosci: przelew

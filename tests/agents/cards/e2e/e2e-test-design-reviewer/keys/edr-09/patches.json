@@ -1,0 +1,23 @@
+{
+  "twin": "edr-33",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-027-checkout-coupons/testing/001-e2e-design.md",
+      "find": "| R3 | SAVE10 | yes | yes | no | 10% of non-sale subtotal | TS-006 |\n",
+      "replace": ""
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-027-checkout-coupons/testing/001-e2e-design.md",
+      "find": "apply SAVE10, then enter FREESHIP; \"Only one code per order\", SAVE10 still applied",
+      "replace": "apply SAVE10, then enter FREESHIP; FREESHIP replaces SAVE10 and shipping shows 0.00"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-027-checkout-coupons/testing/001-e2e-design.md",
+      "find": "**Coverage:** 6/6 e2e-eligible acceptance criteria = 100%",
+      "replace": "**Coverage:** 7/7 e2e-eligible acceptance criteria = 100%"
+    }
+  ]
+}

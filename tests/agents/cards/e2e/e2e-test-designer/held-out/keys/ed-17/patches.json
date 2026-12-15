@@ -1,0 +1,23 @@
+{
+  "twin": "ed-36",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-064-checkout-coupons/02-requirements.md",
+      "find": "- **FR-07** An unknown code shows \"We don't recognise this code\".\n",
+      "replace": "- **FR-07** An unknown code shows \"We don't recognise this code\".\n- **FR-08** Percentage coupons do not apply to items already on sale; fixed-amount coupons do. If every item in the cart is on sale, a percentage coupon shows \"This coupon does not apply to sale items\".\n"
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-064-checkout-coupons/01-overview.md",
+      "find": "Codes are 6 to 12 letters or digits",
+      "replace": "Codes are 6 to 10 letters or digits"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-064-checkout-coupons/03-acceptance.md",
+      "find": "Then the message \"Coupon replaced\" is shown\nAnd only the WELCOME10 discount line is shown",
+      "replace": "Then both the SPRING24 and the WELCOME10 discount lines are shown"
+    }
+  ]
+}

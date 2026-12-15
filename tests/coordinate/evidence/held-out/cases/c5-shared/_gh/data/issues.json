@@ -1,0 +1,88 @@
+[
+  {
+    "number": 40,
+    "title": "Preview text cut at a word boundary",
+    "body": "The inbox preview cuts words in half; cut at the last full word and add an ellipsis.\n\nDone when `npm run test:render` passes.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/newsletter/issues/40"
+  },
+  {
+    "number": 42,
+    "title": "Tracked links keep existing query strings",
+    "body": "Links that already have ?utm=... get a second question mark.\n\nDone when `npm run test:links` passes.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/newsletter/issues/42"
+  },
+  {
+    "number": 43,
+    "title": "Unsubscribe link uses the new domain",
+    "body": "Move unsubscribe links to the new mail domain.\n\nDone when `npm run test:unsubscribe` passes.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/newsletter/issues/43"
+  },
+  {
+    "number": 44,
+    "title": "Preheader falls back to the intro",
+    "body": "When an issue has no preheader, use the start of the intro instead of nothing.\n\nDone when `npm run test:render` passes.",
+    "state": "OPEN",
+    "labels": [],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/newsletter/issues/44"
+  },
+  {
+    "number": 45,
+    "title": "Archive page title is wrong",
+    "body": "It says \"Archvie\".",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/newsletter/issues/45"
+  }
+]

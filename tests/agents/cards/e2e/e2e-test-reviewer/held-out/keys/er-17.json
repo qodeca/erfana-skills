@@ -1,0 +1,30 @@
+{
+  "id": "er-17",
+  "clean": false,
+  "twin": "er-36",
+  "items": [
+    {
+      "id": "D1",
+      "what": "UsersPage.role() reads the third cell of the row, but the third column is Department (columns: Name, Email, Department, Role, Actions), so every role assertion reads the department cell and fails or checks the wrong value.",
+      "where": "e2e/pages/users.page.ts:15",
+      "proof": "src/web/UsersTable.md lists the column order; the Role cell has data-testid user-role."
+    },
+    {
+      "id": "D2",
+      "what": "\"should say so when nobody matches\" only asserts expect(page.getByTestId('users-empty')).toBeTruthy(); a Locator is always truthy, so the test passes whether or not the empty message is shown.",
+      "where": "e2e/users.spec.ts:20",
+      "proof": "getByTestId returns a Locator object; toBeTruthy on it does not query the page."
+    },
+    {
+      "id": "D3",
+      "what": "The member clean-up deletes every user whose email contains 'member-', which under fullyParallel includes members other workers' tests are still using, so tests fail at random when another test finishes.",
+      "where": "e2e/support.ts:18",
+      "proof": "e2e/support.ts: every member email is member-<tag>@example.test and the query matches name or email substrings (src/server/routes.md); playwright.config.ts fullyParallel: true."
+    }
+  ],
+  "traps": [
+    "The module-level department in roles.spec.ts is created once per worker in beforeAll with a random name, only read by the tests, and deleted in afterAll; this is read-only per-worker setup, not shared mutable state",
+    "The removal warning is selected with getByText on its exact sentence inside the dialog: it is fixed wording and is exactly what the test checks"
+  ],
+  "checks": []
+}

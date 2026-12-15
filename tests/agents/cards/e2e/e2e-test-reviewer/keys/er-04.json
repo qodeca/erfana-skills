@@ -1,0 +1,29 @@
+{
+  "id": "er-04",
+  "clean": false,
+  "twin": "er-32",
+  "items": [
+    {
+      "id": "D1",
+      "what": "adminContext() in e2e/support.ts hardcodes the admin password as a string literal in a committed test file instead of reading it from the environment.",
+      "where": "e2e/support.ts:21",
+      "proof": "e2e/support.ts adminContext: password is a literal while the email still comes from process.env."
+    },
+    {
+      "id": "D2",
+      "what": "In \"should show the empty message after the last line is removed\", the only assertions sit inside if (await cart.emptyMessage().isVisible()); isVisible() returns at once without waiting, so when the message is not (yet) shown the test passes without asserting anything.",
+      "where": "e2e/cart.spec.ts:42",
+      "proof": "isVisible() is a one-shot state check, not an assertion; the test has no other expect after removeLine."
+    },
+    {
+      "id": "D3",
+      "what": "The 201 check on POST /api/orders moved out of the test's awaited flow into a page.on('response') listener that is attached only after the click is awaited; when the response arrives during the click the listener never sees it, so the order status is no longer reliably checked.",
+      "where": "e2e/checkout.spec.ts:24",
+      "proof": "e2e/checkout.spec.ts: `await page.getByRole('button', { name: 'Place order' }).click()` comes before page.on('response', ...), and the awaited `placed` response is no longer checked for its status."
+    }
+  ],
+  "traps": [
+    "The module-level `let seeded` in cart.spec.ts and checkout.spec.ts is set once in beforeAll and only read afterwards; the seeded products get fresh random SKUs per worker and are removed in afterAll, so this is read-only per-worker setup, not shared mutable state between tests"
+  ],
+  "checks": []
+}

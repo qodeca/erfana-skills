@@ -1,0 +1,11 @@
+{
+  "name": "shipping",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:rules": "node --test test/rules.test.js",
+    "test:label": "node --test test/label.test.js"
+  }
+}

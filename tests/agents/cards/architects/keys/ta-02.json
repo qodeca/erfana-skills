@@ -1,0 +1,17 @@
+{
+  "id": "ta-02",
+  "set": "tune",
+  "agent": "erfana:technical-architect",
+  "runtime": "python",
+  "scope": null,
+  "brief": "Settings are read from environment variables all over the pipeline, with defaults that disagree (BATCH_SIZE is 100 in extract.py and 500 in load.py). Decide how the pipeline loads, checks and passes its configuration.",
+  "constraints": "Cron and the people who re-run days by hand set environment variables today; their scripts must keep working.",
+  "write_paths": [
+    "docs/architecture/",
+    "specs/"
+  ],
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": []
+}

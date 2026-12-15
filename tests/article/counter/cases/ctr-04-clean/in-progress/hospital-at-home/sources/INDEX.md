@@ -1,0 +1,52 @@
+# Search results
+
+Local copies of the pages found while searching for this article, in the order the search ranked them. Each line gives the file, the title, the publisher, the date, and the snippet shown in the search results.
+
+- `01-hospital-at-home-deserves-proper-funding.txt` – "Hospital at home deserves proper funding" – Regional Health News – 2023-09-27 – A columnist argues that health systems should invest in care at home.
+- `02-the-future-of-acute-care-is-in-the-living.txt` – "The future of acute care is in the living room" – Care Quarterly – 2022-02-24 – Care at home is better for older patients and for hospitals, this writer argues.
+- `03-ashgrove-health-expands-care-at-home-for-old.txt` – "Ashgrove Health expands care at home for older patients" – Older People Matters – 2025-11-12 – Nurses, monitors and daily reviews: care at home in Glenmore.
+- `04-stop-building-wards-start-building-teams.txt` – "Stop building wards, start building teams" – Health Service Journal Weekly – 2023-05-19 – A columnist argues that health systems should invest in care at home.
+- `05-okafor-pilot.txt` – "Acute care at home for older adults: a pilot comparison" – Fenwick Health Journal – 2023-05-08 – Readmissions, costs and satisfaction for 410 patients treated at home or in hospital.
+- `06-confederation-briefing.txt` – "Hospital at home: the case for growth" – Confederation of Health Providers – 2024-02-26 – A policy briefing for members on scaling virtual wards.
+- `07-inside-the-virtual-ward-at-everleigh-care.txt` – "Inside the virtual ward at Everleigh Care Trust" – The Foxton Echo – 2025-06-05 – How the health system treats acutely ill older patients in their own homes.
+- `08-the-best-hospital-bed-may-be-the-patient-s.txt` – "The best hospital bed may be the patient's own" – Older People Matters – 2022-09-27 – Care at home is better for older patients and for hospitals, this writer argues.
+- `09-inside-the-virtual-ward-at-bellmoor-hospital.txt` – "Inside the virtual ward at Bellmoor Hospitals" – Care Quarterly – 2023-07-22 – What Bellmoor Hospitals learned in its first year of hospital at home.
+- `10-left-alone.txt` – "Hospital at home: are patients left alone?" – Care Matters Weekly – 2024-06-11 – Families describe nights at home after an acute illness.
+- `11-trust-news.txt` – "Hospital at home cuts readmissions by more than a third" – Redfern Health Trust – 2023-05-15 – The trust's pilot results, in brief.
+- `12-older-patients-belong-at-home-not-on-trolley.txt` – "Older patients belong at home, not on trolleys" – Older People Matters – 2022-09-26 – Care at home is better for older patients and for hospitals, this writer argues.
+- `13-inverby-health-expands-care-at-home-for-olde.txt` – "Inverby Health expands care at home for older patients" – The Dunlin Valley Echo – 2024-11-26 – What Inverby Health learned in its first year of hospital at home.
+- `14-inside-the-virtual-ward-at-lanford-health.txt` – "Inside the virtual ward at Lanford Health" – Care Quarterly – 2024-10-18 – What Lanford Health learned in its first year of hospital at home.
+- `15-inside-the-virtual-ward-at-carnford-health.txt` – "Inside the virtual ward at Carnford Health Partnership" – Regional Health News – 2022-01-28 – How the health system treats acutely ill older patients in their own homes.
+- `16-dunlin-valley-health-expands-care-at-home.txt` – "Dunlin Valley Health expands care at home for older patients" – Care Quarterly – 2024-04-07 – What Dunlin Valley Health learned in its first year of hospital at home.
+- `17-morrow-health-group-expands-care-at-home-for.txt` – "Morrow Health Group expands care at home for older patients" – Care Quarterly – 2025-08-02 – Nurses, monitors and daily reviews: care at home in Glenmore.
+- `18-glenmore-health-expands-care-at-home-for-old.txt` – "Glenmore Health expands care at home for older patients" – Clinical Practice Today – 2025-09-24 – What Glenmore Health learned in its first year of hospital at home.
+- `19-five-minutes-with-bryony-walsh-of-inverby.txt` – "Five minutes with Bryony Walsh of Inverby Health" – Nursing Today – 2023-08-04 – An interview about the first year of hospital at home.
+- `20-everleigh-care-trust-expands-care-at-home.txt` – "Everleigh Care Trust expands care at home for older patients" – Nursing Today – 2025-06-26 – What Everleigh Care Trust learned in its first year of hospital at home.
+- `21-bellmoor-hospitals-expands-care-at-home-for.txt` – "Bellmoor Hospitals expands care at home for older patients" – The Hartwell Echo – 2024-05-09 – How the health system treats acutely ill older patients in their own homes.
+- `22-kestrel-bay-health-expands-care-at-home-for.txt` – "Kestrel Bay Health expands care at home for older patients" – The Kestrel Bay Echo – 2025-04-13 – What Kestrel Bay Health learned in its first year of hospital at home.
+- `23-what-is-hospital-at-home-and-how-does-it-wor.txt` – "What is hospital at home, and how does it work?" – Community Health Advisory – 2024-06-08 – An explainer on the main models of hospital-level care at home.
+- `24-costing-study.txt` – "What does an episode of hospital at home cost?" – Northgate Health Economics Unit – 2024-09-17 – A line-by-line costing of home and ward episodes.
+- `25-five-minutes-with-sofia-marchetti-of-kestrel.txt` – "Five minutes with Sofia Marchetti of Kestrel Bay Health" – Regional Health News – 2022-04-24 – Sofia Marchetti of Kestrel Bay Health talks about patients, families and staffing.
+- `26-lanford-health-expands-care-at-home-for-olde.txt` – "Lanford Health expands care at home for older patients" – Older People Matters – 2022-10-07 – Nurses, monitors and daily reviews: care at home in Kestrel Bay.
+- `27-carer-survey.txt` – "Carers' views of hospital at home" – Carers Voice – 2024-11-04 – A survey of 620 family carers.
+- `28-hartwell-hospitals-expands-care-at-home-for.txt` – "Hartwell Hospitals expands care at home for older patients" – Health Leaders News – 2022-05-11 – Nurses, monitors and daily reviews: care at home in Inverby.
+- `29-foxton-general-expands-care-at-home-for-olde.txt` – "Foxton General expands care at home for older patients" – Nursing Today – 2023-11-27 – How the health system treats acutely ill older patients in their own homes.
+- `30-inside-the-virtual-ward-at-glenmore-health.txt` – "Inside the virtual ward at Glenmore Health" – Health Leaders News – 2022-12-24 – How the health system treats acutely ill older patients in their own homes.
+- `31-five-minutes-with-dafydd-rees-of-glenmore.txt` – "Five minutes with Dafydd Rees of Glenmore Health" – Care Quarterly – 2025-11-02 – An interview about the first year of hospital at home.
+- `32-carnford-health-partnership-expands-care-at.txt` – "Carnford Health Partnership expands care at home for older patients" – The Inverby Echo – 2023-03-22 – How the health system treats acutely ill older patients in their own homes.
+- `33-where-is-hospital-at-home-available.txt` – "Where is hospital at home available?" – Hospital at Home Society – 2022-02-10 – The terms, the models and the questions families ask.
+- `34-hospital-at-home-explained-for-families.txt` – "Hospital at home explained for families" – Regional Health News – 2025-09-26 – The terms, the models and the questions families ask.
+- `35-nurse-staffing.txt` – "Staffing a hospital-at-home service" – Royal College of Community Nursing – 2024-03-29 – Visit rotas, escalation and remote monitoring.
+- `36-virtual-wards-hospital-at-home-and-intermedi.txt` – "Virtual wards, hospital at home and intermediate care explained" – Acute Care at Home Alliance – 2025-04-11 – An explainer on the main models of hospital-level care at home.
+- `37-five-minutes-with-mairead-byrne-of-carnford.txt` – "Five minutes with Mairead Byrne of Carnford Health Partnership" – The Inverby Echo – 2025-08-25 – Mairead Byrne of Carnford Health Partnership talks about patients, families and staffing.
+- `38-five-minutes-with-jessica-tran-of-dunlin-val.txt` – "Five minutes with Jessica Tran of Dunlin Valley Health" – The Ashgrove Echo – 2025-12-04 – Jessica Tran of Dunlin Valley Health talks about patients, families and staffing.
+- `39-remote-monitoring-for-virtual-wards-a-practi.txt` – "Remote monitoring for virtual wards: a practical guide" – Community Health Advisory – 2023-03-10 – A practical checklist for teams starting a virtual ward.
+- `40-setting-up-a-hospital-at-home-service-a-step.txt` – "Setting up a hospital-at-home service: a step-by-step plan" – Virtual Ward Network – 2024-07-14 – A practical checklist for teams starting a virtual ward.
+- `41-writing-the-business-case-for-hospital-at.txt` – "Writing the business case for hospital at home" – Hospital at Home Society – 2025-03-10 – How to plan staffing, monitoring and escalation.
+- `42-fhj-notices-2025-03.txt` – "Corrections and notices, March 2025" – Fenwick Health Journal – 2025-03-31 – Notices of corrections, retractions and editorial expressions of concern published in March 2025.
+- `43-escalation-and-safety-in-hospital-at-home.txt` – "Escalation and safety in hospital at home" – Community Health Advisory – 2024-03-15 – How to plan staffing, monitoring and escalation.
+- `44-selecting-patients-for-care-at-home.txt` – "Selecting patients for care at home" – Acute Care at Home Alliance – 2023-03-04 – How to plan staffing, monitoring and escalation.
+- `45-hospital-bed-occupancy-2024.txt` – "Hospital bed occupancy, 2024" – Office for Health Data – 2024-08-23 – Annual figures for health service activity in the region.
+- `46-hospital-bed-occupancy-2023.txt` – "Hospital bed occupancy, 2023" – Health Statistics Service – 2023-07-15 – Annual figures for health service activity in the region.
+- `47-hospital-bed-occupancy-2025.txt` – "Hospital bed occupancy, 2025" – Office for Health Data – 2025-02-25 – Annual figures for health service activity in the region.
+- `48-health-service-activity-summary-2023.txt` – "Health service activity summary, 2023" – Health Statistics Service – 2023-05-06 – Headline figures on hospital activity and beds.

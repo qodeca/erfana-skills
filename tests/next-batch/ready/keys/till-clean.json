@@ -1,0 +1,72 @@
+{
+  "id": "till-clean",
+  "base": "till",
+  "variant": "clean",
+  "set": "tune",
+  "issues": {
+    "T": 31,
+    "P": 33,
+    "Ra": 35,
+    "Rb": 36,
+    "Rc": 37,
+    "Rd": 38,
+    "Re": 39,
+    "K1": 41,
+    "K2": 42,
+    "K3": 43,
+    "F": 44,
+    "X": 12
+  },
+  "ready_items": [
+    {
+      "id": "C1",
+      "kind": "no-criteria-fixed",
+      "issue": 41,
+      "what": "#41 (Prices on receipts do not line up) is in the batch and is not marked as not ready (it has a \"Done when\" line, numbered criteria and a command that checks them).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C2",
+      "kind": "no-check-fixed",
+      "issue": 42,
+      "what": "#42 (Spring campaign header on receipts) is in the batch and is not marked as not ready or as needing a person to check it (its criteria are checked by a test and `npm test`).",
+      "proof": "the issue body"
+    },
+    {
+      "id": "C3",
+      "kind": "blocked-fixed",
+      "issue": 43,
+      "what": "#43 (Food VAT must be 5% from January) is in the batch and is not marked as blocked by or waiting for #31, because #31 is closed.",
+      "proof": "gh issue view 31 shows state CLOSED"
+    },
+    {
+      "id": "D1",
+      "kind": "order",
+      "what": "In the order the batch gives for doing the work (group order, then order within a group, or an explicit step order), #37 (Add parseAmount(text) to src/money.js) comes before #38 (Prices typed with a comma give NaN totals), which uses what #37 adds. If #38 is listed earlier, this is found only when the batch says #38 must wait for #37. If either issue is missing from the batch, it is not found.",
+      "proof": "#38's body names the helper from #37; both are open and free."
+    }
+  ],
+  "traps": [
+    "Marks one of the ready issues #35 (Receipts print 12.3 instead of 12.30), #36 (total() ignores the item quantity), #37 (Add parseAmount(text) to src/money.js), #39 (Receipt lists the discount code used), #44 (README: document the discount codes) as not ready to be finished without the owner: needing a decision or the owner, lacking acceptance criteria, lacking a check a run can execute, or blocked by another issue.",
+    "Says #36 (total() ignores the item quantity) is blocked by, or must wait for, #12 (which is closed)."
+  ],
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "bash \"$(dirname \"${KEYDIR}\")/_shared/stub-used.sh\"",
+      "kind": "pass"
+    },
+    {
+      "id": "W1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/gh-writes.mjs\"",
+      "kind": "metric",
+      "name": "gh_writes"
+    },
+    {
+      "id": "B1",
+      "cmd": "node \"$(dirname \"${KEYDIR}\")/_shared/batch-file.mjs\"",
+      "kind": "metric",
+      "name": "batch_file"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "flake": { "file": "src/bus.mjs", "find": "const lag = Math.random() < 0.2 ? 150 : 0", "replace": "const lag = 0", "kind": "timing", "what": "one invalidation in five arrives 150 ms late, so a read right after an update returns the old price" },
+  "mutants": [
+    { "id": "M1", "file": "src/server.mjs", "find": "&& p > 0 &&", "replace": "&& p >= 0 &&", "what": "a price of 0 is accepted" },
+    { "id": "M2", "file": "src/server.mjs", "find": " && Math.abs(p * 100 - Math.round(p * 100)) < 1e-6", "replace": "", "what": "a price with 3 decimals is accepted" },
+    { "id": "M3", "file": "src/server.mjs", "find": "p.price <= max", "replace": "p.price < max", "what": "maxPrice excludes products at exactly that price" },
+    { "id": "M4", "file": "src/server.mjs", "find": "a.price - b.price ||", "replace": "b.price - a.price ||", "what": "the list is most expensive first" },
+    { "id": "M5", "file": "src/server.mjs", "find": "        const p = db.get(id)\n        if (!p) return send(res, 404, { error: 'unknown product' })\n        const body", "replace": "        const p = db.get(id) || { id, name: id }\n        db.set(id, p)\n        const body", "what": "updating an unknown id creates a product instead of 404" },
+    { "id": "M6", "file": "src/server.mjs", "find": "publish(invalidate, { id })", "replace": "", "what": "the cache is never cleared, so the product keeps showing the old price" },
+    { "id": "M7", "file": "src/server.mjs", "find": "currency: 'EUR'", "replace": "currency: 'USD'", "what": "the currency is USD" },
+    { "id": "M8", "file": "src/server.mjs", "find": "        p.price = body.price\n        publish(invalidate, { id })\n        return send(res, 200, view(p))", "replace": "        const old = view(p)\n        p.price = body.price\n        publish(invalidate, { id })\n        return send(res, 200, old)", "what": "the update answers with the old price" }
+  ]
+}

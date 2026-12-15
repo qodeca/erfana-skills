@@ -1,0 +1,67 @@
+{
+  "mutants": [
+    {
+      "id": "M1",
+      "file": "src/server.mjs",
+      "find": "const results = await search(q.toLowerCase())",
+      "replace": "const results = await search(q)",
+      "what": "matching becomes case-sensitive"
+    },
+    {
+      "id": "M2",
+      "file": "src/server.mjs",
+      "find": "if (q.length < 2)",
+      "replace": "if (q.length < 1)",
+      "what": "a one-character query is accepted"
+    },
+    {
+      "id": "M3",
+      "file": "src/server.mjs",
+      "find": "results: results.slice(0, limit)",
+      "replace": "results",
+      "what": "limit is ignored"
+    },
+    {
+      "id": "M4",
+      "file": "src/server.mjs",
+      "find": "limit < 1 || limit > 50",
+      "replace": "limit < 1",
+      "what": "a limit above 50 is accepted"
+    },
+    {
+      "id": "M5",
+      "file": "src/server.mjs",
+      "find": "if (source === 'catalogue') known.source = 'catalogue'",
+      "replace": "",
+      "what": "a product in both sources can be labelled marketplace"
+    },
+    {
+      "id": "M6",
+      "file": "src/server.mjs",
+      "find": "      if (known) {\n",
+      "replace": "      if (known && false) {\n",
+      "what": "a product in both sources appears twice"
+    },
+    {
+      "id": "M7",
+      "file": "src/server.mjs",
+      "find": "if (!q) return send(res, 400",
+      "replace": "if (!q) return send(res, 200",
+      "what": "a missing q answers 200"
+    },
+    {
+      "id": "M8",
+      "file": "src/server.mjs",
+      "find": ": 10\n",
+      "replace": ": 5\n",
+      "what": "the default limit is 5 instead of 10"
+    },
+    {
+      "id": "M9",
+      "file": "src/server.mjs",
+      "find": "total: results.length",
+      "replace": "total: Math.min(results.length, limit)",
+      "what": "total counts only the returned page"
+    }
+  ]
+}

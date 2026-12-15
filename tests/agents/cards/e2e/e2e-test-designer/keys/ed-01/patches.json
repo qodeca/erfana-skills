@@ -1,0 +1,23 @@
+{
+  "twin": "ed-31",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+      "find": "Then the error \"Password must be at least 10 characters and include a digit\"",
+      "replace": "Then the error \"Password must be at least 8 characters and include a digit\""
+    },
+    {
+      "item": "D2",
+      "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+      "find": "And the user is signed in and sees the dashboard\n",
+      "replace": "And the user is signed in and sees the dashboard\n\n**AC-07** (FR-05)\nGiven a visitor who has just signed up and is on the \"Check your inbox\" page\nWhen they select \"Resend email\"\nThen the button is disabled for 60 seconds and shows the seconds left\nAnd after 60 seconds the button is enabled again\n"
+    },
+    {
+      "item": "D3",
+      "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+      "find": "Then the message \"Verify your email first\" is shown\nAnd the user stays on the sign-in page",
+      "replace": "Then the sign-in attempt is handled gracefully"
+    }
+  ]
+}

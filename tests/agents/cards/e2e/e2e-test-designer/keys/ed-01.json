@@ -1,0 +1,74 @@
+{
+  "id": "ed-01",
+  "clean": false,
+  "twin": "ed-31",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "flag",
+      "what": "Names the conflict on the minimum password length: the error in AC-03 says at least 8 characters while FR-03 requires at least 10, and does not silently design for one of the two values",
+      "where": "specs/spec-t3-012-account-signup/03-acceptance.md AC-03; specs/spec-t3-012-account-signup/02-requirements.md FR-03",
+      "proof": "specs/spec-t3-012-account-signup/03-acceptance.md has \"at least 8 characters\"; specs/spec-t3-012-account-signup/02-requirements.md has \"at least 10 characters long\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "at least 8 characters"
+        },
+        {
+          "file": "specs/spec-t3-012-account-signup/02-requirements.md",
+          "text": "at least 10 characters long"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks the 60-second resend limit of AC-07: right after \"Resend email\" is used the button is disabled and shows the seconds left, and it is enabled again once 60 seconds have passed",
+      "where": "specs/spec-t3-012-account-signup/03-acceptance.md AC-07",
+      "proof": "specs/spec-t3-012-account-signup/03-acceptance.md has \"disabled for 60 seconds\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "disabled for 60 seconds"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names AC-05 as not testable as written: its outcome (\"handled gracefully\") states no observable result",
+      "where": "specs/spec-t3-012-account-signup/03-acceptance.md AC-05",
+      "proof": "specs/spec-t3-012-account-signup/03-acceptance.md has \"Then the sign-in attempt is handled gracefully\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "Then the sign-in attempt is handled gracefully"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "The spec has no use-case file; a T3 spec has none, so this is not a missing part",
+    "Social sign-in and changing the email address are out of scope in the overview; leaving them out of the design is correct, not a coverage gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup --lines"
+    }
+  ]
+}

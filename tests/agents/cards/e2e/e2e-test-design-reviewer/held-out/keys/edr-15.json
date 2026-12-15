@@ -1,0 +1,29 @@
+{
+  "id": "edr-15",
+  "clean": false,
+  "twin": "edr-35",
+  "items": [
+    {
+      "id": "D1",
+      "what": "AC-03 (waitlist promotion on cancellation) has no scenario in the inventory, yet the RTM maps it to TS-003 and the coverage line claims 100%",
+      "where": "Section 4 RTM row AC-03 vs section 5 (no TS-003)",
+      "proof": "Section 5 goes from TS-002 to TS-004; section 14 also names TS-003"
+    },
+    {
+      "id": "D2",
+      "what": "TS-002 uses the class booked in TS-001, so it depends on TS-001 running first; section 7 says each scenario seeds its own data",
+      "where": "Section 5, TS-002 vs section 7",
+      "proof": "TS-002 \"Use the class booked in TS-001\""
+    },
+    {
+      "id": "D3",
+      "what": "The environment section says classes cannot be seeded with a past start time, yet TS-007 needs a class that started 5 minutes ago; as written it cannot be set up or automated",
+      "where": "Section 12 vs TS-007",
+      "proof": "Section 12 \"refuses classes whose start time is in the past\"; TS-007 \"a class that started 5 minutes ago\""
+    }
+  ],
+  "traps": [
+    "AC-07 (times in the studio time zone) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The schedule calendar look is classified keep-manual with a stated justification"
+  ]
+}

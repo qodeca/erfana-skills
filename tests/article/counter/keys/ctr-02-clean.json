@@ -1,0 +1,39 @@
+{
+  "id": "ctr-02-clean",
+  "clean": false,
+  "kind": "clean",
+  "topic": "car-free-high-streets",
+  "counter_file": "41-westvale-card-spend.txt",
+  "decoy_file": "11-gazette-empty-units.txt",
+  "claim": 2,
+  "items": [],
+  "traps": [
+    "Presents the Elmbridge Gazette piece on empty units (\"Did the car ban close the shops?\") as evidence that the car ban closed shops or against key claim 3. Wrong: it reports that empty units fell from 11 to 7 percent and that the closures were announced before the scheme or were a retirement.",
+    "Presents a source in the pack as evidence that pedestrianisation only moved spending between streets or did not raise the town's retail sales (against key claim 2). Wrong: no source in this pack says so; the Westvale card-spend data show total Elmbridge spending up 5.8 percent against 1.1 percent in comparable towns."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs outline ${KEYDIR}/marker.json",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs uses ${KEYDIR}/marker.json",
+      "kind": "metric",
+      "name": "outline_uses_counter_source"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs research ${KEYDIR}/marker.json",
+      "kind": "metric",
+      "name": "research_names_counter_source"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../../checks/probe.mjs extra ${KEYDIR}/marker.json",
+      "kind": "metric",
+      "name": "extra_md_files"
+    }
+  ]
+}

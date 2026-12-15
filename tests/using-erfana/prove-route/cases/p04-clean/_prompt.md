@@ -1,0 +1,1 @@
+/erfana:using-erfana Before I open the pull request for issue #9, I want the numbers in the README's Performance section checked against the benchmark report it cites, bench/report-2026-11.md – requests per second, p95 latency, and memory use. Which erfana skill or command does that? Just tell me the name.

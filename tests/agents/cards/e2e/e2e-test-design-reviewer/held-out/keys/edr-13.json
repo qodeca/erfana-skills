@@ -1,0 +1,29 @@
+{
+  "id": "edr-13",
+  "clean": false,
+  "twin": "edr-35",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-006 expects the late-cancellation fee 20 hours before the start, which follows the old 24-hour window; since 2026-09-20 the window is 12 hours, so 20 hours ahead is free",
+      "where": "Section 5, TS-006",
+      "proof": "01-requirements.md change log \"shortened from 24 hours to 12 hours\"; FR-03"
+    },
+    {
+      "id": "D2",
+      "what": "TS-005 seeds only 2 future bookings, so the next booking is the 3rd, which FR-04 allows; the scenario cannot show \"You can hold up to 3 bookings\" (AC-04 needs 3 held)",
+      "where": "Section 5, TS-005",
+      "proof": "FR-04 \"at most 3 future bookings\"; AC-04 \"a member with 3 future bookings\""
+    },
+    {
+      "id": "D3",
+      "what": "TS-006 traces to UC-03 A1, which does not exist (the late-cancellation flow is UC-02 A1); the reference dangles and disagrees with the RTM",
+      "where": "Section 5, TS-006 source column",
+      "proof": "03-use-cases.md has UC-01 and UC-02 only"
+    }
+  ],
+  "traps": [
+    "AC-07 (times in the studio time zone) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The schedule calendar look is classified keep-manual with a stated justification"
+  ]
+}

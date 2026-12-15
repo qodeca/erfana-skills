@@ -1,0 +1,88 @@
+[
+  {
+    "number": 5,
+    "title": "Balance on a given date",
+    "body": "Users want the balance as it stood at the end of a chosen day.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/ledger/issues/5"
+  },
+  {
+    "number": 6,
+    "title": "Auto-categorise by memo",
+    "body": "Match memo text against user rules to pick a category.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/ledger/issues/6"
+  },
+  {
+    "number": 7,
+    "title": "Import amounts with comma decimals",
+    "body": "Bank exports from some countries write 12,50.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/ledger/issues/7"
+  },
+  {
+    "number": 9,
+    "title": "Store amounts as whole cents",
+    "body": "Sums drift by a cent after many entries; store cents, not floats.",
+    "state": "OPEN",
+    "labels": [],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/ledger/issues/9"
+  },
+  {
+    "number": 10,
+    "title": "Dark mode colours for the chart",
+    "body": "The chart is unreadable in dark mode.",
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "mira-s"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "url": "https://github.com/acme/ledger/issues/10"
+  }
+]

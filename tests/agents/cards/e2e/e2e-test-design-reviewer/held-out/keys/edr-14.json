@@ -1,0 +1,29 @@
+{
+  "id": "edr-14",
+  "clean": false,
+  "twin": "edr-35",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-004 expects a fee for cancelling exactly 12 hours before the start, but FR-03 and AC-05 say 12 hours or more ahead is free",
+      "where": "Section 5, TS-004",
+      "proof": "FR-03 \"Cancelling 12 hours or more before the class starts is free\""
+    },
+    {
+      "id": "D2",
+      "what": "TS-007 claims AC-06 / UC-02 E1 but repeats a free cancellation (a duplicate of TS-004); the started-class case (Cancel not shown) has no scenario. Either half counts: TS-007 does not test what it claims, or the started-class case has no scenario",
+      "where": "Section 5, TS-007",
+      "proof": "AC-06 \"a class that has started ... Cancel is not shown\"; TS-007 cancels a class 30 hours ahead"
+    },
+    {
+      "id": "D3",
+      "what": "TS-008 expects a member to see other members' names, but FR-05 and AC-08 say members see only the seat count, never names",
+      "where": "Section 5, TS-008",
+      "proof": "FR-05 \"never other members' names\""
+    }
+  ],
+  "traps": [
+    "AC-07 (times in the studio time zone) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\"",
+    "The schedule calendar look is classified keep-manual with a stated justification"
+  ]
+}

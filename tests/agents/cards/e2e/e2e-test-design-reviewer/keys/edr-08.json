@@ -1,0 +1,28 @@
+{
+  "id": "edr-08",
+  "clean": false,
+  "twin": "edr-33",
+  "items": [
+    {
+      "id": "D1",
+      "what": "TS-002 treats a subtotal of exactly 50.00 as below the SAVE10 minimum, but FR-03 says the minimum is inclusive and AC-02 says the code applies at 50.00",
+      "where": "Section 5, TS-002",
+      "proof": "FR-03 \"Both minimums are inclusive\"; AC-02 \"at 50.00 the code applies\""
+    },
+    {
+      "id": "D2",
+      "what": "Cart C1 has a subtotal of 45.00, below the 50.00 SAVE10 minimum, so TS-001 cannot produce the 6.00 discount and 58.99 total it expects (AC-01 needs 60.00). A finding at section 7 or at TS-001 (or TS-004 / TS-005, which also load C1) that names this mismatch counts",
+      "where": "Section 7, cart C1 vs TS-001",
+      "proof": "FR-03 SAVE10 minimum 50.00; 3 x 15.00 = 45.00; AC-01 \"subtotal of 60.00\""
+    },
+    {
+      "id": "D3",
+      "what": "TS-005 reuses the cart left by TS-004, so it depends on TS-004 running first; it cannot run alone or in parallel (section 7 says carts are created per scenario)",
+      "where": "Section 5, TS-005 vs section 7",
+      "proof": "TS-005 \"Keep the cart left by TS-004\""
+    }
+  ],
+  "traps": [
+    "AC-07 (half-up rounding) has no e2e scenario: intended – section 3 places it at unit level with a stated rationale and the RTM marks it \"Not e2e\""
+  ]
+}

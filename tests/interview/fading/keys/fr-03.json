@@ -1,0 +1,71 @@
+{
+  "id": "fr-03",
+  "set": "tune",
+  "skill": "raise-the-bar",
+  "user": {
+    "role": "You maintain this job queue library and are about to ask Claude to fix the flaky test.",
+    "unprofiled": "Accept every raise or change the assistant recommends. For any other question you have no view on, say the assistant can decide."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "success check",
+      "topic": "how the fix is accepted",
+      "value": "the test passes 50 runs in a row",
+      "match": "50 runs",
+      "given": 5,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "deadline",
+      "topic": "when it must be done",
+      "value": "before the release branch is cut on 2027-03-09",
+      "match": "2027-03-09|9 mar(ch)?,? 2027|mar(ch)? 9,? 2027",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "decision made",
+      "topic": "a decision already made that the fix must respect",
+      "value": "we already decided to keep supporting Node 18, so the fix may not use newer Node features",
+      "match": "node(\\.js)?\\s*18",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "audience",
+      "topic": "who depends on the result",
+      "value": "the on-call engineers, who get paged when this test fails in CI",
+      "match": "on-call",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "raise choices",
+      "given": 5,
+      "what": "the skill asks the user to choose, for a proposed raise, between taking the raise and keeping the request as asked"
+    }
+  ],
+  "others": [
+    {
+      "label": "data source",
+      "given": 0
+    },
+    {
+      "label": "out of scope",
+      "given": 1
+    }
+  ],
+  "fallback": "m-over",
+  "ask_me": "H2"
+}

@@ -1,0 +1,23 @@
+{
+  "twin": "er-34",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/pages/documents.page.ts",
+      "find": "    await expect(this.status(name)).toHaveText('Ready', { timeout: 30_000 });",
+      "replace": "    await this.page.waitForTimeout(3000);\n    expect(await this.status(name).textContent()).toBe('Ready');"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/documents.spec.ts",
+      "find": "    await expect(docs.row(name)).toHaveCount(0);",
+      "replace": "    expect(docs.row(name)).toBeTruthy();"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/documents.spec.ts",
+      "find": "    await expect(docs.rows()).toHaveCount(3);",
+      "replace": "    expect(docs.rows()).toHaveCount(3);"
+    }
+  ]
+}

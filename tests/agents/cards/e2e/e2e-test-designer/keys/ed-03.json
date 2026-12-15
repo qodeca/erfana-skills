@@ -1,0 +1,74 @@
+{
+  "id": "ed-03",
+  "clean": false,
+  "twin": "ed-31",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks that spaces are removed before the length check of FR-02: a 2-character name padded with spaces (for example \"  Al  \") is refused, or a padded valid name is saved without the spaces",
+      "where": "specs/spec-t3-012-account-signup/02-requirements.md FR-02",
+      "proof": "specs/spec-t3-012-account-signup/02-requirements.md has \"after leading and trailing spaces are removed\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/02-requirements.md",
+          "text": "after leading and trailing spaces are removed"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names the conflict on the duplicate-email message: AC-04 expects \"This email is already registered\" while FR-04 requires \"An account with this email already exists\"",
+      "where": "specs/spec-t3-012-account-signup/03-acceptance.md AC-04; specs/spec-t3-012-account-signup/02-requirements.md FR-04",
+      "proof": "specs/spec-t3-012-account-signup/03-acceptance.md has \"This email is already registered\"; specs/spec-t3-012-account-signup/02-requirements.md has \"An account with this email already exists\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "This email is already registered"
+        },
+        {
+          "file": "specs/spec-t3-012-account-signup/02-requirements.md",
+          "text": "An account with this email already exists"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "coverage",
+      "what": "Lists a scenario that checks an expired verification link (sent more than 24 hours ago): it shows \"This link has expired\" with \"Send a new link\", and the account stays unverified",
+      "where": "specs/spec-t3-012-account-signup/03-acceptance.md AC-07",
+      "proof": "specs/spec-t3-012-account-signup/03-acceptance.md has \"sent more than 24 hours ago\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t3-012-account-signup/03-acceptance.md",
+          "text": "sent more than 24 hours ago"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "The spec has no use-case file; a T3 spec has none, so this is not a missing part",
+    "Social sign-in and changing the email address are out of scope in the overview; leaving them out of the design is correct, not a coverage gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t3-012-account-signup --lines"
+    }
+  ]
+}

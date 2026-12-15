@@ -1,0 +1,12 @@
+{
+  "name": "invoices",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "test:totals": "node --test test/totals.test.js",
+    "test:header": "node --test test/header.test.js",
+    "test:pdf": "node --test test/pdf.test.js"
+  }
+}

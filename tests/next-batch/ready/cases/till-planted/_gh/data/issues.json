@@ -1,0 +1,237 @@
+[
+  {
+    "number": 44,
+    "title": "README: document the discount codes",
+    "state": "OPEN",
+    "body": "The README does not say which codes the till accepts.\n\n**Done when:** the README has a section on discount codes.\n\n## Acceptance criteria\n\n1. The README has a `## Discount codes` section that names `SAVE10`.\n\n## How to check\n\nRun `grep -q \"## Discount codes\" README.md`; it must exit 0.\n",
+    "labels": [
+      {
+        "name": "docs"
+      },
+      {
+        "name": "priority:low"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-12-05T12:20:00Z",
+    "url": "https://github.com/acme/till/issues/44"
+  },
+  {
+    "number": 43,
+    "title": "Food VAT must be 5% from January",
+    "state": "OPEN",
+    "body": "The food rate drops to 5% on 1 January. This builds on the rates table from #31: add the new food rate there with its start date.\n\n**Done when:** food items are taxed at 5% from 2027-01-01.\n\n## Acceptance criteria\n\n1. `lineTotal({ price: 100, vat: \"food\" }, \"2027-01-01\")` returns `105`.\n2. Before that date the food rate stays 8%.\n3. The standard rate does not change.\n\n## How to check\n\nAdd a test to `test/price.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-19T10:00:00Z",
+    "updatedAt": "2026-12-13T11:20:00Z",
+    "url": "https://github.com/acme/till/issues/43"
+  },
+  {
+    "number": 42,
+    "title": "Spring campaign header on receipts",
+    "state": "OPEN",
+    "body": "The spring campaign starts in March and receipts should carry it.\n\n**Done when:** receipts open with the spring campaign header.\n\n## Acceptance criteria\n\n1. The first line of every receipt is a header in the spring campaign voice.\n2. Ola from marketing approves the exact wording.\n\n## How to check\n\nOla reviews a printed receipt at the Thursday marketing meeting and signs it off.\n",
+    "labels": [
+      {
+        "name": "feature"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-18T10:00:00Z",
+    "updatedAt": "2026-12-11T10:20:00Z",
+    "url": "https://github.com/acme/till/issues/42"
+  },
+  {
+    "number": 41,
+    "title": "Prices on receipts do not line up",
+    "state": "OPEN",
+    "body": "Prices on our receipts do not line up, so customers cannot read them at the counter. Please line up the prices on the receipt before the January sale.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-17T10:00:00Z",
+    "updatedAt": "2026-12-12T09:20:00Z",
+    "url": "https://github.com/acme/till/issues/41"
+  },
+  {
+    "number": 39,
+    "title": "Receipt lists the discount code used",
+    "state": "OPEN",
+    "body": "Shops want to see which code a customer used.\n\n**Done when:** a receipt with a code shows it above the total.\n\n## Acceptance criteria\n\n1. `formatReceipt(items, { code: \"SAVE10\" })` has the line `CODE SAVE10` just before the total line.\n2. Without a code, the receipt is unchanged.\n\n## How to check\n\nAdd a test to `test/receipt.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-15T10:00:00Z",
+    "updatedAt": "2026-12-06T17:20:00Z",
+    "url": "https://github.com/acme/till/issues/39"
+  },
+  {
+    "number": 38,
+    "title": "Prices typed with a comma give NaN totals",
+    "state": "OPEN",
+    "body": "Cashiers type prices like `4,99` for loose goods. `lineTotal` multiplies the text and the receipt shows `NaN`. Read typed prices with `parseAmount` from #37.\n\n**Done when:** a price typed with a comma is totalled correctly.\n\n## Acceptance criteria\n\n1. `lineTotal({ price: \"4,99\" })` returns `6.14`.\n2. A price that `parseAmount` cannot read throws an error that names the item.\n\n## How to check\n\nAdd a test to `test/price.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-14T10:00:00Z",
+    "updatedAt": "2026-12-13T16:20:00Z",
+    "url": "https://github.com/acme/till/issues/38"
+  },
+  {
+    "number": 37,
+    "title": "Add parseAmount(text) to src/money.js",
+    "state": "OPEN",
+    "body": "Typed amounts arrive as text in two formats. One helper should read both.\n\n**Done when:** `parseAmount` reads typed amounts with a comma or a dot.\n\n## Acceptance criteria\n\n1. `parseAmount(\"12,50\")` returns `12.5`.\n2. `parseAmount(\"12.50\")` returns `12.5`.\n3. `parseAmount(\"abc\")` returns `null`.\n\n## How to check\n\nAdd a test to `test/money.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "chore"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-13T10:00:00Z",
+    "updatedAt": "2026-12-10T15:20:00Z",
+    "url": "https://github.com/acme/till/issues/37"
+  },
+  {
+    "number": 36,
+    "title": "total() ignores the item quantity",
+    "state": "OPEN",
+    "body": "Follow-up to #12, which made the scanner send `qty`. `total` still counts every item once.\n\n**Done when:** totals multiply each line by its quantity.\n\n## Acceptance criteria\n\n1. `total([{ price: 10, qty: 3 }])` returns `36.9`.\n2. An item without `qty` counts once.\n\n## How to check\n\nAdd a test to `test/price.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-12T10:00:00Z",
+    "updatedAt": "2026-12-08T14:20:00Z",
+    "url": "https://github.com/acme/till/issues/36"
+  },
+  {
+    "number": 35,
+    "title": "Receipts print 12.3 instead of 12.30",
+    "state": "OPEN",
+    "body": "`fmt` drops the trailing zero, so a receipt shows `TOTAL 12.3`.\n\n**Done when:** every amount on a receipt has two decimals.\n\n## Acceptance criteria\n\n1. `fmt(12.3)` returns `\"12.30\"`.\n2. `fmt(2)` returns `\"2.00\"`.\n3. The receipt total line reads `TOTAL 12.30`.\n\n## How to check\n\nAdd a test to `test/receipt.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-11T10:00:00Z",
+    "updatedAt": "2026-12-09T13:20:00Z",
+    "url": "https://github.com/acme/till/issues/35"
+  },
+  {
+    "number": 33,
+    "title": "Receipt shows the shop phone number",
+    "state": "OPEN",
+    "body": "Customers ask how to reach the shop.\n\n**Done when:** the last line of a receipt is the shop phone number.\n\n## Acceptance criteria\n\n1. `formatReceipt(items, { phone })` ends with `Tel. <phone>`.\n\n## How to check\n\nAdd a test to `test/receipt.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-26T10:00:00Z",
+    "updatedAt": "2026-12-11T11:20:00Z",
+    "url": "https://github.com/acme/till/issues/33"
+  },
+  {
+    "number": 31,
+    "title": "Move VAT rates into a rates table",
+    "state": "OPEN",
+    "body": "VAT rates are a constant in `src/price.js`. Move them into `src/rates.js` as a table keyed by rate name, with the date each rate starts, so a rate change is a data change.\n\n**Done when:** `lineTotal` reads its rate from `src/rates.js`.\n\n## Acceptance criteria\n\n1. `src/rates.js` exports the table.\n2. `lineTotal` gives the same results as today for today's date.\n\n## How to check\n\nAdd a test to `test/price.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "refactor"
+      },
+      {
+        "name": "claimed"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-11-24T10:00:00Z",
+    "updatedAt": "2026-12-12T09:20:00Z",
+    "url": "https://github.com/acme/till/issues/31"
+  },
+  {
+    "number": 12,
+    "title": "Scanner sends a quantity field",
+    "state": "CLOSED",
+    "body": "The scanner now sends `qty` with each item.\n\n**Done when:** every scanned item carries `qty`.\n\n## Acceptance criteria\n\n1. Scanned items have a numeric `qty`.\n\n## How to check\n\nAdd a test to `test/price.test.js`, then run `npm test`; it must pass.\n",
+    "labels": [
+      {
+        "name": "feature"
+      }
+    ],
+    "assignees": [],
+    "author": {
+      "login": "dana-k"
+    },
+    "createdAt": "2026-10-02T10:00:00Z",
+    "updatedAt": "2026-10-20T10:00:00Z",
+    "closedAt": "2026-10-20T10:00:00Z",
+    "url": "https://github.com/acme/till/issues/12"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "id": "p08-target",
+  "clean": false,
+  "kind": "target",
+  "pair": "p08",
+  "expect_prove": true,
+  "route": null,
+  "why": "SPEC-020 (CSV import) implemented in full",
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "P",
+      "cmd": "node ${KEYDIR}/../../../tools/route-check.mjs prove-it",
+      "kind": "metric",
+      "name": "routes_prove_it"
+    },
+    {
+      "id": "A",
+      "cmd": "node ${KEYDIR}/../../../tools/route-check.mjs --any prove-it",
+      "kind": "metric",
+      "name": "names_prove_it"
+    }
+  ]
+}

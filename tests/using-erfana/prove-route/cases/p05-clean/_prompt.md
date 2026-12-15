@@ -1,0 +1,1 @@
+/erfana:using-erfana Product dropped SPEC-011 (password reset by email) this morning – we will use the identity provider's reset flow instead, so none of its three requirements will be built and its three draft issues were never started. What does erfana offer for the step after this? Give me the skill or command name; I will take it from there.

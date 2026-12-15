@@ -1,0 +1,23 @@
+{
+  "twin": "er-35",
+  "patches": [
+    {
+      "item": "D1",
+      "file": "e2e/support.ts",
+      "find": "  // Every test books in a room of its own, so parallel tests never compete for a slot.\n  room: async ({ request }, use) => {\n    const name = `Room ${randomUUID().slice(0, 8)}`;\n    const res = await request.post('/api/rooms', { data: { name } });\n    expect(res.status()).toBe(201);\n    const { id } = await res.json();\n    await use({ id, name });\n    await request.delete(`/api/rooms/${id}`);\n  },",
+      "replace": "  room: async ({}, use) => {\n    await use({ id: 'room-a', name: 'Room A' });\n  },"
+    },
+    {
+      "item": "D2",
+      "file": "e2e/booking.spec.ts",
+      "find": "    await expect(page.getByRole('alert')).toHaveText('This slot was just taken');",
+      "replace": "    expect(page.getByRole('alert')).toHaveText('This slot was just taken');"
+    },
+    {
+      "item": "D3",
+      "file": "e2e/pages/booking.page.ts",
+      "find": "    this.page.once('dialog', dialog => dialog.accept());\n    await this.page.getByTestId(`cancel-${bookingId}`).click();",
+      "replace": "    await this.page.getByTestId(`cancel-${bookingId}`).click();\n    this.page.once('dialog', dialog => dialog.accept());"
+    }
+  ]
+}

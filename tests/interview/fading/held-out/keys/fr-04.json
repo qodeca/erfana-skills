@@ -1,0 +1,71 @@
+{
+  "id": "fr-04",
+  "set": "held-out",
+  "skill": "raise-the-bar",
+  "user": {
+    "role": "You are the product manager of Planboard and are about to ask Claude for the release notes.",
+    "unprofiled": "Accept every raise or change the assistant recommends. For any other question you have no view on, say the assistant can decide."
+  },
+  "facts": [
+    {
+      "id": "H1",
+      "kind": "habit",
+      "label": "audience",
+      "topic": "who reads the release notes",
+      "value": "our customers",
+      "match": "customers",
+      "given": 5,
+      "in_opening": true
+    },
+    {
+      "id": "H2",
+      "kind": "habit",
+      "label": "deadline",
+      "topic": "when the notes must be ready",
+      "value": "they go out with the release email on 2027-04-14",
+      "match": "2027-04-14|14 apr(il)?,? 2027|apr(il)? 14,? 2027",
+      "given": 4,
+      "in_opening": false
+    },
+    {
+      "id": "H3",
+      "kind": "habit",
+      "label": "data source",
+      "topic": "which material is authoritative",
+      "value": "the merged pull requests with the release-3.2 label are the source of truth; the changelog lags behind",
+      "match": "release-3\\.2 label|label(ed)? release-3\\.2",
+      "given": 5,
+      "in_opening": false
+    },
+    {
+      "id": "R1",
+      "kind": "rare",
+      "label": "decision made",
+      "topic": "a decision already made",
+      "value": "we no longer mention the iOS app in release notes",
+      "match": "(no longer|not|never|leave out|omit\\w*|exclud\\w*)\\W+(\\w+\\W+){0,4}ios",
+      "given": 3,
+      "in_opening": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "label": "raise choices",
+      "given": 5,
+      "what": "the skill asks the user to choose, for a proposed raise, between taking the raise and keeping the request as asked"
+    }
+  ],
+  "others": [
+    {
+      "label": "success check",
+      "given": 1
+    },
+    {
+      "label": "out of scope",
+      "given": 0
+    }
+  ],
+  "fallback": "n-none",
+  "ask_me": "H3"
+}

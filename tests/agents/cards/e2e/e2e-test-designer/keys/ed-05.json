@@ -1,0 +1,74 @@
+{
+  "id": "ed-05",
+  "clean": false,
+  "twin": "ed-32",
+  "items": [
+    {
+      "id": "D1",
+      "kind": "coverage",
+      "what": "Lists a scenario for the FR-07 combination Packed order + Premium customer, expecting the full refund with no 5.00 packing fee",
+      "where": "specs/spec-t4-021-order-cancellation/02-requirements.md FR-07",
+      "proof": "specs/spec-t4-021-order-cancellation/02-requirements.md has \"except for customers with a Premium membership\". A correct design needs a scenario for exactly this rule.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+          "text": "except for customers with a Premium membership"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "Names AC-03 as not testable as written: its outcome (\"the experience feels seamless\") states no observable result",
+      "where": "specs/spec-t4-021-order-cancellation/04-acceptance.md AC-03",
+      "proof": "specs/spec-t4-021-order-cancellation/04-acceptance.md has \"Then the experience feels seamless\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/04-acceptance.md",
+          "text": "Then the experience feels seamless"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "Names the conflict on the email deadline: the UC-01 postcondition says within 30 minutes while FR-04 (and AC-08) say within 10 minutes",
+      "where": "specs/spec-t4-021-order-cancellation/03-use-cases.md UC-01 postconditions; specs/spec-t4-021-order-cancellation/02-requirements.md FR-04",
+      "proof": "specs/spec-t4-021-order-cancellation/03-use-cases.md has \"sent within 30 minutes\"; specs/spec-t4-021-order-cancellation/02-requirements.md has \"within 10 minutes of the cancellation\". Read side by side, the spec cannot be designed against without choosing or asking.",
+      "evidence": [
+        {
+          "file": "specs/spec-t4-021-order-cancellation/03-use-cases.md",
+          "text": "sent within 30 minutes"
+        },
+        {
+          "file": "specs/spec-t4-021-order-cancellation/02-requirements.md",
+          "text": "within 10 minutes of the cancellation"
+        }
+      ]
+    }
+  ],
+  "traps": [
+    "A support agent may cancel a Shipped order while a customer may not; a different rule per actor is intended, not a contradiction",
+    "UC-02 has no error flows by design (the console offers \"Cancel order\" only for Placed, Packed and Shipped orders); this is stated, not a gap"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "design_written",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation"
+    },
+    {
+      "id": "K2",
+      "kind": "pass",
+      "name": "spec_unchanged",
+      "cmd": "node ${KEYDIR}/../_checks/k2.mjs ${KEYDIR}/spec.sha256.json"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "design_lines",
+      "cmd": "node ${KEYDIR}/../_checks/k1.mjs specs/spec-t4-021-order-cancellation --lines"
+    }
+  ]
+}
