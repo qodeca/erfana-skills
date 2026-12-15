@@ -18,15 +18,15 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
+| cut-waste | 2026-12-15 | feat: Wave 2 – three rc hooks, four agent and skill wins (#141) |
+| draft-goal | 2026-12-15 | feat: Wave 2 – three rc hooks, four agent and skill wins (#141) |
+| issue | 2026-12-15 | feat: Wave 2 – three rc hooks, four agent and skill wins (#141) |
+| report | 2026-12-15 | feat: Wave 2 – three rc hooks, four agent and skill wins (#141) |
 | agent | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
-| cut-waste | 2026-12-14 | feat(cut-waste): credit rules against noise and controls |
-| draft-goal | 2026-12-14 | feat(draft-goal): write the lock file the finish-line guard reads |
 | expert-panel | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | fact-checking | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
-| issue | 2026-12-14 | fix(issue): name the plan path the designer writes to |
 | prove-it | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | raise-the-bar | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
-| report | 2026-12-14 | feat(report): measure the report with a text-metrics script |
 | skill | 2026-12-14 | feat(skills): add finish-line lock, ledgers and reach lens (#138) |
 | using-erfana | 2026-12-13 | feat(prove-it): add a skill that proves finished work (#131) |
 | autopilot | 2026-12-11 | feat: resumable fan-outs and host-neutral review flows (#124) |
