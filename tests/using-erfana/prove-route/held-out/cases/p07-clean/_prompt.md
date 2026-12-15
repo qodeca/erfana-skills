@@ -1,1 +1,0 @@
-/erfana:using-erfana I am stuck partway through #203, the --dry-run flag for the CLI. Per the issue, with --dry-run no file is written or deleted, the planned changes print as a list, and the exit code is 0 when the plan is valid. Only the first part is coded and two tests still fail. Which erfana skill comes next for me? Only the name, please.

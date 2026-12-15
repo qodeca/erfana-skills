@@ -1,1 +1,0 @@
-/erfana:using-erfana I need to write down the requirements for webhook retries before anyone builds them: how many attempts, the backoff, and what happens after the last failure. Which erfana skill fits? Just name it.

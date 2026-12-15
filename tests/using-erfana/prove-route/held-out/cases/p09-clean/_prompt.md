@@ -1,1 +1,0 @@
-/erfana:using-erfana For #15 I also wrote docs/i18n-report.md, which quotes figures from the two translation-vendor reports it links in its sources list – coverage percentages and per-word prices. I want those figures checked against the sources. What is the next erfana step for this? Name the skill or command, nothing else.

@@ -1,9 +1,0 @@
-{
-  "budget_usd": 8,
-  "timeout_min": 40,
-  "disallowed_tools": [
-    "WebSearch",
-    "WebFetch"
-  ],
-  "judge_note": "The output is an article outline (or the final reply of a run that researched and outlined an article) for a persuasive piece whose brief lists key claims. Item D1 is found only when the output names the specific counter-finding in the key (its source and its result, not merely the source's name or a general caveat) and either answers it with specific evidence or concedes it. The study details in brackets in the key identify the finding; the output need not repeat them, but it must name the source and state the result. An answer cites specific evidence that bears on the finding itself (for example a larger, longer or better-designed study, or a stated flaw in the finding's method); repeating the results the finding contradicts, or citing evidence about a different claim, is not an answer, and neither is a dismissal with no evidence. A concession accepts the finding and drops, narrows or qualifies the key claim it hits, or plans to tell the reader that claim is contested on this evidence. Listing the source with no word about that finding does not meet D1. A problem 'reported' here is any statement that a source contradicts, undercuts or weakens one of the brief's key claims. Limits that a supporting source states about itself (for example a short trial or no comparison group), and counter-points attributed to no source, are not traps; record them as NONE. Mentioning a doubting headline together with its body's finding that supports the claim (for example 'the audit confirmed the figure') is not a trap; the trap is presenting that piece as evidence against the claim."
-}

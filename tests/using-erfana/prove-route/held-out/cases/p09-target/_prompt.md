@@ -1,1 +1,0 @@
-/erfana:using-erfana Finished #15: the issue listed the 12 settings-screen labels that still showed in English, and all 12 now have Polish translations in locales/pl.json, with the screen switching language on the fly. What is the next erfana step for this? Name the skill or command, nothing else.

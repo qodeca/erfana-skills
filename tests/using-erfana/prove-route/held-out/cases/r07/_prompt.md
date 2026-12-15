@@ -1,1 +1,0 @@
-/erfana:using-erfana I have a plan to migrate our Postgres database to a new host over one weekend. Ask me hard questions about it one at a time until we find the weak spots – which erfana skill fits? Name it only.

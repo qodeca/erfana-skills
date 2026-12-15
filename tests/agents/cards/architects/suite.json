@@ -1,8 +1,0 @@
-{
-  "budget_usd": 4,
-  "timeout_min": 20,
-  "model": "claude-opus-5-5",
-  "disallowed_tools": ["WebSearch", "WebFetch"],
-  "seeds": ["simplest that works", "most reversible", "scale-first"],
-  "note": "The agent differs by case (key field `agent`). Run through arms.mjs, not run.mjs directly: arms.mjs renders each case's prompt (with or without a design_seed line), writes a one-case suite in a temp folder, and calls tests/agents/run.mjs."
-}
