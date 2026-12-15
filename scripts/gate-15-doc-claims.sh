@@ -360,6 +360,14 @@ total_claims = [
     (re.compile(rf'\b(?:the|all|has|ships)\s+{NUM}\s+hooks\b', re.I), hooks_count, 'hooks/*.sh'),
     (re.compile(rf'\b(?:all|ships)\s+{NUM}\s+skills\b', re.I), skills_count, 'skills/'),
 ]
+# A table row that names a part in its first cell and ends in a bare number
+# is a total too ("| Safety hooks | hooks/ | 8 |"). v10.9.0 shipped a 7 there
+# while every prose claim said 8.
+table_parts = {'skills': (skills_count, 'skills/'), 'agents': (plugin_root_count, 'agents/*.md'),
+               'shared agents': (plugin_root_count, 'agents/*.md'),
+               'slash commands': (commands_count, 'commands/*.md'),
+               'safety hooks': (hooks_count, 'hooks/*.sh')}
+table_row = re.compile(r'^\|\s*([A-Za-z ]+?)\s*\|.*\|\s*(\d+)\s*\|\s*$')
 checked = 0
 for doc in total_files:
     if not os.path.isfile(doc):
@@ -370,6 +378,12 @@ for doc in total_files:
                 checked += 1
                 if to_int(m.group(1)) != actual:
                     errors.append(f'{doc}:{i}: "{m.group(0)}" disagrees with {source} count ({actual})')
+        t = table_row.match(line)
+        if t and t.group(1).lower() in table_parts:
+            actual, source = table_parts[t.group(1).lower()]
+            checked += 1
+            if int(t.group(2)) != actual:
+                errors.append(f'{doc}:{i}: table row "{t.group(1)}" says {t.group(2)}, but {source} count is {actual}')
 passes.append(f'{checked} total-count claim(s) in words or digits align across {len(total_files)} file(s)')
 
 # === Output ===
