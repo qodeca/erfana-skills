@@ -8,6 +8,7 @@ An opt-in harness for measuring erfana's agents and skills. It is **not** part o
 |---|---|
 | `run.mjs` | Runs one suite against the plugin as it was at a git ref (`--ref <ref>`) or the working tree (`--ref WORKTREE`), and saves each run's record, log, and workspace |
 | `score.mjs` | Scores saved runs against the keys: a judge model matches the output to key items and traps without seeing the label or ref; key checks run in the saved workspace; `--compare a,b` prints a bootstrap over cases |
+| `final-text.mjs` | Picks the text a run is scored on (`text` in the record); `node tests/agents/final-text.test.mjs` checks it |
 | `lock.mjs` | `--write` hash-locks a suite before its first scored run (never overwrites a lock); `--check` fails if any locked file changed |
 
 ```bash
@@ -15,6 +16,8 @@ node tests/agents/lock.mjs --check tests/agents/cards/code-reviewer
 node tests/agents/run.mjs --suite tests/agents/cards/code-reviewer --ref develop --label before --out .local/evals/code-reviewer --repeat 1
 node tests/agents/score.mjs --suite tests/agents/cards/code-reviewer --runs .local/evals/code-reviewer --compare before,after
 ```
+
+Which text is scored: a record's `text` holds every message the run tried to stop with, in order. When a Stop hook blocks the first stop, that is the report the model wrote, then its reply to the hook, so the judge sees the full report and not only the reply. Text written before a later tool call is left out, and when a session ended and woke again, only the stretch before its last `result` counts. With no hook block, `text` is the last message, as before. `lastText` keeps that last message alone, and `hookBlocks` counts the Stop hook blocks in the run.
 
 Run output goes under `.local/evals/` (git-ignored). Results worth keeping are written up in a dated `results-*.md` inside the suite; `lock.mjs` ignores those files.
 
