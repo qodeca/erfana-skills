@@ -38,7 +38,7 @@ const PLAIN_CHARS = /^[A-Za-z0-9 _.:/()+-]+$/
 const VERSION = /^\d{1,4}\.\d{1,4}\.\d{1,6}[A-Za-z0-9.+-]{0,20}$/
 const EDIT_TOOLS = new Set(['Edit', 'Write', 'MultiEdit', 'NotebookEdit'])
 const SHELL_TOOLS = new Set(['Bash', 'PowerShell'])
-const PATTERN_KINDS = ['commands', 'tools', 'polling']
+const PATTERN_KINDS = ['commands', 'tools', 'polling', 'facts']
 
 // A problem with what the caller passed: an argument, the patterns file, or the
 // compare file. Its message holds fixed text and checked labels only.
@@ -79,7 +79,7 @@ export function slowShape(src) {
 }
 
 export function loadPatterns(file) {
-  const out = { commands: [], tools: [], polling: [] }
+  const out = { commands: [], tools: [], polling: [], facts: [] }
   if (!file) return out
   let raw
   try { raw = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) { throw new InputError(`could not read the patterns file (${e.code || e.name})`) }
@@ -173,7 +173,7 @@ export async function scanFile(file, patterns) {
     tokens: emptyTokens(), first: null, last: null, version: null,
     activeMs: 0, turns: 0, compactions: 0, goalChecks: 0, goalUnmet: 0,
     askRounds: 0, askMinutes: 0, agentCalls: 0, toolCalls: 0, editCalls: 0, toolErrors: 0, repeatErrors: 0, unparsed: 0,
-    tools: newMap(), labels: newMap(), repeatReads: 0, repeatReadTokens: 0, repeatReadWeighted: 0,
+    tools: newMap(), labels: newMap(), facts: new Set(), repeatReads: 0, repeatReadTokens: 0, repeatReadWeighted: 0,
     repeatCommands: 0, repeatCommandTokens: 0, repeatCommandWeighted: 0,
     // Which fields exist at all, so a renamed field shows as "not found", not as zero.
     seen: { usage: false, timestamp: false, turnDuration: false },
@@ -308,8 +308,17 @@ export async function scanFile(file, patterns) {
         acc.tokens.output += num(u.output_tokens)
       }
       for (const block of Array.isArray(msg.content) ? msg.content : []) if (block?.type === 'tool_use') onToolUse(block, ts)
-    } else if (r.type === 'user' && Array.isArray(msg.content)) {
-      for (const block of msg.content) if (block?.type === 'tool_result') onToolResult(block, ts)
+    } else if (r.type === 'user') {
+      // Text the user typed is matched against the facts patterns; only the
+      // label of a match is kept, for the habit record.
+      const typed = typeof msg.content === 'string' ? [msg.content] : []
+      for (const block of Array.isArray(msg.content) ? msg.content : []) {
+        if (block?.type === 'tool_result') onToolResult(block, ts)
+        else if (block?.type === 'text' && typeof block.text === 'string') typed.push(block.text)
+      }
+      if (r.isMeta !== true) {
+        for (const text of typed) for (const p of patterns.facts) if (p.re.test(text.slice(0, MAX_COMMAND))) acc.facts.add(p.label)
+      }
     }
   }
 

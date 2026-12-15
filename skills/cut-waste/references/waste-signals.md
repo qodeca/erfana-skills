@@ -4,7 +4,7 @@ What the scan counts, how to tell waste from necessary cost, and the change that
 
 ## The patterns file
 
-`.local/cut-waste/patterns.json` names the project's own costly work. `commands` patterns match the text of shell commands; `tools` patterns match tool names; `polling` patterns mark project commands that only look at state, so running them again is not a rerun. Common polling is built in: `git status`, `log`, `diff`, `show`, and `fetch`, `gh` `view` and `list` commands, and `cd`, `ls`, `cat`, `head`, `tail`, `wc`, `sleep`, and `echo`. Each `match` is a JavaScript regular expression, and each `label` is plain text – letters, digits, spaces, and `._:/()+-`, at most 60 characters – because only the label reaches the report. The script refuses any other key, at the top or in an entry, so a typo such as `command` stops the run with exit 2 instead of giving no patterns. After the run, check that each label you wrote appears in the report.
+`.local/cut-waste/patterns.json` names the project's own costly work. `commands` patterns match the text of shell commands; `tools` patterns match tool names; `polling` patterns mark project commands that only look at state, so running them again is not a rerun; `facts` patterns match the text the user typed in the main session and feed the habit record. Write one `facts` pattern for each fact the erfana interviews ask for – such as the target model, the audience, how success is checked, what is out of scope, and a deadline – narrow enough that a message mentioning the word in passing does not match. Common polling is built in: `git status`, `log`, `diff`, `show`, and `fetch`, `gh` `view` and `list` commands, and `cd`, `ls`, `cat`, `head`, `tail`, `wc`, `sleep`, and `echo`. Each `match` is a JavaScript regular expression, and each `label` is plain text – letters, digits, spaces, and `._:/()+-`, at most 60 characters – because only the label reaches the report. The script refuses any other key, at the top or in an entry, so a typo such as `command` stops the run with exit 2 instead of giving no patterns. After the run, check that each label you wrote appears in the report.
 
 ```json
 {
@@ -17,6 +17,9 @@ What the scan counts, how to tell waste from necessary cost, and the change that
   ],
   "tools": [
     { "label": "browser screenshot", "match": "take_screenshot" }
+  ],
+  "facts": [
+    { "label": "target model", "match": "\\b(for|on) (opus|sonnet|haiku|fable)\\b" }
   ]
 }
 ```
