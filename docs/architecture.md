@@ -25,7 +25,7 @@ Every skill follows the superpowers `writing-skills` rule "one skill, one well-d
 | `erfana:agent` | Claude Code agent lifecycle – Create, Review, Modify, and Pairs (doer/reviewer agents) – written as a brief. Interviews, design, writing, and edits run in the main conversation against `references/agent-standard.md`; `agent-researcher` gathers sourced best practices and the blinded `agent-reviewer` judges readiness. |
 | `erfana:article` | Medium-form article authoring (research → outline → draft → review → revise → publish or archive, plus status and listing), bilingual Polish/English. Researches through `article-researcher` and reviews through the blinded `article-reviewer`; outlining, drafting, and revising run in the main conversation. |
 | `erfana:issue` | One GitHub issue at a time (create / multi-phase implement / review code / display read-only `show issue` / `list issues` / `search issues`). The Implement operation is **autonomous** – it designs, builds, reviews, and fixes without blocking on intermediate approvals, resolving architecture/technical decisions by best practice plus judgment – and commits nothing before the user accepts the result at UAT; the brief rebuild retired the run-state comment and resume. It runs 13 phases with 13 phase gates plus 3 embedded review sub-gates (QG-4a design review, QG-4b judgment, QG-11a change-set review); the design (QG-4a) and the change set (QG-8, QG-11a) are reviewed by reviewer agents the operation fans out itself – no user-run `/erfana:lens-review` – with CRITICAL/HIGH findings fixed inline and MEDIUM/LOW routed to a judge. The user is asked at five points only: a genuine requirements ambiguity in the requirements phase (phase 2), UAT acceptance (QG-11), the commit and branch-action confirmation (QG-12), a reviewer contradiction that cannot be resolved, and a gate that still fails after three attempts; a headless run stops before creating a branch, and a CI run is refused at QG-0. |
-| `erfana:report` | Consulting reports with Pyramid Principle, SCQA, Five Cs. Written as a brief (ground rules, house standard, one section per operation); reviews run six checks through the shared `report-language-checker` and `report-structure-checker` agents. |
+| `erfana:report` | Consulting reports with Pyramid Principle, SCQA, Five Cs. Written as a brief (ground rules, house standard, one section per operation); reviews measure the report with `scripts/text-metrics.mjs` (Gate 23) and run six checks through the shared `report-language-checker` and `report-structure-checker` agents, which judge context from those numbers. |
 | `erfana:skill` | Claude Code skill lifecycle – Create, Review, Modify, and the **Modernize operation**, which reviews an existing skill with the blinded `skill-reviewer` against `references/skill-standard.md`, lets the user pick the changes, and applies them in the main conversation with backups and a focused re-review. Every operation opens with a **coverage-map requirements interview** run in the main conversation per `references/interview-protocol.md`: Create always interviews; Modify/Review/Modernize gate-then-grill, backstopped by the `ms-grill-guard` Stop hook (registered in plugin-root `hooks/hooks.json` since v7.1.0; scoped to a live interview by its open-marker sentinel, not by its registration). Audit-trail per skill: [`modernization-registry.md`](modernization-registry.md). |
 | `erfana:spec` | 4-tier specification management (T1 issue → T4 standard) – Create, Change, Review, Reconcile, Archive and list – written as a brief. Requirements, creation, edits, and reconciliation run in the main conversation; `spec-app-researcher` researches similar applications, the blinded `spec-validator` reviews, and `spec-compliance-checker` compares a spec with the code. |
 
@@ -102,7 +102,7 @@ erfana-skills/
 │   ├── agent/     ← orchestration skill; references/ (agent standard, pairs), templates/
 │   ├── article/   ← references/, templates/ (research and review through 2 plugin-root article-* agents)
 │   ├── issue/     ← references/ (one file per operation + embedded review + code-review standards), templates/create/, templates/implement/
-│   ├── report/              ← brief-style SKILL.md (was managing-reports); references/, templates/, examples/
+│   ├── report/              ← brief-style SKILL.md (was managing-reports); references/, templates/, examples/, scripts/ (text metrics, Gate 23)
 │   ├── skill/     ← references/ (skill standard, interview protocol, Claude 5 patterns), templates/; its ms-grill-guard lives in plugin-root hooks/ since v7.1.0
 │   ├── spec/      ← references/ (tiers, registry, writing requirements, review checks, downstream links), templates/ (T1-T4, schemas)
 │   ├── grill-me/            ← process skill (v4.2.3+); references/ only – its grill-guard lives in plugin-root hooks/ since v7.1.0
@@ -126,8 +126,8 @@ erfana-skills/
 ├── commands/                ← slash commands (v4.1+: doc-update; v4.2.5+: project-status; v4.2.6+: session-status; v4.2.11+: lens-review; v4.2.14+: explain-issue; session-watch; cleanup)
 ├── changelog.d/             ← one changelog fragment per PR; folded into CHANGELOG.md at release
 ├── scripts/
-│   ├── run-all-gates.sh     ← runs every gate; gates 1-11 run inline, gates 14-22 call the scripts below
-│   ├── gate-14-hooks.sh, gate-15-doc-claims.sh, gate-16-hook-fixtures.sh, gate-17-publication-readiness.sh, gate-18-skill-registry.sh, gate-19-reference.sh, gate-20-design-checker.sh, gate-21-cut-waste.sh, gate-22-prove-it-log.sh
+│   ├── run-all-gates.sh     ← runs every gate; gates 1-11 run inline, gates 14-23 call the scripts below
+│   ├── gate-14-hooks.sh, gate-15-doc-claims.sh, gate-16-hook-fixtures.sh, gate-17-publication-readiness.sh, gate-18-skill-registry.sh, gate-19-reference.sh, gate-20-design-checker.sh, gate-21-cut-waste.sh, gate-22-prove-it-log.sh, gate-23-report-text-metrics.sh
 │   ├── gen-skill-registry.sh, gen-reference.sh, gen-hosts-table.sh ← generators for docs/skill-registry.md, docs/reference.md, docs/hosts.md
 │   ├── check-docs.sh        ← lychee + vale + markdownlint-cli2 in one command (--offline skips web links)
 │   ├── qwen-smoke.sh        ← cross-host install check (outside the gates)
@@ -136,6 +136,7 @@ erfana-skills/
 │   ├── hooks/               ← fixtures replayed by Gate 16: bash-safety, secret-detector (Claude Code and Qwen Code payloads), verify-completion, grill-guard, ms-grill-guard, prove-it-guard, plus _fixtures (slow hooks for the timeout test)
 │   ├── cut-waste/           ← scanner test (builds made-up session logs at run time), run by Gate 21
 │   ├── prove-it-log/        ← log-checker test (builds made-up Claude Code and Qwen Code logs at run time), run by Gate 22
+│   ├── report-text-metrics/ ← text-metrics test (a made-up report with known counts), run by Gate 23
 │   ├── prove-it/            ← sample jobs with planted gaps, answer keys, runner, and scorer; outcome/ measures the delivered work; paid runs, outside the gates
 │   ├── design/              ← checker fixtures run by Gate 20
 │   ├── gate-02-fixtures/, gate-02-model-fixtures/, gate-02-top-bar-fixtures/ ← valid and invalid frontmatter replayed by Gate 2
@@ -148,7 +149,7 @@ erfana-skills/
     ├── reference.md         ← generated by gen-reference.sh: every skill, agent, command, and hook (Gate 19)
     ├── hosts.md             ← Claude Code and Qwen Code differences; its host table is generated by gen-hosts-table.sh
     ├── architecture.md      ← this document
-    ├── verification-gates.md← index for the 16 gates
+    ├── verification-gates.md← index for the 17 gates
     ├── known-caveats.md     ← accepted risks, one section per release that added any
     ├── modernization-registry.md ← audit-trail of Modernize passes per skill
     ├── skill-registry.md    ← generated: every skill + when it last changed (Gate 18)
@@ -156,7 +157,7 @@ erfana-skills/
     ├── oss-launch-checklist.md ← remaining post-publication and data-protection obligations
     ├── release-notes-v6.0.0.md ← historical snapshot of the OSS release
     ├── assets/social-preview/ ← README logo (light, dark), the GitHub preview image, and its source card.html
-    └── gates/               ← 16 per-gate detail files; numbering is historical and non-contiguous (gates 5, 6, 8, 9, 12, 13 retired with the old design skills in v7.0.0)
+    └── gates/               ← 17 per-gate detail files; numbering is historical and non-contiguous (gates 5, 6, 8, 9, 12, 13 retired with the old design skills in v7.0.0)
 ```
 
 ### Cross-cutting safety surface (v4.1+)
@@ -304,7 +305,7 @@ Note on agents: v4.0.0 added `agents/` and per-skill nested agents; the nested a
 - [`CLAUDE.md`](../.claude/CLAUDE.md) – hard constraints and the maintainer workflow; the release process lives in [`.claude/skills/releasing-erfana/SKILL.md`](../.claude/skills/releasing-erfana/SKILL.md)
 - [`hosts.md`](hosts.md) – the single source of truth for host differences: which hosts are supported, how Qwen Code converts the plugin at install time, the tool-name vocabulary rules, what degrades there, and how to verify a host.
 - [`skill-registry.md`](skill-registry.md) – generated inventory of every shipped skill and the last commit that touched it; regenerate with `scripts/gen-skill-registry.sh`, policed by Gate 18.
-- [`verification-gates.md`](verification-gates.md) – index for the 16 gates (all hard); per-gate detail under [`gates/`](gates/), one file per gate. Includes Gate 2 (frontmatter for skills + agents + Claude 5 model patterns incl. the reasoning-display detector with committed fixtures, v4.0+ extended v4.2.0+ and v6.3.0), Gate 7 (cross-references across skills + agents), Gate 14 (hooks valid, v4.1+), Gate 15 (doc-claim sync, v4.1.2+, extended v4.1.3+ to cover skills / hooks / slash command counts; v4.2.2 extended `docs_to_scan` to include `skills/using-erfana/SKILL.md` and `docs/verification-gates.md`), Gate 16 (verify-completion fixture replay + sentinel symmetry, v4.2.9+), Gate 17 (publication readiness, v6.0.0+), Gate 18 (skill-registry sync against git history – list drift and impossible dates hard, lagging dates warn, v6.6.1+)
+- [`verification-gates.md`](verification-gates.md) – index for the 17 gates (all hard); per-gate detail under [`gates/`](gates/), one file per gate. Includes Gate 2 (frontmatter for skills + agents + Claude 5 model patterns incl. the reasoning-display detector with committed fixtures, v4.0+ extended v4.2.0+ and v6.3.0), Gate 7 (cross-references across skills + agents), Gate 14 (hooks valid, v4.1+), Gate 15 (doc-claim sync, v4.1.2+, extended v4.1.3+ to cover skills / hooks / slash command counts; v4.2.2 extended `docs_to_scan` to include `skills/using-erfana/SKILL.md` and `docs/verification-gates.md`), Gate 16 (verify-completion fixture replay + sentinel symmetry, v4.2.9+), Gate 17 (publication readiness, v6.0.0+), Gate 18 (skill-registry sync against git history – list drift and impossible dates hard, lagging dates warn, v6.6.1+)
 - [`modernization-registry.md`](modernization-registry.md) – audit-trail of every skill that has been through the Modernize operation (v4.2.0+) – first pass, last pass, scope, score. Convention-enforced (not gated). Updated atomically with each Modernize pass.
 - [`known-caveats.md`](known-caveats.md) – accepted risks from the v4.0.0 scope widening, v4.1.0 hooks migration, the 2026-05-17 v4.2.8 → v4.2.10 same-day release chain, and every later release that added one (generic-name agent collisions, skipped rc soaks, `~/.claude/` duplication, etc.). The running tally of no-staged-rollout overrides lives in that file's newest section – the last one in the file – and is not restated here. Extracted from CLAUDE.md to keep that file under the 40 KB recommended ceiling.
 - [`../CHANGELOG.md`](../CHANGELOG.md) – release narrative including v4.0.0 widening + accepted-risk audit trail

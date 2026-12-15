@@ -717,6 +717,12 @@ echo "=== Gate 22 — prove-it log checker ==="
 # runner: scripts/gate-22-prove-it-log.sh.
 bash scripts/gate-22-prove-it-log.sh
 
+echo "=== Gate 23 — report text metrics ==="
+# Replays a made-up report through the report skill's text-metrics script:
+# exact counts, planted candidates listed, the same numbers on every run.
+# Standalone runner: scripts/gate-23-report-text-metrics.sh.
+bash scripts/gate-23-report-text-metrics.sh
+
 echo "=== claude plugin validate ==="
 if command -v claude > /dev/null; then
     cv_log=$(mktemp)
