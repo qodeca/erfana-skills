@@ -68,6 +68,8 @@ In a case folder, a file whose name starts with `_` is for the harness only and 
 ## Running a comparison
 
 - Build each change's after commit from `develop` plus that change and the shared blocks it uses – never from a branch head that still holds changes not yet decided. A change dropped later otherwise sits inside every after arm built on top of it, and those arms must be run again: in the first full run (2026-12-14) that cost $66.60 in repeat runs.
+- Before `lock.mjs --write`, run the before arm once on the tune cases as an unscored pilot. When it already reaches the top score, the change has no room to show a gain: harden the suite once and then lock it, or drop the change.
+- Where a suite's decision script (`primary.mjs`, `tally.mjs`, or `golden.mjs`) reads `<runs>/summary.json`, which `score.mjs` writes, run `score.mjs` again after any change to the run records, or the decision reads the old numbers.
 - Run robustness tests on a change (an attack test, a tamper test) before its scored after arm, and score only the version that survives them. Fixing the lock recipe after its after arm had run cost another $34.19.
 
 ## Grader cards

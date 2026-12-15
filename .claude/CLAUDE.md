@@ -28,7 +28,7 @@ Each skill lives in `skills/<name>/`: `SKILL.md` plus its own `references/` and 
 
 Rules below are enforced by gates (`scripts/run-all-gates.sh`); per-gate detail lives in [`docs/gates/`](../docs/gates/).
 
-- **Zero CJK characters anywhere** in `*.md`, `*.json`, `*.html`, `*.js`, `*.mjs`, `*.jsx`, `*.py`, `*.sh`, `*.svg`, `*.yml`, `*.yaml`, `.gitignore`. UTF-8 only. (Gate 1)
+- **Zero CJK characters anywhere** in `*.md`, `*.json`, `*.html`, `*.js`, `*.mjs`, `*.jsx`, `*.py`, `*.sh`, `*.svg`, `*.yml`, `*.yaml`, `.gitignore` – including untracked and git-ignored files ([limitations](../docs/gates/01-cjk.md#limitations)). UTF-8 only. (Gate 1)
 - **Plugin package id is `erfana`**; the copyright holder / maintainer is `Qodeca sp. z o.o.` (`github.com/qodeca`). Legacy brand `qodesign` is forbidden across the paths Gate 11 scans – `skills/`, `.claude-plugin/`, `README.md`, `LICENSE`, `CHANGELOG.md`, `SECURITY.md`, `.github/`. One whitelisted exception: `CHANGELOG.md` (history). (Gate 11)
 - **SKILL.md `name:` = folder name** for all twenty-three skills. The `/erfana:` invocation prefix derives from `plugin.json` `name: erfana`, **not** from `SKILL.md name:` (per [skills frontmatter spec](https://code.claude.com/docs/en/skills#frontmatter-reference): lowercase, hyphens, max 64 chars, no `:`). Folder-name equivalence keeps autocomplete consistent. Both namespaced (`/erfana:issue`) and bare (`/issue`) register today – tracked upstream at [anthropics/claude-code#43695](https://github.com/anthropics/claude-code/issues/43695); document the namespaced form everywhere. (Convention: Gate 2 checks only that `name:` exists, not that it equals the folder.)
 - **Agent `name:` = filename basename** (no `.md`) for every `agents/*.md`. (Gate 2)
@@ -67,6 +67,8 @@ bash scripts/qwen-smoke.sh --require
 ```
 
 It installs the working tree into a throwaway Qwen profile (hermetic – it exports its own `HOME` and never touches the real `~/.qwen`) and checks the conversion. It is not a gate because it needs Qwen Code on `PATH`; without `--require` it prints `SKIP:` and exits 0, so a maintainer without Qwen is not blocked. CI passes `--require` in the `qwen-compat` job. **A green run proves the loader and the conversion, never the executor** – what has run end to end inside a Qwen session is listed in [`docs/hosts.md`](../docs/hosts.md#what-is-not-verified). `bash scripts/qwen-live-smoke.sh` is the opt-in executor check: it starts a shipped agent on the maintainer's own provider, so it costs tokens and stays out of CI. Both Qwen scripts pin the Qwen version, because a throwaway HOME otherwise hides Qwen's self-updates and tests the older base package ([`docs/hosts.md`](../docs/hosts.md#verifying-a-host)).
+
+Before-and-after evals of agents and skills are opt-in and cost model tokens: [`tests/agents/README.md`](../tests/agents/README.md).
 
 The user-facing reference ([`docs/reference.md`](../docs/reference.md)) is also **generated**: after any change to a skill, agent, command, or hook, run `bash scripts/gen-reference.sh`. Gate 19 hard-fails when the page differs from what the generator produces. Documentation style and links are checked by `bash scripts/check-docs.sh` (lychee, vale, markdownlint-cli2); CI runs it with `--offline` in the `docs` job.
 
