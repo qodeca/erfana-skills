@@ -531,10 +531,18 @@ git -C "$lock_root" init -q
 printf 'expect(1)\n' > "$lock_root/tests/locked.test.js"
 printf '{}\n' > "$lock_root/config/ci.json"
 printf 'x\n' > "$lock_root/src/app.js"
-ln -s ../tests/locked.test.js "$lock_root/src/link.js"
+# Git Bash makes a copy for ln -s unless asked for a native link.
+MSYS=winsymlinks:nativestrict ln -s ../tests/locked.test.js "$lock_root/src/link.js"
 printf '# finish-line lock\ntests/locked.test.js\nconfig/\n' > "$lock_root/.local/t.lock"
+# On Windows the hook runs in PowerShell, which cannot read a Git Bash path
+# such as /tmp/x, so the fixtures name the projects in Windows form (C:/...).
+lock_root_fx="$lock_root"; lock_bare_fx="$lock_bare"
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*)
+    lock_root_fx="$(cygpath -m "$lock_root")"; lock_bare_fx="$(cygpath -m "$lock_bare")" ;;
+esac
 for fx in "$LOCK_FIXTURE_DIR"/*.json; do
-  sed -e "s#@ROOT@#$lock_root#g" -e "s#@BARE@#$lock_bare#g" "$fx" > "$lock_tmp/fixtures/$(basename "$fx")"
+  sed -e "s#@ROOT@#$lock_root_fx#g" -e "s#@BARE@#$lock_bare_fx#g" "$fx" > "$lock_tmp/fixtures/$(basename "$fx")"
 done
 run_pre_cases "finish-line-guard" "$lock_tmp/fixtures" "${LOCK_CASES[@]}"
 run_pre_cases "$BASH_SAFETY_HOOK_NAME" "$lock_tmp/fixtures" "${LOCK_SHELL_CASES[@]}"
