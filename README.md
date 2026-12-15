@@ -28,7 +28,7 @@
   <a href="https://github.com/qodeca/erfana-skills/discussions">Discussions</a>
 </p>
 
-A coding agent, an AI assistant that works in your project's files, says "done" when the work looks finished. **erfana** is an open-source plugin – an add-on package – by [Qodeca](https://github.com/qodeca). It gives the agent a method for each kind of job, called a skill. When it writes a spec, builds an issue, or writes a report or an article, separate agents review the result. These agents are helpers that each do one task ([glossary](docs/explanation.md#glossary)). It is for developers and the people who work with them – product owners, analysts, consultants – who want repeatable, reviewed results instead of one-off prompts.
+A coding agent is an AI assistant that works in your project's files. It says "done" when the work looks finished. **erfana** is an open-source plugin – an add-on package – by [Qodeca](https://github.com/qodeca). It gives the agent a method for each kind of job. Each method is called a skill. When the agent writes a spec, builds an issue, or writes a report or an article, separate review agents check the result. They are helpers that each do one task ([glossary](docs/explanation.md#glossary)). erfana is for developers and the people who work with them – product owners, analysts, consultants – who want repeatable, reviewed results instead of one-off prompts.
 
 ## See it work
 
@@ -51,7 +51,7 @@ This is a real run on [a test job](tests/prove-it/README.md): a made-up ferry co
 
 ## Install
 
-On **Claude Code**, run these inside a session. The first line adds the marketplace, the list that erfana installs from. The second line installs the plugin:
+On **Claude Code**, run these inside a session. The first line adds the marketplace, the list Claude Code installs erfana from. The second line installs the plugin:
 
 ```text
 /plugin marketplace add qodeca/erfana-skills
@@ -60,7 +60,7 @@ On **Claude Code**, run these inside a session. The first line adds the marketpl
 
 Then restart Claude Code: type `/exit`, then run `claude` again. Skills, agents, and hooks load when a session starts. Hooks are scripts that Claude Code runs on its own at set moments, such as before a command. To check it worked, type `/erfana:` – autocomplete lists the erfana skills and commands. The full [install check](docs/how-to.md#check-the-install) also tests the safety hooks.
 
-On **Qwen Code**, run this in a shell, the terminal window where you type commands. Accept the prompt Qwen shows, then start a new `qwen` session:
+On **Qwen Code**, run this in a terminal, the window where you type commands. Accept the prompt Qwen shows, then start a new `qwen` session:
 
 ```bash
 qwen extensions install qodeca/erfana-skills:erfana
@@ -73,7 +73,7 @@ On Qwen Code, skills keep the prefix (`/erfana:issue`) and commands do not have 
 | Need | For |
 |---|---|
 | Claude Code with the `/plugin` command, or Qwen Code 0.29.7 or later | Running erfana |
-| `jq`, a small tool that reads JSON, installed where your terminal finds programs (macOS, with the Homebrew installer: `brew install jq`; see the [glossary](docs/explanation.md#glossary)) | Seven of the eight safety hooks. Without it they skip themselves and protect nothing. On Windows, the hooks need Git Bash (a terminal that comes with Git for Windows) and `powershell.exe` instead |
+| [`jq`](docs/explanation.md#glossary), a small tool most hooks need (macOS: install [Homebrew](https://brew.sh), then `brew install jq`) | Seven of the eight safety hooks. Without it they skip themselves and protect nothing. On Windows, the hooks need Git Bash (a terminal that comes with Git for Windows) and `powershell.exe` instead |
 | GitHub CLI (`gh`), the command-line tool for GitHub, signed in | Only what reads or changes GitHub, such as `issue`, `backlog`, and `/erfana:lens-review` on a pull request ([full list](docs/how-to.md#install-on-claude-code)) |
 | Node (18 or later for `cut-waste`) | Only the skills `design` and `cut-waste`, and one check in `prove-it` |
 
@@ -95,7 +95,7 @@ New to erfana? The [tutorial](docs/tutorial.md) takes you through a first sessio
 
 - **The writer does not judge its own work.** For specs, reports, articles, and issues it implements, [separate agents review the result](docs/explanation.md#why-reviews-are-blinded). They see the work and the standard, not your conversation.
 - **Findings get a second check.** This happens in `expert-panel`, `/erfana:lens-review`, and the reviews inside an issue run. Another agent [checks the serious findings](docs/explanation.md#why-findings-get-a-second-check) before anyone acts on them.
-- **You decide.** Skills draft, and you approve. Some steps reach outside your project, such as publishing or pushing (sending your changes to the shared copy, such as on GitHub). Those steps [wait for your word](docs/explanation.md#you-decide-claude-does-the-work).
+- **You decide.** Skills draft, and you approve. Some steps reach outside your project, such as publishing or pushing (sending your changes to GitHub). Those steps [wait for your word](docs/explanation.md#you-decide-claude-does-the-work).
 - **Safety hooks run on their own.** They [block risky actions](docs/reference.md#safety-hooks-8), such as deleting your home folder or writing an API key into a file.
 
 ## What is inside

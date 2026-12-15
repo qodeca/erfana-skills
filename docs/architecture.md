@@ -129,7 +129,7 @@ erfana-skills/
 │   ├── run-all-gates.sh     ← runs every gate; gates 1-11 run inline, gates 14-23 call the scripts below
 │   ├── gate-14-hooks.sh, gate-15-doc-claims.sh, gate-16-hook-fixtures.sh, gate-17-publication-readiness.sh, gate-18-skill-registry.sh, gate-19-reference.sh, gate-20-design-checker.sh, gate-21-cut-waste.sh, gate-22-prove-it-log.sh, gate-23-report-text-metrics.sh
 │   ├── gen-skill-registry.sh, gen-reference.sh, gen-hosts-table.sh ← generators for docs/skill-registry.md, docs/reference.md, docs/hosts.md
-│   ├── check-docs.sh        ← lychee + vale + markdownlint-cli2 in one command (--offline skips web links)
+│   ├── check-docs.sh        ← lychee + vale + markdownlint-cli2 + the tutorial's Step 2 block in one command (--offline skips web links)
 │   ├── qwen-smoke.sh        ← cross-host install check (outside the gates)
 │   └── _lib/                ← host_matrix.py (host vocabulary), gate2_detector.py
 ├── tests/

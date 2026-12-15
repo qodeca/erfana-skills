@@ -2,7 +2,7 @@
 
 *This page describes erfana v10.9.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
-Each section below is a recipe for one goal. It assumes you know what you want to do and need the steps. If you are new to erfana, start with the [tutorial](tutorial.md). For every skill, agent, command, and hook in one list, see the [reference](reference.md). For why erfana works the way it does, see the [explanation](explanation.md). Technical words on this page are defined in the [glossary](explanation.md#glossary).
+Each section below is a recipe for one goal. It assumes you know what you want to do and need the steps. If you are new to erfana, start with the [tutorial](tutorial.md). For every skill, agent, command, and hook in one list, see the [reference](reference.md). For why erfana works the way it does, see the [explanation](explanation.md). Many technical words on this page are defined in the [glossary](explanation.md#glossary).
 
 ## Install on Claude Code
 
@@ -13,7 +13,7 @@ Before you start, check what erfana needs on your machine:
 | On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` – the folders your system searches for programs (macOS: `brew install jq`, using the Homebrew installer) | Without it, seven of the eight [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) (scripts that run on their own to block risky actions) skip themselves and protect nothing. |
 | The [GitHub CLI](explanation.md#glossary) (`gh`) – the command-line tool for GitHub – logged in | The skills `erfana:issue`, `erfana:backlog`, `erfana:next-batch`, `erfana:coordinate`, and `erfana:finish` use it. `erfana:prove-it` uses it when the request is an issue. So do the slash commands `/erfana:explain-issue`, `/erfana:project-status`, `/erfana:cleanup`, and `/erfana:lens-review` on a [pull request](explanation.md#glossary). |
 | Node, a program that runs JavaScript (18 or later for `erfana:cut-waste`) | Only `erfana:design` and `erfana:cut-waste` need it, and `erfana:prove-it` uses it to compare its report with the session log. |
-| On Windows: Git Bash (a command window that comes with Git for Windows), with `powershell.exe` on `PATH` | The hooks start through Git Bash and run their PowerShell versions. A Windows machine with no Git Bash runs no hooks. |
+| On Windows: Git Bash (a terminal that comes with Git for Windows), with `powershell.exe` on `PATH` | The hooks start through Git Bash and run their PowerShell versions. A Windows machine with no Git Bash runs no hooks. |
 
 The [marketplace](explanation.md#glossary) – the list of plugins Claude Code installs from – is public, so you need no GitHub token (access key). Inside Claude Code, run:
 
@@ -88,7 +88,7 @@ Otherwise, install it:
 qwen extensions install qodeca/erfana-skills:erfana
 ```
 
-The source is the repository followed by the plugin name inside its marketplace. Qwen Code shows a security prompt. Accept it, and the extension is written to `~/.qwen/extensions/erfana/`. Do not add `--consent` to skip that prompt. [`SECURITY.md`](../SECURITY.md) explains why it is for CI only (CI means automated checks that run on a server).
+The source is the repository followed by the plugin name inside its marketplace. Qwen Code shows a security prompt. Accept it, and the extension is written to `~/.qwen/extensions/erfana/`. Do not add `--consent` to skip that prompt. [`SECURITY.md`](../SECURITY.md) explains why `--consent` is for CI only (CI means automated checks that run on a server).
 
 Then start a new `qwen` session, because skills, agents, and hooks load at session start.
 
@@ -170,11 +170,13 @@ On Qwen Code the same changes apply, and the skills keep the `erfana:` prefix th
 
 ### Turn erfana off or remove it
 
-To turn it back on later, run `claude plugin enable erfana@erfana-skills`. To turn erfana off for a while without removing it, run this from a shell:
+To turn erfana off for a while without removing it, run this in a terminal:
 
 ```bash
 claude plugin disable erfana@erfana-skills
 ```
+
+To turn it back on, run `claude plugin enable erfana@erfana-skills`.
 
 To remove it from Claude Code, run:
 
@@ -212,7 +214,7 @@ You rarely need to name a skill. Describe what you want ("create a spec for the 
 | Have specialists review and improve a plan | [`erfana:expert-panel`](reference.md#erfanaexpert-panel) |
 | Design screens or a design system a client can review | [`erfana:design`](reference.md#erfanadesign) |
 
-Seven skills never start from a request. They edit documents or finished work, push code to GitHub, change issues in bulk, change project rules, or end a session. You type their command yourself:
+Seven skills never start from a request, because they edit documents or finished work, push code to GitHub, change issues in bulk, change project rules, or end a session. You type their command yourself:
 
 | You want to | Type |
 |---|---|
@@ -326,7 +328,7 @@ Issues written before this format still work: Implement reads acceptance criteri
 
 Run `/erfana:issue implement #42` (or say "implement #42"). The working tree must be clean. The run detects the repository's default branch and starts a new branch from it.
 
-The run goes through thirteen phases, each closed by a quality gate – a check that must pass before the run moves on (QG-0 to QG-12). The phases run from pre-flight through requirements, design, build, architecture, security, quality, verification, and documentation to acceptance and finalize. Reviewer agents check the design and the changes. Critical and high findings are fixed in place, and a separate judge decides the rest. Security (QG-7) and plan conformance (QG-9) are never skipped.
+The run goes through thirteen phases, each closed by a quality gate (QG-0 to QG-12), a check that must pass before the run moves on. The phases run from pre-flight through requirements, design, build, architecture, security, quality, verification, and documentation to acceptance and finalize. Reviewer agents check the design and the changes. Critical and high findings are fixed in place, and a separate judge decides the rest. Security (QG-7) and plan conformance (QG-9) are never skipped.
 
 The run makes every technical decision itself. It asks you only:
 

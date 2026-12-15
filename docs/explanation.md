@@ -38,7 +38,7 @@ The four kinds of parts do different jobs, and knowing which is which tells you 
 | Slash command | A one-shot prompt you start by typing its name. | You; three of the seven can also be started by Claude. |
 | Hook | A small script that runs at a fixed moment, such as before a shell command. | Claude Code itself, every time that moment comes. |
 
-**Skills** are the main way you use erfana. Each skill lists **trigger phrases** – the kind of thing you would say when you need it, such as "create an issue" or "grill me". When your request matches, Claude loads the skill and follows it. You can also start any skill by name, for example `/erfana:issue`. Seven skills never start on their own: `prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`. They edit documents or finished work, push code, change issues in bulk, change project rules, or end a session. For those, you type the command yourself.
+**Skills** are the main way you use erfana. Each skill lists **trigger phrases** – the kind of thing you would say when you need it, such as "create an issue" or "grill me". When your request matches, Claude loads the skill and follows it. You can also start any skill by name, for example `/erfana:issue`. Seven skills never start on their own: `prove-it`, `fact-checking`, `humanize`, `backlog`, `cut-waste`, `finish`, and `handoff`. That is because they edit documents or finished work, push code, change issues in bulk, change project rules, or end a session. For those, you type the command yourself.
 
 **Agents** do the focused parts of a skill's work. An agent runs in its own context, a separate conversation of its own. It sees only what the skill hands it, does its task, and returns a result. That separation is what makes [blinded reviews](#why-reviews-are-blinded) possible. It also means an agent cannot ask you a question, because Claude Code does not give agents the question tool. So every erfana agent returns its questions to the main conversation, and the skill asks you there. About a third of the agents belong to one skill and start with that skill's name, such as `spec-validator` or `article-reviewer`. Twenty-one have general names, such as `code-reviewer`. If another plugin ships an agent with the same name, you cannot predict which one runs. So prefer the prefixed names when you call an agent directly. [SECURITY.md](../SECURITY.md#known-limitations) explains the risk.
 
@@ -107,7 +107,7 @@ The hooks are a safety net that comes with the plugin. They work in any project 
 | `ms-grill-guard` | When Claude is about to stop | Does the same for the `skill` requirements interview. |
 | `prove-it-guard` | When Claude is about to stop | Blocks one stop while a `prove-it` check has no filled-in proof table. |
 
-The two interview guards only act while an interview is open. While the interview is open, it ends every message with a hidden marker – a **sentinel** – and the guard checks for it. With no marker in the reply, the guard does nothing. `prove-it-guard` looks in the session log instead – Claude Code's record of the session – to see whether you started `prove-it`. In every other session it does nothing. It checks that the proof table is filled in, not that it is true. The status commands use a sentinel the other way round. Their output carries a marker that tells `verify-completion` the brief is not a success claim.
+The two interview guards only act while an interview is open. While the interview is open, it ends every message with a hidden marker – a **sentinel** – and the guard checks for it. With no marker in the reply, the guard does nothing. `prove-it-guard` looks in the session log instead – the host's record of the session – to see whether you started `prove-it`. In every other session it does nothing. It checks that the proof table is filled in, not that it is true. The status commands use a sentinel the other way round. Their output carries a marker that tells `verify-completion` the brief is not a success claim.
 
 `post-compact-reminder` also names the run's state file while an `erfana:autopilot` run is active, and asks Claude to re-read its owner authority and run rules. It prints the path only, never the file's text, and only for a state file git does not track. It runs as a `SessionStart` hook for compaction, the one channel whose output reaches the model on both Claude Code and Qwen Code.
 
@@ -159,17 +159,22 @@ One limit is worth knowing: the checks that exist prove that Qwen Code installs 
 | Frontmatter | The settings block between `---` lines at the top of a skill, agent, or command file. |
 | Gate | One of the automatic checks the erfana maintainers run on the plugin before a release. |
 | `gh` | The GitHub CLI, the command-line tool erfana uses to read and change GitHub issues and pull requests. |
+| Git | A tool that keeps the history of a folder's files. |
+| Git Bash | A terminal that comes with Git for Windows. The hooks run through it on Windows. |
 | /goal | A Claude Code command that keeps Claude working, turn after turn, until a condition you wrote is met. |
 | Goal evaluator | The small model that reads the conversation after each turn and decides whether a `/goal` is met. |
 | Headless run | Claude running with no person to answer questions, such as `claude -p` or a CI job. |
+| Homebrew | A free installer for programs on macOS ([brew.sh](https://brew.sh)). |
 | Hook | A script that Claude Code runs automatically at a fixed moment, such as before a shell command. |
 | `jq` | A small command-line JSON tool that most erfana hooks need on macOS and Linux. |
 | `.local/` | A folder in your project where erfana skills keep working files; autopilot keeps it out of git. |
+| Manifest | The file that describes a plugin, such as `.claude-plugin/plugin.json`. |
 | Marketplace | A list of plugins that Claude Code can install from; erfana's is `erfana-skills` on GitHub. |
 | Namespaced name | A skill or command name with the plugin prefix, such as `/erfana:issue` rather than `/issue`. |
 | Owner | You – the person who decides what the work should achieve and approves outward actions. |
 | Owner decision | An answer you gave to a queued question, recorded so the run does not ask again. |
 | Owner queue | The list in `.local/autopilot.md` of things an unattended run needs you to decide. |
+| PATH | The list of folders your terminal searches for programs. |
 | Plugin | A package that adds skills, agents, commands, and hooks to Claude Code. |
 | Pull request | A GitHub request to merge one branch into another, also called a PR. |
 | Qwen Code | A coding agent from the Qwen team that can install Claude Code plugins by converting them. |
@@ -178,6 +183,7 @@ One limit is worth knowing: the checks that exist prove that Qwen Code installs 
 | Slash command | A prompt you start by typing `/` and its name, such as `/erfana:project-status`. |
 | Spec tier | The size of a requirements spec in `erfana:spec`, from T1 (an issue) to T4 (a standard spec). |
 | State file | A file a skill writes so its work survives a restart, such as `.local/autopilot.md`. |
+| Terminal | The app where you type commands, such as Terminal on macOS or Git Bash on Windows. Also called a shell. |
 | Trigger phrase | Words in your request that tell Claude a skill fits, such as "create an issue". |
 | UAT | User acceptance testing – the step where you check the finished work and accept or reject it. |
 | User-only skill | A skill Claude never starts by itself, such as `finish`; you start it by typing its command. |

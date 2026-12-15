@@ -47,14 +47,16 @@ The gates enforce hard project invariants (valid manifests, no CJK characters, c
 
 ### Documentation checks
 
-If you change any Markdown file, run the documentation checks too. They test that every link resolves (lychee), that the prose follows the house style (vale), and that the Markdown is well formed (markdownlint-cli2):
+If you change any Markdown file, run the documentation checks too. They test that every link resolves (lychee), that the prose follows the house style (vale), and that the Markdown is well formed (markdownlint-cli2). A fourth check runs the first `bash` block under "Step 2" in `docs/tutorial.md` and expects its last line to be `PASS`, so keep that block working when you edit the tutorial:
 
 ```bash
-bash scripts/check-docs.sh             # all three checks, web links included
-bash scripts/check-docs.sh --offline   # local links and #fragments only – what CI blocks on
+bash scripts/check-docs.sh             # all four checks, web links included
+bash scripts/check-docs.sh --offline   # all four, web links skipped – what CI blocks on
 ```
 
 A missing tool counts as a failure, not a skip. CI runs the `--offline` form as a blocking step and checks web links in a separate step that reports but does not block.
+
+The user pages (`README.md`, `docs/README.md`, `docs/tutorial.md`, `docs/how-to.md`, `docs/explanation.md`) are written for readers who may not code. Explain a technical word in a few plain words the first time a page uses it, or link it to the [glossary](docs/explanation.md#glossary). Split a sentence over 25 words where it reads naturally, as the [GOV.UK writing guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/) advises. The maintainer pages listed in [`docs/README.md`](docs/README.md) may assume a technical reader. The text in `docs/reference.md` comes from the skill, agent, command, and hook files, so change it there and regenerate the page.
 
 [`docs/reference.md`](docs/reference.md) is generated from the skill, agent, command, and hook files – never edit it by hand. If you change any of their frontmatter, or add or remove one, regenerate it and commit the result with your change:
 

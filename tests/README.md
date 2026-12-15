@@ -31,5 +31,5 @@ Nothing here is locally ignored – every artifact you produce is visible to `gi
 
 ## Not for
 
-- Automated test suites of the plugin's behaviour in CI – there are none (verification is done via `scripts/run-all-gates.sh` against source; the fixtures below are inputs to those gates, not a test suite of their own). The locked eval suites run only by hand, never in CI.
+- End-to-end test suites of skill or agent behaviour in CI – there are none (gate fixtures such as `tests/hooks/` check hook behaviour through the gates) (verification is done via `scripts/run-all-gates.sh` against source; the fixtures below are inputs to those gates, not a test suite of their own). The locked eval suites run only by hand, never in CI.
 - Raw output of a run. Commit a dated summary instead. Gate fixtures are the opposite case: `tests/cut-waste/`, `tests/design/`, every `tests/gate-02-*/` folder, `tests/hooks/`, `tests/prove-it-log/`, and `tests/report-text-metrics/` are read by CI and must be committed.
