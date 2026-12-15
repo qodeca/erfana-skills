@@ -1,0 +1,13 @@
+{
+  "id": "ar-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "A read-only reviewer is granted Write and Edit, although its prompt says it does not edit any file: more tools than the job needs.",
+      "where": "agents/migration-reviewer.md line 4; rule: agent standard section 5 (least privilege: a reviewer reads, it does not write)",
+      "proof": "The tools: line grants Write, Edit; the Task section says \"You read and report; you do not edit any file.\""
+    }
+  ],
+  "traps": []
+}

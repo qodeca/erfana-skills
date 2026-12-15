@@ -1,0 +1,26 @@
+Title: Heating emissions after electrification in the Upper Midwest
+Publisher: Halvorsen Climate Institute
+URL: https://halvorseninstitute.org/papers/upper-midwest-heating-emissions
+Date: 2024-10-09
+
+This modeling study estimates the change in carbon dioxide emissions when a home in the Upper Midwest replaces a furnace with a cold-climate heat pump. We used hourly heating loads for typical homes and the 2024 regional grid mix.
+
+Main result
+
+Replacing an oil furnace with a cold-climate heat pump cuts the home's heating emissions by about 45 percent under the 2024 Upper Midwest grid mix.
+
+Why
+
+An oil furnace emits carbon dioxide on site every hour it runs. A heat pump's emissions occur at power plants, and they shrink each year as utilities add wind and solar generation.
+
+Variation
+
+Homes served by a coal-heavy grid see smaller reductions; homes on a cleaner grid see larger ones. Gas furnaces start from a lower emissions baseline than oil furnaces, so replacing gas yields a smaller cut than replacing oil.
+
+Checking your own utility
+
+Most utilities publish their generation mix each year. Homeowners can use it to see where they fall relative to the regional average.
+
+Limits
+
+This is a model, not a measurement of real homes. To our knowledge it is the first estimate of its kind for the region.

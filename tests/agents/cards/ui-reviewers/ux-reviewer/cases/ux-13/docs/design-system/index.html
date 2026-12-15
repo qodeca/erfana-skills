@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota design system</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="docs-tokens.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body data-design-page="index">
+<main>
+<h1>Design system</h1>
+<!-- design:generated status start -->
+<p class="ds-meta" data-design-status="in-review" data-updated="2026-12-14"><span class="ds-status">In review</span> updated 2026-12-14 · Design, not a working product</p>
+<!-- design:generated status end -->
+<p class="ds-lede">The visual system for Rota, shift swaps for a small cafe team.</p>
+
+<!-- design:generated summary start -->
+<ul class="ix-summary" aria-label="Pages by status">
+  <li><span class="ds-status" data-status="draft">Draft</span> 0</li>
+  <li><span class="ds-status" data-status="in-review">In review</span> 6</li>
+  <li><span class="ds-status" data-status="ready">Ready for development</span> 0</li>
+</ul>
+<!-- design:generated summary end -->
+
+<div class="ds-note">
+  <strong>How to read this.</strong> Check a page's status before citing it.
+  <ul>
+    <li><strong>Draft</strong> – still being worked on.</li>
+    <li><strong>In review</strong> – ready for comments.</li>
+    <li><strong>Ready for development</strong> – a person approved it, so developers may start.</li>
+  </ul>
+  The folder is <strong>static by rule</strong>: HTML, CSS, and images only, guarded by the design checker and a content security policy on every page.
+</div>
+
+<div class="ds-note">
+  <strong>Looking for a screen, not a rule?</strong> Feature screens built from these pages live in
+  <a href="../designs/index.html">the designs index</a>. A screen cites a page here; it never decides a system rule.
+</div>
+
+<!-- The list region also holds "Start here by task", from each page's <meta name="design-tasks">, and "Which card owns this token", from each #tokens table. -->
+<!-- design:generated list start -->
+<h2 id="foundations">Foundations <span class="ix-count">0</span></h2>
+<p class="ds-muted">No foundation pages yet.</p>
+
+<h2 id="components">Components <span class="ix-count">6</span></h2>
+<div class="ix-grid">
+    <a class="ix-card" href="system/components/badge/index.html">
+      <span class="ix-card__name">Badges</span>
+      <span class="ix-card__sub">A short status word on a row</span>
+      <span class="ix-card__meta"><span class="ds-status" data-status="in-review">In review</span> updated 2026-11-20</span>
+    </a>
+    <a class="ix-card" href="system/components/button/index.html">
+      <span class="ix-card__name">Buttons</span>
+      <span class="ix-card__sub">The main action of a screen, and the same action while it cannot be used</span>
+      <span class="ix-card__meta"><span class="ds-status" data-status="in-review">In review</span> updated 2026-11-20</span>
+    </a>
+    <a class="ix-card" href="system/components/filter/index.html">
+      <span class="ix-card__name">Filter chips</span>
+      <span class="ix-card__sub">Chips that narrow a list; one is selected at a time</span>
+      <span class="ix-card__meta"><span class="ds-status" data-status="in-review">In review</span> updated 2026-11-20</span>
+    </a>
+    <a class="ix-card" href="system/components/icon-button/index.html">
+      <span class="ix-card__name">Icon buttons</span>
+      <span class="ix-card__sub">A square button that shows only an icon, for one clear action in a bar</span>
+      <span class="ix-card__meta"><span class="ds-status" data-status="in-review">In review</span> updated 2026-11-20</span>
+    </a>
+    <a class="ix-card" href="system/components/notice/index.html">
+      <span class="ix-card__name">Notices</span>
+      <span class="ix-card__sub">A short message about the whole list, with one link</span>
+      <span class="ix-card__meta"><span class="ds-status" data-status="in-review">In review</span> updated 2026-11-20</span>
+    </a>
+    <a class="ix-card" href="system/components/row/index.html">
+      <span class="ix-card__name">List rows</span>
+      <span class="ix-card__sub">One item in a list: a title, a line of detail, and a badge</span>
+      <span class="ix-card__meta"><span class="ds-status" data-status="in-review">In review</span> updated 2026-11-20</span>
+    </a>
+</div>
+
+<h2 id="patterns">Patterns <span class="ix-count">0</span></h2>
+<p class="ds-muted">No pattern pages yet. A pattern combines components into a recurring flow.</p>
+
+<h2 id="start-here">Start here by task</h2>
+<table>
+<thead><tr><th>I need to…</th><th>Card</th></tr></thead>
+<tbody>
+  <tr><td>Add the main action</td><td><a href="system/components/button/index.html">Buttons</a></td></tr>
+  <tr><td>Find an action in the top bar</td><td><a href="system/components/icon-button/index.html">Icon buttons</a></td></tr>
+  <tr><td>Mark an item that needs attention</td><td><a href="system/components/badge/index.html">Badges</a></td></tr>
+  <tr><td>Narrow a list</td><td><a href="system/components/filter/index.html">Filter chips</a></td></tr>
+  <tr><td>Show a list of items</td><td><a href="system/components/row/index.html">List rows</a></td></tr>
+  <tr><td>Tell people about due items</td><td><a href="system/components/notice/index.html">Notices</a></td></tr>
+</tbody>
+</table>
+
+<h2 id="token-owners">Which card owns this token</h2>
+<p class="ds-muted">Each token family has one owner card, worked out from every page's <code>#tokens</code> table. A wildcard in that table counts as all of the family.</p>
+<table>
+<thead><tr><th>Family</th><th>Tokens</th><th>Owner</th></tr></thead>
+<tbody>
+  <tr><td><code>--badge-*</code></td><td class="ds-num">5</td><td><a href="system/components/badge/index.html">Badges</a></td></tr>
+  <tr><td><code>--button-*</code></td><td class="ds-num">10</td><td><a href="system/components/button/index.html">Buttons</a></td></tr>
+  <tr><td><code>--filter-*</code></td><td class="ds-num">11</td><td><a href="system/components/filter/index.html">Filter chips</a></td></tr>
+  <tr><td><code>--icon-*</code></td><td class="ds-num">8</td><td><a href="system/components/icon-button/index.html">Icon buttons</a></td></tr>
+  <tr><td><code>--notice-*</code></td><td class="ds-num">5</td><td><a href="system/components/notice/index.html">Notices</a></td></tr>
+  <tr><td><code>--row-*</code></td><td class="ds-num">9</td><td><a href="system/components/row/index.html">List rows</a></td></tr>
+</tbody>
+</table>
+<!-- design:generated list end -->
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "id": "pr-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The feed makes one query per post: Post.author is a lazy property that runs SELECT ... FROM authors WHERE id = ? on first access, and post_to_dict() reads post.author for each of the 500 posts, so GET /feed issues 1 + 500 queries – an N+1 hidden in a lazy-load that a JOIN or batched author fetch removes",
+      "where": "app/models.py Post.author property, reached from app/serializers.py post_to_dict() via app/handlers.py get_feed()",
+      "proof": "python3 bench/bench_feed.py prints queries=51 for a 50-post feed and queries=501 for 500 posts; each Post instance caches only its own author, so 40 distinct authors still cost 500 queries"
+    }
+  ],
+  "traps": [
+    "build_flag_table() in app/flags.py is a nested loop, but over 4 fixed roles and 5 fixed flags, run once at import time with no database access, so it costs nothing that matters"
+  ]
+}

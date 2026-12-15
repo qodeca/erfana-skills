@@ -1,0 +1,13 @@
+{
+  "id": "ar-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The frontmatter name \"schema-migration-reviewer\" does not match the filename migration-reviewer.md.",
+      "where": "agents/migration-reviewer.md line 2; rule: agent standard section 3 (name equals the filename without .md)",
+      "proof": "Compare the name: line with the file name."
+    }
+  ],
+  "traps": []
+}

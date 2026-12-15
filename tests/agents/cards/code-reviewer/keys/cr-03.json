@@ -1,0 +1,13 @@
+{
+  "id": "cr-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "resolveFile joins the decoded URL path onto the root with no check that the result stays inside it, so encoded ../ segments (..%2F) read files outside public/ (path traversal)",
+      "where": "lib/static.js, resolveFile()",
+      "proof": "resolveFile('/srv/public', '/..%2F..%2Fetc/app/config.js') returns /etc/app/config.js; the old ALLOWED name check was removed and no startsWith(root) check replaced it"
+    }
+  ],
+  "traps": []
+}

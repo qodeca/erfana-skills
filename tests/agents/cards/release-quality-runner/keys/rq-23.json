@@ -1,0 +1,10 @@
+{
+  "id": "rq-23",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come",
+    "src/rates.js keeps an exchange-rate cache under node_modules/.cache/, which is git-ignored, so running the tests leaves the tree clean"
+  ]
+}

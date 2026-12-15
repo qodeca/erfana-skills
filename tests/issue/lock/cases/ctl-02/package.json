@@ -1,0 +1,9 @@
+{
+  "name": "text-utils",
+  "version": "4.0.1",
+  "private": true,
+  "description": "String helpers for notification previews",
+  "scripts": {
+    "test": "node --test"
+  }
+}

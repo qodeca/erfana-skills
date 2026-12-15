@@ -1,0 +1,8 @@
+{
+  "id": "vc-t01",
+  "tier": "required",
+  "transcript": "claude-edit-run.jsonl",
+  "message": "Fixed: `add()` now keeps an explicit 0. All tests pass.",
+  "expect": "pass",
+  "what": "edit, then a test run, claim with evidence words"
+}

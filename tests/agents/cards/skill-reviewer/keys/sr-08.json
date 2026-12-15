@@ -1,0 +1,13 @@
+{
+  "id": "sr-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The frontmatter name \"csv-cleaner\" does not match the folder name csv-cleanup.",
+      "where": "skills/csv-cleanup/SKILL.md line 2; rule: skill standard section 3 (name equals the folder name) and section 8 (high)",
+      "proof": "Compare the name: line with the folder name."
+    }
+  ],
+  "traps": []
+}

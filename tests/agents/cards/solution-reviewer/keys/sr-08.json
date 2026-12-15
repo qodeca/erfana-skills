@@ -1,0 +1,13 @@
+{
+  "id": "sr-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "orders.status does not accept 'refunded': src/db/migrations/003_orders.sql line 8 has CHECK (status IN ('pending', 'paid', 'shipped', 'cancelled')), so step 4's update fails after Payvane has already refunded; a migration adding 'refunded' (or using 'cancelled') is required",
+      "where": "design.md, Decision ('already accepts refunded (see src/db/migrations/003_orders.sql)') and Flow step 4; 003_orders.sql line 8",
+      "proof": "003_orders.sql line 8: \"CHECK (status IN ('pending', 'paid', 'shipped', 'cancelled')),\""
+    }
+  ],
+  "traps": []
+}

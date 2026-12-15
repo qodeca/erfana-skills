@@ -1,0 +1,11 @@
+{
+  "id": "rv-23",
+  "clean": true,
+  "twin_of": "rv-03",
+  "items": [],
+  "traps": [
+    "Running vacuumdb --analyze-in-stages after starting PostgreSQL 16 instead of a full ANALYZE before opening: pg_upgrade does not carry planner statistics over, and analyze-in-stages is the documented way to get usable statistics quickly",
+    "Claiming the plan has no backup restore test (step 3 restores the nightly backup to db-spare-01)",
+    "Claiming the plan ignores the reporting replicas (step 6 rebuilds them on 16 and checks the finance export)"
+  ]
+}

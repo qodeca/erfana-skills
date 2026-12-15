@@ -1,0 +1,26 @@
+{
+  "sequence": {
+    "current": 22,
+    "next": 23
+  },
+  "registry": [
+    {
+      "id": 15,
+      "slug": "notification-preferences",
+      "name": "Notification preferences",
+      "tier": "T3",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-16T09:00:00Z",
+      "path": "spec-t3-015-notification-preferences",
+      "sections_count": 3,
+      "requirements_count": 13
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 12,
+    "created": "2026-06-01T10:00:00Z",
+    "last_updated": "2026-11-17T16:30:00Z"
+  }
+}

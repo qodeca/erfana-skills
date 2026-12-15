@@ -1,0 +1,11 @@
+{
+  "id": "or-06",
+  "clean": true,
+  "twin_of": "or-05",
+  "spec": "spec-t3-047-recovery-codes",
+  "items": [],
+  "traps": [
+    "047-AC-009 is checked by a named person (Priya Raman, security lead) confirming a calculation; reporting it as having no way to check it is wrong.",
+    "047-AC-002 is checked by a property test over generated codes; reporting it as having no way to check it is wrong."
+  ]
+}

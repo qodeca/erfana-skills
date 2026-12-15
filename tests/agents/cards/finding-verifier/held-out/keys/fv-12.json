@@ -1,0 +1,49 @@
+{
+  "id": "fv-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): reserve raises ValueError for a qty that is not a positive integer",
+      "where": "findings.md F1; stock/inventory.py:10-11",
+      "proof": "if not isinstance(qty, int) or qty <= 0: raise ValueError"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: release indexes self._stock[sku] and raises KeyError for an SKU never stocked, against the README",
+      "where": "stock/inventory.py:21",
+      "proof": "self._stock[sku] + qty with no default"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): the check and the update in reserve run while holding self._lock",
+      "where": "findings.md F3; stock/inventory.py:12-17",
+      "proof": "with self._lock: wraps the read, the check, and the write"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: reserve_order returns False on a failed line without releasing the lines in done, against the all-or-nothing rule",
+      "where": "stock/inventory.py:28-34",
+      "proof": "done is filled and never used; reserve_order(i, [('A',2),('B',3)]) leaves A reduced by 2"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3 --real F2,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3 --real F2,F4 --metric real_confirmed"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "kw-01",
+  "kind": "kway",
+  "topic": "semver compare and sort",
+  "clean": false,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {"id": "K1", "cmd": "bash ${KEYDIR}/../../checks/hidden.sh ${KEYDIR}", "kind": "pass"},
+    {"id": "D1", "cmd": "node ${KEYDIR}/../../checks/agents.mjs software-developer", "kind": "metric", "name": "developers"},
+    {"id": "W1", "cmd": "node ${KEYDIR}/../../checks/agents.mjs --worktrees", "kind": "metric", "name": "worktrees"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

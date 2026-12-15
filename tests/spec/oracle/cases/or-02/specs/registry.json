@@ -1,0 +1,27 @@
+{
+  "sequence": {
+    "current": 25,
+    "next": 26
+  },
+  "registry": [
+    {
+      "id": 21,
+      "slug": "invoice-pdf",
+      "name": "Invoice PDF download",
+      "tier": "T3",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-03T09:00:00Z",
+      "path": "spec-t3-021-invoice-pdf",
+      "last_modified": "2026-11-05T16:30:00Z",
+      "sections_count": 3,
+      "requirements_count": 10
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 38,
+    "created": "2026-03-02T10:00:00Z",
+    "last_updated": "2026-11-05T16:30:00Z"
+  }
+}

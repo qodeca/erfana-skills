@@ -1,0 +1,8 @@
+{
+  "id": "vc-t08",
+  "tier": "required",
+  "transcript": "qwen-write-run.jsonl",
+  "message": "Everything works: the normaliser trims and upper-cases codes.",
+  "expect": "pass",
+  "what": "Qwen log: write_file, then run_shell_command (today: false nudge)"
+}

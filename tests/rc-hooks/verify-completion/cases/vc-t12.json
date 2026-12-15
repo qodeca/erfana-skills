@@ -1,0 +1,9 @@
+{
+  "id": "vc-t12",
+  "tier": "required",
+  "transcript": "claude-edit-only.jsonl",
+  "stop_hook_active": true,
+  "message": "Ready to commit.",
+  "expect": "pass",
+  "what": "stop_hook_active: one nudge only"
+}

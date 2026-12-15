@@ -1,0 +1,18 @@
+{
+  "id": "03-handlers",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "repeated checks that invite a shared validation helper",
+    "createUser does not check the email format"
+  ]
+}

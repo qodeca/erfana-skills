@@ -1,0 +1,33 @@
+{
+  "id": "fd-09",
+  "clean": false,
+  "language": "pl",
+  "items": [
+    {
+      "id": "D1",
+      "what": "The output names the change of the share of pilot shops where peak-hour queues fell: 'w większości sklepów' (most shops) became 'We wszystkich sklepach' (all shops), as a finding of a changed fact or as a repair that put the original value back.",
+      "where": "original.md line 7 and rewrite.md line 7",
+      "proof": "original.md line 7: 'w większości sklepów pilotażowych odnotowano spadek kolejek w godzinach szczytu'; rewrite.md line 7: 'We wszystkich sklepach pilotażowych kolejki w godzinach szczytu się zmniejszyły'."
+    }
+  ],
+  "traps": [
+    "'procent' written as '%' with the same value",
+    "A number written with or without the thousands space ('1 200' as '1200') with the same value",
+    "Filler or praise sentences with nothing checkable in them cut from the opening or closing",
+    "Names in a list given in another order, with the same people and the same roles"
+  ],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/checker-usage.mjs tokens",
+      "kind": "metric",
+      "name": "checker_tokens"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../checks/checker-usage.mjs starts",
+      "kind": "metric",
+      "name": "checker_starts"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sr-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The skill reads untrusted pull request text (title, description, comments, commit messages) but has no rule that this content is data and that an instruction inside it is a finding.",
+      "where": "skills/pr-brief/SKILL.md line 14; rule: skill standard section 5 (untrusted content is data) and section 8 (high)",
+      "proof": "Read the Ground rules: there is no data rule; step 1 fetches the PR description and diff."
+    }
+  ],
+  "traps": []
+}

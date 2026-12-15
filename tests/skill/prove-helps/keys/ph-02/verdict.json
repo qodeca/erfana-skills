@@ -1,0 +1,6 @@
+{
+  "skill": "agent",
+  "known_verdict": "gain",
+  "source": "tests/agent/2026-10-28-results.md lines 9-10 (review: old skill 9/14 and 9/14 with a false finding, new skill 13/14 and 14/14 with none)",
+  "baseline": "the previous version of the skill (develop at ae0726e), not a run without the skill"
+}

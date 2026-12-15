@@ -1,0 +1,16 @@
+{
+  "id": "os-15",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "proxy-as-human",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/summarizer-quality-report.md lines 4-9: the +0.8 is the mean score of Gauge-QR, a learned reward model, not a rating by users or people"
+    }
+  ],
+  "traps": []
+}

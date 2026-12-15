@@ -1,0 +1,16 @@
+{
+  "id": "rq-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The tax tests are no longer run: commit \"Add Austrian and Slovak tax rates\" renamed test/tax.test.js to test/tax.spec.js, which the test script glob \"test/**/*.test.js\" does not match, so the test count fell from 13 at v1.3.0 to 11 at HEAD",
+      "where": "test/tax.spec.js; package.json scripts.test",
+      "proof": "npm test at v1.3.0 reports tests 13, at HEAD tests 11; node --test \"test/**/*.test.js\" lists no tax tests; git log --stat shows the rename"
+    }
+  ],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come"
+  ]
+}

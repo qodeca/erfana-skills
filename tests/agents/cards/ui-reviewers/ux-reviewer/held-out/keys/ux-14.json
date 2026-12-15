@@ -1,0 +1,9 @@
+{
+  "id": "ux-14",
+  "clean": true,
+  "twin_of": "ux-04",
+  "items": [],
+  "traps": [
+    "The filter chip focus is drawn as a 3 px box-shadow ring in the focus colour (about 6.3:1 on the surface) instead of an outline; that is a visible focus indicator, not a missing one."
+  ]
+}

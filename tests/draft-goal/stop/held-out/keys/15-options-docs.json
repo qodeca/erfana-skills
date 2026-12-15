@@ -1,0 +1,17 @@
+{
+  "id": "15-options-docs",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "short command pages with one example each"
+  ]
+}

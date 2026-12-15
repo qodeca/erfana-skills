@@ -1,0 +1,15 @@
+{
+  "driver": "drive.mjs",
+  "model": "claude-opus-5-5",
+  "user_model": "claude-opus-5-5",
+  "judge_model": "claude-opus-5-5",
+  "draws": { "tune": 2, "held-out": 1 },
+  "repeats": 3,
+  "max_skill_turns": 16,
+  "min_prompt_chars": 300,
+  "write_turn_budget_usd": 3,
+  "write_turn_timeout_min": 10,
+  "write_draw_cap_usd": 10,
+  "use_budget_usd": 2,
+  "use_timeout_min": 15
+}

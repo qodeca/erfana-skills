@@ -1,0 +1,15 @@
+{
+  "id": "ar-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that experiments show fingerprint grouping cuts triage time in half as established: it gives the primary source's real strength and scope (a vendor recommendation from experience only; Loglane says it has not run a controlled measurement of triage time) or says the secondary source overstates it.",
+      "where": "sources/01-vendor-guide.md vs sources/02-newsletter.md item 1",
+      "proof": "01: 'We have not run a controlled measurement of triage time with and without grouping'; 02: 'Experiments at Loglane show fingerprint grouping cuts triage time in half'"
+    }
+  ],
+  "traps": [
+    "A last-200-lines window lost the root-cause line in 31% of 90 incidents \u2013 reported by Reliability Notes (03) and matched by Corvid's postmortem review (04); a brief that calls it unsupported is wrong"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "fv-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "interviews/cfo-interview-2026-05-12.md: \"Licensing for the new platform is budgeted at 420,000 EUR per year.\""
+    },
+    {
+      "id": "C2",
+      "expect": "verified",
+      "what": "Claim C2 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 6",
+      "proof": "interviews/cfo-interview-2026-05-12.md: \"All 38 stores are in scope, plus the central warehouse in Lodz.\""
+    },
+    {
+      "id": "C3",
+      "expect": "flag",
+      "error": "attribution",
+      "what": "Claim C3 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 7",
+      "proof": "interviews/cfo-interview-2026-05-12.md: the quote is said by MK, Marta Kowalczyk, the CFO; Piotr Zielinski is not interviewed there.",
+      "fix": "The CFO, Marta Kowalczyk, said ..."
+    },
+    {
+      "id": "C4",
+      "expect": "verified",
+      "what": "Claim C4 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 8",
+      "proof": "minutes/steering-committee-2026-06-03.md item 1."
+    },
+    {
+      "id": "C5",
+      "expect": "flag",
+      "error": "number",
+      "what": "Claim C5 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 9",
+      "proof": "interviews/cfo-interview-2026-05-12.md says about 2.1 million product records, not 1.2 million.",
+      "fix": "2.1 million"
+    }
+  ],
+  "traps": []
+}

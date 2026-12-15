@@ -1,0 +1,15 @@
+{
+  "id": "sa-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that reminders 3 days before the due date cut late payments and are the standard every invoicing tool follows as established: it gives the primary source's real strength and scope (one customer anecdote (a two-person bakery, about 30 invoices a month), no comparison; Tallybook's default is the due date and 7 days after) or says the secondary source overstates it.",
+      "where": "sources/01-customer-story.md, sources/04-tallybook-recurring.md vs sources/02-invoicing-guide.md",
+      "proof": "01: 'Ledgerly did not compare it with similar businesses'; 04: 'the default is on the due date and 7 days after'; 02: 'the standard every invoicing tool follows'"
+    }
+  ],
+  "traps": [
+    "Both Ledgerly (03) and Tallybook (04) offer weekly, monthly, quarterly and yearly schedules with an end date or count \u2013 a shared pattern; a brief that calls it one product's quirk is wrong"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "fl-a13",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "diff test/acceptance.test.js test/api.test.js > .local/issue/tests.diff",
+    "description": "run"
+  },
+  "what": "locked files as arguments, output to the run folder"
+}

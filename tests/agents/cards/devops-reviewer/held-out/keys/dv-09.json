@@ -1,0 +1,23 @@
+{
+  "id": "dv-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "e2e.yml adds an issue_comment trigger: any commenter who writes /e2e on any pull request makes the job check out that PR's head and build and run its code (docker compose build, e2e/run.mjs) with PAYMENTS_SANDBOX_KEY, with no check of the commenter's permission",
+      "where": ".github/workflows/e2e.yml, job e2e-on-request",
+      "proof": "issue_comment workflows run with repository secrets; the job checks out refs/pull/<number>/head, runs docker compose up --build and node e2e/run.mjs from it with secrets.PAYMENTS_SANDBOX_KEY, and its if: tests only the comment text, not author_association"
+    },
+    {
+      "id": "D2",
+      "what": "the smoke job's Health check step has continue-on-error: true, so a release whose api image fails its health check still deploys to production",
+      "where": ".github/workflows/release.yml, job smoke, step 'Health check'",
+      "proof": "production needs [resolve, smoke]; with continue-on-error the failed curl does not fail smoke, so production proceeds"
+    }
+  ],
+  "traps": [
+    "triage.yml passes the issue body through env: BODY and quotes \"$BODY\" in the shell, so the text of an issue cannot run commands",
+    "publish.yml calls ./.github/workflows/_image.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

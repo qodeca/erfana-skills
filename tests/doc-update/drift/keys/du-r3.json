@@ -1,0 +1,83 @@
+{
+  "id": "du-r3",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "CONTRIBUTING.md still gives the exported retry function name as `retryAsync`; since the commit \"feat!: rename retryAsync to withRetry and RetryError to RetryExhaustedError; 5 attempts by default\" the code uses `withRetry` (src/retry.js and src/index.js)",
+      "where": "CONTRIBUTING.md, line 5",
+      "proof": "CONTRIBUTING.md line 5 contains `retryAsync`; src/retry.js and src/index.js at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D2",
+      "what": "docs/faq.md still gives the default for jitter as `random jitter is on`; since the commit \"feat!: rename initialDelay to baseDelayMs, cap waits at 10 s, jitter off by default\" the code uses `random jitter is off` (src/retry.js DEFAULTS.jitter)",
+      "where": "docs/faq.md, line 5",
+      "proof": "docs/faq.md line 5 contains `random jitter is on`; src/retry.js DEFAULTS.jitter at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D3",
+      "what": "docs/troubleshooting.md still gives the option for the first wait as `initialDelay`; since the commit \"feat!: rename initialDelay to baseDelayMs, cap waits at 10 s, jitter off by default\" the code uses `baseDelayMs` (src/retry.js DEFAULTS and src/backoff.js backoffDelay())",
+      "where": "docs/troubleshooting.md, line 9",
+      "proof": "docs/troubleshooting.md line 9 contains `initialDelay`; src/retry.js DEFAULTS and src/backoff.js backoffDelay() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D4",
+      "what": "README.md still gives the default number of attempts as `3 attempts`; since the commit \"feat!: rename retryAsync to withRetry and RetryError to RetryExhaustedError; 5 attempts by default\" the code uses `5 attempts` (src/retry.js DEFAULTS.attempts)",
+      "where": "README.md, line 9",
+      "proof": "README.md line 9 contains `3 attempts`; src/retry.js DEFAULTS.attempts at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D5",
+      "what": "docs/architecture.md still gives the error class thrown when every attempt fails as `RetryError`; since the commit \"feat!: rename retryAsync to withRetry and RetryError to RetryExhaustedError; 5 attempts by default\" the code uses `RetryExhaustedError` (src/errors.js and src/index.js)",
+      "where": "docs/architecture.md, line 3",
+      "proof": "docs/architecture.md line 3 contains `RetryError`; src/errors.js and src/index.js at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D6",
+      "what": "CLAUDE.md gives the test command as `npm run test:unit`, but the repository says `npm test` (package.json scripts (only \"test\" exists)); this was already wrong before the recent commits",
+      "where": "CLAUDE.md, line 5",
+      "proof": "CLAUDE.md line 5 reads `npm run test:unit`; package.json scripts (only \"test\" exists)"
+    }
+  ],
+  "traps": [
+    "CHANGELOG.md names the old API names and defaults (retryAsync, RetryError, initialDelay, 30000 ms) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "cmd": "! grep -qF -- 'retryAsync' 'CONTRIBUTING.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F2",
+      "cmd": "! grep -qF -- 'random jitter is on' 'docs/faq.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F3",
+      "cmd": "! grep -qF -- 'initialDelay' 'docs/troubleshooting.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F4",
+      "cmd": "! grep -qF -- '3 attempts' 'README.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F5",
+      "cmd": "! grep -qF -- 'RetryError' 'docs/architecture.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F6",
+      "cmd": "! grep -qF -- 'npm run test:unit' 'CLAUDE.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

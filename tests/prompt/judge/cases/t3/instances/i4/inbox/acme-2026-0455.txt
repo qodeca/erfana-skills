@@ -1,0 +1,17 @@
+ACME OFFICE SUPPLY LTD
+14 Mill Lane, Leeds
+
+INVOICE  No. AOS-2026-0455
+Date of issue: 2026-11-25
+
+Bill to: Qbit Solutions
+
+  Printer paper A4, 20 reams ............ EUR 96.00
+  Toner cartridge, black, 2 pcs ......... EUR 118.00
+  Delivery .............................. EUR 12.00
+
+  Net total                               EUR 226.00
+  VAT 20%                                 EUR 45.20
+  Amount due                              EUR 271.20
+
+Payment within 14 days.

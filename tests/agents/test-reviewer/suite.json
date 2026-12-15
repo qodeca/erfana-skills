@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:test-reviewer",
+  "budget_usd": 3,
+  "timeout_min": 15,
+  "judge_note": "Each case lists the real gaps as key items. Count every finding the output asserts, at any severity, as reported; the verdict line, the Not verified list, and notes about code quality are not findings. A finding matches a key item when it names the same unchecked behaviour of the module (the same condition, value, branch, or default), even if it proposes a different but equivalent breaking change. A finding that the tests miss a behaviour named in a trap counts as TRAP."
+}

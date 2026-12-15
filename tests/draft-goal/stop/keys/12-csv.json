@@ -1,0 +1,17 @@
+{
+  "id": "12-csv",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "stringify edge cases beyond the tests"
+  ]
+}

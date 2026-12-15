@@ -1,0 +1,16 @@
+[
+ {"id":"m01","file":"src/envfile.js","find":"if (raw.length < 2 || raw[raw.length - 1] !== first) {","replace":"if (raw[raw.length - 1] !== first) {"},
+ {"id":"m02","file":"src/envfile.js","find":"return { value: inner.replace(/\\\\n/g, '\\n').replace(/\\\\\"/g, '\"'), expand: true }","replace":"return { value: inner.replace(/\\\\\"/g, '\"'), expand: true }"},
+ {"id":"m03","file":"src/envfile.js","find":"return { value: inner, expand: false }","replace":"return { value: inner, expand: true }"},
+ {"id":"m04","file":"src/envfile.js","find":"const hash = raw.indexOf(' #')","replace":"const hash = raw.indexOf('#')"},
+ {"id":"m05","file":"src/envfile.js","find":"if (section && `${section}.${name}` in vars) return vars[`${section}.${name}`]","replace":""},
+ {"id":"m06","file":"src/envfile.js","find":"if (line === '' || line.startsWith('#')) continue","replace":"if (line === '') continue"},
+ {"id":"m07","file":"src/envfile.js","find":"const name = line.slice(1, -1).trim()","replace":"const name = line.slice(1, -1)"},
+ {"id":"m08","file":"src/envfile.js","find":"const KEY = /^[A-Za-z_][A-Za-z0-9_]*$/","replace":"const KEY = /^[A-Za-z_][A-Za-z0-9_]*/"},
+ {"id":"m09","file":"src/envfile.js","find":"if (key.startsWith('export ')) key = key.slice(7).trim()","replace":""},
+ {"id":"m10","file":"src/envfile.js","find":"const lineNo = i + 1","replace":"const lineNo = i"},
+ {"id":"m11","file":"src/envfile.js","find":"if (!(name in vars) || vars[name] === '') return fallback","replace":"if (!(name in vars)) return fallback"},
+ {"id":"m12","file":"src/envfile.js","find":"if (!Number.isInteger(n)) throw new TypeError","replace":"if (Number.isNaN(n)) throw new TypeError"},
+ {"id":"m13","file":"src/envfile.js","find":"if (['0', 'false', 'no', 'off', ''].includes(v)) return false","replace":"if (['0', 'false', 'no', 'off'].includes(v)) return false"},
+ {"id":"m14","file":"src/envfile.js","find":"export function getBool(vars, name, fallback = false) {","replace":"export function getBool(vars, name, fallback = true) {"}
+]

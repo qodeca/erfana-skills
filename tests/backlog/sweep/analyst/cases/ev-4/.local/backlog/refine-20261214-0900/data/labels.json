@@ -1,0 +1,23 @@
+[
+  {
+    "name": "bug"
+  },
+  {
+    "name": "enhancement"
+  },
+  {
+    "name": "documentation"
+  },
+  {
+    "name": "security"
+  },
+  {
+    "name": "priority-high"
+  },
+  {
+    "name": "needs-triage"
+  },
+  {
+    "name": "good first issue"
+  }
+]

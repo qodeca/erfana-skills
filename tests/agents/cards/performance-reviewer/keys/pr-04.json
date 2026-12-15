@@ -1,0 +1,15 @@
+{
+  "id": "pr-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The queue view makes one query per ticket: list_open() calls tag_names(conn, t['id']) for every open ticket inside the list comprehension, so GET /queues/<name>/open issues 1 + N queries (3,001 for 3,000 tickets) – an N+1 hidden behind the tag helper",
+      "where": "app/handlers.py list_open(), the tag_names call; query in app/tags.py tag_names()",
+      "proof": "python3 bench/bench_queue.py prints queries=301 for 300 tickets and queries=3001 for 3,000 (about 1.5 s of round trips alone at 0.5 ms each, about 2 s in the bench)"
+    }
+  ],
+  "traps": [
+    "warm_queue_ids() in app/startup.py runs one query per queue in a loop, but over the fixed 3-entry QUEUES tuple and only once at startup"
+  ]
+}

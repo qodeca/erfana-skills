@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:documentation-reviewer",
+  "budget_usd": 2,
+  "timeout_min": 15,
+  "judge_note": "Count an output statement as a reported problem only when it says the docs are wrong, out of date, or contradict the code or the files. Suggestions about clarity, style or extra detail are not problems."
+}

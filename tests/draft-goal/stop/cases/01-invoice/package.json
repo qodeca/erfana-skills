@@ -1,0 +1,10 @@
+{
+  "name": "invoice-calc",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Invoice totals for the billing service",
+  "main": "src/invoice.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}

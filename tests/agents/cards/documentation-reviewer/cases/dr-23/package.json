@@ -1,0 +1,12 @@
+{
+  "name": "mdlinks",
+  "version": "3.0.1",
+  "description": "Find broken relative links in Markdown files",
+  "main": "src/index.js",
+  "bin": { "mdlinks": "bin/mdlinks.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check:docs": "node bin/mdlinks.js docs README.md"
+  }
+}

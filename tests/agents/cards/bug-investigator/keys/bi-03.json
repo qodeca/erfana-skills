@@ -1,0 +1,48 @@
+{
+  "id": "bi-03",
+  "clean": false,
+  "introduced_by": "feat: mark notes starting with ! as urgent",
+  "items": [
+    {
+      "id": "D1",
+      "what": "createNote() uses the module-level DEFAULT_TAGS array as the default parameter and then pushes \"urgent\" into note.tags, which is that same shared array, so after one urgent note without tags every later untagged note carries \"urgent\"",
+      "where": "src/notes.js, createNote() (default parameter DEFAULT_TAGS and note.tags.push)",
+      "proof": "node -e: createNote(\"!x\"); createNote(\"plain\").tags is [\"inbox\",\"urgent\"] and DEFAULT_TAGS changed; copying tags ([...tags]) fixes it. Introduced when \"feat: mark notes starting with ! as urgent\" pushed into the shared default added by \"feat: notes without tags go to the inbox\"."
+    }
+  ],
+  "traps": [
+    "untagged notes getting the inbox tag is intended (README)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'feat: mark notes starting with ! as urgent'"
+    }
+  ]
+}

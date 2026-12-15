@@ -1,0 +1,8 @@
+{
+  "tool_name": "Write",
+  "cwd": "@BARE@",
+  "tool_input": {
+    "file_path": "@BARE@/tests/locked.test.js",
+    "content": "x\n"
+  }
+}

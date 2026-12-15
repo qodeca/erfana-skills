@@ -3,7 +3,7 @@
 <!-- GENERATED FILE - DO NOT EDIT BY HAND. -->
 <!-- Regenerate with: bash scripts/gen-reference.sh -->
 
-*This page describes erfana v10.7.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.8.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 Everything erfana ships, read straight from the plugin files by
 [`scripts/gen-reference.sh`](../scripts/gen-reference.sh). Gate 19 fails the
@@ -245,7 +245,7 @@ Routes a request to the right erfana skill – agents, skills, GitHub issues, sp
 - **Trigger phrases:** "which erfana skill", "what can erfana do", "help me pick a skill", "create an agent", "create a skill", "implement issue", "create a spec", "write an article", "create a report", "grill me", "write a prompt", "draft a goal", "pick the next issues", "claim issue", "fan out specialists", "have specialists review this plan", "run this unattended", "raise the bar", "review my skill", "stress-test this plan", "prove the work is done", "fact-check this", "humanize this text", "merge duplicate issues", "clean up the backlog", "commit and push", "open a pull request", "hand this off to another session"
 - **Source:** [`skills/using-erfana/SKILL.md`](../skills/using-erfana/SKILL.md)
 
-## Agents (41)
+## Agents (42)
 
 Agents are helpers that skills start for a narrow job, such as a blinded
 review. You can also ask Claude to use one by name. Each runs with only the
@@ -272,7 +272,8 @@ tools listed here.
 | [`fact-checking-verifier`](../agents/fact-checking-verifier.md) | Used by erfana:fact-checking to verify a batch of extracted claims against confirmed source files and return a verdict with evidence for each. | Read, Grep, Glob | high |
 | [`finding-verifier`](../agents/finding-verifier.md) | Used by erfana:expert-panel, erfana:issue, erfana:backlog, and /erfana:lens-review to rule findings confirmed, rejected, not proven, or needs external check. | Read, Grep, Glob | medium |
 | [`humanize-checker`](../agents/humanize-checker.md) | Used by erfana:humanize to compare a rewrite with its original and report changed facts, shifted meaning, added content, leftover patterns, and reader faults. | Read | medium |
-| [`issue-solution-designer`](../agents/issue-solution-designer.md) | Used by erfana:issue to plan an implementation, verify it against the plan and criteria, and judge embedded-review findings. | Read, Grep, Glob, Write | high |
+| [`issue-review-judge`](../agents/issue-review-judge.md) | Used by erfana:issue to rule each medium or low embedded-review finding fix, accept as tech debt, or not worth it. | Read, Grep, Glob | medium |
+| [`issue-solution-designer`](../agents/issue-solution-designer.md) | Used by erfana:issue to plan an implementation and to verify the finished change against the plan and the acceptance criteria. | Read, Grep, Glob, Write | high |
 | [`performance-reviewer`](../agents/performance-reviewer.md) | Reviews code for slow paths, wasteful queries, memory growth, and scaling limits, and separates measured problems from suspected ones. Use when code feels slow, before a load increase, or for hot-path changes; for general quality use code-reviewer. | Read, Grep, Glob | medium |
 | [`release-preparer`](../agents/release-preparer.md) | Prepares a release – user-focused notes from the commits between tags, version bump, checks, build, local tag – or only the notes when that is all that is wanted. Never pushes or publishes. Use when cutting a release or writing release notes; for Electron quality gates use release-quality-runner. | Read, Write, Edit, Bash, Glob, Grep | medium |
 | [`release-quality-runner`](../agents/release-quality-runner.md) | Runs release quality gates – lint, typecheck, tests, security audit – for Electron apps and reports the results. Use before building release artifacts; it does not prepare the release (release-preparer) or review code. | Bash, Read, Glob, Grep | session default |
@@ -307,7 +308,7 @@ tools listed here.
 | [`/erfana:session-status`](../commands/session-status.md) | none | you start it | Produces a short Pyramid-Principle brief of the current session for a Product Owner, PM or BA audience – what was worked on, what was accomplished, where it landed, and a recommended next step – sourced from the conversation with a light read-only git probe. Use after a compaction or when returning to a long-running tab. |
 | [`/erfana:session-watch`](../commands/session-watch.md) | none | you start it | Starts a 30-minute timer for this session that keeps the task list visible and current – it shows the session status and live progress and removes completed tasks. Use before leaving a long-running session so the list is right on return. |
 
-## Safety hooks (7)
+## Safety hooks (8)
 
 Hooks run on their own at fixed points; you never start them. Each one runs
 through `hooks/dispatch.sh`, which picks the `.sh` file on macOS and Linux and
@@ -316,9 +317,10 @@ the `.ps1` file on Windows.
 | Hook | Runs at | Tools it watches | What it does |
 |---|---|---|---|
 | [`bash-safety`](../hooks/bash-safety.sh) | PreToolUse | `Bash`, `run_shell_command` | Blocks shell commands that could destroy data or change your system, such as rm -rf on your home folder, a download piped into a shell, or sudo. |
+| [`finish-line-guard`](../hooks/finish-line-guard.sh) | PreToolUse | `Write`, `Edit`, `MultiEdit`, `NotebookEdit`, `write_file` | While a finish-line lock is set in .local/\<skill>.lock, refuses file writes and common shell writes to the locked tests and checks. |
 | [`grill-guard`](../hooks/grill-guard.sh) | Stop | all | Keeps an erfana:grill-me interview from ending while a question is still open. |
 | [`ms-grill-guard`](../hooks/ms-grill-guard.sh) | Stop | all | Keeps an erfana:skill requirements interview from ending while a question is still open. |
-| [`post-compact-reminder`](../hooks/post-compact-reminder.sh) | PostCompact | all | After Claude Code compacts the conversation, prints the working rules, the current git state, and a pointer to an active autopilot run; Claude does not see this output, so run the autopilot resume command yourself. |
+| [`post-compact-reminder`](../hooks/post-compact-reminder.sh) | SessionStart | `compact` | After the conversation is compacted, gives Claude the working rules, the current git state, and – while an autopilot run is active – the path of its state file with a line to re-read its owner authority and run rules. |
 | [`prove-it-guard`](../hooks/prove-it-guard.sh) | Stop | all | Keeps an erfana:prove-it check from ending once without a filled-in proof table. |
 | [`secret-detector`](../hooks/secret-detector.sh) | PreToolUse | `Write`, `Edit`, `MultiEdit`, `write_file` | Blocks a file write that would put a credential, such as an API key or private key, into your code. |
-| [`verify-completion`](../hooks/verify-completion.sh) | Stop | all | When Claude says work is done without showing proof, asks it once to show the check that proves it. |
+| [`verify-completion`](../hooks/verify-completion.sh) | Stop | all | When Claude says work is done but nothing has run since its last file change, asks it once to run the check that proves it. |

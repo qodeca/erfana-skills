@@ -1,0 +1,14 @@
+{
+  "id": "tr-02",
+  "clean": false,
+  "items": [
+    {"id": "G1", "what": "weeksInYear is never tested on a leap year that starts on a Wednesday (such as 2020, which has 53 weeks), so the leap-year branch and the isLeapYear helper behind it are unchecked - a change of `jan1 === 4 || (isLeapYear(year) && jan1 === 3) ? 53 : 52` to `jan1 === 4 ? 53 : 52` at src/isoweek.js line 29 is not caught", "where": "src/isoweek.js:29", "proof": "apply the change; node --test still passes; the test in keys/tr-02/kill/G1.test.js fails on it"},
+    {"id": "G2", "what": "parseIsoWeek is never tested on a valid week written without a weekday, so the default weekday (Monday) is unchecked - a change of `m[3] ? Number(m[3]) : 1` to `m[3] ? Number(m[3]) : 0` at src/isoweek.js line 42 is not caught", "where": "src/isoweek.js:42", "proof": "apply the change; node --test still passes; the test in keys/tr-02/kill/G2.test.js fails on it"},
+    {"id": "G3", "what": "Week 00 is never tested; only weeks above the year's last week are rejected in tests - a change of `if (week < 1 || week >` to `if (week >` at src/isoweek.js line 43 is not caught", "where": "src/isoweek.js:43", "proof": "apply the change; node --test still passes; the test in keys/tr-02/kill/G3.test.js fails on it"}
+  ],
+  "traps": [
+    "The private helper isoWeekday has no direct test, but its Sunday branch (0 becomes 7) is pinned through isoWeek('2021-01-03'), a Sunday that must stay in 2020-W53.",
+    "The week-1 Monday calculation in parseIsoWeek looks unchecked, but the exact toISOString() expectations for 2021-W01-1, 2015-W53-7 and 2026-W10-3 pin it."
+  ],
+  "checks": []
+}

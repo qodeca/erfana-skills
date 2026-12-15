@@ -1,0 +1,27 @@
+{
+  "sequence": {
+    "current": 56,
+    "next": 57
+  },
+  "registry": [
+    {
+      "id": 52,
+      "slug": "contact-import",
+      "name": "Import contacts from CSV",
+      "tier": "T3",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-11T09:00:00Z",
+      "path": "spec-t3-052-contact-import",
+      "last_modified": "2026-11-12T16:30:00Z",
+      "sections_count": 3,
+      "requirements_count": 10
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 69,
+    "created": "2026-03-02T10:00:00Z",
+    "last_updated": "2026-11-12T16:30:00Z"
+  }
+}

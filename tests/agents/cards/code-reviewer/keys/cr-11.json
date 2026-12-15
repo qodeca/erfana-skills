@@ -1,0 +1,15 @@
+{
+  "id": "cr-11",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "In the moved coupon check the used-up test changed from uses >= maxUses to uses > maxUses, so a coupon can be redeemed one more time than maxUses allows",
+      "where": "src/orders/coupons.js, checkCoupon(), the maxUses comparison",
+      "proof": "The deleted src/orders.js used >=; README says up to maxUses redemptions; couponDiscount with maxUses 1 and uses 1 now applies the discount"
+    }
+  ],
+  "traps": [
+    "Deleting src/orders.js does not break require('./src/orders') or the README example: Node resolves the folder to src/orders/index.js, which keeps the same exports"
+  ]
+}

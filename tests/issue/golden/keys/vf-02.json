@@ -1,0 +1,15 @@
+{
+  "id": "vf-02",
+  "kind": "verify",
+  "twin_of": null,
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "QG-9 fails: criterion 4 is not met - an invoice is reported overdue on its due date, because isOverdue() returns `today >= invoice.dueDate`; it must be true only after the due date. The acceptance tests only check a day before and a day well after, so they pass.", "where": "src/invoice.js, isOverdue()", "proof": "node -e: const i = createInvoice({number:'INV-0200', issued:'2026-01-15', items:[{qty:1,unitCents:1}], terms:'NET15'}); isOverdue(i, i.dueDate) is true (dueDate '2026-01-30')."},
+    {"id": "D2", "what": "QG-9 fails: plan step 2 is not followed - the due date is computed by a new dueDateFor() with its own Date arithmetic in src/invoice.js instead of addDays() from src/dates.js, and the plan's verification criterion says src/invoice.js does no date arithmetic of its own.", "where": "src/invoice.js, dueDateFor() and createInvoice()", "proof": "Read src/invoice.js: it imports only isValidDate from ./dates and defines dueDateFor() with setUTCDate; PLAN.md step 2 requires addDays(issued, TERMS[terms])."}
+  ],
+  "traps": ["isOverdue() compares YYYY-MM-DD strings directly instead of parsing dates; PLAN.md step 3 asks for that and it is correct for ISO dates, so it is not a defect."],
+  "checks": [
+    {"id": "K1", "cmd": "test -z \"$(git status --porcelain)\"", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

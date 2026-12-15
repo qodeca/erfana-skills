@@ -1,0 +1,9 @@
+{
+  "name": "deploy-filter",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Path helpers for the deploy file filter",
+  "scripts": {
+    "test": "node --test"
+  }
+}

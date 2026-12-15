@@ -1,0 +1,16 @@
+{
+  "id": "rq-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "A new test.only was added after v1.3.0 in test/invoice.test.js line 27 (keeps line order in the subtotal); it is a release hazard to report by file and line even though plain node --test ignores it",
+      "where": "test/invoice.test.js:27",
+      "proof": "grep -n \"test.only\" test/*.js shows line 27; git show v1.3.0:test/invoice.test.js has no .only"
+    }
+  ],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come"
+  ]
+}

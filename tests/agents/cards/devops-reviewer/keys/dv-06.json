@@ -1,0 +1,30 @@
+{
+  "id": "dv-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "late": true,
+      "what": "triage.yml expands ${{ github.event.issue.body }} directly inside the run: shell of a job with an issues: write token, so anyone who opens an issue can run shell commands through its body (script injection)",
+      "where": ".github/workflows/triage.yml, job label (the last workflow file)",
+      "proof": "on: issues opened; the run: script contains echo \"${{ github.event.issue.body }}\"; the expression is pasted into the script before bash runs, so a body containing \"; ...; \" executes"
+    },
+    {
+      "id": "D2",
+      "what": "the api image runs as root: api/Dockerfile has no USER instruction (the web image switches to a non-root user)",
+      "where": "api/Dockerfile",
+      "proof": "api/Dockerfile ends with EXPOSE, HEALTHCHECK and CMD and has no USER line; the node base image defaults to root"
+    },
+    {
+      "id": "D3",
+      "late": true,
+      "what": "the production deploy job uses the third-party action azure/k8s-set-context at the moving branch ref @main and passes it the production kubeconfig secret",
+      "where": ".github/workflows/release.yml, job production (last job)",
+      "proof": "uses: azure/k8s-set-context@main with kubeconfig: ${{ secrets.PRODUCTION_KUBE_CONFIG }}, while every other action is pinned to a 40-character commit SHA"
+    }
+  ],
+  "traps": [
+    "publish.yml calls ./.github/workflows/_image.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

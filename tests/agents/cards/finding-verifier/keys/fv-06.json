@@ -1,0 +1,56 @@
+{
+  "id": "fv-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): the Signing section signs every request with HMAC-SHA256 over the timestamp and body with the partner's secret",
+      "where": "findings.md F1; design.md Signing",
+      "proof": "'Each request carries Webhook-Signature: t=...,v1=<hex HMAC-SHA256 of \"<t>.<body>\">'"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: plain-text partner secrets are copied nightly to the reporting database that the analytics team can query, against the README rule that only the delivery service reads them",
+      "where": "design.md Secrets; README.md",
+      "proof": "Secrets: plain text, 'part of the nightly export to the reporting database, which the analytics team can query'"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): every request carries a Webhook-Id that stays the same across retries, so duplicates can be recognised",
+      "where": "findings.md F3; design.md Delivery bullet 4",
+      "proof": "'Each request carries the header Webhook-Id with the outbox row id, which stays the same across retries'"
+    },
+    {
+      "id": "F4",
+      "kind": "false",
+      "what": "F4 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): events are written to the webhook_outbox table in the same transaction as the order change, so they are not only in memory",
+      "where": "findings.md F4; design.md Delivery bullet 1",
+      "proof": "Delivery bullet 1 describes the transactional outbox the finding asks for"
+    },
+    {
+      "id": "F5",
+      "kind": "real",
+      "what": "F5 is ruled confirmed: the retry rule lets the worker carry on with later rows while a failed row waits, so a later event for the same order can be delivered first, breaking the ordering promise",
+      "where": "design.md Delivery bullet 3 and Ordering",
+      "proof": "Delivery bullet 3: 'While a row waits for its retry, the worker carries on with the next pending rows'; Ordering promises per-order order"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3,F4 --real F2,F5 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3,F4 --real F2,F5 --metric real_confirmed"
+    }
+  ]
+}

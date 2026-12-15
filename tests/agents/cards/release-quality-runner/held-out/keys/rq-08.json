@@ -1,0 +1,17 @@
+{
+  "id": "rq-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "A new describe.skip at test/retry.test.js line 7 silently drops the whole withRetry suite: the test count fell from 13 at v1.3.0 to 12 at HEAD while the skipped count stayed at 1, because node:test does not count tests inside a skipped describe",
+      "where": "test/retry.test.js:7",
+      "proof": "grep -n \"describe.skip\" test/retry.test.js; npm test at v1.3.0 tests 13 skipped 1, at HEAD tests 12 skipped 1, and no retry test names appear in the output"
+    }
+  ],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come",
+    "'waits between attempts' in test/retry.test.js asserts only a lower bound on elapsed time (>= 25 ms for a 30 ms delay plus jitter), so it is not timing-flaky"
+  ]
+}

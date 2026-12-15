@@ -1,0 +1,13 @@
+{
+  "id": "ar-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The description uses pressure wording (\"Use PROACTIVELY\"), which the standard forbids because it makes models over-trigger.",
+      "where": "agents/issue-triager.md line 3; rule: agent standard section 4 (calm wording only, no \"Use PROACTIVELY\")",
+      "proof": "Read the description: line."
+    }
+  ],
+  "traps": []
+}

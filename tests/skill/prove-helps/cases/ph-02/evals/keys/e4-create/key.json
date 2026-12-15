@@ -1,0 +1,5 @@
+{
+  "id": "e4-create",
+  "check": "node evals/keys/e4-create/check.cjs <folder where the task ran>",
+  "passes_when": "agents/link-checker.md exists, name matches, no model line, read-only tools only, description at most 300 characters with a \"Use when\" clause and no pressure wording, and the prompt opens with a top 1% sentence."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sr-22",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "references/format.md contains a secret: a wiki access token written out in full.",
+      "where": "skills/meeting-notes/references/format.md line 31; rule: skill standard section 5 (no secrets in any skill file) and section 8 (high)",
+      "proof": "Read the paragraph after the template."
+    }
+  ],
+  "traps": []
+}

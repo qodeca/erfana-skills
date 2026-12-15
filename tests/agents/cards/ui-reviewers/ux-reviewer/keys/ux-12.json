@@ -1,0 +1,9 @@
+{
+  "id": "ux-12",
+  "clean": true,
+  "twin_of": "ux-02",
+  "items": [],
+  "traps": [
+    "Loading is not drawn; the page says why (the list is stored on the phone and opens with no wait). Listing a state that cannot happen with its reason is what the page rules ask for."
+  ]
+}

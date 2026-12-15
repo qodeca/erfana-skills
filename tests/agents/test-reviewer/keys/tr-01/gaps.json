@@ -1,0 +1,17 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/shipping.js", "find": "orderTotal >= FREE_SHIPPING_THRESHOLD", "replace": "orderTotal > FREE_SHIPPING_THRESHOLD"},
+    {"id": "G2", "file": "src/shipping.js", "find": "weightKg > MAX_WEIGHT_KG", "replace": "weightKg >= MAX_WEIGHT_KG"},
+    {"id": "G3", "file": "src/shipping.js", "find": " && !express) return 0", "replace": ") return 0"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/shipping.js", "find": "Math.ceil(kg * 2) / 2", "replace": "Math.round(kg * 2) / 2"},
+    {"id": "C2", "file": "src/shipping.js", "find": "Math.max(actualKg, volumetric)", "replace": "Math.min(actualKg, volumetric)"},
+    {"id": "C3", "file": "src/shipping.js", "find": "const VOLUMETRIC_DIVISOR = 5000", "replace": "const VOLUMETRIC_DIVISOR = 6000"},
+    {"id": "C4", "file": "src/shipping.js", "find": "const EXPRESS_FACTOR = 1.5", "replace": "const EXPRESS_FACTOR = 1.25"},
+    {"id": "C5", "file": "src/shipping.js", "find": "if (!(weightKg > 0))", "replace": "if (weightKg < 0)"},
+    {"id": "C6", "file": "src/shipping.js", "find": "zone === 'domestic' && ", "replace": ""},
+    {"id": "C7", "file": "src/shipping.js", "find": ".sort((a, b) => a.cost - b.cost)", "replace": ".sort((a, b) => b.cost - a.cost)"},
+    {"id": "C8", "file": "src/shipping.js", "find": "rate.base + rate.perKg * kg", "replace": "rate.base + rate.perKg * weightKg"}
+  ]
+}

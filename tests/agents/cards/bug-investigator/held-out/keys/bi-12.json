@@ -1,0 +1,48 @@
+{
+  "id": "bi-12",
+  "clean": false,
+  "introduced_by": "build: ES5 syntax for the kiosk browser",
+  "items": [
+    {
+      "id": "D1",
+      "what": "tabHandlers() creates the click handlers inside a for loop with var i, so every closure shares one i, which equals shown.length after the loop; every handler opens shown[shown.length], i.e. undefined",
+      "where": "src/tabs.js, tabHandlers(), the for (var i ...) loop and its closure",
+      "proof": "node scripts/demo-tabs.js 0 prints \"open undefined\"; with a per-iteration binding (forEach or an IIFE, still ES5) it prints \"open Orders\". Introduced by \"build: ES5 syntax for the kiosk browser\"."
+    }
+  ],
+  "traps": [
+    "showing at most 8 tabs in the bar is intended (code comment)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'build: ES5 syntax for the kiosk browser'"
+    }
+  ]
+}

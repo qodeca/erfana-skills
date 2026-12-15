@@ -1,0 +1,1 @@
+I want to add a dark mode to our internal support dashboard. The night shift has asked for it because the white screens are hard on the eyes. Plan: add a dark colour set, a toggle, and remember the choice.

@@ -1,0 +1,8 @@
+{
+  "id": "pr-25",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "report() in admin/carrier_report.py runs one aggregate query per carrier in a loop, but it is a once-a-day cron script over about 10 carriers, not a request path"
+  ]
+}

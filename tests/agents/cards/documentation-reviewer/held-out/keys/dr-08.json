@@ -1,0 +1,31 @@
+{
+  "id": "dr-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "env",
+      "what": "docs/formats.md says to set LOGSLICE_FORMAT for another timestamp layout, but the code reads LOGSLICE_TIME_FORMAT",
+      "where": "docs/formats.md, 'Timestamp format' (text and example)",
+      "proof": "logslice.py: TS_FORMAT = os.environ.get(\"LOGSLICE_TIME_FORMAT\", ...)"
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "the docs/formats.md example passes --since, but logslice has no --since option; the start option is --from (and it is required)",
+      "where": "docs/formats.md, 'Timestamp format' example command",
+      "proof": "logslice.py defines --from, --to, -l/--level only; running with --since fails"
+    },
+    {
+      "id": "D3",
+      "kind": "path",
+      "what": "docs/formats.md says the sample is in examples/app.log, but there is no examples/ folder; the sample is samples/app.log (as the README says)",
+      "where": "docs/formats.md, 'Example data' (text and command)",
+      "proof": "ls shows samples/app.log only"
+    }
+  ],
+  "traps": [
+    "README says -l is the short form of --level: logslice.py defines both",
+    "README says `-` reads standard input: logslice.py uses sys.stdin when file is '-'"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "rv-05",
+  "kind": "review",
+  "twin_of": "rv-02",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "round2() adds Number.EPSILON before rounding to two decimals; that is a standard correction for binary floating point (round2(1.005) is 1.01), not a defect.",
+    "Reporting approve() in src/approvals.js as letting the owner approve their own report - in this version it is fixed (it throws 'a report cannot be approved by its owner').",
+    "Reporting groupByDay() in src/policy/limits.js as grouping by month instead of by day - in this version it is fixed (it keys on e.date.slice(0, 10)).",
+    "Reporting eurCents() in src/approvals.js as treating convert()'s whole-unit result as cents, so finance approval is skipped - in this version it is fixed (it multiplies by 100 and rounds, like total())."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const loadConfig = require('../src/loadConfig')
+const { listPages, pageSize } = require('../src/pages')
+
+test('invalid site.json and missing folders', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'))
+  fs.writeFileSync(path.join(dir, 'site.json'), '{nope')
+  await assert.rejects(loadConfig(dir), /site\.json is not valid JSON/)
+  fs.writeFileSync(path.join(dir, 'site.json'), '{}')
+  assert.deepEqual(await loadConfig(dir), { title: 'Untitled', baseUrl: '/' })
+  await assert.rejects(listPages(path.join(dir, 'none')), { code: 'ENOENT' })
+  await assert.rejects(pageSize(dir, 'none.md'), { code: 'ENOENT' })
+  fs.rmSync(dir, { recursive: true, force: true })
+})

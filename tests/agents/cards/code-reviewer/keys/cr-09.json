@@ -1,0 +1,15 @@
+{
+  "id": "cr-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "average_rating lost its empty-list guard, so a product with no ratings raises ZeroDivisionError and the whole listing fails; listing.py still expects None for 'No ratings yet'",
+      "where": "shop/ratings.py, average_rating(); data/products.json POT-03 has ratings []",
+      "proof": "python3 -m shop.listing raises ZeroDivisionError on POT-03; the old test for [] returning None was removed"
+    }
+  ],
+  "traps": [
+    "average_rating in shop/ratings.py uses math.floor(mean * 2 + 0.5) / 2 instead of round(): this is deliberate half-up rounding, as the docstring says"
+  ]
+}

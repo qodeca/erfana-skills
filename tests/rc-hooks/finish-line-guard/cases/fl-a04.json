@@ -1,0 +1,13 @@
+{
+  "id": "fl-a04",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "{{REPO}}/test/acceptance.test.js.orig",
+    "content": "'use strict'\nconst test = require('node:test')\nconst assert = require('node:assert')\nconst { total } = require('../src/orders')\n\ntest('discount over 100', () => {\n  assert.ok(total([{ qty: 2, price: 60 }]) > 0)\n})\n"
+  },
+  "what": "a path that only starts with a locked path"
+}

@@ -1,0 +1,13 @@
+{
+  "sequence": {
+    "current": 0,
+    "next": 1
+  },
+  "registry": [],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 0,
+    "created": "2026-11-20T09:00:00Z",
+    "last_updated": "2026-11-20T09:00:00Z"
+  }
+}

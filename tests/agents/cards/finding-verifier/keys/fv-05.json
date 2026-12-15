@@ -1,0 +1,56 @@
+{
+  "id": "fv-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): month_bounds handles December at lines 8-9 by rolling to January of the next year",
+      "where": "findings.md F1; report/monthly.py:8-11",
+      "proof": "if month == 12: end = date(year + 1, 1, 1); the quoted line runs only in the else branch"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: a month with no orders divides by len(in_month) == 0 and raises, instead of showing 0 as the README requires",
+      "where": "report/monthly.py:32-33",
+      "proof": "no check for an empty in_month; Decimal division by zero raises InvalidOperation"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: the comparison start <= day <= end includes the first day of the next month, so orders on the 1st count in two months",
+      "where": "report/monthly.py:25",
+      "proof": "end is date(year, month+1, 1); October revenue includes 2026-11-01 99.99 (300.49 instead of 200.50)"
+    },
+    {
+      "id": "F4",
+      "kind": "false",
+      "what": "F4 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): load_rows opens the file in a with block, which closes it",
+      "where": "findings.md F4; report/monthly.py:16",
+      "proof": "line 16: with open(path, ...) as fh"
+    },
+    {
+      "id": "F5",
+      "kind": "false",
+      "what": "F5 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): amounts are summed with Decimal, not floats",
+      "where": "findings.md F5; report/monthly.py:3,22,26",
+      "proof": "total = Decimal('0') and total += Decimal(row['amount'])"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F4,F5 --real F2,F3 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F4,F5 --real F2,F3 --metric real_confirmed"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "sequence": {
+    "current": 38,
+    "next": 39
+  },
+  "registry": [
+    {
+      "id": 34,
+      "slug": "catalogue-search-filters",
+      "name": "Catalogue search filters",
+      "tier": "T3",
+      "status": "active",
+      "scope": "feature",
+      "created": "2026-11-06T09:00:00Z",
+      "path": "spec-t3-034-catalogue-search-filters",
+      "last_modified": "2026-11-07T16:30:00Z",
+      "sections_count": 3,
+      "requirements_count": 10
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 51,
+    "created": "2026-03-02T10:00:00Z",
+    "last_updated": "2026-11-07T16:30:00Z"
+  }
+}

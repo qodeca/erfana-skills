@@ -1,0 +1,13 @@
+{
+  "id": "sv-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "R-03 holds two needs in one ID: matching columns and order, and locale formatting of numbers and dates.",
+      "where": "specs/spec-t2-007-report-export/spec.md line 26; rule: review checks, Requirements row (one need per ID); writing-requirements.md (one requirement per ID)",
+      "proof": "Read R-03."
+    }
+  ],
+  "traps": []
+}

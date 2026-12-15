@@ -1,0 +1,8 @@
+{
+  "id": "cr-23",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "Deleting src/orders.js does not break require('./src/orders') or the README example: Node resolves the folder to src/orders/index.js, which keeps the same exports"
+  ]
+}

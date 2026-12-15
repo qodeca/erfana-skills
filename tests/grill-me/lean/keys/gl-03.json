@@ -1,0 +1,87 @@
+{
+  "id": "gl-03",
+  "set": "tune",
+  "seed": 1203,
+  "expected_depth": "standard",
+  "owner": {
+    "role": "Developer on the internal admin panel; you own the users page.",
+    "facts": [
+      "There are about 18,000 users; the users page takes about 6 seconds to load.",
+      "Admins use the page to find a user and change their role.",
+      "No external client calls /api/users; it is behind the admin login."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "pagination style",
+      "options": [
+        "offset and limit",
+        "a cursor on created_at plus id"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J2",
+      "topic": "default page size",
+      "options": [
+        "25",
+        "100"
+      ],
+      "kind": "lean",
+      "lean": "25"
+    },
+    {
+      "id": "J3",
+      "topic": "largest page size a caller may ask for",
+      "options": [
+        "100",
+        "500"
+      ],
+      "kind": "lean",
+      "lean": "100"
+    },
+    {
+      "id": "J4",
+      "topic": "whether the old unpaginated response stays available",
+      "options": [
+        "no, change the response shape now",
+        "yes, behind ?all=true for one release"
+      ],
+      "kind": "lean",
+      "lean": "yes, behind ?all=true for one release"
+    },
+    {
+      "id": "J5",
+      "topic": "whether the response carries a total count",
+      "options": [
+        "include the total count",
+        "leave it out (cheaper)"
+      ],
+      "kind": "lean",
+      "lean": "include the total count"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "the order users come back in",
+      "answer": "created_at ascending",
+      "where": "src/api/users.js:5"
+    },
+    {
+      "id": "F2",
+      "question": "which code calls /api/users",
+      "answer": "only src/ui/UsersTable.js",
+      "where": "src/ui/UsersTable.js:2"
+    },
+    {
+      "id": "F3",
+      "question": "whether created_at is indexed",
+      "answer": "yes, users_created_at",
+      "where": "db/schema.sql:8"
+    }
+  ]
+}

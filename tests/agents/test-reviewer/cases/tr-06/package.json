@@ -1,0 +1,5 @@
+{
+  "name": "cart-pricing",
+  "version": "3.2.0",
+  "scripts": { "test": "node --test" }
+}

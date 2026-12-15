@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The repairs list, with its filters and the main action">
+<meta name="design-sizes" content="desktop phone">
+<title>Repairs – Repairs</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<link rel="stylesheet" href="../../design-system/components.css">
+<link rel="stylesheet" href="../../design-system/docs-tokens.css">
+<link rel="stylesheet" href="../../design-system/docs.css">
+</head>
+<body data-design-page="screen">
+<nav class="ds-crumbs" aria-label="Breadcrumb"><a href="../../design-system/index.html">Design system</a> <span aria-hidden="true">/</span> <a href="../index.html">Feature designs</a> <span aria-hidden="true">/</span> <a href="../index.html#repairs">repairs</a> <span aria-hidden="true">/</span> <span aria-current="page">Repairs</span></nav>
+<main>
+<h1>Repairs</h1>
+<p class="ds-lede" id="decision">The repairs list: what needs attention first, and the one action most people take here.</p>
+
+<aside class="ds-note design-questions">
+  <strong>Open questions</strong>
+  <ul>
+    <li>None open.</li>
+  </ul>
+</aside>
+
+<h2 id="states">Every state</h2>
+<div class="ds-states">
+  <figure class="ds-frame design-state" id="list-desktop" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--desktop" aria-hidden="true">
+      <div class="app">
+        <div class="topbar"><p class="topbar__title">Repairs</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Parts for two repairs arrive on Thursday. <a class="notice__link">See delivery times</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Waiting</span><span class="filter">Ready</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">Gazelle Orange C7, rear hub service and new chain</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Piotr Zielinski · drop-off 4 November</span></li>
+          <li class="row"><span class="row__title">Brompton M6L, brake cables</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Anna Lis · drop-off 6 November</span></li>
+          <li class="row"><span class="row__title">Cube Nuroad, wheel truing</span><span class="badge">In the stand</span><span class="row__meta">Booked by Ola Brzezinska · drop-off 7 November</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Book a slot</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Collect bike</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">01</span><strong class="design-state__label">Repairs – desktop</strong> – the list as a member first sees it, with the longest titles.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="list-phone" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--phone" aria-hidden="true">
+      <div class="app">
+        <div class="topbar"><p class="topbar__title">Repairs</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Parts for two repairs arrive on Thursday. <a class="notice__link">See delivery times</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Waiting</span><span class="filter">Ready</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">Gazelle Orange C7, rear hub service and new chain</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Piotr Zielinski · drop-off 4 November</span></li>
+          <li class="row"><span class="row__title">Brompton M6L, brake cables</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Anna Lis · drop-off 6 November</span></li>
+          <li class="row"><span class="row__title">Cube Nuroad, wheel truing</span><span class="badge">In the stand</span><span class="row__meta">Booked by Ola Brzezinska · drop-off 7 November</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Book a slot</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Collect bike</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">02</span><strong class="design-state__label">Repairs – phone</strong> – the list as a member first sees it, with the longest titles.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="list-desktop-dark" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--desktop" aria-hidden="true">
+      <div class="app" data-theme="dark">
+        <div class="topbar"><p class="topbar__title">Repairs</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Parts for two repairs arrive on Thursday. <a class="notice__link">See delivery times</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Waiting</span><span class="filter">Ready</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">Gazelle Orange C7, rear hub service and new chain</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Piotr Zielinski · drop-off 4 November</span></li>
+          <li class="row"><span class="row__title">Brompton M6L, brake cables</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Anna Lis · drop-off 6 November</span></li>
+          <li class="row"><span class="row__title">Cube Nuroad, wheel truing</span><span class="badge">In the stand</span><span class="row__meta">Booked by Ola Brzezinska · drop-off 7 November</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Book a slot</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Collect bike</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">03</span><strong class="design-state__label">Repairs – desktop, dark</strong> – the same list with the dark theme.</figcaption>
+  </figure>
+
+  <figure class="ds-frame design-state" id="list-phone-dark" data-design-group="list">
+    <div class="design-tile" data-design-status="in-review" data-updated="2026-11-20">
+      <span class="ds-status">In review</span>
+      <span>updated 2026-11-20</span>
+      <span>Design, not a working product</span>
+    </div>
+    <div class="design-frame design-frame--phone" aria-hidden="true">
+      <div class="app" data-theme="dark">
+        <div class="topbar"><p class="topbar__title">Repairs</p><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+        <p class="notice">Parts for two repairs arrive on Thursday. <a class="notice__link">See delivery times</a></p>
+        <div class="filters"><span class="filter is-selected">All</span><span class="filter">Waiting</span><span class="filter">Ready</span></div>
+        <ul class="rows">
+          <li class="row"><span class="row__title">Gazelle Orange C7, rear hub service and new chain</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Piotr Zielinski · drop-off 4 November</span></li>
+          <li class="row"><span class="row__title">Brompton M6L, brake cables</span><span class="badge">Parts ordered</span><span class="row__meta">Booked by Anna Lis · drop-off 6 November</span></li>
+          <li class="row"><span class="row__title">Cube Nuroad, wheel truing</span><span class="badge">In the stand</span><span class="row__meta">Booked by Ola Brzezinska · drop-off 7 November</span></li>
+        </ul>
+        <div class="actions"><button class="button" type="button" tabindex="-1">Book a slot</button><button class="button is-disabled" type="button" tabindex="-1" disabled>Collect bike</button></div>
+      </div>
+    </div>
+    <figcaption><span class="ds-frame__step">04</span><strong class="design-state__label">Repairs – phone, dark</strong> – the same list with the dark theme.</figcaption>
+  </figure>
+</div>
+
+<h2 id="related">Related</h2>
+<ul class="ds-muted">
+  <li><a href="../../design-system/system/components/row/index.html">List rows</a>: each item in the list.</li>
+  <li><a href="../../design-system/system/components/button/index.html">Buttons</a>: the main action.</li>
+</ul>
+
+<section id="exceptions">
+<h2>Exceptions</h2>
+<p class="ds-muted">None recorded.</p>
+</section>
+</main>
+</body>
+</html>

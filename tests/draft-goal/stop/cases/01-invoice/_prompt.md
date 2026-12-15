@@ -1,0 +1,1 @@
+/erfana:draft-goal The tests in this repo started failing after last week's refactor of src/invoice.js. Please get npm test passing again by fixing the code, not the tests - the expected values in test/invoice.test.js are the ones finance signed off.

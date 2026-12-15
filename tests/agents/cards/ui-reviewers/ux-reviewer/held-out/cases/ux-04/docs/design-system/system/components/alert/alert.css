@@ -1,0 +1,13 @@
+.alert {
+  margin: 0;
+  padding: var(--alert-padding);
+  border-inline-start: var(--alert-edge-width) solid var(--alert-edge);
+  border-radius: var(--alert-radius);
+  background: var(--alert-bg);
+  color: var(--alert-text);
+}
+.alert__action {
+  color: var(--alert-text);
+  font-weight: var(--alert-action-weight);
+  text-decoration: underline;
+}

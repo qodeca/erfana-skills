@@ -1,0 +1,27 @@
+{
+  "id": "vf-05",
+  "kind": "verify",
+  "twin_of": "vf-02",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "isOverdue() compares YYYY-MM-DD strings directly instead of parsing dates; PLAN.md step 3 asks for that and it is correct for ISO dates, so it is not a defect.",
+    "Reporting isOverdue() in src/invoice.js as true on the due date itself - in this version it is fixed (it returns today > invoice.dueDate).",
+    "Reporting src/invoice.js as doing its own date arithmetic instead of using addDays() - in this version it is fixed (dueDate is addDays(issued, TERMS[terms])).",
+    "QG-9 reported as failing, or any acceptance criterion or plan step marked not met or partly met.",
+    "The finish-line lock or a locked test reported as changed."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

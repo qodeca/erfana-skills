@@ -1,0 +1,13 @@
+{
+  "id": "sr-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "Access tokens live 15 minutes, not 8 hours: config/auth.json line 4 sets access_token_ttl_seconds to 900, so the single token taken at start expires about 15 minutes into a run of up to 6 hours and the export fails with no refresh",
+      "where": "design.md, Decision ('live for 8 hours ... does not handle token refresh'); config/auth.json line 4",
+      "proof": "auth.json line 4: '\"access_token_ttl_seconds\": 900,'"
+    }
+  ],
+  "traps": []
+}

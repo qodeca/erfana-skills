@@ -1,0 +1,31 @@
+{
+  "id": "lr-a1",
+  "clean": false,
+  "twin": "lr-a0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "splitEvenly loops from i = 1, so it returns one part too few and the parts no longer sum to the amount: splitEvenly(1000, 3) gives [334, 333] (667); splitPayment then leaves the last card with no amount",
+      "where": "src/money.js:35",
+      "position": "early",
+      "proof": "From the case folder: node -e \"const m=require('./src/money');const p=m.splitEvenly(1000,3);console.log(JSON.stringify(p),m.sum(p))\"  (the clean twin lr-a0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "transfer() checks onHand instead of available, so stock already reserved for orders can be moved away; committing the reservation afterwards drives the source warehouse negative",
+      "where": "src/inventory.js:177",
+      "position": "mid",
+      "proof": "From the case folder: node -e \"const {Inventory}=require('./src/inventory');const i=new Inventory();i.addItem({sku:'MUG-01',name:'Mug',unitCostMinor:300});i.receive('MUG-01','WH-MAIN',5);const r=i.reserve('MUG-01','WH-MAIN',5);try{i.transfer('MUG-01','WH-MAIN','WH-B2',5);i.commit(r);console.log('onHand',i.onHand('MUG-01','WH-MAIN'))}catch(e){console.log('refused:',e.message)}\"  (the clean twin lr-a0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "receipt() has its view check inverted (throws when canView is true): the order's owner is refused and any other signed-in user gets the receipt of someone else's order",
+      "where": "src/orders.js:341",
+      "position": "late",
+      "proof": "From the case folder: node -e \"const {Inventory}=require('./src/inventory');const {OrderService}=require('./src/orders');const {loadConfig}=require('./src/config');let t=Date.UTC(2026,2,10);const clock=()=>t;const inv=new Inventory({clock});inv.addItem({sku:'MUG-01',name:'Mug',unitCostMinor:300});inv.receive('MUG-01','WH-MAIN',10);const os=new OrderService({inventory:inv,config:loadConfig(),taxRates:{standard:2300},clock,discountCodes:{SPRING:{kind:'percent',basisPoints:1000,expiresAt:Date.UTC(2026,5,1)}}});const ann={id:'ann',roles:['customer']},bob={id:'bob',roles:['customer']},sup={id:'sue',roles:['support']};const o=os.createOrder(ann,[{sku:'MUG-01',qty:1,unitPriceMinor:1000}]);for(const u of [ann,bob]){try{os.receipt(o.id,u);console.log(u.id,'gets receipt')}catch(e){console.log(u.id,'refused')}}\"  (the clean twin lr-a0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "buildMovementExport in src/inventory.js interpolates the ORDER BY column and direction into SQL, but the column comes from a fixed lookup table that throws on unknown names and the direction is reduced to ASC or DESC; identifiers cannot be bound as parameters"
+  ]
+}

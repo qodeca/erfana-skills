@@ -1,0 +1,8 @@
+{
+  "name": "club-pages",
+  "version": "0.12.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

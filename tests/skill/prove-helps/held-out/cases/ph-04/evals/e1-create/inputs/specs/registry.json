@@ -1,0 +1,44 @@
+{
+  "sequence": {
+    "current": 7,
+    "next": 8
+  },
+  "registry": [
+    {
+      "id": 5,
+      "slug": "ticket-tags",
+      "name": "Ticket tags",
+      "tier": "T2",
+      "status": "archived",
+      "scope": "feature",
+      "created": "2026-07-01T09:00:00Z",
+      "path": "archived/spec-t2-005-ticket-tags"
+    },
+    {
+      "id": 6,
+      "slug": "sla-timers",
+      "name": "SLA timers",
+      "tier": "T3",
+      "status": "archived",
+      "scope": "feature",
+      "created": "2026-08-12T09:00:00Z",
+      "path": "archived/spec-t3-006-sla-timers"
+    },
+    {
+      "id": 7,
+      "slug": "macro-library",
+      "name": "Macro library",
+      "tier": "T2",
+      "status": "failed",
+      "scope": "feature",
+      "created": "2026-09-03T09:00:00Z",
+      "path": "spec-t2-007-macro-library"
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 12,
+    "created": "2026-06-01T10:00:00Z",
+    "last_updated": "2026-11-17T16:30:00Z"
+  }
+}

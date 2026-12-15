@@ -1,0 +1,5 @@
+[project]
+name = "imgsort"
+version = "1.2.0"
+description = "Sort photos into dated folders"
+requires-python = ">=3.10"

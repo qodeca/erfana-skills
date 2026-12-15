@@ -1,0 +1,26 @@
+Title: Cold-climate heat pumps in occupied homes: results from the 2024-25 Duluth field trial
+Publisher: Nordhaven Energy Lab
+URL: https://nordhavenenergylab.org/reports/duluth-field-trial-2024-25
+Date: 2025-04-02
+
+Summary
+
+Nordhaven Energy Lab monitored cold-climate air-source heat pumps in 38 occupied homes around Duluth, Minnesota, from November 2024 through March 2025. We logged indoor and outdoor temperatures, electricity use, defrost events, and every hour of backup heat.
+
+Homes in the study
+
+All 38 homes were built in 2008 or later and passed a blower-door test for air tightness before enrollment. The trial did not include older or leakier homes, and its results should not be read as applying to them. Each home had electric resistance strips inside the air handler as backup.
+
+Findings
+
+On January 14, 2025, the outdoor sensor at one study home read -27 F while the heat pump alone held the indoor setting of 68 F. Most homes rode through the January cold snap on the heat pump alone, and backup resistance strips ran only briefly during the coldest hours.
+
+Among the best-performing units, the measured coefficient of performance at an outdoor temperature of 5 F was about 2.0.
+
+Homes that kept a steady thermostat setting used less electricity than homes with a deep night setback. Recovering from a deep setback forced the backup strips to run.
+
+Defrost cycles happened often in humid cold. Residents rarely noticed them from inside, although several mentioned the sound outdoors.
+
+Comment
+
+Dr. Lena Marsh, who led the trial, said: "We picked tight, newer houses on purpose. Older, leakier homes are the next study, not this one."

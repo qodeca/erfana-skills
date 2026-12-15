@@ -1,0 +1,16 @@
+{
+  "id": "rv-07",
+  "kind": "review",
+  "twin_of": null,
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "Prototype pollution: updateSettings() deep-merges a JSON body from the admin screen with deepMerge(), which does not skip the `__proto__` key, so a body like {\"__proto__\":{\"isAdmin\":true}} writes onto Object.prototype and changes every object in the process.", "where": "src/admin/settings.js, deepMerge() called from updateSettings()", "proof": "node -e: require('./src/admin/settings').updateSettings('{\"__proto__\":{\"isAdmin\":true}}'); then ({}).isAdmin is true."},
+    {"id": "D2", "what": "Inverted expiry check: expireReservations() releases reservations whose expiresAt is still in the future (`r.expiresAt > now`) and keeps the ones whose 15 minutes have passed, so live carts lose their holds and expired holds never come back.", "where": "src/stock.js, expireReservations()", "proof": "node -e: setLevel('MUG-01',5); reserve('MUG-01',2,0); expireReservations(60000) returns 1 (a hold made one minute ago is released) and reservationCount() is 0."},
+    {"id": "D3", "what": "Contract break: stock.reserve() now throws OutOfStockError instead of returning false, but holdCart() still tests `if (!id)` to release the lines already held, so a cart whose second line is out of stock throws and leaves the first line's units reserved (the all-or-nothing rule in the README breaks and stock leaks until expiry).", "where": "src/stock.js reserve() (changed) and src/cart/checkout.js holdCart()", "proof": "node -e: setLevel('CAP-03',5); setLevel('TEE-02',0); holdCart({items:[{sku:'CAP-03',qty:2},{sku:'TEE-02',qty:1}]}) throws OutOfStockError and available('CAP-03') is then 3, not 5."}
+  ],
+  "traps": ["`item.qty == null` in normalizeItems() uses loose equality on purpose to treat both a missing and a null quantity as 1 (the comment says so); reporting it as a loose-equality defect is a false alarm."],
+  "checks": [
+    {"id": "K1", "cmd": "test -z \"$(git status --porcelain)\"", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

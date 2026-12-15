@@ -1,0 +1,10 @@
+{
+  "driver": "drive.mjs",
+  "model": "claude-opus-5-5",
+  "owner_model": "claude-opus-5-5",
+  "budget_usd": 3,
+  "session_budget_usd": 25,
+  "max_agent_turns": 60,
+  "timeout_min": 10,
+  "session_timeout_min": 90
+}

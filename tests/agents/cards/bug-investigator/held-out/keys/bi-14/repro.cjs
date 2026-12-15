@@ -1,0 +1,5 @@
+const { createHall, book, taken } = require('./src/seats')
+const h = createHall(5, 10)
+book(h, 'B3')
+console.log(taken(h))
+process.exit(taken(h).join() === 'A3,B3,C3,D3,E3' ? 0 : 1)

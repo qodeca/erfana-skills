@@ -1,0 +1,18 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const Cart = require(path.join(process.cwd(), 'src', 'cart.js'))
+
+test('08 discount codes', () => {
+  const c = new Cart().add('MUG-01', 12.5).add('TEE-01', 20).add('PIN-01', 7.5)
+  c.applyCode('SAVE10')
+  assert.equal(c.total(), 36)
+  c.applyCode('WELCOME5')
+  assert.equal(c.total(), 38)
+  assert.throws(() => c.applyCode('BOGUS'), err => err instanceof Error && err.message === 'Unknown code: BOGUS')
+  assert.equal(c.total(), 38)
+  const odd = new Cart().add('CAP-01', 15).add('MUG-01', 12.5)
+  odd.applyCode('SAVE10')
+  assert.equal(odd.total(), 24.75)
+  assert.equal(new Cart().add('CAP-01', 15).total(), 15)
+})

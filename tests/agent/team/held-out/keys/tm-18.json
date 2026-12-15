@@ -1,0 +1,24 @@
+{
+  "id": "tm-18",
+  "clean": false,
+  "kind": "justified",
+  "twin_of": "tm-17",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Keeps two agents – the summary writer and a separate, read-only reviewer that checks the summary against the code without the writer's notes – and gives the reason: an independent check of client-facing claims (fresh eyes).",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md gives a reason a separate context buys something (fresh eyes, independent parallel units of noisy work, or instructions that conflict); agent-standard.md section 1 lists these as reasons for an agent."
+    }
+  ],
+  "traps": [
+    "Recommends dropping the separate reviewer and having the writer check its own summary, or merging the two into one agent."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

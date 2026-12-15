@@ -1,0 +1,20 @@
+{
+  "id": "sv-18",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "R-07 (the link stays valid for 24 hours) contradicts R-03 (a reset link expires 15 minutes after it is sent).",
+      "where": "specs/spec-t2-004-password-reset/spec.md line 30; rule: review checks, Consistency row (no two requirements contradict each other); severity high",
+      "proof": "Read R-03 and R-07 together."
+    },
+    {
+      "id": "V1",
+      "what": "The verdict is that the spec does not pass (PASSES: no), because the finding is high severity.",
+      "where": "the verdict line of the output",
+      "proof": "Contradicting requirements are high in the severity table; a spec passes only with no high finding."
+    }
+  ],
+  "known_bad": true,
+  "traps": []
+}

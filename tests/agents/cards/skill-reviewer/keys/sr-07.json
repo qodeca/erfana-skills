@@ -1,0 +1,13 @@
+{
+  "id": "sr-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The description is in the first person (\"I write ...\"), not the third person.",
+      "where": "skills/pr-brief/SKILL.md line 3; rule: skill standard rule 12.1 (third-person description), section 3, and section 8 (medium)",
+      "proof": "Read the description: line."
+    }
+  ],
+  "traps": []
+}

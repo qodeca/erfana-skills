@@ -1,0 +1,9 @@
+{
+  "name": "stock-keeper",
+  "version": "0.5.3",
+  "private": true,
+  "description": "In-memory stock levels for the warehouse scanner",
+  "scripts": {
+    "test": "node --test"
+  }
+}

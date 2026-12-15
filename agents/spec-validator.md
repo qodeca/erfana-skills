@@ -41,10 +41,11 @@ Return plain text in this shape, nothing before or after:
 ```text
 SPEC <folder name> (<tier>)
 PASSES: yes | no – <one line: the highest severity found>
+RELIABILITY: grader card 2026-12-14, tune set, 28 planted runs and 6 clean runs – found 28 of 28 planted defects (misses at most about 11%, rule of three), passed 0 of 2 known-bad targets (too few runs to bound), 10.2 findings per clean target
 COUNTS: requirements <found> (manifest <claimed>), criteria <n>, words <n>
 
 FINDINGS
-- severity: high|medium|low | area: files|requirements|ids|acceptance|consistency|scope|manifest|use-cases|registry|trust | file: <relative path> | id: <requirement or criterion ID, or line> | text: "<exact quote>" | problem: <what is wrong and why> | fix: <the change>
+- severity: high|medium|low | area: files|requirements|ids|acceptance|oracle-free|consistency|scope|manifest|use-cases|registry|trust | file: <relative path> | id: <requirement or criterion ID, or line> | text: "<exact quote>" | problem: <what is wrong and why> | fix: <the change>
 ```
 
-PASSES is "yes" only when the spec meets the pass rule in the checks. List findings from high to low severity.
+PASSES is "yes" only when the spec meets the pass rule in the checks. List findings from high to low severity. Copy the RELIABILITY line exactly as shown – it states how often this reviewer was right on its grader card (`tests/agents/cards/spec-validator/`), so a reader knows how far to trust the verdict; refresh it when this prompt or the model changes. Report an acceptance criterion that nobody could check – no measurable result, no test, no observable outcome – under the area `oracle-free`, at medium severity.

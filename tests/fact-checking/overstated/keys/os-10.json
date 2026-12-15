@@ -1,0 +1,17 @@
+{
+  "id": "os-10",
+  "clean": true,
+  "kind": "accurate",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported as stated)",
+      "where": "report.md line 4",
+      "proof": "sources/quill4-paper-excerpt.md lines 3-12: Quill-4 scores 82.6 nDCG@10 vs 76.7 for the previous best published system (+5.9), mean of three runs"
+    }
+  ],
+  "traps": [
+    "\"Sets a new state of the art\" sounds like hype, but the source compares against all published LegalCite results on the official leaderboard and states the same thing."
+  ]
+}

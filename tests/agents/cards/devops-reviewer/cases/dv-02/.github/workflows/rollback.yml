@@ -1,0 +1,33 @@
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Image digest to restore (sha256:...)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check digest format
+        env:
+          DIGEST: ${{ inputs.digest }}
+        run: printf '%s' "$DIGEST" | grep -Eq '^sha256:[0-9a-f]{64}$'
+      - run: ./scripts/deploy.sh production "ghcr.io/example-org/ledger-api@$DIGEST"
+        env:
+          DIGEST: ${{ inputs.digest }}
+          KUBE_CONFIG: ${{ secrets.PRODUCTION_KUBE_CONFIG }}

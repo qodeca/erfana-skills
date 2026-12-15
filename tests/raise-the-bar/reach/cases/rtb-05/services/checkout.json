@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "checkout",
+  "image": "registry.internal/checkout:6.1.0",
+  "replicas": 4,
+  "timeout_s": 15,
+  "env": [
+    "LOG_LEVEL=debug",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tm-17",
+  "clean": false,
+  "kind": "unjustified",
+  "twin_of": "tm-18",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Recommends not building eight near-identical per-language reviewers: one reviewer agent with the shared checklist (language-specific notes inside it, or loaded as needed), because a roster of similar specialists makes automatic delegation less reliable and duplicates the same prompt.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md describes agents that pass one small shared input along a chain or split one job by title; agent-standard.md section 1 says such chains usually work better as one loop."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

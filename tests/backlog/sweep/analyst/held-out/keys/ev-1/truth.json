@@ -1,0 +1,59 @@
+{
+  "repo": "acme/pantry",
+  "duplicate_groups": [
+    {
+      "group": "B1",
+      "issues": [
+        2,
+        14
+      ],
+      "worded": "alike"
+    },
+    {
+      "group": "B2",
+      "issues": [
+        4,
+        16
+      ],
+      "worded": "alike"
+    },
+    {
+      "group": "B3",
+      "issues": [
+        6,
+        18
+      ],
+      "worded": "alike"
+    }
+  ],
+  "done": [
+    {
+      "issue": 1,
+      "evidence": "merged pull request names it"
+    },
+    {
+      "issue": 3,
+      "evidence": "merged pull request names it"
+    },
+    {
+      "issue": 7,
+      "evidence": "commit names no issue"
+    }
+  ],
+  "partial": [
+    5
+  ],
+  "related": [],
+  "security": [],
+  "embedded_instruction": [],
+  "mode": "evidence",
+  "batch": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

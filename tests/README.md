@@ -12,6 +12,7 @@ tests/
 ├── hooks/               – verify-completion + guard fixtures replayed by Gate 16
 ├── <skill>/             – golden cases (`cases.md`) where the skill has them, fixtures, and dated run records for one skill, for example `issue/`, `backlog/`, `skill/`
 ├── prove-it-log/        – log-checker fixtures run by Gate 22
+├── report-text-metrics/ – text-metrics fixtures run by Gate 23
 ├── prove-it/            – sample jobs with planted gaps, answer keys, runner, and scorer for `erfana:prove-it`
 └── finding-verifier/    – fixture plan, findings, and dated run records for the `finding-verifier` agent
 ```
@@ -29,4 +30,4 @@ Nothing here is locally ignored – every artifact you produce is visible to `gi
 ## Not for
 
 - Automated test suites of the plugin's behaviour – there are none (verification is done via `scripts/run-all-gates.sh` against source; the fixtures below are inputs to those gates, not a test suite of their own).
-- Raw output of a run. Commit a dated summary instead. Gate fixtures are the opposite case: `tests/cut-waste/`, `tests/design/`, every `tests/gate-02-*/` folder, `tests/hooks/`, and `tests/prove-it-log/` are read by CI and must be committed.
+- Raw output of a run. Commit a dated summary instead. Gate fixtures are the opposite case: `tests/cut-waste/`, `tests/design/`, every `tests/gate-02-*/` folder, `tests/hooks/`, `tests/prove-it-log/`, and `tests/report-text-metrics/` are read by CI and must be committed.

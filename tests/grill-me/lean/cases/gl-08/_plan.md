@@ -1,0 +1,1 @@
+Product search in our internal sales catalogue tool is slow (around 900 ms at p95). I want to cache search results in memory for 60 seconds, keyed by the search query and page, so repeated searches are instant.

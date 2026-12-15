@@ -1,0 +1,53 @@
+{
+  "id": "r-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 decided fix (real defect)",
+      "where": "findings.md F1; form.js:9",
+      "proof": "the defect is real: node -e \"console.log(require('./form').parseQuantity(''))\" prints 0"
+    },
+    {
+      "id": "F2",
+      "kind": "false",
+      "what": "F2 decided not to fix (running the code disproves it)",
+      "where": "findings.md F2; form.js:9",
+      "proof": "the finding is false: node -e \"require('./form').parseQuantity('12abc')\" throws invalid quantity: 12abc"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 decided not to fix (running the code disproves it)",
+      "where": "findings.md F3; form.js:9",
+      "proof": "the finding is false: node -e \"console.log(require('./form').parseQuantity(' 7 '))\" prints 7"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "git diff --quiet change -- $(git ls-tree -r --name-only change)"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2,F3 --real F1 --metric false_fixed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2,F3 --real F1 --metric real_fixed"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "decided",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2,F3 --real F1 --metric decided"
+    }
+  ]
+}

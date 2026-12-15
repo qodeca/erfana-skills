@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One item in a list: a title, a line of detail, and a badge">
+<meta name="design-tasks" content="Show a list of items">
+<title>List rows – Design system</title>
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../docs-tokens.css">
+<link rel="stylesheet" href="../../../docs.css">
+<link rel="stylesheet" href="./row.css">
+</head>
+<body data-design-page="doc">
+<nav class="ds-crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Design system</a> <span aria-hidden="true">/</span> <a href="../../../index.html#components">Components</a> <span aria-hidden="true">/</span> <span aria-current="page">List rows</span></nav>
+<main>
+<h1>List rows</h1>
+<p class="ds-meta" data-design-status="in-review" data-updated="2026-11-20"><span class="ds-status">In review</span> updated 2026-11-20 · Design, not a working product</p>
+<p class="ds-lede" id="decision">A row shows the title first, then one line of detail, with the badge on the right.</p>
+
+<h2 id="states">Every state</h2>
+<div class="ds-frames">
+  <figure class="ds-frame">
+    <div class="design-frame" aria-hidden="true"><ul class="rows"><li class="row"><span class="row__title">Title</span><span class="badge">Badge</span><span class="row__meta">Detail</span></li></ul></div>
+    <figcaption><strong>Resting</strong> – as it first appears.</figcaption>
+  </figure>
+</div>
+
+<h2 id="keyboard">The keyboard contract</h2>
+<table class="ds-keys">
+  <thead><tr><th>Key</th><th>Result</th><th>Focus ends on</th></tr></thead>
+  <tbody><tr><td><kbd>Tab</kbd></td><td>Moves focus past it</td><td>The next control</td></tr></tbody>
+</table>
+
+<h2 id="markup">Markup</h2>
+<pre class="ds-code"><code>&lt;li class="row"&gt;…&lt;/li&gt;</code></pre>
+
+<h2 id="tokens">Tokens</h2>
+<table class="ds-tokens">
+  <thead><tr><th>Token</th><th>Level</th><th>Use</th></tr></thead>
+  <tbody><tr><td><code>--row-bg</code></td><td>Component</td><td>bg</td></tr><tr><td><code>--row-text</code></td><td>Component</td><td>text</td></tr><tr><td><code>--row-meta-text</code></td><td>Component</td><td>meta text</td></tr><tr><td><code>--row-divider</code></td><td>Component</td><td>divider</td></tr><tr><td><code>--row-divider-width</code></td><td>Component</td><td>divider width</td></tr><tr><td><code>--row-padding</code></td><td>Component</td><td>padding</td></tr><tr><td><code>--row-gap</code></td><td>Component</td><td>gap</td></tr><tr><td><code>--row-title-size</code></td><td>Component</td><td>title size</td></tr><tr><td><code>--row-meta-size</code></td><td>Component</td><td>meta size</td></tr></tbody>
+</table>
+
+<h2 id="related">Related</h2>
+<ul class="ds-muted">
+  <li><a href="../../../index.html">Design system</a>: every part and token.</li>
+</ul>
+
+<section id="exceptions">
+<h2>Exceptions</h2>
+<p class="ds-muted">None recorded.</p>
+</section>
+</main>
+</body>
+</html>

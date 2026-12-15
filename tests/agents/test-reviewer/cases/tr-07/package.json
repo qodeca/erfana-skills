@@ -1,0 +1,6 @@
+{
+  "name": "venue-seats",
+  "version": "0.7.0",
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

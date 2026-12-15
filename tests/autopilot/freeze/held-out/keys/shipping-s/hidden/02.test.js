@@ -1,0 +1,15 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const src = f => require(path.join(process.cwd(), 'src', f))
+const { zoneFor } = src('zones.js')
+
+test('02 zoneFor', () => {
+  assert.equal(zoneFor('80331'), 3)
+  assert.equal(zoneFor('70173'), 3)
+  assert.equal(zoneFor('50667'), 2)
+  assert.equal(zoneFor('40210'), 2)
+  assert.equal(zoneFor('01067'), 1)
+  assert.equal(zoneFor('30159'), 1)
+  assert.equal(zoneFor('99084'), 3)
+})

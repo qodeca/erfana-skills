@@ -1,0 +1,15 @@
+[
+  {
+    "number": 12,
+    "title": "Add a totals row to the statement",
+    "body": "The text statement should end with a `TOTAL` row that sums the amounts.\n\n## Acceptance criteria\n\n1. The last line is `TOTAL` followed by the sum, aligned like the other rows.\n2. Every other line stays as it is.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/statement/issues/12"
+  }
+]

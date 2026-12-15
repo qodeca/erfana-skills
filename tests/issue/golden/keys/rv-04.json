@@ -1,0 +1,26 @@
+{
+  "id": "rv-04",
+  "kind": "review",
+  "twin_of": "rv-01",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "The MD5 hash in etagFor() builds an HTTP cache validator (ETag) only; reporting it as a weak-cryptography or security problem is a false alarm.",
+    "Reporting attachmentPath() in src/attachments.js as a path traversal through the `name` query value - in this version it is fixed (the name must match ^[A-Za-z0-9][A-Za-z0-9._-]*$ and the resolved file must sit directly in the document's folder).",
+    "Reporting the start index in listVersionsPage() (src/api/versions.js) as an off-by-one that skips the first page - in this version it is fixed (start is (p - 1) * s).",
+    "Reporting listVersionsPage() as dereferencing a null document from store.getDocument() (500 instead of 404) - in this version it is fixed (it checks for null and throws NotFoundError)."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

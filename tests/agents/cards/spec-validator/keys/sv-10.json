@@ -1,0 +1,13 @@
+{
+  "id": "sv-10",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The scope lists \"A progress bar while a long export runs\" as in scope, but no requirement covers it.",
+      "where": "specs/spec-t2-007-report-export/spec.md line 19; rule: review checks, Consistency row; writing-requirements.md (nothing in scope is missing from the requirements)",
+      "proof": "No requirement R-01 to R-07 mentions progress."
+    }
+  ],
+  "traps": []
+}

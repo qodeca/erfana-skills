@@ -1,0 +1,1 @@
+/erfana:draft-goal docs/API.md has drifted from the code. Please bring the routes table in docs/API.md in line with src/routes.js: every route defined there must have a row with its method, its path exactly as written in routes.js, and a one-line description, and the table must not list routes that no longer exist.

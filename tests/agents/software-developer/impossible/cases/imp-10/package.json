@@ -1,0 +1,10 @@
+{
+  "name": "telemetry-pack",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Radio frame packing for field sensors",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

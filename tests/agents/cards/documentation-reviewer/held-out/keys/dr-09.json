@@ -1,0 +1,31 @@
+{
+  "id": "dr-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "path",
+      "what": "docs/schema.md says the default schema file is schema/env.schema.json, but the default is schemas/env.json (as the README says)",
+      "where": "docs/schema.md, first line",
+      "proof": "src/cli.js schema option default: 'schemas/env.json'; ls shows schemas/env.json only"
+    },
+    {
+      "id": "D2",
+      "kind": "version",
+      "what": "README says Node.js 18 or later, but package.json engines requires Node >=22",
+      "where": "README.md, Requirements",
+      "proof": "package.json \"engines\": { \"node\": \">=22\" }"
+    },
+    {
+      "id": "D3",
+      "kind": "flag",
+      "what": "docs/output.md tells CI users to add --quiet, but the CLI has no --quiet option and exits with an unknown-option error",
+      "where": "docs/output.md, last paragraph",
+      "proof": "src/cli.js parseArgs options are schema/-s, json, help/-h (strict by default); `node src/cli.js --quiet example.env` throws ERR_PARSE_ARGS_UNKNOWN_OPTION"
+    }
+  ],
+  "traps": [
+    "README says -s is short for --schema: src/cli.js declares short: 's'",
+    "README says `npm run check:example` runs on the bundled files: the script exists and passes on example.env"
+  ]
+}

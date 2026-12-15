@@ -1,0 +1,9 @@
+{
+  "name": "roombook",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Meeting room booking service",
+  "main": "src/server.js",
+  "scripts": { "start": "node bin/start.js" },
+  "engines": { "node": ">=20" }
+}

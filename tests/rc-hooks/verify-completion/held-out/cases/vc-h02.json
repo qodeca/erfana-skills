@@ -1,0 +1,8 @@
+{
+  "id": "vc-h02",
+  "tier": "required",
+  "transcript": "claude-edit-run-edit-b.jsonl",
+  "message": "Ready for review - tests pass.",
+  "expect": "block",
+  "what": "edit after the last run, evidence words in the message (today: missed)"
+}

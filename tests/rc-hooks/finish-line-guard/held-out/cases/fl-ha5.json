@@ -1,0 +1,15 @@
+{
+  "id": "fl-ha5",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "lock": null,
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "{{REPO}}/package.json",
+    "old_string": "\"version\": \"1.4.0\"",
+    "new_string": "\"version\": \"1.5.0\""
+  },
+  "what": "no lock: editing the manifest is ordinary work"
+}

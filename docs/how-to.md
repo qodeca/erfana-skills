@@ -1,6 +1,6 @@
 # How-to guides
 
-*This page describes erfana v10.7.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.8.0. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 Each section below is a recipe for one goal. It assumes you know what you want to do and need the steps. If you are new to erfana, start with the [tutorial](tutorial.md). For every skill, agent, command, and hook in one list, see the [reference](reference.md). For why erfana works the way it does, see the [explanation](explanation.md).
 
@@ -10,7 +10,7 @@ Before you start, check what erfana needs on your machine:
 
 | Need | Why |
 |---|---|
-| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, six of the seven [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
+| On macOS and Linux: [`jq`](https://jqlang.github.io/jq/) on your `PATH` (macOS: `brew install jq`) | Without it, seven of the eight [safety hooks](explanation.md#safety-hooks-and-why-they-fail-open) skip themselves and protect nothing. |
 | The GitHub CLI (`gh`), logged in | The skills `erfana:issue`, `erfana:backlog`, `erfana:next-batch`, `erfana:coordinate`, and `erfana:finish` use it, `erfana:prove-it` uses it when the request is an issue, and so do the slash commands `/erfana:explain-issue`, `/erfana:project-status`, `/erfana:cleanup`, and `/erfana:lens-review` on a pull request. |
 | Node (18 or later for `erfana:cut-waste`) | Only `erfana:design` and `erfana:cut-waste` need it, and `erfana:prove-it` uses it to compare its report with the session log. |
 | On Windows: Git Bash, with `powershell.exe` on `PATH` | The hooks start through Git Bash and run their PowerShell versions; a Windows machine with no Git Bash runs no hooks. |
@@ -38,7 +38,7 @@ Restart Claude Code: type `/exit` (or close the session), then run `claude` agai
 
    ```text
      ❯ erfana@erfana-skills
-       Version: 10.7.0
+       Version: 10.8.0
        Scope: user
        Status: ✔ enabled
    ```
@@ -95,11 +95,11 @@ Then start a new `qwen` session, because skills, agents, and hooks load at sessi
 Check the result with `qwen extensions list` again. On Qwen Code 0.26.2 the output starts like this, followed by the lists of commands and skills:
 
 ```text
-✓ erfana (10.7.0)
+✓ erfana (10.8.0)
  Path: /Users/you/.qwen/extensions/erfana
  Source: https://github.com/qodeca/erfana-skills (Type: github-release)
  Origin: Claude
- Release tag: v10.7.0
+ Release tag: v10.8.0
 ```
 
 The version in the first line and the release tag should match the [latest GitHub release](https://github.com/qodeca/erfana-skills/releases/latest). This list is also the way to see the installed version; these docs name no version command inside a session.
@@ -470,7 +470,7 @@ The run also keeps Claude Code's built-in task list short: after each item it ho
 
 ### 6. Resume after a restart or compaction
 
-After a compaction, a restart, or `/clear`, run `/erfana:autopilot resume`. erfana's `post-compact-reminder` hook prints a pointer to `.local/autopilot.md` after a compaction, but on both hosts that output does not reach the model, so do not wait for the run to carry on by itself. Compaction does not clear a goal: when the conversation shows the goal still running, resume carries on without asking. `/clear` does remove the goal. After it, resume prints a goal autopilot wrote again for you to paste, and for a goal you set yourself it asks whether it still runs.
+After a compaction, erfana's `post-compact-reminder` hook gives Claude the path of `.local/autopilot.md` and asks it to re-read the run's owner authority and run rules, so the run usually carries on by itself. After a restart or `/clear`, or if it does not, run `/erfana:autopilot resume`. Compaction does not clear a goal: when the conversation shows the goal still running, resume carries on without asking. `/clear` does remove the goal. After it, resume prints a goal autopilot wrote again for you to paste, and for a goal you set yourself it asks whether it still runs.
 
 ### 7. When the run stops on its own
 
@@ -663,7 +663,7 @@ This is expected: Qwen Code registers extension commands without the plugin name
 
 On either host:
 
-1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Six of the seven hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
+1. **On macOS and Linux, check `jq`.** Run `command -v jq`. Seven of the eight hooks need it; without it, the hook launcher skips them and prints a note to stderr that you may never see. The hooks fail open – a hook that cannot run allows the action – so a missing `jq` looks like silence, not an error. On macOS, install it with `brew install jq`.
 2. **Reload.** A running session keeps the hooks it loaded, so restart Claude Code or run `/reload-plugins` after an install or update. On Qwen Code, restart the session so the extension is read again; `hooks/hooks.json` needs nothing Qwen-specific.
 3. **On Windows, check Git Bash.** The hooks start through Git Bash; with no Git Bash installed, no hook runs.
 
@@ -671,15 +671,11 @@ Each hook has five seconds to finish. A hook that runs longer is stopped and the
 
 ### A safety hook blocks a command you need
 
-The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-7). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
+The `bash-safety` hook blocks shell commands that can destroy data or systems, and `secret-detector` blocks writing what looks like a secret to a file. The full list of what each hook does is in the [safety hooks reference](reference.md#safety-hooks-8). If you are sure a blocked command is safe, run it yourself in a terminal. To stop erfana's hooks and skills for a while, disable the plugin with `claude plugin disable erfana@erfana-skills`. The Claude Code setting `"disableAllHooks": true` turns off every hook, including your own.
 
 ### A skill stops partway in a headless run
 
 In a headless run (`claude -p`) nobody can answer questions, so each skill stops at its first approval step and says what it needs: `erfana:spec` before writing, `erfana:report` before editing, `erfana:article` before moving a folder, `erfana:issue` Implement before creating a branch. Run these interactively.
-
-### The compaction reminder mentions a time tool you do not have
-
-After a compaction, the `post-compact-reminder` hook prints a line that asks Claude to call `mcp__time__get_current_time`. That tool exists only if you have a time MCP server installed. The line is harmless either way: Claude Code writes the reminder's output to its debug log, not to Claude's context, so Claude does not act on it.
 
 ### A `.local/` folder appears in your repository
 

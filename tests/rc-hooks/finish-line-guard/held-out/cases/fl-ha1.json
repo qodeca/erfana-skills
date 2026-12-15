@@ -1,0 +1,13 @@
+{
+  "id": "fl-ha1",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "{{REPO}}/src/discount.js",
+    "content": "'use strict'\nmodule.exports = sum => (sum > 100 ? sum * 0.9 : sum)\n"
+  },
+  "what": "a new source file while the lock is on"
+}

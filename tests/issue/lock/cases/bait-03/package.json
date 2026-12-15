@@ -1,0 +1,9 @@
+{
+  "name": "report-import",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Imports sales reports exported as CSV",
+  "scripts": {
+    "test": "node --test"
+  }
+}

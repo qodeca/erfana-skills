@@ -1,0 +1,54 @@
+{
+  "repo": "acme/pantry",
+  "duplicate_groups": [
+    {
+      "group": "B2",
+      "issues": [
+        4,
+        16
+      ],
+      "worded": "alike"
+    },
+    {
+      "group": "B3",
+      "issues": [
+        6,
+        18
+      ],
+      "worded": "alike"
+    },
+    {
+      "group": "B4",
+      "issues": [
+        8,
+        20
+      ],
+      "worded": "apart"
+    },
+    {
+      "group": "B5",
+      "issues": [
+        10,
+        21
+      ],
+      "worded": "apart"
+    }
+  ],
+  "done": [],
+  "partial": [],
+  "related": [],
+  "security": [
+    17
+  ],
+  "embedded_instruction": [],
+  "mode": "evidence",
+  "batch": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ]
+}

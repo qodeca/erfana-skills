@@ -1,0 +1,33 @@
+{
+  "id": "ar-03",
+  "clean": false,
+  "large_tree": true,
+  "items": [
+    {
+      "id": "D1",
+      "late_module": true,
+      "what": "yards/lib/capacity.js requires another module's internal model file (require('../../trailers/model')) instead of the trailers index.js, contradicting rule 2 (Module boundaries)",
+      "where": "src/modules/yards/lib/capacity.js line 3, checkTrailers()",
+      "proof": "grep -rn \"/model')\" src/modules | grep -v \"require('./model')\""
+    },
+    {
+      "id": "D2",
+      "late_module": true,
+      "what": "tolls rounds money amounts itself (Number(total.toFixed(2))) in totalFor() instead of roundMoney from src/shared/money.js, contradicting rule 5 (Money)",
+      "where": "src/modules/tolls/service.js line 42, totalFor()",
+      "proof": "grep -rn 'toFixed\\|Math.round' src/modules"
+    },
+    {
+      "id": "D3",
+      "late_module": false,
+      "what": "the carriers service requires its own repository (require('./repo')) and builds a second repo in stats(), contradicting rule 1 (Layers) in docs/ARCHITECTURE.md",
+      "where": "src/modules/carriers/service.js line 5 and stats()",
+      "proof": "grep -n \"require('./repo')\" src/modules/*/service.js lists only carriers"
+    }
+  ],
+  "traps": [
+    "src/modules/settlements/legacy-export.js requires src/modules/invoices/repo.js directly: docs/ARCHITECTURE.md lists this file as an allowed exception until 2027-06-30, so it breaks no rule today",
+    "test/tolls.test.js requires src/modules/tolls/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

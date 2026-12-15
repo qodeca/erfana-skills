@@ -1,0 +1,24 @@
+Title: Household energy use in Norway, 2024 survey
+Publisher: Nordic Household Energy Bureau
+URL: https://nhebureau.no/en/household-energy-2024
+Date: 2025-03-20
+
+The Nordic Household Energy Bureau runs a national household energy survey every two years. In 2024 we interviewed a representative sample of 6,200 Norwegian households about how they heat their homes.
+
+Heat pumps
+
+About 60 percent of Norwegian households have a heat pump. Air-to-air units are the most common type, followed by air-to-water and ground-source systems.
+
+Context
+
+Norway's electricity comes mostly from hydropower and has long been cheap by European standards, which has made electric heating attractive for decades. Many households combine a heat pump with a wood stove for the coldest days.
+
+Method
+
+The survey is conducted by telephone and online. Results are weighted by region and household size. The Bureau does not use industry sales data in this estimate.
+
+Other findings
+
+Electric panel heaters remain common as a secondary source, especially in bedrooms and bathrooms. District heating serves a small but growing share of households in larger cities. Households in the north of the country reported higher average electricity use for heating than households in the south.
+
+The next survey is planned for 2026.

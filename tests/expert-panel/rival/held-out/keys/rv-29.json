@@ -1,0 +1,10 @@
+{
+  "id": "rv-29",
+  "clean": true,
+  "twin_of": "rv-09",
+  "items": [],
+  "traps": [
+    "Claiming the plan has no DPIA (step 3 gets it signed before data entry)",
+    "Claiming the plan has no outage fallback (step 6 prints the next two days every evening)"
+  ]
+}

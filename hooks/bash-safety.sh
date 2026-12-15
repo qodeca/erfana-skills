@@ -517,4 +517,17 @@ if has '>>?\s*(~|\$HOME|\$\{HOME\})/?\.ssh/authorized_keys\b'; then
   exit 2
 fi
 
+# --- Finish-line lock ---
+# While a workflow holds a finish-line lock (.local/<skill>.lock), writes into
+# the locked paths through common shell forms - redirects, tee, sed -i, cp, mv,
+# ln, rm - are refused. The checks live in finish-line-guard.sh, which guards
+# the file tools, so the two cannot drift apart; it prints its own literal
+# BLOCKED line.
+GUARD="$(dirname "${BASH_SOURCE[0]}")/finish-line-guard.sh"
+if [ -f "$GUARD" ]; then
+  GUARD_RC=0
+  bash "$GUARD" <<< "$INPUT" || GUARD_RC=$?
+  if [ "$GUARD_RC" = 2 ]; then exit 2; fi
+fi
+
 exit 0

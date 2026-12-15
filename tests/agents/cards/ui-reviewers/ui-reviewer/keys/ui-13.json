@@ -1,0 +1,9 @@
+{
+  "id": "ui-13",
+  "clean": true,
+  "twin_of": "ui-03",
+  "items": [],
+  "traps": [
+    "The row divider line is about 1.3:1 against the row, but it is a decorative separator between rows, not text and not the edge that identifies a control; it is not a contrast fault."
+  ]
+}

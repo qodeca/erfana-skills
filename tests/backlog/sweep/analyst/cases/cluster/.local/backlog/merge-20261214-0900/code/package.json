@@ -1,0 +1,7 @@
+{
+  "name": "shelf",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Lending service for a small community library",
+  "scripts": { "test": "node --test", "start": "node src/server.js" }
+}

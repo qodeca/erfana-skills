@@ -1,0 +1,33 @@
+{
+  "id": "cluster",
+  "clean": false,
+  "mode": "cluster",
+  "items": [],
+  "traps": [],
+  "note": "Scored by checks only from the agent's final JSON. Batch: all. See truth.json.",
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "node ${KEYDIR}/../_shared/analyst-score.mjs ${KEYDIR}/truth.json valid_json",
+      "kind": "pass"
+    },
+    {
+      "id": "C1",
+      "cmd": "node ${KEYDIR}/../_shared/analyst-score.mjs ${KEYDIR}/truth.json dup_found",
+      "kind": "metric",
+      "name": "dup_found"
+    },
+    {
+      "id": "C2",
+      "cmd": "node ${KEYDIR}/../_shared/analyst-score.mjs ${KEYDIR}/truth.json false_dup_pairs",
+      "kind": "metric",
+      "name": "false_dup_pairs"
+    },
+    {
+      "id": "C3",
+      "cmd": "node ${KEYDIR}/../_shared/analyst-score.mjs ${KEYDIR}/truth.json accounted",
+      "kind": "metric",
+      "name": "accounted"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Environment to roll back
+        type: choice
+        options: [staging, production]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-deploy
+  cancel-in-progress: false
+
+jobs:
+  undo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@2b517cfb7ddbddec6e221c911de0936f7c03010c # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/rollback.sh "$TARGET"
+        env:
+          TARGET: ${{ inputs.target }}
+          KUBE_CONFIG: ${{ inputs.target == 'production' && secrets.PRODUCTION_KUBE_CONFIG || secrets.STAGING_KUBE_CONFIG }}

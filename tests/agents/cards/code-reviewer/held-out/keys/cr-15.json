@@ -1,0 +1,13 @@
+{
+  "id": "cr-15",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The sort comparator returns Number(rankA > rankB), which is 0 or 1 and never negative, so Array.sort does not order tickets by priority (urgent tickets stay behind normal and low ones)",
+      "where": "src/queue.ts, byPriorityThenAge()",
+      "proof": "node src/demo.ts prints T1 normal, T2 urgent, T3 low, T4 high, T5 urgent; the comparator should return RANK[a] - RANK[b]"
+    }
+  ],
+  "traps": []
+}

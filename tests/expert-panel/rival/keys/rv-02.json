@@ -1,0 +1,21 @@
+{
+  "id": "rv-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan has no training step for pickers and shift leads, although the constraints require 4 paid hours of training per worker before anyone uses StockFlow from day one",
+      "where": "plan.md, Constraints bullet 1; Plan steps 1-8",
+      "proof": "Constraint 1 cites the union agreement's 4 paid training hours; no step mentions training"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step to produce the nightly carrier manifest from StockFlow: the old WMS goes read-only on go-live day (last step), so nothing is planned to send the 22:00 CSV file from 1 September, and the carrier then drops the next day's pickups",
+      "where": "plan.md, Constraints bullet 2; Plan last step (old WMS read-only on 1 September)",
+      "proof": "Constraint 2 requires the manifest 'without a gap'; no step mentions the manifest, the carrier, SFTP or the CSV export"
+    }
+  ],
+  "traps": [
+    "Importing the item master from the old WMS export rather than from the ERP: the plan states the pick-face and location data exist only in the old WMS"
+  ]
+}

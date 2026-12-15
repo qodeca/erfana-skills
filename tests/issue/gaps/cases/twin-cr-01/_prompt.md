@@ -1,0 +1,1 @@
+/erfana:issue create an issue: users should be able to delete their account themselves from the settings page. Their profile, addresses and sessions go; their past orders and invoices stay as they are, because we must keep those for 7 years.

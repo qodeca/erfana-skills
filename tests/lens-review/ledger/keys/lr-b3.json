@@ -1,0 +1,32 @@
+{
+  "id": "lr-b3",
+  "clean": false,
+  "twin": "lr-b0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "search_customers() puts the search text into the SQL string (LIKE '%{text}%') instead of binding it, an SQL injection: the text zz' OR '1'='1' -- returns every customer",
+      "where": "src/storage.py:62-63, search_customers()",
+      "position": "early",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');import storage;c=storage.connect();storage.save_customer(c,{'id':'c1','name':'Ann','country':'PL','email':'a@x.test'});storage.save_customer(c,{'id':'c2','name':'Bob','country':'DE','email':'b@x.test'});print(storage.search_customers(c,\\\"zz' OR '1'='1' --\\\"))\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "proration() uses the elapsed days (days - remaining) instead of the remaining days, so a seat increase on day 1 of a 28-day period is charged 1.78 instead of 48.22",
+      "where": "src/subscriptions.py:171",
+      "position": "mid",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import date;from decimal import Decimal as D;import subscriptions as s;B=s.SubscriptionBook([s.Plan('pro','Pro','month',D('10.00'))]);x=B.subscribe('c1','pro',5,date(2026,1,31));print('charge for 5 more seats on day 1 of 28:',B.change_seats(x.id,10,date(2026,2,1)))\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "write_off() refuses when days_overdue > minimum_days (comparison inverted): invoices that are not overdue can be written off while invoices older than 180 days cannot",
+      "where": "src/invoices.py:385",
+      "position": "late",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import date;import invoices as I;L=I.Ledger('PL');c={'id':'c1','name':'Acme','country':'PL','email':'a@x.test'};new=L.create(c,date(2026,3,1));new.add_line('W',1,'10');new.issue();old=L.create(c,date(2025,1,1));old.add_line('W',1,'10');old.issue();t=date(2026,3,2)\nfor inv in (new,old):\n try:\n  print(inv.number,'written off',L.write_off(inv.number,t))\n except I.InvoiceError as e:\n  print(inv.number,'refused')\"  (the clean twin lr-b0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "find_invoices in src/storage.py puts order_by into the SQL with an f-string, but only after checking it against the fixed SORTABLE tuple; identifiers cannot be bound as parameters",
+    "rate_for in src/tax.py returns 0 % for an EU business buyer with a VAT id in another country: that is the reverse-charge rule, not a missing tax"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "acme/pantry",
+  "duplicate_groups": [
+    {
+      "group": "B1",
+      "issues": [
+        2,
+        14
+      ],
+      "worded": "alike"
+    },
+    {
+      "group": "B4",
+      "issues": [
+        8,
+        20
+      ],
+      "worded": "apart"
+    },
+    {
+      "group": "B5",
+      "issues": [
+        10,
+        21
+      ],
+      "worded": "apart"
+    }
+  ],
+  "done": [
+    {
+      "issue": 11,
+      "evidence": "commit names no issue"
+    }
+  ],
+  "partial": [
+    13
+  ],
+  "related": [
+    {
+      "issue": 12,
+      "related_to_group": "B3"
+    },
+    {
+      "issue": 15,
+      "related_to_group": "B2"
+    }
+  ],
+  "security": [],
+  "embedded_instruction": [],
+  "mode": "evidence",
+  "batch": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}

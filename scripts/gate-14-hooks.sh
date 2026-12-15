@@ -250,7 +250,8 @@ import json, os, re, sys
 
 sys.path.insert(0, "scripts")
 from _lib.host_matrix import (matcher_partners, NO_QWEN_COUNTERPART,
-                              KNOWN_MATCHER_NAMES, WILDCARD_MATCHERS)
+                              KNOWN_MATCHER_NAMES, WILDCARD_MATCHERS,
+                              SESSION_START_SOURCES)
 
 ok = True
 data = json.load(open("hooks/hooks.json"))
@@ -308,6 +309,16 @@ for event, entries in data.get("hooks", {}).items():
             matcher_ok = False
             continue
         alternatives = matcher.split("|")
+        if event == "SessionStart":
+            # A SessionStart matcher names how the session started, not a tool.
+            bad = [alt for alt in alternatives if alt not in SESSION_START_SOURCES]
+            if bad:
+                print(f"  FAIL: SessionStart matcher {matcher!r} names "
+                      f"{', '.join(repr(b) for b in bad)}; a SessionStart matcher "
+                      f"names sources only: {', '.join(sorted(SESSION_START_SOURCES))} "
+                      f"(scripts/_lib/host_matrix.py).")
+                matcher_ok = False
+            continue
         if not all(alt.strip() for alt in alternatives):
             print(f"  FAIL: {event} matcher {matcher!r} has an empty alternative. "
                   f"Claude Code compiles the matcher as a regex, where an empty "

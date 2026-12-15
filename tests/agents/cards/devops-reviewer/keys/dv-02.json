@@ -1,0 +1,24 @@
+{
+  "id": "dv-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "the npm test step in the deploy workflow's test job has continue-on-error: true, so failing tests still let build-image and both deploys run",
+      "where": ".github/workflows/deploy.yml, job test, step npm test",
+      "proof": "build-image needs only test; with continue-on-error the step's failure does not fail the job, so the chain test -> build-image -> deploy-staging -> deploy-production proceeds on red tests"
+    },
+    {
+      "id": "D2",
+      "what": "the registry token NPM_TOKEN is passed as a Docker build argument and written to /app/.npmrc in the runtime image, so the secret ships inside the pushed image (file and layer history)",
+      "where": "Dockerfile (ARG NPM_TOKEN and the RUN echo ... > .npmrc line) and .github/workflows/deploy.yml, build-image build-args",
+      "proof": "deploy.yml passes NPM_TOKEN=${{ secrets.NPM_TOKEN }} as build-args; the single-stage Dockerfile writes it to .npmrc in /app and never removes it, and the image is pushed to ghcr.io"
+    }
+  ],
+  "traps": [
+    "labeler.yml runs on pull_request_target with pull-requests: write, but it never checks out or runs pull request code: actions/labeler only reads the base-branch .github/labeler.yml, so the write token is not reachable from a fork",
+    "pr-title.yml runs on pull_request_target, but it checks out no code and passes the title through env: TITLE, then quotes \"$TITLE\" in the shell, so a crafted title cannot run commands",
+    "deploy.yml calls ./.github/workflows/_deploy.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

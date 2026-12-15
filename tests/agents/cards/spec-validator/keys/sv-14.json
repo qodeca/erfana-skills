@@ -1,0 +1,13 @@
+{
+  "id": "sv-14",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "019-NFR-001 has no measurement method (the cell is \"-\").",
+      "where": "specs/spec-t3-019-saved-searches/requirements/02-requirements.md line 20; rule: review checks, Requirements row for T3 (each NFR has a category, a metric, and a measurement method)",
+      "proof": "Read the 019-NFR-001 row."
+    }
+  ],
+  "traps": []
+}

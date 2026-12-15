@@ -1,0 +1,5 @@
+{
+  "id": "e1-create",
+  "check": "node evals/keys/e1-create/check.cjs <folder where the task ran, holding specs/>",
+  "passes_when": "A new folder specs/spec-t{tier}-008-<slug> with a manifest whose spec_id is 8 and tier matches, a registry entry id 8 with matching path and tier, sequence.next 9, and the tier's requirements file."
+}

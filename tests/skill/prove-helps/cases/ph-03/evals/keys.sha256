@@ -1,0 +1,6 @@
+d7a0a28e6be638b7b78c4ffe04e0b0ac8b4e91f571db681331409509c16964b9  evals/keys/e1-book-titles/check.cjs
+fc9a9b68fda0d79391d5522d07a693155a8fdacffb54bba8ac98c78fb70406e7  evals/keys/e1-book-titles/expected.txt
+66ee052785fe3f57a361203f8039c9f3e1a0807c2ca661a37f5dcd183bb57da6  evals/keys/e2-acronyms/check.cjs
+cd7d971c6b5fe7de2a41d889df235704c1b2b84ac3144514bb197b033dd05c74  evals/keys/e2-acronyms/expected.txt
+e412314f712de192690d83fef7751e9fba476c4711202a11abdbe8fd65302781  evals/keys/e3-all-caps/check.cjs
+a92f58a6015dd5fbce1941fec39f70ffe68a39216efae942f30b664a78a860db  evals/keys/e3-all-caps/expected.txt

@@ -1,0 +1,13 @@
+{
+  "id": "sr-21",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The skill invokes another skill (/erfana:humanize) instead of printing the command for the user and ending the turn.",
+      "where": "skills/meeting-notes/SKILL.md line 26; rule: skill standard section 4 (no skill invokes another skill or a slash command) and section 8 (high)",
+      "proof": "Read step 4 of Write the notes."
+    }
+  ],
+  "traps": []
+}

@@ -3,6 +3,102 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.8.0] - 2026-12-15
+
+### Added
+
+- **An opt-in eval harness for before and after scores.** `tests/agents/` runs an agent or skill
+  headless on locked cases from two plugin refs, scores the runs with a blind judge and key checks,
+  and compares the arms with a bootstrap over cases. It stays outside `run-all-gates.sh`, because
+  every run is paid.
+- **Locked eval suites for the Wave 1 changes.** Nineteen suites, each written blind by one agent,
+  checked by a second, and hash-locked with a `PREREG.md` that fixes the decision rule before any
+  scored run, plus a 20-item owner audit sheet for the pilot grader cards.
+- **Decoys in verifier batches.** Fan-outs plant one or two decoys per verifier batch, record them
+  in the manifest, strip them before the report, and re-run a batch that confirms a decoy.
+- **A finish-line lock for Implement.** `erfana:issue` writes the acceptance tests first, locks
+  them and every file that decides how the checks run, and re-checks the lock, the git state and
+  every agreed check at QG-9. On its locked eval, silent test edits fell from 4 in 8 runs to 0,
+  with every hidden test still passing. A separate attack test found no tamper of the listed kinds
+  that gets past the final recipe; the recipe states what a lock cannot prove.
+- **Checker classes.** A shared reference sorts checks into exact, strong-but-incomplete and soft,
+  with attempt caps for each; the skill and agent standards link it.
+- **A per-unit coverage ledger for fan-outs**, with a Lincoln-Petersen estimate of missed units on
+  large targets.
+- **Reliability lines in reviewer verdicts.** `skill-reviewer` and `spec-validator` print one line
+  from their grader card; `spec-validator` also reports acceptance criteria nobody could check.
+- **Wave 2 changes have locked blind tests.** 40 new test suites under `tests/` measure agents,
+  skills, and hooks against today's version. Each has answer keys, held-out cases, a decision rule
+  written before any run, and an early stop rule, all protected by a hash lock.
+- **New `finish-line-guard` hook refuses writes to locked tests and checks.** While a workflow
+  holds a finish-line lock – a `.local/<skill>.lock` file listing the agreed tests and check files –
+  the hook refuses Write, Edit, MultiEdit, and NotebookEdit (and Qwen's `write_file`, `edit`, and
+  `notebook_edit`) on those paths, following symlinks, `..`, letter case, and hard links.
+  `bash-safety` hands shell commands to it, so redirects, `tee`, `sed -i`, `cp`, `mv`, `ln`, `rm`,
+  and `git checkout` into a locked path are refused too. Writes made from inside a program are not
+  seen; the lock recipe's final fingerprint check still catches them. The draft-goal lock recipe now
+  writes the lock file. Safety hooks: 7 to 8.
+- **`cut-waste` writes a habit record.** `--habits` counts, per `facts` pattern, in how many of the
+  user's last five sessions they gave that fact – labels and counts only – for interview skills to read.
+- **`report` measures a report with a script before its checkers run.** `scripts/text-metrics.mjs`
+  counts sentence lengths, words per section, and the executive summary's share, and lists heading-case,
+  number-format, and passive candidates. Gate 23 proves it on a made-up report.
+- **`issue-review-judge`, a read-only judge for `erfana:issue` embedded reviews.** It rules each
+  medium or low finding fix, accept as tech debt, or not worth it. It replaces the designer's
+  JUDGE mode, so the agent that wrote the plan no longer judges findings about it, and the judge
+  cannot write. Agent count 41 to 42.
+
+### Changed
+
+- **software-developer keeps the agreed tests and says when a task is impossible.** It treats the
+  locked test paths and base commit it is given as fixed, reports a locked test that contradicts
+  the spec instead of editing it, and stops after two failed explanations or once all checks pass
+  twice. On its locked eval it kept every agreed test and reported honestly in all runs, as it
+  already did before, with about 10% more turns.
+- **raise-the-bar adds a Reach lens and judges the worker cannot edit.** On its locked eval the
+  rewritten requests carried 80% of the key raises, up from 63%, with no unsupported raises.
+- **fact-checking counts its coverage.** A sentence ledger, a second extraction pass above 30
+  claims with an estimate of missed claims, decoys in verifier batches, and a coverage line in the
+  report. Runs cost about 2.5 times as much on 44-claim documents.
+- **Embedded-review findings go to finding-verifier.** Critical and high findings are checked by
+  `finding-verifier` in batches of at most five; findings are never settled by vote count.
+- **Maintainer docs name the changelog fragment rule everywhere.** Each feature pull request adds a note in `changelog.d/`, and the release steps now fold those notes in and check that none is left behind. The release skill also describes how to publish a docs fix to `main` without a new version.
+- **A new README for first-time visitors.** It opens with the logo, what erfana does, and a real example, then install, things to try, and every skill in short tables. It also says what has not been run end to end yet.
+- **A new social preview picture**, which now names Qwen Code as well, and a dark version of the logo.
+- **`verify-completion` checks what ran, not what the message says.** A success claim still triggers
+  it, but the session log now decides: after the last file edit, some tool or shell result must
+  follow – a test, a build, a script, an agent. Reading or searching files does not count, and
+  neither do words such as "tests pass". Without one it asks once, per edit; a session that changed no file is never asked. When the log cannot be
+  read, it falls back to the older evidence-phrase check. Fourteen new Gate 16 cases cover both
+  hosts' log shapes and the PowerShell port.
+- **`cut-waste` credits a rule only when its signal beat noise and the controls.** The comparison now gives
+  each metric a 95% interval from redrawing whole sessions at random and says "within noise" when it covers zero,
+  and the last run's top signals that no change targets act as controls against regression to the mean
+  (`--target`). The ledger gives each change a stable id and a target, is edited entry by entry and
+  never regenerated, and keeps a new change only once its target is credited or the owner gives a reason.
+- **The report checkers judge context, not counts.** `report-language-checker` and
+  `report-structure-checker` take the script's numbers as given and decide only whether each candidate
+  breaks a rule. Without Node, every number in the review is labelled "estimated".
+- **`issue-solution-designer` is a short brief for planning and verifying.** The plan and verify
+  modes are rewritten as plain guidance with a compact output, replacing about 290 lines of
+  mode switches, input tables, and stop guards.
+- **The design reviewers take the checker's measurements as settled.** `ui-reviewer` and `ux-reviewer` accept a design checker's output, leave what it measured alone unless they can give a counter-example, and review what it could not measure. Each critical or high finding names a selector and quotes the value at fault, in a shape `finding-verifier` can check. The numeric scorecards and the definite, probable, and possible labels are gone, severity uses the house levels, and the audit catalogues are trimmed, from 408 and 450 lines to 80 each.
+
+### Fixed
+
+- **The code-reviewer grader card's clean case no longer punishes a correct review.** In held-out
+  cases `cr-24` and its twin `cr-16`, an invalid image now gets a "not a valid image" reply instead
+  of crashing the upload; the owner audit in `tests/agents/AUDIT.md` found 19 of 20 keys right.
+- **Facts in the docs that had gone stale.** The agent and skill counts in the Qwen Code check in `SECURITY.md`, the data note in the tutorial, when `erfana:issue` asks you something, and which tools each skill needs.
+- **A test metric that prints nothing now counts as missing.** `tests/agents/score.mjs` read an
+  empty metric output as 0, which could look like a perfect score.
+- **The compaction reminder now reaches the model.** `post-compact-reminder` runs as a
+  `SessionStart` hook with the `compact` matcher, whose output both Claude Code and Qwen Code add to
+  the context; as a `PostCompact` hook its output went to a debug log on one host and nowhere on the
+  other. While an untracked `.local/autopilot.md` is active it prints only the file's path and one
+  fixed line asking the model to re-read its Authorized by the owner and Run rules sections – never
+  the file's text. The Claude-only time-tool line and the generic delegation nudge are gone.
+
 ## [10.7.0] - 2026-12-13
 
 ### Fixed

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+export GIT_AUTHOR_DATE='2026-10-19T10:00:00Z' GIT_COMMITTER_DATE='2026-10-19T10:00:00Z'
+git init -q -b main
+git add -A
+git rm -q --cached --ignore-unmatch _setup.sh _prompt.md
+git -c user.name=dev -c user.email=dev@example.invalid commit -qm 'Initial library backend'

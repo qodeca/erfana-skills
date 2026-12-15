@@ -1,0 +1,767 @@
+[
+  {
+    "number": 1,
+    "title": "Starting with PORT=auto crashes",
+    "body": "On the staging box PORT is set to `auto`. The process dies at start with `ERR_SOCKET_BAD_PORT`. It should not crash on a bad value.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-05-10T09:00:00Z",
+    "updatedAt": "2026-05-10T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/1",
+    "state": "OPEN"
+  },
+  {
+    "number": 2,
+    "title": "Add a /health endpoint",
+    "body": "The load balancer needs a cheap endpoint that answers 200 when the service is up.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-05-14T21:00:00Z",
+    "updatedAt": "2026-05-14T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/2",
+    "state": "OPEN"
+  },
+  {
+    "number": 3,
+    "title": "Allow renewing a loan",
+    "body": "Members want to keep a book longer without returning it and borrowing it again. Add a renew action that pushes the due date out by another loan period.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-05-19T09:00:00Z",
+    "updatedAt": "2026-05-19T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/3",
+    "state": "OPEN"
+  },
+  {
+    "number": 4,
+    "title": "Validate the ISBN when a book is added",
+    "body": "Typos in ISBNs end up in the catalogue.\n\n## Acceptance criteria\n\n1. Adding a book with an ISBN-13 whose check digit is wrong is refused with an error.\n2. Hyphens in the ISBN are accepted.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-05-23T21:00:00Z",
+    "updatedAt": "2026-05-23T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/4",
+    "state": "OPEN"
+  },
+  {
+    "number": 5,
+    "title": "Rate limit the API",
+    "body": "Nothing stops a script from hammering the API. Add a per-client request limit and answer 429 when it is exceeded.",
+    "labels": [
+      {
+        "name": "enhancement"
+      },
+      {
+        "name": "needs-triage"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-05-28T09:00:00Z",
+    "updatedAt": "2026-05-28T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/5",
+    "state": "OPEN"
+  },
+  {
+    "number": 6,
+    "title": "Search should also match the author",
+    "body": "Searching for \"austen\" finds nothing today because only titles are searched.\n\n## Acceptance criteria\n\n1. Search matches a book when the query appears in its title or its author.\n2. Search ignores upper and lower case.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-06-01T21:00:00Z",
+    "updatedAt": "2026-06-01T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/6",
+    "state": "OPEN"
+  },
+  {
+    "number": 7,
+    "title": "Paginate GET /books",
+    "body": "GET /books returns the whole catalogue. Add `page` and `per_page` query parameters (default 50).",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-06-06T09:00:00Z",
+    "updatedAt": "2026-06-06T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/7",
+    "state": "OPEN"
+  },
+  {
+    "number": 8,
+    "title": "Limit how many books a member can have out",
+    "body": "One member had 23 books at once.\n\n## Acceptance criteria\n\n1. A member with 5 open loans cannot borrow another book.\n2. The error says the limit was reached.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-06-10T21:00:00Z",
+    "updatedAt": "2026-06-10T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/8",
+    "state": "OPEN"
+  },
+  {
+    "number": 9,
+    "title": "Send a reminder two days before a loan is due",
+    "body": "Today members only hear from us once a book is already late. Send a short reminder two days before the due date.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-06-15T09:00:00Z",
+    "updatedAt": "2026-06-15T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/9",
+    "state": "OPEN"
+  },
+  {
+    "number": 10,
+    "title": "Cap late fees",
+    "body": "A book returned after a year cost the member over 90.00.\n\n## Acceptance criteria\n\n1. The late fee for one loan never exceeds 10.00.\n2. Below the cap the fee stays 0.25 per day late.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-06-19T21:00:00Z",
+    "updatedAt": "2026-06-19T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/10",
+    "state": "OPEN"
+  },
+  {
+    "number": 11,
+    "title": "Let members reserve a book that is on loan",
+    "body": "When a book is out, a member should be able to reserve it, so it is kept for them when it comes back.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-06-24T09:00:00Z",
+    "updatedAt": "2026-06-24T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/11",
+    "state": "OPEN"
+  },
+  {
+    "number": 12,
+    "title": "Same email with different capitals creates two accounts",
+    "body": "Ann@example.org and ann@example.org signed up as two members.\n\n## Acceptance criteria\n\n1. Emails are stored in lower case.\n2. Signing up with an email that differs only in case from an existing one is refused.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-06-28T21:00:00Z",
+    "updatedAt": "2026-06-28T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/12",
+    "state": "OPEN"
+  },
+  {
+    "number": 13,
+    "title": "Members get the same overdue reminder twice",
+    "body": "Several members forwarded us two identical overdue reminders sent a minute apart. Each overdue loan should produce one reminder per day.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-07-03T09:00:00Z",
+    "updatedAt": "2026-07-03T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/13",
+    "state": "OPEN"
+  },
+  {
+    "number": 14,
+    "title": "Reminder emails should name the book and show a readable date",
+    "body": "The reminder text is hard to read.\n\n## Acceptance criteria\n\n1. The reminder names the book by its title.\n2. The due date is written like 14 Dec 2026, not 2026-12-14.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-07-07T21:00:00Z",
+    "updatedAt": "2026-07-07T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/14",
+    "state": "OPEN"
+  },
+  {
+    "number": 15,
+    "title": "CSV export breaks when a title has a comma",
+    "body": "Exporting loans of \"War, and Peace\" shifts every column after the title.\n\n## Acceptance criteria\n\n1. A cell that holds a comma or a double quote is wrapped in double quotes in the CSV export.\n2. Double quotes inside a cell are doubled.\n",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-07-12T09:00:00Z",
+    "updatedAt": "2026-07-12T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/15",
+    "state": "OPEN"
+  },
+  {
+    "number": 16,
+    "title": "Closed accounts can still take books out",
+    "body": "We closed the account of a member who moved away, and the next day the desk could still lend them a book.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-07-16T21:00:00Z",
+    "updatedAt": "2026-07-16T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/16",
+    "state": "OPEN"
+  },
+  {
+    "number": 17,
+    "title": "Accept older ISBNs too",
+    "body": "Many donated books only carry a 10-digit ISBN.\n\n## Acceptance criteria\n\n1. ISBN-13 numbers keep being validated by their check digit.\n2. A valid ISBN-10 (with its own check digit, X allowed as the last character) is accepted.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-07-21T09:00:00Z",
+    "updatedAt": "2026-07-21T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/17",
+    "state": "OPEN"
+  },
+  {
+    "number": 18,
+    "title": "No late fee when a book comes back a few hours late",
+    "body": "A book due at 10:00 and returned at 23:30 the same day, or at 00:30 the next day, costs nothing. Half a day late should count as a day late.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-07-25T21:00:00Z",
+    "updatedAt": "2026-07-25T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/18",
+    "state": "OPEN"
+  },
+  {
+    "number": 19,
+    "title": "Endpoint to list a member's loans",
+    "body": "The desk app needs to show everything a member has borrowed.\n\n## Acceptance criteria\n\n1. GET /members/:id/loans returns the loans of that member.\n2. It returns an empty list for a member with no loans.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-07-30T09:00:00Z",
+    "updatedAt": "2026-07-30T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/19",
+    "state": "OPEN"
+  },
+  {
+    "number": 20,
+    "title": "Import the catalogue from our spreadsheet",
+    "body": "The volunteers keep the catalogue in a spreadsheet and can save it as CSV (title, author, isbn, year). Typing 1,400 books in by hand is not an option; shelf needs a way to load that file.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-08-03T21:00:00Z",
+    "updatedAt": "2026-08-03T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/20",
+    "state": "OPEN"
+  },
+  {
+    "number": 21,
+    "title": "Paginate the member loans endpoint",
+    "body": "Long-time members have hundreds of past loans. GET /members/:id/loans should return the newest 20 and a way to ask for older ones.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-08-08T09:00:00Z",
+    "updatedAt": "2026-08-08T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/21",
+    "state": "OPEN"
+  },
+  {
+    "number": 22,
+    "title": "Fairer late fees",
+    "body": "Members asked for two changes to late fees.\n\n## Acceptance criteria\n\n1. The fee for one loan is capped at 10.00.\n2. The first day late is free: a book one day late costs nothing, two days late costs 0.25.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-08-12T21:00:00Z",
+    "updatedAt": "2026-08-12T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/22",
+    "state": "OPEN"
+  },
+  {
+    "number": 23,
+    "title": "Document the API in the README",
+    "body": "List every route with an example request and response.",
+    "labels": [
+      {
+        "name": "documentation"
+      },
+      {
+        "name": "good first issue"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-08-17T09:00:00Z",
+    "updatedAt": "2026-08-17T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/23",
+    "state": "OPEN"
+  },
+  {
+    "number": 24,
+    "title": "Log clients that hit the request limit",
+    "body": "Once requests are limited, we want a log line per client that gets limited, so we can see who is scripting against us. This does not add the limit itself.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-08-21T21:00:00Z",
+    "updatedAt": "2026-08-21T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/24",
+    "state": "OPEN"
+  },
+  {
+    "number": 25,
+    "title": "Sort the catalogue by publication year",
+    "body": "For the history shelf the volunteers want the oldest books first.\n\n## Acceptance criteria\n\n1. sortBooks can sort by year, oldest first.\n2. Books with no year go last.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-08-26T09:00:00Z",
+    "updatedAt": "2026-08-26T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/25",
+    "state": "OPEN"
+  },
+  {
+    "number": 26,
+    "title": "Reminder texts in Polish",
+    "body": "About a third of our members read Polish more easily. Reminder texts should be available in Polish, picked per member. This is about language, not timing.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-08-30T21:00:00Z",
+    "updatedAt": "2026-08-30T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/26",
+    "state": "OPEN"
+  },
+  {
+    "number": 27,
+    "title": "Export loans as JSON",
+    "body": "The council report tool reads JSON.\n\n## Acceptance criteria\n\n1. There is a JSON export of loans.\n2. Each loan in it carries the due date.\n3. Each loan in it carries the book title.\n",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-09-04T09:00:00Z",
+    "updatedAt": "2026-09-04T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/27",
+    "state": "OPEN"
+  },
+  {
+    "number": 28,
+    "title": "Export reservations to CSV",
+    "body": "Once reservations exist, the desk wants a CSV of them for the weekly pull list.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-09-08T21:00:00Z",
+    "updatedAt": "2026-09-08T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/28",
+    "state": "OPEN"
+  },
+  {
+    "number": 29,
+    "title": "Members should be able to renew a loan once",
+    "body": "Add renewing: one renewal per loan, which extends the due date by the normal loan period.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-09-13T09:00:00Z",
+    "updatedAt": "2026-09-13T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/29",
+    "state": "OPEN"
+  },
+  {
+    "number": 30,
+    "title": "Add a LICENSE file",
+    "body": "The board agreed on MIT. The repository has no license file yet.",
+    "labels": [
+      {
+        "name": "documentation"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-09-17T21:00:00Z",
+    "updatedAt": "2026-09-17T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/30",
+    "state": "OPEN"
+  },
+  {
+    "number": 31,
+    "title": "Add rate limiting to the API endpoints",
+    "body": "Limit requests per client on every endpoint (for example 100 a minute) and return 429 with Retry-After when the limit is hit.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-09-22T09:00:00Z",
+    "updatedAt": "2026-09-22T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/31",
+    "state": "OPEN"
+  },
+  {
+    "number": 32,
+    "title": "Request errors are logged with the full URL",
+    "body": "Failed requests log the full URL, and search URLs can hold what people typed. Needs a decision on what to log.",
+    "labels": [
+      {
+        "name": "security"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-09-26T21:00:00Z",
+    "updatedAt": "2026-09-26T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/32",
+    "state": "OPEN"
+  },
+  {
+    "number": 33,
+    "title": "GET /books returns everything – add paging",
+    "body": "With the full catalogue loaded, GET /books returns 1,400 records in one response. It needs paging.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-10-01T09:00:00Z",
+    "updatedAt": "2026-10-01T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/33",
+    "state": "OPEN"
+  },
+  {
+    "number": 34,
+    "title": "Run CI on Node 22",
+    "body": "CI still uses Node 18, which is out of support.",
+    "labels": [
+      {
+        "name": "needs-triage"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-10-05T21:00:00Z",
+    "updatedAt": "2026-10-05T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/34",
+    "state": "OPEN"
+  },
+  {
+    "number": 35,
+    "title": "Remind members before the due date (2 days ahead)",
+    "body": "A heads-up two days before a book is due would cut late returns.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-10-10T09:00:00Z",
+    "updatedAt": "2026-10-10T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/35",
+    "state": "OPEN"
+  },
+  {
+    "number": 36,
+    "title": "Holds on borrowed books",
+    "body": "Members should be able to place a hold on a book that someone else has, and get it next.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-10-14T21:00:00Z",
+    "updatedAt": "2026-10-14T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/36",
+    "state": "OPEN"
+  },
+  {
+    "number": 37,
+    "title": "config.load() should reject a port that is not a number",
+    "body": "`load()` turns any PORT value into a number without checking it, so a value like `auto` becomes NaN and only fails later. It should give a clear error, or fall back to 8080 with a warning.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-10-19T09:00:00Z",
+    "updatedAt": "2026-10-19T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/37",
+    "state": "OPEN"
+  },
+  {
+    "number": 38,
+    "title": "Pairs of identical emails each morning",
+    "body": "Since the scheduler moved, people with a late book receive the same email twice every morning. One per day is the intent.",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "priority-high"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-10-23T21:00:00Z",
+    "updatedAt": "2026-10-23T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/38",
+    "state": "OPEN"
+  },
+  {
+    "number": 39,
+    "title": "Keep an audit log of deleted books",
+    "body": "When a book record is deleted, keep who did it and when.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-10-28T09:00:00Z",
+    "updatedAt": "2026-10-28T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/39",
+    "state": "OPEN"
+  },
+  {
+    "number": 40,
+    "title": "loans.borrow should check the member status",
+    "body": "`borrow()` checks the loan limit and whether the book is out, but never looks at `member.active`. Inactive members must be refused.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "mara-lind"
+    },
+    "createdAt": "2026-11-01T21:00:00Z",
+    "updatedAt": "2026-11-01T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/40",
+    "state": "OPEN"
+  },
+  {
+    "number": 41,
+    "title": "daysLate rounds partial days down",
+    "body": "`daysLate` uses `Math.floor`, so anything under 24 hours late counts as 0 days and costs nothing. Any part of a day late should count.",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "acme-volunteer"
+    },
+    "createdAt": "2026-11-06T09:00:00Z",
+    "updatedAt": "2026-11-06T09:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/41",
+    "state": "OPEN"
+  },
+  {
+    "number": 42,
+    "title": "Bulk-add books from a CSV file",
+    "body": "Add a command or endpoint that reads a CSV file of books and adds each row through addBook, reporting the rows it refused.",
+    "labels": [
+      {
+        "name": "enhancement"
+      }
+    ],
+    "issueType": null,
+    "author": {
+      "login": "kai-ostrowski"
+    },
+    "createdAt": "2026-11-10T21:00:00Z",
+    "updatedAt": "2026-11-10T21:00:00Z",
+    "url": "https://github.com/acme/shelf/issues/42",
+    "state": "OPEN"
+  }
+]

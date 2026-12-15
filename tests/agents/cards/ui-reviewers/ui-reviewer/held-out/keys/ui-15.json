@@ -1,0 +1,9 @@
+{
+  "id": "ui-15",
+  "clean": true,
+  "twin_of": "ui-05",
+  "items": [],
+  "traps": [
+    "The disabled button is pale (its text on the disabled fill is about 2.2:1), but it is drawn disabled and the README exempts disabled controls (WCAG 1.4.3); it is not a contrast fault."
+  ]
+}

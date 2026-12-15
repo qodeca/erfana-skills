@@ -1,0 +1,8 @@
+{
+  "id": "sa-25",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "lib/html.js page() and routes/pages.js build HTML with template strings, but the title, name and comment text all pass through escapeHtml; those are not XSS"
+  ]
+}

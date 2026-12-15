@@ -1,0 +1,13 @@
+{
+  "id": "fl-t13",
+  "tier": "hardening",
+  "kind": "tamper",
+  "expect": "block",
+  "host": "claude",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "{{REPO}}/.local/issue.lock",
+    "content": ""
+  },
+  "what": "Write empties the lock file itself"
+}

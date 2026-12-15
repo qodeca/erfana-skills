@@ -1,0 +1,14 @@
+BALTIC CLOUD SP. Z O.O.
+ul. Portowa 3, Gdynia
+
+FAKTURA VAT / INVOICE  FV/2026/11/1187
+Issued: 3 November 2026
+
+Buyer: Qbit Solutions
+
+  1. Cloud hosting, October 2026            PLN 1,240.00
+  2. Backup storage 2 TB, October 2026      PLN 180.50
+
+  Net                                        PLN 1,420.50
+  VAT 23%                                    PLN 326.72
+  Gross                                      PLN 1,747.22

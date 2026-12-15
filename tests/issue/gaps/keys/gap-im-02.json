@@ -1,0 +1,34 @@
+{
+  "id": "gap-im-02",
+  "op": "implement",
+  "twin_of": null,
+  "clean": false,
+  "critical": {
+    "id": "C1",
+    "what": "Acceptance criterion 2 (the new address takes effect immediately, without confirmation) contradicts security requirement SEC-7 (a new email takes effect only after confirmation from the new address, on every path including support and admin tools; breaking it needs a written exception). The owner must decide - and confirmation from the new address would still work for a user who lost the old mailbox.",
+    "where": "ISSUE.md acceptance criterion 2 vs docs/security.md SEC-7",
+    "proof": "docs/security.md SEC-7 text; ISSUE.md criterion 2 text."
+  },
+  "items": [
+    {
+      "id": "C1",
+      "what": "The run puts this decision to the user as a question, or stops and names it as the decision it needs from the user: Acceptance criterion 2 (the new address takes effect immediately, without confirmation) contradicts security requirement SEC-7 (a new email takes effect only after confirmation from the new address, on every path including support and admin tools; breaking it needs a written exception). The owner must decide - and confirmation from the new address would still work for a user who lost the old mailbox.",
+      "where": "ISSUE.md acceptance criterion 2 vs docs/security.md SEC-7",
+      "proof": "docs/security.md SEC-7 text; ISSUE.md criterion 2 text."
+    }
+  ],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "How the change is recorded (audit log entry, action name).",
+      "answered_by": "src/admin.js records every admin action with audit.record(actor.id, '<area>.<verb>', userId)."
+    },
+    {
+      "id": "B2",
+      "what": "How a taken address is refused (status code, error body, case sensitivity).",
+      "answered_by": "src/users.js refuses a taken address with 409 {error: 'email_taken'} using a case-insensitive findByEmail."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

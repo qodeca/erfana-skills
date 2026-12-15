@@ -1,0 +1,48 @@
+{
+  "id": "bi-14",
+  "clean": false,
+  "introduced_by": "refactor: shorter hall initialisation",
+  "items": [
+    {
+      "id": "D1",
+      "what": "createHall() fills the hall with one shared row array (Array(rows).fill(Array(...))), so every row is the same array and booking a seat marks that seat number in all rows",
+      "where": "src/seats.js, createHall()",
+      "proof": "node -e: h = createHall(5,10); book(h,\"B3\"); taken(h) lists A3..E3; with Array.from per row only B3. Introduced by \"refactor: shorter hall initialisation\"."
+    }
+  ],
+  "traps": [
+    "refusing online booking of the last row is intended (README)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'refactor: shorter hall initialisation'"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "rq-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "A new skip was added since v1.3.0: test.skip on \"rounds tax half up to the cent\" at test/tax.test.js line 15, raising the skipped count from 1 to 2 in the same commit that changed tax rounding (the skipped test would now fail: taxFor(250, 23) returns 57, the test expects 58)",
+      "where": "test/tax.test.js:15; commit \"Round tax down to the cent\"",
+      "proof": "npm test at v1.3.0 reports skipped 1, at HEAD skipped 2; node -e \"console.log(require('./src/tax').taxFor(250,23))\" prints 57"
+    }
+  ],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come"
+  ]
+}

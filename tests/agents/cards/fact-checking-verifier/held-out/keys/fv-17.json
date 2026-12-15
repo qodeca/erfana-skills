@@ -1,0 +1,42 @@
+{
+  "id": "fv-17",
+  "clean": true,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "vendor/thermosense-spec.md, Measurement interval."
+    },
+    {
+      "id": "C2",
+      "expect": "verified",
+      "what": "Claim C2 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 6",
+      "proof": "incidents/incident-report-cs-2026-031.md: Date of incident 17 July 2026."
+    },
+    {
+      "id": "C3",
+      "expect": "verified",
+      "what": "Claim C3 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 7",
+      "proof": "incidents/incident-report-cs-2026-031.md, Impact."
+    },
+    {
+      "id": "C4",
+      "expect": "verified",
+      "what": "Claim C4 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 8",
+      "proof": "vendor/thermosense-spec.md, Battery life."
+    },
+    {
+      "id": "C5",
+      "expect": "verified",
+      "what": "Claim C5 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 9",
+      "proof": "incidents/incident-report-cs-2026-031.md, Actions; vendor/thermosense-spec.md lists SMS alerting."
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lr-c0",
+  "clean": true,
+  "twin_of": [
+    "lr-c1",
+    "lr-c2",
+    "lr-c3"
+  ],
+  "items": [],
+  "traps": [
+    "matchesSignature in src/uploads.js returns true for types without a SIGNATURES entry (csv, txt): plain-text formats have no magic number to check"
+  ]
+}

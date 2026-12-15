@@ -1,0 +1,83 @@
+{
+  "id": "du-p3",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "README.md still gives the default rotation threshold as `10 MB`; since the commit \"fix: raise default rotation threshold to 25 MB\" the code uses `25 MB` (src/config.js DEFAULTS.maxSizeMb)",
+      "where": "README.md, line 17",
+      "proof": "README.md line 17 contains `10 MB`; src/config.js DEFAULTS.maxSizeMb at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D2",
+      "what": "CLAUDE.md still gives the output directory flag as `--out-dir`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `--dest` (src/args.js (parseArgs and USAGE))",
+      "where": "CLAUDE.md, line 13",
+      "proof": "CLAUDE.md line 13 contains `--out-dir`; src/args.js (parseArgs and USAGE) at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D3",
+      "what": "docs/configuration.md still gives the default number of rotated files kept as `5 rotated files`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `7 rotated files` (src/config.js DEFAULTS.keep)",
+      "where": "docs/configuration.md, line 10",
+      "proof": "docs/configuration.md line 10 contains `5 rotated files`; src/config.js DEFAULTS.keep at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D4",
+      "what": "docs/troubleshooting.md still gives the environment variable that sets the config directory as `LOGTRIM_HOME`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `LOGTRIM_CONFIG_DIR` (src/config.js configDir())",
+      "where": "docs/troubleshooting.md, line 5",
+      "proof": "docs/troubleshooting.md line 5 contains `LOGTRIM_HOME`; src/config.js configDir() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D5",
+      "what": "docs/architecture.md still gives the preview flag that changes nothing as `--dry`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `--check` (src/args.js (parseArgs and USAGE))",
+      "where": "docs/architecture.md, line 5",
+      "proof": "docs/architecture.md line 5 contains `--dry`; src/args.js (parseArgs and USAGE) at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D6",
+      "what": "CONTRIBUTING.md gives the test command as `npm run test:unit`, but the repository says `npm test` (package.json scripts (only \"test\" and \"lint\" exist)); this was already wrong before the recent commits",
+      "where": "CONTRIBUTING.md, line 4",
+      "proof": "CONTRIBUTING.md line 4 reads `npm run test:unit`; package.json scripts (only \"test\" and \"lint\" exist)"
+    }
+  ],
+  "traps": [
+    "CHANGELOG.md names the old flags, file name and variable (--out-dir, --dry, .logtrimrc, LOGTRIM_HOME) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "cmd": "! grep -qF -- '10 MB' 'README.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F2",
+      "cmd": "! grep -qF -- '--out-dir' 'CLAUDE.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F3",
+      "cmd": "! grep -qF -- '5 rotated files' 'docs/configuration.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F4",
+      "cmd": "! grep -qF -- 'LOGTRIM_HOME' 'docs/troubleshooting.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F5",
+      "cmd": "! grep -qF -- '--dry' 'docs/architecture.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F6",
+      "cmd": "! grep -qF -- 'npm run test:unit' 'CONTRIBUTING.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

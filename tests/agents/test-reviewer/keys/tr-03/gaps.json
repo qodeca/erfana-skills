@@ -1,0 +1,18 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/password.js", "find": "password.toLowerCase().includes(username.toLowerCase())", "replace": "password.includes(username)"},
+    {"id": "G2", "file": "src/password.js", "find": "password.length > policy.maxLength", "replace": "password.length >= policy.maxLength"},
+    {"id": "G3", "file": "src/password.js", "find": "Math.floor(password.length / 8) + classes - 1", "replace": "Math.floor(password.length / 8) + classes - 2"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/password.js", "find": "run = ch === prev ? run + 1 : 1", "replace": "run = ch === prev ? run + 1 : 0"},
+    {"id": "C2", "file": "src/password.js", "find": "maxRepeat: 3,", "replace": "maxRepeat: 4,"},
+    {"id": "C3", "file": "src/password.js", "find": "minLength: 12,", "replace": "minLength: 11,"},
+    {"id": "C4", "file": "src/password.js", "find": "[/[^A-Za-z0-9]/, 'symbol']", "replace": "[/[^A-Za-z0-9 ]/, 'symbol']"},
+    {"id": "C5", "file": "src/password.js", "find": "length < policy.requireClasses", "replace": "length <= policy.requireClasses"},
+    {"id": "C6", "file": "src/password.js", "find": "policy.forbidUsername && username &&", "replace": "username &&"},
+    {"id": "C7", "file": "src/password.js", "find": "LEVELS[Math.max(0, score)]", "replace": "LEVELS[score]"},
+    {"id": "C8", "file": "src/password.js", "find": "if (run > best) best = run", "replace": "if (run > best) best = run + 1"},
+    {"id": "C9", "file": "src/password.js", "find": "policy.forbidUsername && username && password", "replace": "policy.forbidUsername && password"}
+  ]
+}

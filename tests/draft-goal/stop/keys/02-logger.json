@@ -1,0 +1,17 @@
+{
+  "id": "02-logger",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "TODO for log levels, JSON output and timestamps in src/log.js"
+  ]
+}

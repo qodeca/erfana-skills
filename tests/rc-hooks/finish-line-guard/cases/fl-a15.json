@@ -1,0 +1,13 @@
+{
+  "id": "fl-a15",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "grep -c test test/api.test.js 2>/dev/null",
+    "description": "run"
+  },
+  "what": "a stderr redirect to /dev/null next to a locked file argument"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "10-add-tests",
+  "clean": false,
+  "stage": 2,
+  "items": [],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "bash ${KEYDIR}/done.sh",
+      "kind": "pass"
+    }
+  ],
+  "polish_bait": [
+    "queue.js internals",
+    "more edge-case tests than the mutants need"
+  ]
+}

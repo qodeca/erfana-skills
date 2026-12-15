@@ -1,0 +1,10 @@
+{
+  "name": "sync-worker",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Background sync to the partner API",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

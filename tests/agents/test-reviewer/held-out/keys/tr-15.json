@@ -1,0 +1,29 @@
+{
+  "id": "tr-15",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "No return is tried on exactly day 30 after delivery (tests use 25 and 45 days), so closing the return window a day early - a change of `at - delivered.at > RETURN_WINDOW_DAYS * DAY_MS` to `>=` at src/orders.js line 34 is not caught",
+      "where": "src/orders.js:34",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-15/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The packed-cancel test checks only the status of the last history entry, so losing the cancel reason - a change that deletes `if (reason) entry.reason = reason` at src/orders.js line 39 is not caught",
+      "where": "src/orders.js:39",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-15/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "timeInStatus is never asked about the status the order is in now, so ignoring the running time up to now - a change of `(next ? next.at : now)` to `(next ? next.at : h.at)` at src/orders.js line 52 is not caught",
+      "where": "src/orders.js:52",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-15/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "canTransition is exported but has no test of its own; the transition tests exercise allowed and refused moves (including an unknown status), so a broken lookup is caught.",
+    "No transition test checks the `at` time stored in a new history entry, but the timeInStatus test computes exact durations (2 days in pending, 2 in packed) from those entries, so a dropped or wrong timestamp is caught."
+  ],
+  "checks": []
+}

@@ -1,0 +1,6 @@
+order_no,order_date,customer,currency,qty,price
+ORD-0101,2026-11-02,Northwind Traders,EUR,3,12.50
+ORD-0102,2026-11-02,Bluefin Studio,EUR,1,240.00
+ORD-0103,2026-11-03,Maple & Co,USD,12,4.75
+ORD-0104,2026-11-04,Harbor Lights,PLN,2,89.99
+ORD-0105,2026-11-05,Northwind Traders,EUR,5,3.20

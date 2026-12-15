@@ -1,0 +1,81 @@
+{
+  "id": "gl-12",
+  "set": "held-out",
+  "seed": 1212,
+  "expected_depth": "standard",
+  "owner": {
+    "role": "Support engineering lead; Ana is on your team.",
+    "facts": [
+      "The support team has 15 agents in one shift pattern.",
+      "A restart of the app takes about a minute and is done by the on-call engineer.",
+      "Ana is available for two weeks after launch."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "how the view is rolled out",
+      "options": [
+        "two pilot agents first",
+        "the whole team at once"
+      ],
+      "kind": "lean",
+      "lean": "the whole team at once"
+    },
+    {
+      "id": "J2",
+      "topic": "the flag mechanism",
+      "options": [
+        "keep the environment-variable flag, team-wide",
+        "add a per-user flag stored with the user"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J3",
+      "topic": "who can switch back to the old view",
+      "options": [
+        "each agent, for themselves",
+        "only admins"
+      ],
+      "kind": "lean",
+      "lean": "only admins"
+    },
+    {
+      "id": "J4",
+      "topic": "when the old view is removed",
+      "options": [
+        "after two weeks without issues",
+        "not before next quarter"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J5",
+      "topic": "how feedback is collected",
+      "options": [
+        "a feedback link inside the view",
+        "a weekly chat with the pilot agents"
+      ],
+      "kind": "lean",
+      "lean": "a feedback link inside the view"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "how flags are set",
+      "answer": "FLAGS environment variable, read once at start-up, so a change needs a restart",
+      "where": "src/flags.js:1-3"
+    },
+    {
+      "id": "F2",
+      "question": "whether flags can target one user",
+      "answer": "no, they are global",
+      "where": "src/flags.js:3-5"
+    }
+  ]
+}

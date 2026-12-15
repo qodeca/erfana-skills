@@ -1,0 +1,9 @@
+{
+  "name": "accounts-admin",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Accounts API with the support team's admin actions",
+  "scripts": {
+    "test": "node --test"
+  }
+}

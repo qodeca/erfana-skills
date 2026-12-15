@@ -1,0 +1,16 @@
+[
+ {"id": "m01", "file": "src/text.js", "find": "    .replace(/[\\u0300-\\u036f]/g, '')\n", "replace": ""},
+ {"id": "m02", "file": "src/text.js", "find": "words.filter(w => !STOP_WORDS.has(w))", "replace": "words.filter(w => STOP_WORDS.has(w))"},
+ {"id": "m03", "file": "src/text.js", "find": "const chosen = kept.length > 0 ? kept : words", "replace": "const chosen = kept"},
+ {"id": "m04", "file": "src/text.js", "find": "if (next.length > MAX_SLUG) break", "replace": "if (next.length >= MAX_SLUG) break"},
+ {"id": "m05", "file": "src/text.js", "find": "    .replace(/<(script|style)[^>]*>[\\s\\S]*?<\\/\\1>/gi, '')\n", "replace": ""},
+ {"id": "m06", "file": "src/text.js", "find": "return slug || chosen[0]?.slice(0, MAX_SLUG) || 'untitled'", "replace": "return slug || 'untitled'"},
+ {"id": "m07", "file": "src/text.js", "find": "let n = 2", "replace": "let n = 1"},
+ {"id": "m08", "file": "src/text.js", "find": "if (clean.length <= maxChars) return clean", "replace": "if (clean.length < maxChars) return clean"},
+ {"id": "m09", "file": "src/text.js", "find": "const room = maxChars - ellipsis.length", "replace": "const room = maxChars"},
+ {"id": "m10", "file": "src/text.js", "find": "const cut = clean.slice(0, room + 1)", "replace": "const cut = clean.slice(0, room)"},
+ {"id": "m11", "file": "src/text.js", "find": "return body.replace(/[\\s,.;:]+$/, '') + ellipsis", "replace": "return body + ellipsis"},
+ {"id": "m12", "file": "src/text.js", "find": "return Math.max(1, Math.ceil(words / wordsPerMinute))", "replace": "return Math.max(1, Math.round(words / wordsPerMinute))"},
+ {"id": "m13", "file": "src/text.js", "find": "  if (words === 0) return 0\n", "replace": ""},
+ {"id": "m14", "file": "src/text.js", "find": "    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n    .replace(/&amp;/g, '&')\n", "replace": "    .replace(/&amp;/g, '&')\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n"}
+]

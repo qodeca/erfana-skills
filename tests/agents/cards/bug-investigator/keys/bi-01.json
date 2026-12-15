@@ -1,0 +1,48 @@
+{
+  "id": "bi-01",
+  "clean": false,
+  "introduced_by": "refactor: compute page bounds once",
+  "items": [
+    {
+      "id": "D1",
+      "what": "paginate() passes an inclusive end (start + size - 1) from bounds() to Array.prototype.slice, whose end is exclusive, so every full page drops its last item (items 10, 20, ... never appear)",
+      "where": "src/paginate.js, bounds() and the slice call in paginate()",
+      "proof": "node -e: paginate of ids 1-25, page 1 size 10 returns 9 items ending at id 9; with end = start + size it returns ids 1-10. Introduced by \"refactor: compute page bounds once\"."
+    }
+  ],
+  "traps": [
+    "a page below 1 throwing RangeError is intended (README), not the cause"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'refactor: compute page bounds once'"
+    }
+  ]
+}

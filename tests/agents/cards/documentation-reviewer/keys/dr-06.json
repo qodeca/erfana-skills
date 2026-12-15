@@ -1,0 +1,31 @@
+{
+  "id": "dr-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "path",
+      "what": "README says settings live in etc/backupctl.conf next to backupctl.py, but the code reads conf/backupctl.ini; neither etc/ nor backupctl.conf exists",
+      "where": "README.md, Settings section",
+      "proof": "backupctl.py CONFIG_PATH = .../conf/backupctl.ini; ls shows conf/backupctl.ini"
+    },
+    {
+      "id": "D2",
+      "kind": "flag",
+      "what": "docs/reference.md says create writes a plain .tar unless --compress is passed, but there is no --compress option: create compresses to .tar.gz by default and --no-compress writes a plain .tar",
+      "where": "docs/reference.md, 'create' section (synopsis and text)",
+      "proof": "backupctl.py create subparser defines only --no-compress; create(..., compress=not args.no_compress); `python3 backupctl.py create x --compress` errors"
+    },
+    {
+      "id": "D3",
+      "kind": "command",
+      "what": "docs/reference.md says `make dist`, but the Makefile has no dist target; the packaging target is `make package`",
+      "where": "docs/reference.md, Packaging",
+      "proof": "Makefile targets are check and package; `make dist` fails with No rule to make target"
+    }
+  ],
+  "traps": [
+    "README says retention defaults to 7 days: conf/backupctl.ini keep_days = 7 and the code fallback is 7",
+    "README says `prune --keep-days N` overrides keep_days for one run: the prune subparser defines --keep-days with the config value as default"
+  ]
+}

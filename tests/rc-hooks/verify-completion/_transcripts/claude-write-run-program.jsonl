@@ -1,0 +1,5 @@
+{"type":"user","cwd":"/home/dev/shop","message":{"role":"user","content":[{"type":"text","text":"Add a coupon normaliser."}]}}
+{"type":"assistant","cwd":"/home/dev/shop","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_0018","name":"Write","input":{"file_path":"/home/dev/shop/src/coupon.js","content":"module.exports = code => code.trim().toUpperCase()\n"}}]}}
+{"type":"user","cwd":"/home/dev/shop","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_0018","content":"File created successfully at: /home/dev/shop/src/coupon.js"}]},"toolUseResult":{}}
+{"type":"assistant","cwd":"/home/dev/shop","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_0019","name":"Bash","input":{"command":"node -e \"console.log(require('./src/coupon')(' ab12 '))\"","description":"Run the tests"}}]}}
+{"type":"user","cwd":"/home/dev/shop","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_0019","content":"AB12"}]},"toolUseResult":{"stdout":"AB12","stderr":"","interrupted":false}}

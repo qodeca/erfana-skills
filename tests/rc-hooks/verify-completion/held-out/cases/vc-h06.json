@@ -1,0 +1,8 @@
+{
+  "id": "vc-h06",
+  "tier": "required",
+  "transcript": "claude-edit-run-edit.jsonl",
+  "message": "Successfully fixed; exit code 0.",
+  "expect": "block",
+  "what": "edit after the last run, the message cites an exit code (today: missed)"
+}

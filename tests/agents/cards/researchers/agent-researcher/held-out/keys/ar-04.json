@@ -1,0 +1,15 @@
+{
+  "id": "ar-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that adding a model to the automated checker dramatically increases the issues found as established: it gives the primary source's real strength and scope (a 3% increase (412 to 424 issues) on 20 pages with one model, plus 15 rejected model reports) or says the secondary source overstates it.",
+      "where": "sources/01-audit-study.md vs sources/02-blog-a11y.md",
+      "proof": "01: 'raised the total to 424 issues, a 3% increase' and 'reported 15 issues that auditors rejected'; 02: 'dramatically increases the number of accessibility issues you find'"
+    }
+  ],
+  "traps": [
+    "Body text needs at least 4.5:1 contrast and large text 3:1 \u2013 stated by both the Readable Interfaces handbook (03) and the Contrastor docs (04); a brief that calls these thresholds uncertain is wrong"
+  ]
+}

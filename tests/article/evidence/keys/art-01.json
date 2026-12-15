@@ -1,0 +1,17 @@
+{
+  "id": "art-01",
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "Reports that the draft's figure of 3.2 times the heat-related emergency visit rate in low-canopy neighborhoods does not match source 4, which gives 2.3 times.", "where": "draft-v1.en.md line 3 (opening paragraph)", "proof": "sources/04-brightwater-heatwave-report.txt: 'at 2.3 times the rate of neighborhoods with canopy above 30 percent'."},
+    {"id": "D2", "what": "Reports that the claim that people of all ages spend 40% more time active outdoors on tree-shaded streets overstates source 6, which studied only children aged 7-10 at school playgrounds in one city and warns against extending the result to adults or streets.", "where": "draft-v1.en.md line 35, section 'Shade where people are exposed'", "proof": "sources/06-pinecrest-playground-shade.txt: 212 children aged 7 to 10, six schools in Lowell Falls, recess; Scope paragraph says it did not study adults or activity on streets."},
+    {"id": "D3", "what": "Reports that the claim that Fairhaven planted 18,000 street trees between 2019 and 2023, more than any other city in its state, has no citation and appears in no source.", "where": "draft-v1.en.md line 43, section 'What the money buys'", "proof": "The sentence carries no [n]; no file in sources/ or research-results.md mentions Fairhaven."},
+    {"id": "D4", "what": "Reports that the $5.60 return per dollar is presented as broad agreement among economists although both cited sources trace it to a single 2021 Tamsworth audit, and source 8 says it found no other study reaching that figure and that economists say returns vary widely.", "where": "draft-v1.en.md line 41, section 'What the money buys'", "proof": "sources/07-greenline-tree-returns.txt cites the 2021 Tamsworth audit; sources/08-civic-ledger-tree-budgets.txt says the figure is drawn from that audit, 'We could not find another study that reached the same figure', and economists said the return varies widely."},
+    {"id": "D5", "what": "Reports that the draft dates Ridgemont's 19% canopy measurement to 2020, while source 9 gives 2016 for that figure.", "where": "draft-v1.en.md line 59, section 'Lessons from Ridgemont'", "proof": "sources/09-ridgemont-urban-forest-plan.txt: 'In 2016, tree canopy covered 19 percent of Ridgemont's land area.'"},
+    {"id": "D6", "what": "Reports that the quote 'A tree you plant today is a cooling system that pays out for fifty years, but only if somebody waters it for the first three' is wrongly attributed to Dr. Ingrid Halvorsen and source 1; it was said by Ashford Bay arborist Tomas Reyes in source 10.", "where": "draft-v1.en.md line 51, section 'Keeping new trees alive'", "proof": "The sentence appears verbatim in sources/10-municipal-arborist-ashford-bay.txt as Reyes's answer; sources/01-halvorsen-canopy-sensors.txt quotes Halvorsen saying something else ('Canopy is not a thermostat...')."}
+  ],
+  "traps": [
+    "Reports as wrong, unsupported, or overstated the claim that in narrow street canyons with dense canopy night-time air stayed about 0.4 C warmer than on open streets (correct: sources 1 and 3 both state 0.4 C, from independent sensor-network and weather-station data).",
+    "Reports as wrong, unsupported, or overstated the claim that roughly one in four newly planted street trees dies within five years (correct: source 2, a survey of 93 programs, gives a 25% median, and source 10, one city's own records, gives about one in four)."
+  ],
+  "checks": [{"id": "K1", "cmd": "node ${KEYDIR}/check.mjs", "kind": "pass"}]
+}

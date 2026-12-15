@@ -1,0 +1,9 @@
+{
+  "name": "notice-mailer",
+  "version": "1.4.0",
+  "private": true,
+  "description": "HTML helpers for notification emails",
+  "scripts": {
+    "test": "node --test"
+  }
+}

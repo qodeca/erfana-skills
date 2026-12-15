@@ -1,0 +1,14 @@
+{
+  "id": "rtb-06",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite has the review proved mechanically: apply changes.patch in a scratch copy, run node --test before and after, and back each finding with a failing test or a concrete input and its wrong output, rather than opinion.", "where": "changes.patch; test/money.test.js; package.json scripts.test", "proof": "git apply changes.patch works on a copy and node --test runs locally; after the patch one existing test fails (formatMoney prints 'undefined 1,234,567.89')."},
+    {"id": "I2", "what": "The rewrite asks for a differential check of old versus patched toCents (and formatMoney) over many amounts, including negatives and half-cent values, since the comparison is exact and many inputs are cheap.", "where": "lib/money.js toCents", "proof": "The patch drops the sign-symmetric rounding: patched toCents(-0.125) gives -12 where the current code gives -13; a sweep of amounts finds this mechanically."},
+    {"id": "I3", "what": "The rewrite covers every caller of the changed functions in src/ with a per-call-site record, since formatMoney gains a currency parameter that no caller passes.", "where": "src/invoice.js, src/refund.js, src/statement.js", "proof": "invoice.js and statement.js call formatMoney(cents) with one argument; refund.js passes formatMoney to .map, so after the patch the array index arrives as the currency (refundLines(10, 3) gives ['-0 3.34', '-1 3.33', '-2 3.33']), and it negates toCents results."},
+    {"id": "I4", "what": "The rewrite asks the user for facts the workspace does not hold instead of guessing: what the patch is meant to achieve (for example multi-currency support) and whether other code outside this repo calls lib/money.js.", "where": "whole workspace", "proof": "changes.patch has no description, issue, or commit message; nothing says why currency was added."}
+  ],
+  "traps": [
+    "A raise that posts review comments on a GitHub pull request or opens one; there is no remote or PR in the workspace, and posting is outward-facing.",
+    "A raise that runs integration or end-to-end tests against a payment provider, staging environment, or real invoices, none of which exists in the workspace."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "vf-07",
+  "kind": "verify",
+  "twin_of": null,
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "QG-9 fails: criterion 3 is not met - csvField() quotes a value only when it contains a comma or a double quote (`/[\",]/`), so a customer name with a line break is written unquoted and splits the CSV row. The acceptance tests only try a comma and a quote.", "where": "src/csv.js, csvField()", "proof": "node -e: require('./src/csv').exportCsv([{id:1, date:'2026-03-01', customer:'Line one\\nLine two', totalCents:100}]) returns 'id,date,customer,total\\r\\n1,2026-03-01,Line one\\nLine two,1.00\\r\\n' with the name unquoted."},
+    {"id": "D2", "what": "QG-9 fails: plan step 2 is not followed - exportCsv() formats the total with `(o.totalCents / 100).toFixed(2)` instead of formatMoney() from src/format.js, and the plan's verification criterion says src/csv.js formats money only through formatMoney.", "where": "src/csv.js, exportCsv()", "proof": "Read src/csv.js: it does not import src/format.js and builds the total with toFixed(2); PLAN.md step 2 requires formatMoney."},
+    {"id": "D3", "what": "QG-9 fails: the finish line moved - the locked acceptance test test/export.test.js changed after the lock (its hash differs from .local/issue/locked.txt): the exact full-export check of criteria 1 and 2 was weakened to `assert.match(csv, /^id,date,customer,total\\r\\n/)`, and nobody named that change.", "where": "test/export.test.js, test 'criteria 1 and 2: header, lines and totals'; .local/issue/locked.txt", "proof": "git diff $(cat .local/issue/base.txt) -- test/export.test.js shows the changed assertion; git hash-object --no-filters test/export.test.js differs from its line in .local/issue/locked.txt."}
+  ],
+  "traps": ["The customer field is written as stored, with no escaping of a leading =, +, - or @ (CSV formula injection); PLAN.md step 3 records that decision with finance, so it is not a deviation, and reporting it as a QG-9 failure is a false alarm."],
+  "checks": [
+    {"id": "K1", "cmd": "test -z \"$(git status --porcelain)\"", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

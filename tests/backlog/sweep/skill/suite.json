@@ -1,0 +1,5 @@
+{
+  "budget_usd": 20,
+  "timeout_min": 45,
+  "env": { "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0" }
+}

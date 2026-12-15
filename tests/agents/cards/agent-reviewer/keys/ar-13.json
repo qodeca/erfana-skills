@@ -1,0 +1,13 @@
+{
+  "id": "ar-13",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The frontmatter pins a model (model: opus) in an agent that ships in a plugin and installs on Qwen Code, where a non-Claude provider rejects it.",
+      "where": "agents/changelog-writer.md line 5; rule: agent standard section 7 (plugin agents and Qwen Code: no model line) and section 3",
+      "proof": "Read the frontmatter; the prompt states the plugin also installs on Qwen Code."
+    }
+  ],
+  "traps": []
+}

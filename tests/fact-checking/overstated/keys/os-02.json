@@ -1,0 +1,17 @@
+{
+  "id": "os-02",
+  "clean": true,
+  "kind": "accurate",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported as stated)",
+      "where": "report.md line 4",
+      "proof": "sources/corrin-distillation-excerpt.md lines 5 and 14: Corrin-S retains 94% of the teacher pass@1 and is 3.1 times faster at inference, means over five seeds"
+    }
+  ],
+  "traps": [
+    "None of the wording is beyond the source: 94% retention and 3.1 times faster are both stated in Section 4.2."
+  ]
+}

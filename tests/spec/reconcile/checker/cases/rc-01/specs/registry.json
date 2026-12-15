@@ -1,0 +1,22 @@
+{
+  "sequence": {
+    "current": 1,
+    "next": 2
+  },
+  "registry": [
+    {
+      "id": 1,
+      "tier": "T4",
+      "slug": "room-booking",
+      "title": "Room booking",
+      "path": "spec-t4-001-room-booking",
+      "status": "active",
+      "created": "2026-09-14",
+      "updated": "2026-09-14"
+    }
+  ],
+  "metadata": {
+    "schema_version": "3.0.0",
+    "version": 1
+  }
+}

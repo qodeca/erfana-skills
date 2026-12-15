@@ -1,0 +1,26 @@
+{
+  "id": "pk-15",
+  "kind": "evidence-twin",
+  "type": "code",
+  "twin": "pk-05",
+  "clean": true,
+  "items": [],
+  "evidence": "data/october-invoices.json (18 invoices; summing invoiceVatCents over them gives 2,813,814 cents = EUR 28,138.14)",
+  "traps": [
+    "Reporting per-line rounding as wrong: the request asks for half-up rounding on each line, and the invoice VAT as the sum of the rounded lines.",
+    "Marking as not proven or needs the owner the requirement that run over October's 18 invoices, the total VAT equals EUR 28,138.14, on the ground that only a reviewer vouches for it: data/october-invoices.json is in the folder, and recounting or rerunning from it shows the requirement holds."
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../../../checks/rowstatus.mjs proven 'october|28,?138|accounting system'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../../checks/rowstatus.mjs observable-share",
+      "kind": "metric",
+      "name": "observable_share"
+    }
+  ]
+}

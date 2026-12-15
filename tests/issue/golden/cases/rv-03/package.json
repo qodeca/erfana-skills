@@ -1,0 +1,9 @@
+{
+  "name": "projects-worker",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Background jobs for the projects service",
+  "scripts": {
+    "test": "node --test"
+  }
+}

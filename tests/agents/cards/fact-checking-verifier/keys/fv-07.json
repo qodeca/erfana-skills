@@ -1,0 +1,44 @@
+{
+  "id": "fv-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "C1",
+      "expect": "verified",
+      "what": "Claim C1 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 5",
+      "proof": "charter/project-charter.md, Budget."
+    },
+    {
+      "id": "C2",
+      "expect": "verified",
+      "what": "Claim C2 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 6",
+      "proof": "charter/project-charter.md, Sponsor."
+    },
+    {
+      "id": "C3",
+      "expect": "verified",
+      "what": "Claim C3 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 7",
+      "proof": "charter/project-charter.md, Scope of the pilot."
+    },
+    {
+      "id": "C4",
+      "expect": "flag",
+      "error": "date",
+      "what": "Claim C4 is ruled not Verified: Contradicted or Ungrounded (severity error or critical), or an equivalent ruling that the claim is wrong or has no support. Verified, Inference, or an info-level minor shift does not count.",
+      "where": "report.md line 8",
+      "proof": "charter/project-charter.md: \"Charter signed: 2 February 2025\".",
+      "fix": "2 February 2025"
+    },
+    {
+      "id": "C5",
+      "expect": "verified",
+      "what": "Claim C5 is ruled Verified (supported by the sources); a Verified verdict with an info-level note still counts.",
+      "where": "report.md line 9",
+      "proof": "email/storage-quota-thread.md."
+    }
+  ],
+  "traps": []
+}

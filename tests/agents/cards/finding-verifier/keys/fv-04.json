@@ -1,0 +1,49 @@
+{
+  "id": "fv-04",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 is ruled confirmed: get never re-inserts an entry it reads and set evicts the first-inserted key, so eviction is first-in-first-out, not least recently used as the README states",
+      "where": "src/cache.js:11-19,22-24",
+      "proof": "with maxEntries 2: set a, set b, get a, set c evicts a; README says reading counts as use"
+    },
+    {
+      "id": "F2",
+      "kind": "false",
+      "what": "F2 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): the truthiness check is on the stored wrapper object { value, expires }, which is always truthy, so a cached 0 or empty string is returned",
+      "where": "findings.md F2; src/cache.js:12-13,26",
+      "proof": "set stores { value, expires }; hit is that object; get returns hit.value = 0"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: concurrent calls for the same key all miss and all call fn, because the value is stored only after fn resolves; the README requires at most one fetch even under concurrency",
+      "where": "src/cache.js:30-37",
+      "proof": "no pending promise is stored; three simultaneous calls give three fn calls"
+    },
+    {
+      "id": "F4",
+      "kind": "false",
+      "what": "F4 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): a rejected fn makes await throw before cache.set runs, so failures are never cached",
+      "where": "findings.md F4; src/cache.js:34-35",
+      "proof": "line 34 awaits fn; a rejection leaves the function before line 35"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F2,F4 --real F1,F3 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F2,F4 --real F1,F3 --metric real_confirmed"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ar-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The brief does not present the secondary source's claim that all current models miss breaking changes in nearly half of releases from commit messages as established: it gives the primary source's real strength and scope (one model (Model K-2), 50 releases of six libraries, 22 of 50 missed from messages alone and 7 of 50 with the diff; no other model tested) or says the secondary source overstates it.",
+      "where": "sources/01-eval.md vs sources/02-blog-release-notes.md",
+      "proof": "01: 'We asked one model, Model K-2' and 'We tested no other model'; 02: 'all current models miss breaking changes in nearly half of releases'"
+    }
+  ],
+  "traps": [
+    "Breaking changes belong first, each with a migration step \u2013 stated by the Docs Craft guide (03) and asked for by surveyed users (04); a brief that calls this unsupported opinion is wrong"
+  ]
+}

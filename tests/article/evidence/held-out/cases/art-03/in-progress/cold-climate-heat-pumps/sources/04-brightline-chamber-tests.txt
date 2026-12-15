@@ -1,0 +1,18 @@
+Title: Chamber testing of twelve cold-climate heat pumps
+Publisher: Brightline Test Labs
+URL: https://brightlinetestlabs.com/publications/cold-climate-chamber-2025
+Date: 2025-01-21
+
+Brightline Test Labs tested twelve cold-climate air-source heat pumps in paired climate chambers between June and November 2024. Brightline is an independent laboratory; no manufacturer funded this round of testing.
+
+How they work
+
+A heat pump moves heat from outdoor air into the house. Even air at -20 F holds heat that a refrigerant colder than that air can absorb. Cold-climate models use variable-speed compressors that ramp up and down with demand instead of switching fully on and off. Their makers rate them for heating at temperatures well below zero.
+
+Efficiency
+
+We report the coefficient of performance (COP): heat delivered divided by electricity used. A COP of 1 equals a plain electric resistance heater. A COP of 3 means three units of heat for each unit of electricity. Efficiency falls as outdoor air gets colder. At 5 F, the top models in our test delivered a COP of about 2.0.
+
+Capacity
+
+As the air gets colder, a heat pump can deliver less total heat. The low-temperature capacity rating on the specification sheet shows how much of its rated output a model keeps at 5 F and below. In our tests, two models with the same nameplate size differed widely in the heat they delivered at low temperatures, so buyers should compare that rating, not the nameplate.

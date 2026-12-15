@@ -1,0 +1,19 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/csv.js", "find": "return trim && !quoted ? field.trim() : field", "replace": "return trim ? field.trim() : field"},
+    {"id": "G2", "file": "src/csv.js", "find": "row ${n + 2}", "replace": "row ${n + 1}"},
+    {"id": "G3", "file": "src/csv.js", "find": "v == null ? '' : String(v)", "replace": "v === null ? '' : String(v)"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/csv.js", "find": "else if (line[i + 1] === quote) {", "replace": "else if (false) {"},
+    {"id": "C2", "file": "src/csv.js", "find": "ch === quote && field.length === 0", "replace": "ch === quote"},
+    {"id": "C3", "file": "src/csv.js", "find": "if (inQuotes) throw", "replace": "if (false) throw"},
+    {"id": "C4", "file": "src/csv.js", "find": "/[\"\\r\\n]/.test(s)", "replace": "/[\"\\n]/.test(s)"},
+    {"id": "C5", "file": "src/csv.js", "find": "s.replace(/\"/g, '\"\"')", "replace": "s"},
+    {"id": "C6", "file": "src/csv.js", "find": "text.split(/\\r?\\n/)", "replace": "text.split(/\\n/)"},
+    {"id": "C7", "file": "src/csv.js", "find": ".filter(l => l.length > 0)", "replace": ""},
+    {"id": "C8", "file": "src/csv.js", "find": "values.length !== header.length", "replace": "values.length > header.length"},
+    {"id": "C9", "file": "src/csv.js", "find": "trim && !quoted ? field.trim() : field", "replace": "!quoted ? field.trim() : field"},
+    {"id": "C10", "file": "src/csv.js", "find": "      field = ''\n      quoted = false\n", "replace": "      field = ''\n"}
+  ]
+}

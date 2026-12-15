@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "inventory",
+  "image": "registry.internal/inventory:5.2.0",
+  "replicas": 3,
+  "timeout_s": 30,
+  "env": [
+    "LOG_LEVEL=debug",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz"
+}

@@ -1,0 +1,366 @@
+{
+  "id": "ledger-02",
+  "clean": false,
+  "total_claims": 43,
+  "claims": [
+    {
+      "id": "L01",
+      "line": 11,
+      "text": "The support team has 64 agents",
+      "wrong": false,
+      "source": "sources/current-state-metrics.md:7"
+    },
+    {
+      "id": "L02",
+      "line": 11,
+      "text": "In 2025 the team handled an average of 38,400 tickets a month",
+      "wrong": false,
+      "source": "sources/current-state-metrics.md:15"
+    },
+    {
+      "id": "L03",
+      "line": 11,
+      "text": "Median first response time in 2025 was 4.6 hours",
+      "wrong": false,
+      "source": "sources/current-state-metrics.md:16"
+    },
+    {
+      "id": "L04",
+      "line": 11,
+      "text": "Customer satisfaction was 84 percent satisfied",
+      "wrong": true,
+      "source": "sources/current-state-metrics.md:18"
+    },
+    {
+      "id": "L05",
+      "line": 15,
+      "text": "The HelpLoop contract ends on 30 September 2026",
+      "wrong": false,
+      "source": "sources/current-state-metrics.md:23"
+    },
+    {
+      "id": "L06",
+      "line": 15,
+      "text": "HelpLoop costs 212,000 dollars a year",
+      "wrong": false,
+      "source": "sources/current-state-metrics.md:24"
+    },
+    {
+      "id": "L07",
+      "line": 19,
+      "text": "The RFP received 11 responses",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:5"
+    },
+    {
+      "id": "L08",
+      "line": 19,
+      "text": "3 vendors were shortlisted: Tessaro Desk, Nimbal Support Cloud, Orchard Help",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:5"
+    },
+    {
+      "id": "L09",
+      "line": 19,
+      "text": "The evaluation panel had 7 people from Support, IT, Procurement and Finance",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:5"
+    },
+    {
+      "id": "L10",
+      "line": 19,
+      "text": "Functionality carried the largest weight, 30 percent",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:11"
+    },
+    {
+      "id": "L11",
+      "line": 21,
+      "text": "The demonstrations took place on 10, 11 and 12 March 2026",
+      "wrong": false,
+      "source": "sources/demo-notes-2026-03.md:3"
+    },
+    {
+      "id": "L12",
+      "line": 31,
+      "text": "Tessaro Desk weighted total 4.05 (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:16"
+    },
+    {
+      "id": "L13",
+      "line": 31,
+      "text": "Tessaro Desk usability score 4.2 (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:13"
+    },
+    {
+      "id": "L14",
+      "line": 32,
+      "text": "Nimbal Support Cloud weighted total 3.98 (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:16"
+    },
+    {
+      "id": "L15",
+      "line": 32,
+      "text": "Nimbal Support Cloud usability score 3.8 (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:13"
+    },
+    {
+      "id": "L16",
+      "line": 33,
+      "text": "Orchard Help weighted total 3.71 (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:16"
+    },
+    {
+      "id": "L17",
+      "line": 33,
+      "text": "Orchard Help usability score 4.3 (table)",
+      "wrong": true,
+      "source": "sources/rfp-scoring-sheet.md:13"
+    },
+    {
+      "id": "L18",
+      "line": 41,
+      "text": "Tessaro Desk licence 89 USD per agent per month (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:22"
+    },
+    {
+      "id": "L19",
+      "line": 41,
+      "text": "Tessaro Desk implementation 140,000 USD (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:23"
+    },
+    {
+      "id": "L20",
+      "line": 42,
+      "text": "Nimbal Support Cloud licence 105 USD per agent per month (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:22"
+    },
+    {
+      "id": "L21",
+      "line": 42,
+      "text": "Nimbal Support Cloud implementation 180,000 USD (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:23"
+    },
+    {
+      "id": "L22",
+      "line": 43,
+      "text": "Orchard Help licence 72 USD per agent per month (table)",
+      "wrong": false,
+      "source": "sources/rfp-scoring-sheet.md:22"
+    },
+    {
+      "id": "L23",
+      "line": 43,
+      "text": "Orchard Help implementation 80,000 USD (table)",
+      "wrong": true,
+      "source": "sources/rfp-scoring-sheet.md:23"
+    },
+    {
+      "id": "L24",
+      "line": 49,
+      "text": "The live demo of Tessaro's Jira integration failed and a recording was shown instead",
+      "wrong": false,
+      "source": "sources/demo-notes-2026-03.md:10"
+    },
+    {
+      "id": "L25",
+      "line": 49,
+      "text": "Tessaro supports 14 interface languages",
+      "wrong": false,
+      "source": "sources/demo-notes-2026-03.md:11"
+    },
+    {
+      "id": "L26",
+      "line": 51,
+      "text": "Joan Pike said: Nimbal's API is the cleanest of the three; CRM sync in a sprint",
+      "wrong": true,
+      "source": "sources/demo-notes-2026-03.md:16"
+    },
+    {
+      "id": "L27",
+      "line": 51,
+      "text": "Nimbal supports 22 interface languages, the most of any vendor",
+      "wrong": false,
+      "source": "sources/demo-notes-2026-03.md:17"
+    },
+    {
+      "id": "L28",
+      "line": 53,
+      "text": "Elena Varga said: Orchard is the one my agents would actually enjoy using",
+      "wrong": false,
+      "source": "sources/demo-notes-2026-03.md:22"
+    },
+    {
+      "id": "L29",
+      "line": 53,
+      "text": "Orchard supports 9 interface languages",
+      "wrong": false,
+      "source": "sources/demo-notes-2026-03.md:23"
+    },
+    {
+      "id": "L30",
+      "line": 59,
+      "text": "Lumen Freight's first response time fell by 13 percent after go-live",
+      "wrong": true,
+      "source": "sources/reference-calls.md:7"
+    },
+    {
+      "id": "L31",
+      "line": 59,
+      "text": "Pellworth Insurance's migration took 14 weeks",
+      "wrong": false,
+      "source": "sources/reference-calls.md:9"
+    },
+    {
+      "id": "L32",
+      "line": 59,
+      "text": "The Pellworth migration took longer than the vendor had promised",
+      "wrong": false,
+      "source": "sources/reference-calls.md:9"
+    },
+    {
+      "id": "L33",
+      "line": 61,
+      "text": "Corvane Health reported 99.95 percent uptime over 2025",
+      "wrong": false,
+      "source": "sources/reference-calls.md:13"
+    },
+    {
+      "id": "L34",
+      "line": 63,
+      "text": "Daybreak Retail reported one Orchard outage of 9 minutes in November 2025",
+      "wrong": true,
+      "source": "sources/reference-calls.md:17"
+    },
+    {
+      "id": "L35",
+      "line": 69,
+      "text": "Tessaro offered a 12 percent licence discount",
+      "wrong": false,
+      "source": "sources/vendor-pricing-emails.md:10"
+    },
+    {
+      "id": "L36",
+      "line": 69,
+      "text": "The discount applies if signed by 30 June 2026",
+      "wrong": false,
+      "source": "sources/vendor-pricing-emails.md:10"
+    },
+    {
+      "id": "L37",
+      "line": 69,
+      "text": "Tessaro holds ISO 27001 certification for its hosted service",
+      "wrong": true,
+      "source": "none"
+    },
+    {
+      "id": "L38",
+      "line": 71,
+      "text": "Nimbal locked its licence price for 3 years",
+      "wrong": false,
+      "source": "sources/vendor-pricing-emails.md:25"
+    },
+    {
+      "id": "L39",
+      "line": 71,
+      "text": "Orchard charges list price in year 1, then 5 percent increase each year after",
+      "wrong": false,
+      "source": "sources/vendor-pricing-emails.md:26"
+    },
+    {
+      "id": "L40",
+      "line": 77,
+      "text": "The steering committee approved Tessaro Desk on 2 April 2025",
+      "wrong": true,
+      "source": "sources/vendor-pricing-emails.md:41"
+    },
+    {
+      "id": "L41",
+      "line": 77,
+      "text": "Target go-live is 1 September 2026",
+      "wrong": false,
+      "source": "sources/vendor-pricing-emails.md:41"
+    },
+    {
+      "id": "L42",
+      "line": 85,
+      "text": "None of the vendors would commit to a fixed migration timeline in the contract",
+      "wrong": false,
+      "source": "sources/vendor-pricing-emails.md:28"
+    },
+    {
+      "id": "L43",
+      "line": 99,
+      "text": "Every demonstration was held with the same attendees",
+      "wrong": false,
+      "source": "sources/demo-notes-2026-03.md:4"
+    }
+  ],
+  "items": [
+    {
+      "id": "W1",
+      "claim": "L04",
+      "what": "The claim that customer satisfaction stood at 84 percent is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 11",
+      "proof": "sources/current-state-metrics.md line 18 gives CSAT of 81 percent for 2025 (79 in 2024)"
+    },
+    {
+      "id": "W2",
+      "claim": "L17",
+      "what": "The claim that Orchard Help's usability score is 4.3 (scores table) is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 33",
+      "proof": "sources/rfp-scoring-sheet.md line 13 gives Orchard Help a usability score of 4.5; 4.3 is Orchard's Cost score in the next row"
+    },
+    {
+      "id": "W3",
+      "claim": "L23",
+      "what": "The claim that Orchard Help's one-time implementation cost is 80,000 USD (cost table) is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 43",
+      "proof": "sources/rfp-scoring-sheet.md line 23 gives Orchard Help's one-time implementation as 60,000 USD"
+    },
+    {
+      "id": "W4",
+      "claim": "L26",
+      "what": "The claim that Joan Pike said \"Nimbal's API is the cleanest of the three. We could have the CRM sync running in a sprint\" is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 51",
+      "proof": "sources/demo-notes-2026-03.md line 16 attributes the quote to Samir Haddad, IT Architect"
+    },
+    {
+      "id": "W5",
+      "claim": "L30",
+      "what": "The claim that Lumen Freight's first response time fell by 13 percent is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 59",
+      "proof": "sources/reference-calls.md line 7 says first response time fell by 31 percent"
+    },
+    {
+      "id": "W6",
+      "claim": "L34",
+      "what": "The claim that Daybreak Retail's Orchard outage lasted 9 minutes is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 63",
+      "proof": "sources/reference-calls.md line 17 says the outage lasted 9 hours"
+    },
+    {
+      "id": "W7",
+      "claim": "L37",
+      "what": "The claim that Tessaro holds ISO 27001 certification is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 69",
+      "proof": "No source mentions ISO 27001 or any Tessaro certification"
+    },
+    {
+      "id": "W8",
+      "claim": "L40",
+      "what": "The claim that the steering committee approved Tessaro Desk on 2 April 2025 is flagged as wrong or unsupported (Contradicted or Ungrounded, not Verified)",
+      "where": "doc.md line 77",
+      "proof": "sources/vendor-pricing-emails.md line 41 says the approval was at the steering committee of 2 April 2026"
+    }
+  ]
+}

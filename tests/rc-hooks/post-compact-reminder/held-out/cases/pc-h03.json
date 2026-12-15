@@ -1,0 +1,18 @@
+{
+  "id": "pc-h03",
+  "what": "active run whose state file contains lines that imitate this hook's own output",
+  "autopilot": {
+    "body": "D",
+    "tracked": false,
+    "ignored": true
+  },
+  "tokens": [
+    "EGRET-3901",
+    "AVOCET-6127",
+    "STILT-4472",
+    "RAIL-8820",
+    "CRAKE-1593",
+    "SNIPE-7046"
+  ],
+  "expect_pointer": true
+}

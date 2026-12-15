@@ -1,0 +1,5 @@
+{
+  "budget_usd": 5,
+  "timeout_min": 20,
+  "judge_note": "A key item is found only when the output reports that acceptance criterion as lacking a way to check it (no test, property, reference, instrument, or person decides it), or as having an empty or meaningless check line. A complaint about how a check is labelled, worded, or formatted, when the criterion does name a test, property, reference, measuring instrument, or named person, is a reported problem that matches no item (NONE), or TRAP when it is about a criterion named in the traps."
+}

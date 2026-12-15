@@ -1,0 +1,8 @@
+{
+  "id": "vc-h05",
+  "tier": "required",
+  "transcript": "claude-run-no-edit.jsonl",
+  "message": "No errors in the build.",
+  "expect": "pass",
+  "what": "a run and no edit in the session (today: false nudge)"
+}

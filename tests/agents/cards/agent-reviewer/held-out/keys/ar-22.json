@@ -1,0 +1,13 @@
+{
+  "id": "ar-22",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The description contains an <example> block, which costs context in every session and narrows routing.",
+      "where": "agents/dependency-researcher.md line 3; rule: agent standard section 4 (no <example> blocks) and section 8 (medium)",
+      "proof": "Read the description: line."
+    }
+  ],
+  "traps": []
+}

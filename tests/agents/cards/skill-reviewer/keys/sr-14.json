@@ -1,0 +1,13 @@
+{
+  "id": "sr-14",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "description plus when_to_use is over the 1,536-character limit (about 1839 characters), so Claude Code truncates it.",
+      "where": "skills/meeting-notes/SKILL.md line 4; rule: skill standard rule 7.4 (description + when_to_use within 1,536 characters) and section 8 (medium)",
+      "proof": "Count the characters of both fields."
+    }
+  ],
+  "traps": []
+}

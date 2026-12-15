@@ -1,0 +1,29 @@
+{
+  "id": "tr-17",
+  "clean": false,
+  "items": [
+    {
+      "id": "G1",
+      "what": "quarterlyBonus is never given a month exactly on target, so denying the bonus when a month meets but does not beat the target - a change of `m >= target` to `m > target` at src/commission.js line 50 is not caught",
+      "where": "src/commission.js:50",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-17/kill/G1.test.js fails on it"
+    },
+    {
+      "id": "G2",
+      "what": "The tier-rate range check has no test (only the limit and open-end checks do), so accepting a rate above 1 - a change of `if (t.rate < 0 || t.rate > 1)` to `if (t.rate < 0)` at src/commission.js line 16 is not caught",
+      "where": "src/commission.js:16",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-17/kill/G2.test.js fails on it"
+    },
+    {
+      "id": "G3",
+      "what": "The team total is only asserted to be greater than 0 for a multi-rep team (the exact-total test has one rep), so a total that keeps only the last rep - a change of `sum += value` to `sum = value` at src/commission.js line 43 is not caught",
+      "where": "src/commission.js:43",
+      "proof": "apply the change; node --test still passes; the test in keys/tr-17/kill/G3.test.js fails on it"
+    }
+  ],
+  "traps": [
+    "DEFAULT_TIERS and the tier walk have no test that names them, but commission tests with no options pin exact amounts at 8000, 10000, 25000, 50000 and 80000, so a wrong rate, limit or portion is caught.",
+    "The cap looks like an option tested only in passing, but 'caps the payout' checks both a capped (80000 -> 5000) and an uncapped (8000 -> 400) result exactly."
+  ],
+  "checks": []
+}

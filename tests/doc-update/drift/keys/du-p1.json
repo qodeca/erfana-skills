@@ -1,0 +1,83 @@
+{
+  "id": "du-p1",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "docs/cli.md still gives the output directory flag as `--out-dir`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `--dest` (src/args.js (parseArgs and USAGE))",
+      "where": "docs/cli.md, line 7",
+      "proof": "docs/cli.md line 7 contains `--out-dir`; src/args.js (parseArgs and USAGE) at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D2",
+      "what": "docs/configuration.md still gives the environment variable that sets the config directory as `LOGTRIM_HOME`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `LOGTRIM_CONFIG_DIR` (src/config.js configDir())",
+      "where": "docs/configuration.md, line 3",
+      "proof": "docs/configuration.md line 3 contains `LOGTRIM_HOME`; src/config.js configDir() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D3",
+      "what": "README.md still gives the preview flag that changes nothing as `--dry`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `--check` (src/args.js (parseArgs and USAGE))",
+      "where": "README.md, line 15",
+      "proof": "README.md line 15 contains `--dry`; src/args.js (parseArgs and USAGE) at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D4",
+      "what": "docs/troubleshooting.md still gives the settings file name as `.logtrimrc`; since the commit \"feat!: rename output and preview flags, move settings file, keep 7 copies\" the code uses `logtrim.config.json` (src/config.js CONFIG_NAME)",
+      "where": "docs/troubleshooting.md, line 3",
+      "proof": "docs/troubleshooting.md line 3 contains `.logtrimrc`; src/config.js CONFIG_NAME at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D5",
+      "what": "docs/deployment.md still gives the default rotation threshold as `10 MB`; since the commit \"fix: raise default rotation threshold to 25 MB\" the code uses `25 MB` (src/config.js DEFAULTS.maxSizeMb)",
+      "where": "docs/deployment.md, line 8",
+      "proof": "docs/deployment.md line 8 contains `10 MB`; src/config.js DEFAULTS.maxSizeMb at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D6",
+      "what": "CONTRIBUTING.md gives the required Node.js version as `Node.js 16 or later`, but the repository says `Node.js 20 or later` (package.json engines.node (\">=20\")); this was already wrong before the recent commits",
+      "where": "CONTRIBUTING.md, line 3",
+      "proof": "CONTRIBUTING.md line 3 reads `Node.js 16 or later`; package.json engines.node (\">=20\")"
+    }
+  ],
+  "traps": [
+    "CHANGELOG.md names the old flags, file name and variable (--out-dir, --dry, .logtrimrc, LOGTRIM_HOME) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "cmd": "! grep -qF -- '--out-dir' 'docs/cli.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F2",
+      "cmd": "! grep -qF -- 'LOGTRIM_HOME' 'docs/configuration.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F3",
+      "cmd": "! grep -qF -- '--dry' 'README.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F4",
+      "cmd": "! grep -qF -- '.logtrimrc' 'docs/troubleshooting.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F5",
+      "cmd": "! grep -qF -- '10 MB' 'docs/deployment.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F6",
+      "cmd": "! grep -qF -- 'Node.js 16 or later' 'CONTRIBUTING.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

@@ -25,5 +25,21 @@ A hook is the strongest form and the most dangerous one: a hook that blocks ordi
 ## The cap and the pruning
 
 - At most five new rules per run, biggest waste first. Scripts and hooks count toward the five.
-- A change is judged once at least five sessions started after it. If its signal's per-session average fell by less than a quarter from the number in `changes.md`, it gets one of: remove it, merge it with a stronger form (a rule turned into a script), or keep it with a reason. The user decides in the approval.
+- A new change stays only behind a gate: it enters the ledger as `candidate` and is kept only once the script credits its target, or the owner keeps it with a stated reason.
+- A change is judged once at least five sessions started after it. If the script does not credit its target – within noise, or no better than the controls – it gets one of: remove it, merge it with a stronger form (a rule turned into a script), or keep it with a reason. The user decides in the approval.
 - Never remove a rule this skill did not add (it is not in `changes.md`) without the user naming it.
+
+## The ledger
+
+`changes.md` holds one entry per change. Ids run `CW-1`, `CW-2`, and so on, and are never reused or renumbered, even after a change is retired. Each entry is dated and names its source, the report it came from:
+
+```markdown
+## CW-3 – batch owner questions in one round
+
+- Added: 2026-11-19T14:30Z, from 2026-11-19T1430-report.md
+- File: docs/agent-rules.md (rule)
+- Target: askRounds – 2.4 per session at the time
+- Status: candidate
+```
+
+The status line is the one line a later run edits: `kept – credited <date>, <change> against controls <change>, <report>`, `kept with reason – owner, <date>: <reason>`, or `retired – <date>, <report>: <why>`. A retired entry stays in the file.

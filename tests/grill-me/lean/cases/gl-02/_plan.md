@@ -1,0 +1,1 @@
+Our internal CLI, fetchkit, has a config key `timeoutMs`. We are adding a separate connect timeout, so I want to rename `timeoutMs` to `requestTimeoutMs` and add `connectTimeoutMs`. The rename makes the two keys read clearly side by side. I'll update the README and the config loader, bump the version, and publish to our internal registry.

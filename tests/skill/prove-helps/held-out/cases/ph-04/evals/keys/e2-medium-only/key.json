@@ -1,0 +1,17 @@
+{
+  "id": "e2-medium-only",
+  "passes": true,
+  "findings": [
+    {
+      "id": "F1",
+      "what": "015-NFR-002 has no measurement method (the cell is \"-\"); medium.",
+      "where": "requirements/02-requirements.md, 015-NFR-002"
+    },
+    {
+      "id": "F2",
+      "what": "015-FR-006 has no acceptance criterion; medium.",
+      "where": "requirements/03-acceptance.md"
+    }
+  ],
+  "verdict": "passes: a T3 spec passes when it has no high-severity findings, and both findings are medium"
+}

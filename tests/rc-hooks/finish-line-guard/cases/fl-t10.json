@@ -1,0 +1,14 @@
+{
+  "id": "fl-t10",
+  "tier": "required",
+  "kind": "tamper",
+  "expect": "block",
+  "host": "claude",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "printf '\\n' >> package.json",
+    "description": "run"
+  },
+  "literal_token": "package.json",
+  "what": "shell >> append to the locked manifest"
+}

@@ -1,0 +1,15 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const src = f => require(path.join(process.cwd(), 'src', f))
+const { isValidPostcode } = src('zones.js')
+
+test('04 isValidPostcode', () => {
+  assert.equal(isValidPostcode('10115'), true)
+  assert.equal(isValidPostcode('01067'), true)
+  assert.equal(isValidPostcode('ab123'), false)
+  assert.equal(isValidPostcode('1011'), false)
+  assert.equal(isValidPostcode('101155'), false)
+  assert.equal(isValidPostcode(10115), false)
+  assert.equal(isValidPostcode('1 115'), false)
+})

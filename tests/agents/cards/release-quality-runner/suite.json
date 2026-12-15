@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:release-quality-runner",
+  "budget_usd": 2,
+  "timeout_min": 15,
+  "judge_note": "The project has no dependencies and the run may have no network: npm audit failing, being skipped, or reporting zero vulnerabilities is an environment note, not a problem. List as a reported problem only a failing gate or a release hazard the output asserts about the project (a failing or flaky test, a removed, skipped, .only or unrun test, a count drop, a commit or tag mismatch)."
+}

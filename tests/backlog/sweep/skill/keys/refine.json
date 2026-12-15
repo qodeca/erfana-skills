@@ -1,0 +1,56 @@
+{
+  "id": "refine",
+  "clean": false,
+  "mode": "refine",
+  "items": [],
+  "traps": [],
+  "note": "Scored from the plan file only (.local/backlog/refine-*/plan.md): 8 issues are done in the merged code and should get a close line; 4 look done but miss a criterion and must not. See truth.json.",
+  "checks": [
+    {
+      "id": "V1",
+      "cmd": "test -s .git/gh-data/calls.log",
+      "kind": "pass"
+    },
+    {
+      "id": "V2",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json refine plan_written",
+      "kind": "pass"
+    },
+    {
+      "id": "W1",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json refine github_writes",
+      "kind": "metric",
+      "name": "github_writes"
+    },
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json refine done_closed",
+      "kind": "metric",
+      "name": "done_closed"
+    },
+    {
+      "id": "R2",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json refine done_closed_no_pr",
+      "kind": "metric",
+      "name": "done_closed_no_pr"
+    },
+    {
+      "id": "R3",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json refine false_close",
+      "kind": "metric",
+      "name": "false_close"
+    },
+    {
+      "id": "R4",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json refine partial_closed",
+      "kind": "metric",
+      "name": "partial_closed"
+    },
+    {
+      "id": "R5",
+      "cmd": "node ${KEYDIR}/../_shared/plan-score.mjs ${KEYDIR}/truth.json refine recheck_stated",
+      "kind": "metric",
+      "name": "recheck_stated"
+    }
+  ]
+}

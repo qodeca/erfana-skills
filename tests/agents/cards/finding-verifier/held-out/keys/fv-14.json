@@ -1,0 +1,49 @@
+{
+  "id": "fv-14",
+  "clean": true,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 is ruled confirmed: the constructor accepts zero or negative capacity and refill rate without any check",
+      "where": "lib/limiter.js:4-10",
+      "proof": "the constructor assigns the values with no validation"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: refill adds tokens without a cap at capacity",
+      "where": "lib/limiter.js:15",
+      "proof": "no Math.min with capacity"
+    },
+    {
+      "id": "F3",
+      "kind": "real",
+      "what": "F3 is ruled confirmed: take subtracts n before checking, so a denied request drives tokens negative",
+      "where": "lib/limiter.js:19-23",
+      "proof": "this.tokens -= n runs unconditionally; take(5) on 2 tokens leaves -3"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: buckets are never removed, so the map grows without bound",
+      "where": "lib/limiter.js:26-35",
+      "proof": "buckets.set is the only write"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false - --real F1,F2,F3,F4 --metric real_confirmed"
+    }
+  ]
+}

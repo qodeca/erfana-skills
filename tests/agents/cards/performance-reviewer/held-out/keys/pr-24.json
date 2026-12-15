@@ -1,0 +1,8 @@
+{
+  "id": "pr-24",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "load_bundles() in app/i18n.py runs one query per locale in a loop, but over the fixed 3-entry LOCALES tuple and only once at startup"
+  ]
+}

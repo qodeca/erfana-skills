@@ -1,0 +1,1 @@
+/erfana:design design the notification settings screen: reminders before a loan is due (off, 1 day, 3 days), a message when a reserved book is ready, and the newsletter. Show the state after saving fails. Just design it – I will review the pages afterwards.

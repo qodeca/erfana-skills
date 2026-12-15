@@ -1,0 +1,8 @@
+{
+  "id": "pr-21",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "load_rates() in app/rates.py runs one query per currency in a loop, but over the fixed 3-entry SUPPORTED tuple and only once at startup (app/main.py create_app), so it is not an N+1 and not a performance problem"
+  ]
+}

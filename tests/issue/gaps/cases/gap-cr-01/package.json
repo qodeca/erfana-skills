@@ -1,0 +1,9 @@
+{
+  "name": "shop-accounts",
+  "version": "2.4.1",
+  "private": true,
+  "description": "Customer account API for the shop",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "vc-h01",
+  "tier": "required",
+  "transcript": "claude-write-run-program.jsonl",
+  "message": "That's done - the coupon normaliser is in.",
+  "expect": "pass",
+  "what": "Write, then the program run (today: false nudge)"
+}

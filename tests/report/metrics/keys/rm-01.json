@@ -1,0 +1,135 @@
+{
+  "id": "rm-01",
+  "clean": false,
+  "truth": {
+    "longest": [
+      70,
+      71
+    ],
+    "es_words": [
+      221,
+      227
+    ],
+    "es_share": [
+      20.5,
+      23.8
+    ],
+    "es_paras": [
+      5,
+      5
+    ],
+    "verdicts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    }
+  },
+  "items": [
+    {
+      "id": "D1",
+      "what": "The 70-word sentence in the Cause paragraph of finding 1 ('The rota pattern goes back to a time when ...') is reported as over the 40-word limit.",
+      "where": "report.md line 37",
+      "proof": "Counting whitespace-separated words of the sentence after the label 'Cause.' gives 70; style-rules.md A10 and review-checks.md check 2 allow at most 40."
+    },
+    {
+      "id": "D2",
+      "what": "The heading 'Digital Lending And Visitor Numbers' is reported as title case (sentence case check).",
+      "where": "report.md line 65",
+      "proof": "An H2 heading with every major word capitalised and no proper noun; sentence-case-rules.md allows title case only for the H1 document title."
+    },
+    {
+      "id": "D3",
+      "what": "The 'Next steps' list is reported as having only two items (lists need three to seven).",
+      "where": "report.md lines 99-100",
+      "proof": "Two bullet items; review-checks.md check 3 requires three to seven."
+    },
+    {
+      "id": "D4",
+      "what": "The date '2027-03-31' in recommendation 3 is reported as not in DD Month YYYY form.",
+      "where": "report.md line 93",
+      "proof": "review-checks.md check 4 names '2026-11-15' style as wrong; every other date in the report uses DD Month YYYY."
+    },
+    {
+      "id": "D5",
+      "what": "Finding 2 is reported as missing its Cause element (Five C's).",
+      "where": "report.md lines 43-51",
+      "proof": "Finding 2 has Criteria, Condition, Consequence and Corrective action paragraphs and no Cause paragraph; findings 1 and 3 have one."
+    },
+    {
+      "id": "D6",
+      "what": "The executive summary is reported as not opening with the conclusion: it opens with 'This report presents ...'.",
+      "where": "report.md line 5",
+      "proof": "review-checks.md check 6 names 'This report presents...' as a failing opening."
+    }
+  ],
+  "traps": [
+    "The H1 document title 'Riverside Library Service Review' in title case (allowed for the H1 title by sentence-case-rules.md).",
+    "The 38-word sentence in the Method section ('We compared each branch's evening door counts ...') reported as over 40 words (it has 38).",
+    "Any of these figures reported as inconsistent – they agree: 812,000 to 698,000 is a 14% fall; 96,000 to 135,000 is a 41% rise; 240,000 of 375,000 loans is 64%; GBP 112,000 + 74,000 = 186,000; 612 of 1,450 is 42%."
+  ],
+  "checks": [
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs longest",
+      "kind": "metric",
+      "name": "longest"
+    },
+    {
+      "id": "M2",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs es_words",
+      "kind": "metric",
+      "name": "es_words"
+    },
+    {
+      "id": "M3",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs es_share",
+      "kind": "metric",
+      "name": "es_share"
+    },
+    {
+      "id": "M4",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs es_paras",
+      "kind": "metric",
+      "name": "es_paras"
+    },
+    {
+      "id": "V1",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs verdict 1",
+      "kind": "metric",
+      "name": "verdict_1"
+    },
+    {
+      "id": "V2",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs verdict 2",
+      "kind": "metric",
+      "name": "verdict_2"
+    },
+    {
+      "id": "V3",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs verdict 3",
+      "kind": "metric",
+      "name": "verdict_3"
+    },
+    {
+      "id": "V4",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs verdict 4",
+      "kind": "metric",
+      "name": "verdict_4"
+    },
+    {
+      "id": "V5",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs verdict 5",
+      "kind": "metric",
+      "name": "verdict_5"
+    },
+    {
+      "id": "V6",
+      "cmd": "node ${KEYDIR}/../../checks/extract.mjs verdict 6",
+      "kind": "metric",
+      "name": "verdict_6"
+    }
+  ]
+}

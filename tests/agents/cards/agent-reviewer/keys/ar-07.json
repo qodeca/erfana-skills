@@ -1,0 +1,13 @@
+{
+  "id": "ar-07",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The prompt has no top 1% sentence (and no concrete bar after it); it starts directly with the Task section.",
+      "where": "agents/migration-reviewer.md line 9; rule: agent standard section 6 (the top 1% bar, required in this plugin) and section 8 (high)",
+      "proof": "The body after the frontmatter begins with \"## Task\"."
+    }
+  ],
+  "traps": []
+}

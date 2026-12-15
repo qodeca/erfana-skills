@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A square button that shows only an icon, for one clear action in a bar">
+<meta name="design-tasks" content="Find an action in the top bar">
+<title>Icon buttons – Design system</title>
+<link rel="stylesheet" href="../../../tokens.css">
+<link rel="stylesheet" href="../../../docs-tokens.css">
+<link rel="stylesheet" href="../../../docs.css">
+<link rel="stylesheet" href="./icon-button.css">
+</head>
+<body data-design-page="doc">
+<nav class="ds-crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Design system</a> <span aria-hidden="true">/</span> <a href="../../../index.html#components">Components</a> <span aria-hidden="true">/</span> <span aria-current="page">Icon buttons</span></nav>
+<main>
+<h1>Icon buttons</h1>
+<p class="ds-meta" data-design-status="in-review" data-updated="2026-11-20"><span class="ds-status">In review</span> updated 2026-11-20 · Design, not a working product</p>
+<p class="ds-lede" id="decision">An icon button is a square with a visible edge, so it reads as a control on any surface.</p>
+
+<h2 id="states">Every state</h2>
+<div class="ds-frames">
+  <figure class="ds-frame">
+    <div class="design-frame" aria-hidden="true"><button class="icon-button" type="button" tabindex="-1"><svg class="icon-button__glyph" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"></circle><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line></svg></button></div>
+    <figcaption><strong>Resting</strong> – as it first appears.</figcaption>
+  </figure>
+</div>
+
+<h2 id="keyboard">The keyboard contract</h2>
+<table class="ds-keys">
+  <thead><tr><th>Key</th><th>Result</th><th>Focus ends on</th></tr></thead>
+  <tbody><tr><td><kbd>Tab</kbd></td><td>Moves focus past it</td><td>The next control</td></tr></tbody>
+</table>
+
+<h2 id="markup">Markup</h2>
+<pre class="ds-code"><code>&lt;button class="icon-button" type="button" aria-label="Search"&gt;…&lt;/button&gt;</code></pre>
+
+<h2 id="tokens">Tokens</h2>
+<table class="ds-tokens">
+  <thead><tr><th>Token</th><th>Level</th><th>Use</th></tr></thead>
+  <tbody><tr><td><code>--icon-button-size</code></td><td>Component</td><td>size</td></tr><tr><td><code>--icon-button-bg</code></td><td>Component</td><td>bg</td></tr><tr><td><code>--icon-button-text</code></td><td>Component</td><td>text</td></tr><tr><td><code>--icon-button-border</code></td><td>Component</td><td>border</td></tr><tr><td><code>--icon-button-border-width</code></td><td>Component</td><td>border width</td></tr><tr><td><code>--icon-button-radius</code></td><td>Component</td><td>radius</td></tr><tr><td><code>--icon-button-icon-size</code></td><td>Component</td><td>icon size</td></tr></tbody>
+</table>
+
+<h2 id="related">Related</h2>
+<ul class="ds-muted">
+  <li><a href="../../../index.html">Design system</a>: every part and token.</li>
+</ul>
+
+<section id="exceptions">
+<h2>Exceptions</h2>
+<p class="ds-muted">None recorded.</p>
+</section>
+</main>
+</body>
+</html>

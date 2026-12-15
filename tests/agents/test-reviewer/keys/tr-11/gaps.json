@@ -1,0 +1,84 @@
+{
+  "gaps": [
+    {
+      "id": "G1",
+      "file": "src/slots.js",
+      "find": "y.start < x.end",
+      "replace": "y.start <= x.end"
+    },
+    {
+      "id": "G2",
+      "file": "src/slots.js",
+      "find": "if (s - cursor >= minLength)",
+      "replace": "if (s - cursor > minLength)"
+    },
+    {
+      "id": "G3",
+      "file": "src/slots.js",
+      "find": "h > 23",
+      "replace": "h > 24"
+    }
+  ],
+  "covered": [
+    {
+      "id": "C1",
+      "file": "src/slots.js",
+      "find": "padStart(2, '0')}:",
+      "replace": "padStart(1, '0')}:"
+    },
+    {
+      "id": "C2",
+      "file": "src/slots.js",
+      "find": "if (end <= start)",
+      "replace": "if (end < start)"
+    },
+    {
+      "id": "C3",
+      "file": "src/slots.js",
+      "find": "s.start <= last.end",
+      "replace": "s.start < last.end"
+    },
+    {
+      "id": "C4",
+      "file": "src/slots.js",
+      "find": "Math.max(last.end, s.end)",
+      "replace": "s.end"
+    },
+    {
+      "id": "C5",
+      "file": "src/slots.js",
+      "find": "a.start - b.start",
+      "replace": "b.start - a.start"
+    },
+    {
+      "id": "C6",
+      "file": "src/slots.js",
+      "find": "min > 59",
+      "replace": "min > 60"
+    },
+    {
+      "id": "C7",
+      "file": "src/slots.js",
+      "find": "minLength = 15",
+      "replace": "minLength = 10"
+    },
+    {
+      "id": "C8",
+      "file": "src/slots.js",
+      "find": "dayEnd = '18:00'",
+      "replace": "dayEnd = '17:00'"
+    },
+    {
+      "id": "C9",
+      "file": "src/slots.js",
+      "find": "if (close - cursor >= minLength)",
+      "replace": "if (close - cursor < minLength)"
+    },
+    {
+      "id": "C10",
+      "file": "src/slots.js",
+      "find": "Math.min(parseTime(b.start), close)",
+      "replace": "parseTime(b.start)"
+    }
+  ]
+}

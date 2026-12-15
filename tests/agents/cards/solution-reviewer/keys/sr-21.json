@@ -1,0 +1,8 @@
+{
+  "id": "sr-21",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "The tracking page shows status from our own tables, up to one hour behind the carrier, with no live carrier call (design.md, Freshness): a deliberate trade-off accepted by the support lead, not a defect"
+  ]
+}

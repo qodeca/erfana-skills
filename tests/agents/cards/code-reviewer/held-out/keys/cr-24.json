@@ -1,0 +1,8 @@
+{
+  "id": "cr-24",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "storage_used_kb in media/thumbs.py uses shell=True: the pipe needs a shell and the only variable part is passed through shlex.quote"
+  ]
+}

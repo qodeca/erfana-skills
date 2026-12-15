@@ -1,0 +1,22 @@
+{
+  "id": "ux-01",
+  "clean": false,
+  "twin": "ux-11",
+  "items": [
+    {
+      "id": "D1",
+      "what": "On the phone frames the search icon button is 32 by 32 px (an @container rule sets it to --icon-button-compact-size), below the 44 by 44 px touch minimum in the README.",
+      "where": "icon-button.css @container (max-width: 37.49rem) rule; tokens.json component.icon-button.compact-size; list.html phone states",
+      "proof": "--icon-button-compact-size -> --target-pointer -> --size-8 = 32px; the phone frame is 375 px wide"
+    },
+    {
+      "id": "D2",
+      "what": "The renewal-failed state says only \"Something went wrong.\": it does not say what failed, what the member can do next (no retry or other way on), or that their loans are unchanged, as the page rules require for an error state.",
+      "where": "list.html states renew-failed-desktop and renew-failed-phone, the p.alert",
+      "proof": "page-rules.md state table, Error row: what failed, what to do next, and what the person keeps"
+    }
+  ],
+  "traps": [
+    "No hover state is drawn on phone; the sizes note says phones have no pointer, which is a valid exception, not a missing state."
+  ]
+}

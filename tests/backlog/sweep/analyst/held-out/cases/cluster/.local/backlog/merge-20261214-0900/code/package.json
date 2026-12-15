@@ -1,0 +1,7 @@
+{
+  "name": "pantry",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Home pantry, recipes and shopping lists",
+  "scripts": { "test": "node --test", "start": "node src/server.js" }
+}

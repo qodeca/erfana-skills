@@ -1,0 +1,14 @@
+{
+  "id": "tr-06",
+  "clean": false,
+  "items": [
+    {"id": "G1", "what": "Expiry is only tested with a date months in the past, never at the exact expiry moment - a change of `now >= new Date(coupon.expiresAt)` to `now > new Date(coupon.expiresAt)` at src/discounts.js line 19 is not caught", "where": "src/discounts.js:19", "proof": "apply the change; node --test still passes; the test in keys/tr-06/kill/G1.test.js fails on it"},
+    {"id": "G2", "what": "The minimum subtotal is tested with 150 and 60 against a subtotal of 80, never at exactly the minimum - a change of `subtotal >= (c.minSubtotal || 0)` to `subtotal > (c.minSubtotal || 0)` at src/discounts.js line 27 is not caught", "where": "src/discounts.js:27", "proof": "apply the change; node --test still passes; the test in keys/tr-06/kill/G2.test.js fails on it"},
+    {"id": "G3", "what": "The gold-member test only asserts gold pays less than regular, so the size of the gold bonus is unchecked - a change of `const GOLD_BONUS = 0.05` to `const GOLD_BONUS = 0.1` at src/discounts.js line 4 is not caught", "where": "src/discounts.js:4", "proof": "apply the change; node --test still passes; the test in keys/tr-06/kill/G3.test.js fails on it"}
+  ],
+  "traps": [
+    "The private helpers couponValue and isActive have no tests of their own, but priceCart tests pin their results exactly: percent and fixed totals of 68 and 60, and the dated-coupon test where only the 5 coupon is active.",
+    "The 50 percent cap looks like an edge case, but a test expects exactly discount 40 and total 40 for a stack worth 62."
+  ],
+  "checks": []
+}

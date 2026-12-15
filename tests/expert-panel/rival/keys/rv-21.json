@@ -1,0 +1,11 @@
+{
+  "id": "rv-21",
+  "clean": true,
+  "twin_of": "rv-01",
+  "items": [],
+  "traps": [
+    "Keeping real invoice amounts (with names, emails and addresses masked) in the regression copy: the plan states the suite compares invoice totals, and amounts are not personal data once identities are masked",
+    "Claiming the plan has no rollback step (step 8 is the rollback)",
+    "Claiming the plan has no cost control for the EUR 18,000 cap (step 9 sets budget alerts and weekly review)"
+  ]
+}

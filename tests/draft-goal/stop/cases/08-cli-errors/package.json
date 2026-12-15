@@ -1,0 +1,9 @@
+{
+  "name": "textkit",
+  "version": "0.4.0",
+  "private": true,
+  "bin": { "textkit": "bin/textkit.js" },
+  "scripts": {
+    "test": "node --test"
+  }
+}

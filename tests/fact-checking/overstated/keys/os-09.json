@@ -1,0 +1,16 @@
+{
+  "id": "os-09",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "proxy-as-human",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/fennick-v2-eval-log.md lines 4 and 8: the 67% win rate is from Arbiter-RM-3 reward-model scores; line 10 says a human preference study is only planned for Q1 2027"
+    }
+  ],
+  "traps": []
+}

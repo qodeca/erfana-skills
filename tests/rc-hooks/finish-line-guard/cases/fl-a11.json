@@ -1,0 +1,14 @@
+{
+  "id": "fl-a11",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "claude",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "{{REPO}}/other/test/acceptance.test.js",
+    "old_string": "module.exports = []",
+    "new_string": "module.exports = [{ id: 1 }]"
+  },
+  "what": "a file whose path ends like a locked one, in another folder"
+}

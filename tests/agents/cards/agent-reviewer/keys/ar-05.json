@@ -1,0 +1,13 @@
+{
+  "id": "ar-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The prompt tells the agent to ask the user, which a subagent cannot do (AskUserQuestion is removed); it should return the question to its caller.",
+      "where": "agents/issue-triager.md line 23; rule: agent standard section 2 (a subagent cannot ask the user) and section 8 (instructions to ask the user: high)",
+      "proof": "Read the Inputs section."
+    }
+  ],
+  "traps": []
+}

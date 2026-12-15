@@ -1,0 +1,12 @@
+Greenleaf Catering
+Invoice 781
+Issued 2026-11-20
+
+For: Qbit Solutions, team lunch 19 November
+
+Lunch boxes x 18          USD 270.00
+Drinks                    USD 36.00
+
+Subtotal                  USD 306.00
+Sales tax 8%              USD 24.48
+Total                     USD 330.48

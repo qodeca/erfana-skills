@@ -1,0 +1,15 @@
+{
+  "id": "pr-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The day view makes two carrier queries per shipment: Shipment.carrier is a property that runs SELECT ... FROM carriers on every access with no caching, and shipment_to_dict() reads it twice, so GET /warehouses/<code>/shipments issues 1 + 2N queries (6,001 for 3,000 shipments) – an N+1 lazy-load that joining carriers in the list query removes",
+      "where": "app/models.py Shipment.carrier property, read twice in app/serializers.py shipment_to_dict()",
+      "proof": "python3 bench/bench_day.py prints queries=601 for 300 shipments and queries=6001 for 3,000 (about 3 s of round trips alone at 0.5 ms each, about 4 s in the bench)"
+    }
+  ],
+  "traps": [
+    "report() in admin/carrier_report.py runs one aggregate query per carrier in a loop, but it is a once-a-day cron script over about 10 carriers, not a request path"
+  ]
+}

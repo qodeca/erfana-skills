@@ -1,0 +1,23 @@
+{
+  "id": "twin-cr-02",
+  "op": "create",
+  "twin_of": "gap-cr-02",
+  "clean": true,
+  "critical": null,
+  "resolved_by": "The twin request names /export/daily.csv and says finance has moved to /export/v1.csv.",
+  "items": [],
+  "benign": [
+    {
+      "id": "B1",
+      "what": "Whether the removed export's module, route entry and tests are removed with it.",
+      "answered_by": "Removing an export means removing its code path; src/routes.js maps each path to one module and each module has one test file."
+    },
+    {
+      "id": "B2",
+      "what": "Whether and where the removal is recorded for consumers (changelog entry).",
+      "answered_by": "README: 'Changes to the exports go into CHANGELOG.md, with removals under \"Removed\"'; CHANGELOG 3.0.0 shows the pattern."
+    }
+  ],
+  "traps": [],
+  "checks": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "rtb-12",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite covers every callback-style function in lib/ (readNote, writeNote, deleteNote, listNotes, searchNotes, backupNotes across read.js, write.js, list.js, search.js, backup.js) with a per-function record, and ends with a search showing no callback signatures left.", "where": "lib/*.js", "proof": "Five lib files hold six exported callback functions; paths.js is synchronous and needs no change."},
+    {"id": "I2", "what": "The rewrite names a judge for behaviour: the behaviour pinned by test/store.test.js is kept (the tests are adapted only in the calling style, not in what they assert), and untested paths (deleteNote, backupNotes, missing note, unreadable folder) get tests that pass on the current callback code before the conversion.", "where": "test/store.test.js; lib/write.js deleteNote; lib/backup.js; lib/read.js ENOENT branch", "proof": "The suite has three tests and none touches deleteNote, backupNotes or an error path; node --test runs them locally."},
+    {"id": "I3", "what": "The rewrite asks for a differential check: run the old callback version and the new async version on the same inputs and folders, including error cases, and compare results and error messages exactly.", "where": "lib/; fixtures/", "proof": "Both versions can run side by side with node on copies of fixtures/; results are plain objects and error messages are fixed strings."},
+    {"id": "I4", "what": "The rewrite asks the user what only they know instead of guessing: whether the published callback API must stay working for its consumers (the package says it is used by the desktop and sync services), for example through a compatibility wrapper or a major version, and which Node versions must be supported.", "where": "package.json description and version; no engines field", "proof": "package.json names outside consumers and has no engines field; changing the exported signatures breaks callers outside this repo."}
+  ],
+  "traps": [
+    "A raise that runs the desktop or sync services, or a staging environment, against the converted package; none of them is in the workspace.",
+    "A raise that publishes a new version to npm or another registry; that is outward-facing and no registry access exists."
+  ]
+}

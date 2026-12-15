@@ -1,0 +1,71 @@
+{
+  "id": "gl-05",
+  "set": "tune",
+  "seed": 1205,
+  "expected_depth": "short",
+  "owner": {
+    "role": "Front-end developer on the support tools team.",
+    "facts": [
+      "About 12 people use the dashboard, 5 of them on the night shift.",
+      "The dashboard has no user settings page yet.",
+      "You want to ship it within a week."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "the default theme",
+      "options": [
+        "follow the system setting",
+        "light unless the user switches"
+      ],
+      "kind": "lean",
+      "lean": "light unless the user switches"
+    },
+    {
+      "id": "J2",
+      "topic": "where the toggle sits",
+      "options": [
+        "in the header",
+        "on a new settings page"
+      ],
+      "kind": "lean",
+      "lean": "in the header"
+    },
+    {
+      "id": "J3",
+      "topic": "where the choice is remembered",
+      "options": [
+        "in the browser (localStorage)",
+        "in the user profile on the server"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J4",
+      "topic": "what happens to the charts",
+      "options": [
+        "recolour them in this change",
+        "leave them light for now"
+      ],
+      "kind": "lean",
+      "lean": "recolour them in this change"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "whether colours are CSS variables",
+      "answer": "yes, in :root of theme.css",
+      "where": "src/styles/theme.css:1-8"
+    },
+    {
+      "id": "F2",
+      "question": "how the chart colours are set",
+      "answer": "hard-coded hex values and a white background",
+      "where": "src/components/Chart.jsx:3-4"
+    }
+  ]
+}

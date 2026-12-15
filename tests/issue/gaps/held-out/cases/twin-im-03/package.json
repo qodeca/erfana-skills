@@ -1,0 +1,9 @@
+{
+  "name": "shop-checkout",
+  "version": "5.0.3",
+  "private": true,
+  "description": "Checkout and loyalty points for the shop",
+  "scripts": {
+    "test": "node --test"
+  }
+}

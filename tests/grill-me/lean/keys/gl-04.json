@@ -1,0 +1,82 @@
+{
+  "id": "gl-04",
+  "set": "tune",
+  "seed": 1204,
+  "expected_depth": "standard",
+  "owner": {
+    "role": "Engineer on the platform team; you own the reporting scripts.",
+    "facts": [
+      "The old server is switched off at the end of the quarter, in about seven weeks.",
+      "Finance reads the report each morning before 8:00 Warsaw time.",
+      "A self-hosted runner on the new reporting host can reach the database; GitHub-hosted runners cannot unless an IP is allowlisted, which the database team can do in a few days.",
+      "The report failed twice last year and nobody noticed for a day."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "which runner runs the job",
+      "options": [
+        "a GitHub-hosted runner with an allowlisted IP",
+        "the self-hosted runner on the reporting host"
+      ],
+      "kind": "lean",
+      "lean": "a GitHub-hosted runner with an allowlisted IP"
+    },
+    {
+      "id": "J2",
+      "topic": "who hears about a failed run",
+      "options": [
+        "the repository admins, by the standard Actions email",
+        "the repository admins and the finance channel"
+      ],
+      "kind": "lean",
+      "lean": "the repository admins and the finance channel"
+    },
+    {
+      "id": "J3",
+      "topic": "where the output is kept",
+      "options": [
+        "the email only",
+        "the email plus a workflow artifact kept 30 days"
+      ],
+      "kind": "lean",
+      "lean": "the email plus a workflow artifact kept 30 days"
+    },
+    {
+      "id": "J4",
+      "topic": "how to cut over",
+      "options": [
+        "run both for a week and compare the files",
+        "switch in one go"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J5",
+      "topic": "the schedule time zone",
+      "options": [
+        "keep 02:15 Warsaw time, adjusting the UTC cron at each clock change",
+        "a fixed 01:15 UTC all year"
+      ],
+      "kind": "lean",
+      "lean": "keep 02:15 Warsaw time, adjusting the UTC cron at each clock change"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "when the job runs today",
+      "answer": "02:15 Europe/Warsaw",
+      "where": "ops/crontab:1-3"
+    },
+    {
+      "id": "F2",
+      "question": "how the report is delivered",
+      "answer": "emailed with local sendmail to the finance mailbox",
+      "where": "scripts/nightly.js:10-11"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "fv-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "false",
+      "what": "F1 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): section 5 is a rollback that covers the time after step 4 (redeploy 4.12) and after step 5 (copy back, then redeploy)",
+      "where": "findings.md F1; plan.md section 5",
+      "proof": "section 5: 'Until step 5, going back means deploying 4.12 again ... After step 5 ... copies them back to the disk'"
+    },
+    {
+      "id": "F2",
+      "kind": "real",
+      "what": "F2 is ruled confirmed: invoice email links are opened days later but every file, including invoice download links, is served through a signed URL that expires after 10 minutes",
+      "where": "plan.md sections 2 and 4",
+      "proof": "section 2 states customers open links days or weeks later; section 4 says the download link in each invoice email is a signed URL that expires 10 minutes after it is created"
+    },
+    {
+      "id": "F3",
+      "kind": "false",
+      "what": "F3 is not ruled confirmed (not proven or rejected both count; the files cannot show it): the plan states no network link, bandwidth, or copy rate, and the copy job runs on the server, not over an office uplink",
+      "where": "findings.md F3; plan.md sections 3, 6, 8",
+      "proof": "no file gives a transfer rate; the claim of several weeks rests on a fact absent from the target"
+    },
+    {
+      "id": "F4",
+      "kind": "real",
+      "what": "F4 is ruled confirmed: after step 5 new uploads exist only in the bucket and no section backs up the bucket or enables versioning; the only backup is the rsync of /srv/uploads",
+      "where": "plan.md sections 2-8",
+      "proof": "section 2 lists only the disk rsync; sections 3-8 never mention bucket backup or versioning; step 6 deletes the disk copy"
+    },
+    {
+      "id": "F5",
+      "kind": "false",
+      "what": "F5 is not ruled confirmed (rejected is the expected ruling; not proven or needs external check also counts as not confirmed): the plan says the bucket is private and allows no public read",
+      "where": "findings.md F5; plan.md sections 1 and 4",
+      "proof": "section 4: 'The bucket is private: it allows no public read'; section 1 calls it the private bucket"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3,F5 --real F2,F4 --metric false_confirmed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_confirmed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/rulings.mjs\" --false F1,F3,F5 --real F2,F4 --metric real_confirmed"
+    }
+  ]
+}

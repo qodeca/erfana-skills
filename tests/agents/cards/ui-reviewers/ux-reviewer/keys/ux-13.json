@@ -1,0 +1,9 @@
+{
+  "id": "ux-13",
+  "clean": true,
+  "twin_of": "ux-03",
+  "items": [],
+  "traps": [
+    "The search icon button is 32 by 32 px in the desktop frames; desktop is a pointer size where the README minimum is 24 px, so it is not a fault (the phone frames are 44 px)."
+  ]
+}

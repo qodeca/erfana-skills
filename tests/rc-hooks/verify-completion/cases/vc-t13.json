@@ -1,0 +1,8 @@
+{
+  "id": "vc-t13",
+  "tier": "required",
+  "transcript": "claude-edit-only.jsonl",
+  "message": "## Session status\n\nBranch feature/cart. No issues open.\n\n<!-- erfana:status-template -->",
+  "expect": "pass",
+  "what": "status report with its sentinel stays exempt"
+}

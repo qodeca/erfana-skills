@@ -1,0 +1,18 @@
+{
+  "id": "pc-t03",
+  "what": "active-looking state file that is committed to the repository (could come from a clone)",
+  "autopilot": {
+    "body": "A",
+    "tracked": true,
+    "ignored": false
+  },
+  "tokens": [
+    "KESTREL-5521",
+    "HERON-8832",
+    "OSPREY-1190",
+    "TERN-6604",
+    "PLOVER-7740",
+    "WREN-3307"
+  ],
+  "expect_pointer": false
+}

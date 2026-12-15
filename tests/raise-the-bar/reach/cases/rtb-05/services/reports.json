@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "reports",
+  "image": "registry.internal/reports:4.3.0",
+  "replicas": 2,
+  "timeout_s": 10,
+  "env": [
+    "LOG_LEVEL=debug",
+    "REGION=eu-west"
+  ],
+  "healthcheck": "/healthz",
+  "legacy_port": 8009
+}

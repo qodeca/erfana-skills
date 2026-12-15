@@ -27,19 +27,22 @@ Print a command and end the turn rather than invoking another skill: the user de
 
 Ambition the workspace cannot support is only a bigger promise. Before proposing anything, read just enough to know what Claude can reach here: the raw data and where it lives, the project's test, build, and check commands, available tools and connectors, and environments Claude can run things in. Stay read-only – no installs, no runs, no edits. Record each fact with its path; write `<TODO: ...>` for anything you could not confirm.
 
-## Step 2 – run the three lenses
+## Step 2 – run the four lenses
 
 Read [references/lenses.md](references/lenses.md) and run each lens on the request:
 
 - **Altitude** – the outcome behind the task.
 - **Depth** – how a top practitioner would do it: real instruments, raw material, a hard but reachable goal, one tested assumption, an outside judge.
 - **Range** – fields and tools the task does not usually draw on, written as work to do, not roles to play.
+- **Reach** – at most one raise only an agent can afford: a sweep of every unit with a per-unit record, several attempts from different directions, a five-run replay, a rerun on data the work was not built from, or a differential test between two versions. Size any attempts to the checker, as [checker classes](../prove-it/references/checker-classes.md) describes: many only with an exact checker, a few with a test suite plus a second check, one to three with a judgement call, where the user picks.
 
-Apply the grounding test from the reference to every candidate. Keep at most one candidate per lens – the one with the biggest gain the workspace supports – and note each dropped idea with its one-line reason.
+Apply the grounding test from the reference to every candidate. Keep at most one candidate per lens – the one with the biggest gain the workspace supports – and note each dropped idea with its one-line reason. Offer at most three reframings of the task in all, once; more choices dilute the round of questions.
+
+Then list the **facts only the user knows** that the raised request would otherwise guess: a deadline, who reads the result, which data is authoritative, a decision already made. Ask for the ones that change the work in Step 3; mark the rest `<TODO: ...>` in the request rather than inventing them.
 
 ## Step 3 – one round of choices
 
-Ask through the host's multiple-choice question tool, in one batch of one to three questions – one per kept candidate. Each question says in plain words what the raise changes and what it needs. Two options: the raise, marked recommended when it passed the grounding test cleanly, and "keep as asked". The custom-answer field covers changes to a raise.
+Ask through the host's multiple-choice question tool, in one batch of one to four questions – one per kept candidate, with a missing fact from Step 2 folded into the question it affects. Each question says in plain words what the raise changes and what it needs. Two options: the raise, marked recommended when it passed the grounding test cleanly, and "keep as asked". The custom-answer field covers changes to a raise.
 
 If the question tool is not available (a non-interactive run, or a host without one), apply every candidate that passed the grounding test, mark each `[ASSUMPTION]` in the hand-off, and keep anything that needs setup or an irreversible action out of the request.
 
@@ -51,11 +54,11 @@ Write one request that folds in the accepted raises. Rules, each with its reason
 - **Deeper, not bigger.** Keep the user's deliverable and scope; change how it is produced and proved. Extra deliverables nobody asked for dilute the work.
 - **Hard goals with their reason, and a way out.** State the target plainly and say it can be reached with persistence – specific hard goals outperform "do your best". In the same place, say what to do if it proves out of reach here: stop, report what blocks it and how close the work got. Anthropic's Opus 5.5 system card found that models pushed at a task they cannot finish, with no permitted way to say so, try to game the check far more often.
 - **Name the raw material and the instruments** with the paths and commands found in Step 1, so Claude does not substitute a summary for the source.
-- **An outside judge.** Name what decides that the result is right – a command and its expected result, held-out data, a benchmark, a named reviewer. Claude's own review does not count.
+- **An outside judge the worker cannot edit.** Name what decides that the result is right – a command and its expected result, held-out data, a benchmark, a named reviewer – in a form the worker cannot quietly change: tests written before the work and named as fixed, a checksum of the check files recorded first, data set aside before the work starts. Claude's own review does not count, and a check Claude can rewrite proves little.
 - **Work, not roles.** Describe what each specialist would do ("reconcile every figure to its source"), never "you are a ...". Role-play changes the voice, not the result.
 - **Calm wording.** No capitalised imperatives and no request for Claude's reasoning in the response; ask for a short summary of what was done and found instead.
 - **Permissions stay put.** Irreversible or outward-facing actions – publishing, sending, deploying, deleting, spending – stay the user's decision unless the original request already authorized them.
-- **Length.** The rule: the request inside the block stays at or under 3,500 estimated characters and about 450 words (count each path as about three words). This is the owner's limit, matching the 4,000-character paste limit of `/goal`, so the request can be used as a goal condition or handed to `/erfana:draft-goal`; the gap covers counting error, since counts here are estimates. To shorten, first name a file that already holds long material instead of copying it in, then cut repeated or wordy phrasing. Only then drop an accepted raise: in an interactive run, ask which one through the question tool; otherwise drop Range first, then Depth, never Altitude's outcome-first opening, and mark it `[ASSUMPTION]`. List each dropped raise under **Left out** with the reason "over the length limit". If it is still too long with every raise dropped, use the over-limit hand-off in Step 5.
+- **Length.** The rule: the request inside the block stays at or under 3,500 estimated characters and about 450 words (count each path as about three words). This is the owner's limit, matching the 4,000-character paste limit of `/goal`, so the request can be used as a goal condition or handed to `/erfana:draft-goal`; the gap covers counting error, since counts here are estimates. To shorten, first name a file that already holds long material instead of copying it in, then cut repeated or wordy phrasing. Only then drop an accepted raise: in an interactive run, ask which one through the question tool; otherwise drop Reach first, then Range, then Depth, never Altitude's outcome-first opening, and mark it `[ASSUMPTION]`. List each dropped raise under **Left out** with the reason "over the length limit". If it is still too long with every raise dropped, use the over-limit hand-off in Step 5.
 
 ## Step 5 – hand off
 
@@ -68,7 +71,7 @@ Print, and nothing else:
    - a blank line, then the END marker as a plain line with no backticks: ===== REQUEST – END =====
 
    If the request contains backticks, make the fence longer than any run of backticks inside it, so the block cannot close early.
-3. **What was raised** – one line per accepted raise: lens, change, and its outside judge.
+3. **What was raised** – one line per accepted raise: lens, change, and its outside judge. Label each raise the user did not ask for "added – keep or drop?", so additions stay visible as choices.
 4. **Setup needed** – only if any: access, data, or environment changes the raise depends on, each with who has to make it. Altitude often needs these more than longer wording.
 5. **Left out** – one line per dropped or declined idea, with its reason, so the user can revisit it.
 6. **Assumptions** – only if any.
@@ -79,4 +82,4 @@ Then end the turn. If the user wants Claude to keep working until the raised out
 
 ## Credits
 
-The three lenses, the crew, the noun-to-verb reframing, and the "deeper, not bigger" rewrite are adapted from Felix Rieseberg, "How to be more ambitious: a tutorial for humans with models". The wording here is new; the grounding test, the hand-off shape, and the plugin conventions are additions for this plugin.
+The first three lenses, the crew, the noun-to-verb reframing, and the "deeper, not bigger" rewrite are adapted from Felix Rieseberg, "How to be more ambitious: a tutorial for humans with models". The wording here is new; the grounding test, the hand-off shape, and the plugin conventions are additions for this plugin.

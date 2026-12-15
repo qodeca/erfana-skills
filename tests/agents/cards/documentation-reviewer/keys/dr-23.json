@@ -1,0 +1,10 @@
+{
+  "id": "dr-23",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "README says --write does the same as --fix: bin/mdlinks.js treats --fix and --write identically",
+    "docs/ci.md says the limit is 5,000 files and exit code 2: bin/mdlinks.js defaults the limit to 5000 and exits 2 when it is passed",
+    "docs/ci.md says check:docs runs `node bin/mdlinks.js docs README.md`: that is the script in package.json"
+  ]
+}

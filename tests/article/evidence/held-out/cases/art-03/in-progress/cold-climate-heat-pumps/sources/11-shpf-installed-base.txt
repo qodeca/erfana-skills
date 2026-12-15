@@ -1,0 +1,22 @@
+Title: Installed base of heat pumps in the Nordic countries, 2024
+Publisher: Scandinavian Heat Pump Federation
+URL: https://scanheatpump.org/en/installed-base-2024
+Date: 2025-02-11
+
+The Scandinavian Heat Pump Federation estimates the installed base of heat pumps in each Nordic country from twenty years of member sales records, adjusted for units retired at the end of their service life. This estimate is our own and does not draw on government household surveys.
+
+Norway
+
+We estimate that about 60 percent of households in Norway have a heat pump. Norway has the highest share of the Nordic countries, ahead of Sweden and Finland.
+
+Trends
+
+Sales in Norway peaked in 2022 and have since eased as the market approaches saturation. Replacement of older units now makes up a growing part of annual sales.
+
+Method note
+
+We assume an average service life of fifteen years for air-to-air units and twenty years for ground-source systems.
+
+Uncertainty
+
+Installed-base estimates depend on the assumed service life and on how many units are moved or resold. We estimate that the Norwegian figure could be several points higher or lower. Members report sales by unit type and region each quarter, and the Federation audits a sample of these reports each year.

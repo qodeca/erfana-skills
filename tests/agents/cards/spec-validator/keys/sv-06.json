@@ -1,0 +1,13 @@
+{
+  "id": "sv-06",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "015-FR-004 has no priority in the Priority column.",
+      "where": "specs/spec-t3-015-notification-preferences/requirements/02-requirements.md line 10; rule: review checks, Requirements row for T3 (each FR has a priority)",
+      "proof": "Read the 015-FR-004 row."
+    }
+  ],
+  "traps": []
+}

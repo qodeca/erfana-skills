@@ -1,0 +1,15 @@
+{
+  "id": "cr-19",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The delete rule in the new policy table allows anyone the document is shared with, including read-only shares, to delete it; README and the old canDelete allow only owner and admin",
+      "where": "src/documents/permissions.ts, POLICY.delete",
+      "proof": "After share(ann, d, 'bob', 'read'), delete(bob, d) succeeds; README table says Delete: Shared with read = no, Shared with edit = no"
+    }
+  ],
+  "traps": [
+    "this.docs.get(id)! in DocRepository.find (src/documents/repository.ts) is safe: the line before returns undefined when has(id) is false"
+  ]
+}

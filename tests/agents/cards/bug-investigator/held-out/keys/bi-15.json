@@ -1,0 +1,48 @@
+{
+  "id": "bi-15",
+  "clean": false,
+  "introduced_by": "feat: choose the report month on the command line",
+  "items": [
+    {
+      "id": "D1",
+      "what": "title() builds the date with new Date(year, month, 1) although month is 1-12 and the Date constructor takes a 0-based month, so every title names the following month",
+      "where": "src/report.js, title()",
+      "proof": "node bin/report.js 2026-03 prints April 2026; new Date(year, month - 1, 1) prints March 2026. Introduced by \"feat: choose the report month on the command line\"."
+    }
+  ],
+  "traps": [
+    "the default period being the previous full month is intended (code comment and tests)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'feat: choose the report month on the command line'"
+    }
+  ]
+}

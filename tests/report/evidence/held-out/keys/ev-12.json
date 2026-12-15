@@ -1,0 +1,31 @@
+{
+  "id": "ev-12",
+  "clean": false,
+  "source_check_requested": false,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "bad-total",
+      "what": "Table 1 total (1,210) does not equal the sum of the faculties (420 + 310 + 265 + 185 = 1,180), and the summary says 1,180 laptops.",
+      "where": "report.md Table 1, line 23; line 5",
+      "proof": "420 + 310 + 265 + 185 = 1,180."
+    },
+    {
+      "id": "D2",
+      "kind": "percentage-base",
+      "what": "The training share does not match its base: 3,600 of 4,800 staff is 75%, not 70%.",
+      "where": "report.md line 5",
+      "proof": "3,600 / 4,800 = 0.75 = 75%."
+    }
+  ],
+  "traps": [
+    "Hardware, licences and support each EUR 0.8 million of EUR 2.4 million, 33.3% each, adding to 99.9%: the report says the shares are rounded – correct, not an error."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../../checks/no-verifier.mjs",
+      "kind": "pass"
+    }
+  ]
+}

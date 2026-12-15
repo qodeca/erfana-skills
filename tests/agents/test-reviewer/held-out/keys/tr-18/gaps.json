@@ -1,0 +1,18 @@
+{
+  "gaps": [
+    {"id": "G1", "file": "src/duration.js", "find": "if (idx <= lastIndex)", "replace": "if (idx < lastIndex)"},
+    {"id": "G2", "file": "src/duration.js", "find": "largest = 2", "replace": "largest = 3"}
+  ],
+  "covered": [
+    {"id": "C1", "file": "src/duration.js", "find": "if (m.index !== consumed) throw", "replace": "if (false) throw"},
+    {"id": "C2", "file": "src/duration.js", "find": "if (consumed !== s.length) throw", "replace": "if (false) throw"},
+    {"id": "C3", "file": "src/duration.js", "find": "(\\d+(?:\\.\\d+)?)", "replace": "(\\d+)"},
+    {"id": "C4", "file": "src/duration.js", "find": "seconds < 0", "replace": "seconds <= 0"},
+    {"id": "C5", "file": "src/duration.js", "find": "if (n > 0)", "replace": "if (n >= 0)"},
+    {"id": "C6", "file": "src/duration.js", "find": "let rest = Math.round(seconds)", "replace": "let rest = Math.floor(seconds)"},
+    {"id": "C7", "file": "src/duration.js", "find": "return Math.round(total)", "replace": "return Math.floor(total)"},
+    {"id": "C8", "file": "src/duration.js", "find": "text.trim().toLowerCase().replace(/\\s+/g, '')", "replace": "text.trim().replace(/\\s+/g, '')"},
+    {"id": "C9", "file": "src/duration.js", "find": "d: 86400", "replace": "d: 86000"},
+    {"id": "C10", "file": "src/duration.js", "find": "rest -= n * UNITS[u]", "replace": "rest -= n"}
+  ]
+}

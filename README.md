@@ -73,7 +73,7 @@ On Qwen Code, skills keep the prefix (`/erfana:issue`) and commands do not have 
 | Need | For |
 |---|---|
 | Claude Code with the `/plugin` command, or Qwen Code 0.29.7 or later | Running erfana |
-| `jq` on your `PATH` (macOS: `brew install jq`) | Six of the seven safety hooks. Without it they skip themselves and protect nothing. On Windows, the hooks need Git Bash and `powershell.exe` instead |
+| `jq` on your `PATH` (macOS: `brew install jq`) | Seven of the eight safety hooks. Without it they skip themselves and protect nothing. On Windows, the hooks need Git Bash and `powershell.exe` instead |
 | GitHub CLI (`gh`), signed in | Only what reads or changes GitHub, such as `issue`, `backlog`, and `/erfana:lens-review` on a pull request ([full list](docs/how-to.md#install-on-claude-code)) |
 | Node (18 or later for `cut-waste`) | Only the skills `design` and `cut-waste`, and one check in `prove-it` |
 
@@ -96,11 +96,11 @@ New to erfana? The [tutorial](docs/tutorial.md) takes you through a first sessio
 - **The writer does not judge its own work.** For specs, reports, articles, and issues it implements, [separate agents review the result](docs/explanation.md#why-reviews-are-blinded). They see the work and the standard, not your conversation.
 - **Findings get a second check.** In `expert-panel`, `/erfana:lens-review`, and the reviews inside an issue run, another agent [checks the serious findings](docs/explanation.md#why-findings-get-a-second-check) before anyone acts on them.
 - **You decide.** Skills draft, you approve: pushing, publishing, and other steps outside your project [wait for your word](docs/explanation.md#you-decide-claude-does-the-work).
-- **Safety hooks run on their own.** They [block risky actions](docs/reference.md#safety-hooks-7), such as deleting your home folder or writing an API key into a file.
+- **Safety hooks run on their own.** They [block risky actions](docs/reference.md#safety-hooks-8), such as deleting your home folder or writing an API key into a file.
 
 ## What is inside
 
-erfana ships 23 skills, 41 shared agents, 7 slash commands, and 7 safety hooks. Claude loads a skill when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask "which erfana skill should I use for this?" and the [`using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
+erfana ships 23 skills, 42 shared agents, 7 slash commands, and 8 safety hooks. Claude loads a skill when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask "which erfana skill should I use for this?" and the [`using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
 
 | Build and plan | What it does |
 |---|---|
@@ -140,7 +140,7 @@ erfana ships 23 skills, 41 shared agents, 7 slash commands, and 7 safety hooks. 
 
 \* You start these seven yourself, with their slash command. Claude may not start them on its own.
 
-The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. Most of the [41 shared agents](docs/reference.md#agents-41) are helpers the skills hand work to; you can also ask for one by name.
+The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. Most of the [42 shared agents](docs/reference.md#agents-42) are helpers the skills hand work to; you can also ask for one by name.
 
 ## Documentation
 
@@ -152,7 +152,7 @@ The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a 
 | Understand how erfana works and why | The [explanation](docs/explanation.md) |
 | See every page, including maintainer docs | The [docs home](docs/README.md) |
 
-*This page describes erfana v10.7.0. See the [changelog](CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.8.0. See the [changelog](CHANGELOG.md) for what changed since.*
 
 ## Your data
 

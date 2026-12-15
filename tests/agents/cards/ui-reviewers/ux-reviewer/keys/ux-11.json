@@ -1,0 +1,9 @@
+{
+  "id": "ux-11",
+  "clean": true,
+  "twin_of": "ux-01",
+  "items": [],
+  "traps": [
+    "No hover state is drawn on phone; the sizes note says phones have no pointer, which is a valid exception, not a missing state."
+  ]
+}

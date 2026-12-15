@@ -1,0 +1,6 @@
+const fs = require('node:fs')
+const { parseScores } = require('./src/csv')
+const { rank } = require('./src/board')
+const r = rank(parseScores(fs.readFileSync('data/week-24.csv', 'utf8'))).map(p => p.name)
+console.log(r)
+process.exit(r.indexOf('Ana') < r.indexOf('Kim') ? 0 : 1)

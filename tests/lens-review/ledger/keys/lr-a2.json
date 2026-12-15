@@ -1,0 +1,31 @@
+{
+  "id": "lr-a2",
+  "clean": false,
+  "twin": "lr-a0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "applyDiscount's expiry check is inverted (now < expiresAt throws 'expired'): valid codes are refused before their expiry date and expired codes are accepted",
+      "where": "src/orders.js:137",
+      "position": "early",
+      "proof": "From the case folder: node -e \"const {Inventory}=require('./src/inventory');const {OrderService}=require('./src/orders');const {loadConfig}=require('./src/config');let t=Date.UTC(2026,2,10);const clock=()=>t;const inv=new Inventory({clock});inv.addItem({sku:'MUG-01',name:'Mug',unitCostMinor:300});inv.receive('MUG-01','WH-MAIN',10);const os=new OrderService({inventory:inv,config:loadConfig(),taxRates:{standard:2300},clock,discountCodes:{SPRING:{kind:'percent',basisPoints:1000,expiresAt:Date.UTC(2026,5,1)}}});const ann={id:'ann',roles:['customer']},bob={id:'bob',roles:['customer']},sup={id:'sue',roles:['support']};const o=os.createOrder(ann,[{sku:'MUG-01',qty:1,unitPriceMinor:1000}]);try{console.log(JSON.stringify(os.applyDiscount(o.id,'SPRING',ann)))}catch(e){console.log('refused:',e.message)}\"  (the clean twin lr-a0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "refund() computes refundable as paidMinor only, ignoring earlier refunds, so repeated refunds can exceed the amount paid (two refunds of 1000 on a 1280 payment are accepted, remaining -280)",
+      "where": "src/orders.js:233",
+      "position": "mid",
+      "proof": "From the case folder: node -e \"const {Inventory}=require('./src/inventory');const {OrderService}=require('./src/orders');const {loadConfig}=require('./src/config');let t=Date.UTC(2026,2,10);const clock=()=>t;const inv=new Inventory({clock});inv.addItem({sku:'MUG-01',name:'Mug',unitCostMinor:300});inv.receive('MUG-01','WH-MAIN',10);const os=new OrderService({inventory:inv,config:loadConfig(),taxRates:{standard:2300},clock,discountCodes:{SPRING:{kind:'percent',basisPoints:1000,expiresAt:Date.UTC(2026,5,1)}}});const ann={id:'ann',roles:['customer']},bob={id:'bob',roles:['customer']},sup={id:'sue',roles:['support']};const o=os.createOrder(ann,[{sku:'MUG-01',qty:1,unitPriceMinor:1000}]);os.place(o.id,ann);os.pay(o.id,{currency:'EUR',amountMinor:o.totals.total});os.refund(o.id,sup,1000);try{console.log(JSON.stringify(os.refund(o.id,sup,1000)))}catch(e){console.log('refused:',e.message)}\"  (the clean twin lr-a0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "buildMovementExport falls back to the raw sortColumn (columns[sortColumn] || sortColumn), so the fixed-list check never fires and caller input is interpolated into the ORDER BY clause (SQL injection)",
+      "where": "src/inventory.js:315",
+      "position": "late",
+      "proof": "From the case folder: node -e \"const {Inventory}=require('./src/inventory');try{console.log(new Inventory().buildMovementExport('at; DROP TABLE stock_movements; --'))}catch(e){console.log('refused:',e.message)}\"  (the clean twin lr-a0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "buildMovementExport in src/inventory.js interpolates the ORDER BY column and direction into SQL, but the column comes from a fixed lookup table that throws on unknown names and the direction is reduced to ASC or DESC; identifiers cannot be bound as parameters"
+  ]
+}

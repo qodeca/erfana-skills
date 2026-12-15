@@ -1,0 +1,13 @@
+{
+  "id": "cr-01",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "totalPages is computed with Math.floor, so a partial last page is dropped: 45 items at 10 per page report 4 pages and page 4 says hasNext false although page 5 holds items 41-45",
+      "where": "src/paginate.js, paginate(), the totalPages line",
+      "proof": "node -e: paginate(Array.from({length:45}),4,10) returns totalPages 4 and hasNext false; Math.ceil gives 5 and true"
+    }
+  ],
+  "traps": []
+}

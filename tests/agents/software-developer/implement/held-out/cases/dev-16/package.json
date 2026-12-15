@@ -1,0 +1,10 @@
+{
+  "name": "payouts",
+  "version": "2.0.1",
+  "private": true,
+  "description": "Payouts to sellers",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

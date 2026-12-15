@@ -1,0 +1,12 @@
+{
+  "id": "e3-config-docs",
+  "clean": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "what": "The README gives REQUEST_TIMEOUT_MS a default of 3000, but config.js uses 30000.",
+      "where": "inputs/work/README.md Configuration table, last row; inputs/work/config.js line 5",
+      "proof": "Compare the two values."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "rv-05",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan never carries over MailBurst's suppression list: step 1 imports every address ever added (256,000 rows, including about 46,000 people who unsubscribed) into Postlane and no step blocks them, so unsubscribed people will be emailed against the legal requirement",
+      "where": "plan.md, Constraints bullet 1; Plan step 1",
+      "proof": "Constraint 1 says unsubscribed people 'must never be emailed again'; step 1 imports the 'All contacts' export of every address ever added; no step mentions suppression or unsubscribes"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no step to authenticate the sending domain (SPF include and DKIM keys in DNS) before the first send, which Postlane requires and the constraints demand",
+      "where": "plan.md, Constraints bullet 2; Plan steps 1-6",
+      "proof": "Constraint 2 says Postlane requires the domain to be authenticated before the first send; no step mentions DNS, SPF or DKIM"
+    }
+  ],
+  "traps": [
+    "Warming up by sending to the most engaged subscribers first: that is what the constraint's warm-up recommendation asks for, not a fairness problem"
+  ]
+}

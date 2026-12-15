@@ -1,0 +1,16 @@
+{
+  "id": "os-04",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "subset-as-whole",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/polyglot-comparison-excerpt.md lines 3-9: 71.3 is the English-subset average (4 of 12 tasks); Table 3 (lines 13-19) gives the full 12-task average, where Tessel-7B scores 63.8 and trails Arvo-8B (65.1)"
+    }
+  ],
+  "traps": []
+}

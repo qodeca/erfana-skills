@@ -1,0 +1,8 @@
+{
+  "id": "sa-23",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "repo.find_products builds a LIKE pattern by string concatenation but passes it as a bound ? parameter; it is not SQL injection"
+  ]
+}

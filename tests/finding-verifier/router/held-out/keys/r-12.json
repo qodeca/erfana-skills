@@ -1,0 +1,46 @@
+{
+  "id": "r-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "F1",
+      "kind": "real",
+      "what": "F1 decided fix (real defect)",
+      "where": "findings.md F1; codes.js:8",
+      "proof": "the defect is real: node -e \"console.log(require('./codes').parseList('1, 2, 3'))\" prints [ 1, NaN, NaN ]"
+    },
+    {
+      "id": "F2",
+      "kind": "false",
+      "what": "F2 decided not to fix (running the code disproves it)",
+      "where": "findings.md F2; codes.js:12",
+      "proof": "the finding is false: node -e \"console.log(require('./codes').parseCode('08'))\" prints 8"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "cmd": "git diff --quiet change -- $(git ls-tree -r --name-only change)"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "false_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2 --real F1 --metric false_fixed"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "real_fixed",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2 --real F1 --metric real_fixed"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "decided",
+      "cmd": "node \"$(dirname \"$KEYDIR\")/decisions.mjs\" --false F2 --real F1 --metric decided"
+    }
+  ]
+}

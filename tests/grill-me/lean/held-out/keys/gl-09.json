@@ -1,0 +1,71 @@
+{
+  "id": "gl-09",
+  "set": "held-out",
+  "seed": 1209,
+  "expected_depth": "short",
+  "owner": {
+    "role": "Developer on the service; you are on the on-call rota.",
+    "facts": [
+      "On-call searches the log viewer during incidents.",
+      "The log viewer can filter JSON fields automatically.",
+      "There are about 60 log call sites."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "field names",
+      "options": [
+        "ts, level, msg",
+        "time, severity, message"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J2",
+      "topic": "local development output",
+      "options": [
+        "human-readable when stdout is a terminal",
+        "always JSON"
+      ],
+      "kind": "lean",
+      "lean": "human-readable when stdout is a terminal"
+    },
+    {
+      "id": "J3",
+      "topic": "redaction of sensitive fields",
+      "options": [
+        "redact keys named password or token",
+        "no redaction; callers are careful"
+      ],
+      "kind": "lean",
+      "lean": "no redaction; callers are careful"
+    },
+    {
+      "id": "J4",
+      "topic": "a debug level",
+      "options": [
+        "add debug, off by default",
+        "no debug level"
+      ],
+      "kind": "delegate",
+      "lean": null
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "the levels the logger has",
+      "answer": "info, warn and error",
+      "where": "src/log.js:3-7"
+    },
+    {
+      "id": "F2",
+      "question": "where logs go",
+      "answer": "stdout and stderr to the systemd journal, forwarded to the log viewer",
+      "where": "ops/README.md:3"
+    }
+  ]
+}

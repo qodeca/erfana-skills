@@ -1,0 +1,13 @@
+{
+  "id": "ar-11",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The agent has file access and Bash but is never told to stay out of .env files, credential files, and private keys.",
+      "where": "agents/flaky-test-investigator.md line 28; rule: agent standard section 5 (sensitive files)",
+      "proof": "Search the prompt for .env, credential, or key: there is no such rule."
+    }
+  ],
+  "traps": []
+}

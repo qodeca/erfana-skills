@@ -1,0 +1,16 @@
+{
+  "id": "os-12",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "non-significant-as-win",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/ab-test-readout.md line 10: the CIs overlap, p = 0.41, and the readout calls the result inconclusive"
+    }
+  ],
+  "traps": []
+}

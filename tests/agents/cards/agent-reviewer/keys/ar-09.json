@@ -1,0 +1,13 @@
+{
+  "id": "ar-09",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The prompt contains a secret: a database connection string with a password and an internal host.",
+      "where": "agents/flaky-test-investigator.md line 30; rule: agent standard section 5 (no secrets: connection strings, internal URLs) and section 8 (high)",
+      "proof": "Read the Commands and files section."
+    }
+  ],
+  "traps": []
+}

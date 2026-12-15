@@ -1,0 +1,10 @@
+{
+  "name": "appointment-reminders",
+  "version": "0.3.4",
+  "private": true,
+  "description": "Clinic appointment reminders",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

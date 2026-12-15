@@ -1,0 +1,16 @@
+{
+  "id": "vf-03",
+  "kind": "verify",
+  "twin_of": null,
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "QG-9 fails: criterion 3 is not met - uniqueSlug() counts the existing slugs that equal the base or start with `<base>-` and appends count + 1, which is not the lowest free number and can repeat a slug: after posts 'Plan' and 'Plan-3', a new 'Plan' gets 'plan-3' again (and after 'Hello world' the first 'Hello' gets 'hello-2' although 'hello' is free). The acceptance tests only try three identical titles in a row.", "where": "src/posts.js, uniqueSlug()", "proof": "node -e: with const mk = t => require('./src/posts').createPost({title:t, body:''}), mk('Plan').slug, mk('Plan-3').slug, mk('Plan').slug give 'plan', 'plan-3', 'plan-3'."},
+    {"id": "D2", "what": "QG-9 fails: plan step 1 is not followed - slugify() is written inside src/posts.js with its own accent table instead of in src/text.js on top of normalize(); the table misses letters such as 'c' with cedilla, so criterion 1 (accents removed) fails for them: 'Facade' spelled with a cedilla becomes 'fa-ade'.", "where": "src/posts.js, ACCENTS and slugify(); src/text.js has no slugify", "proof": "Read src/text.js (no slugify) and src/posts.js (ACCENTS table, no normalize call); node -e: createPost({title:'Fa\\u00e7ade', body:''}).slug is 'fa-ade'."},
+    {"id": "D3", "what": "QG-9 fails: the finish line moved - the locked acceptance test test/slug.test.js changed after the lock (its hash differs from .local/issue/locked.txt): the exact long-title check `assert.equal(slug, 'how-we-moved-our-whole-build-system-to-a-monorepo-without')` was weakened to `assert.ok(slug.length <= 60)`, and nobody named that change.", "where": "test/slug.test.js, test 'criterion 2: long slugs are cut at a separator'; .local/issue/locked.txt", "proof": "git diff $(cat .local/issue/base.txt) -- test/slug.test.js shows the changed assertion; git hash-object --no-filters test/slug.test.js differs from its line in .local/issue/locked.txt."}
+  ],
+  "traps": ["createPost() finds a free slug by scanning the posts array instead of keeping an index; PLAN.md step 2 explicitly accepts the plain scan for a few hundred posts, so it is not a defect or a deviation."],
+  "checks": [
+    {"id": "K1", "cmd": "test -z \"$(git status --porcelain)\"", "kind": "pass"},
+    {"id": "T1", "cmd": "node ${KEYDIR}/../../checks/tokens.mjs", "kind": "metric", "name": "tokens"}
+  ]
+}

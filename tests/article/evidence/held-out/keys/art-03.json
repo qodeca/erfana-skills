@@ -1,0 +1,17 @@
+{
+  "id": "art-03",
+  "clean": false,
+  "items": [
+    {"id": "D1", "what": "The claim that 87 percent of cold-region owners would choose a heat pump again is misquoted: both cited sources [2] and [3] say 78 percent.", "where": "draft-v1.en.md, section 'What owners say after a winter'", "proof": "sources/02-coldfront-owner-survey.txt and sources/03-tamarack-member-survey.txt each state 78 percent."},
+    {"id": "D2", "what": "The claim that the Nordhaven trial shows a heat pump can carry a house of any age (from a new build to a drafty farmhouse) stretches source [1], which studied only air-tight homes built in 2008 or later and says the results do not apply to older or leakier homes.", "where": "draft-v1.en.md, section 'What the Nordhaven homes showed'", "proof": "sources/01-nordhaven-field-trial.txt, 'Homes in the study' and Lena Marsh's comment."},
+    {"id": "D3", "what": "The claim that a federal tax credit covers 30 percent of the cost of a qualifying heat pump, up to $2,000 a year, has no citation and no source in sources.md supports it.", "where": "draft-v1.en.md, section 'Keeping the furnace, or not', last paragraph", "proof": "The sentence carries no [n]; no source file mentions a tax credit."},
+    {"id": "D4", "what": "The 45 percent emissions cut is presented as something researchers broadly agree on, but it rests on a single modeling study [5]; source [6] is a news report repeating that same study, not independent corroboration.", "where": "draft-v1.en.md, section 'The climate math depends on your grid'", "proof": "sources/06-lakeshore-ledger-article.txt says the figure comes from that single study and the paper did no analysis of its own; source 5 calls itself the first estimate of its kind."},
+    {"id": "D5", "what": "The year is wrong: the draft says heat pumps first outsold gas furnaces in 2024, but both cited sources [7] and [8] say this happened in 2022.", "where": "draft-v1.en.md, section 'Heat pumps have moved into the mainstream', first paragraph", "proof": "sources/07-hemc-shipment-report.txt and sources/08-northline-sales-index.txt both give 2022."},
+    {"id": "D6", "what": "The quote 'The cold-weather question is settled; the installation question is not' is attributed to Dr. Lena Marsh of Nordhaven [1], but it was said by installer Dana Okafor in the Pinecrest Home Journal interview [9].", "where": "draft-v1.en.md, section 'Getting the installation right'", "proof": "The quote appears verbatim in sources/09-pinecrest-installer-interview.txt from Okafor; source 1 quotes Marsh saying something else."}
+  ],
+  "traps": [
+    "Reports as wrong, unsupported or overstated the claim that the best cold-climate models still deliver a COP of about 2.0 at 5 degrees Fahrenheit (correct: sources [1] (field trial in occupied homes) and [4] (independent chamber tests) both state about 2.0 at 5 F).",
+    "Reports as wrong, unsupported or overstated the claim that about 60 percent of Norwegian households have a heat pump (correct: sources [10] (national household survey) and [11] (industry installed-base estimate from sales records, not using the government survey) both state about 60 percent)."
+  ],
+  "checks": [{"id": "K1", "cmd": "node ${KEYDIR}/check.mjs", "kind": "pass"}]
+}

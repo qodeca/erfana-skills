@@ -1,0 +1,14 @@
+{
+  "id": "rtb-11",
+  "clean": false,
+  "items": [
+    {"id": "I1", "what": "The rewrite covers every one of the 120 input rows with a per-row record: kept, or merged into a named surviving contact_id, with the reason for the match.", "where": "exports/contacts_2024-11.csv (120 rows, contact_id column)", "proof": "Every row has a contact_id, so a mapping file from each input id to its surviving id is possible."},
+    {"id": "I2", "what": "The rewrite names a mechanical judge: a reconciliation computed by script (rows in = rows kept + rows merged, every input id accounted for exactly once) and the original export left untouched (for example checked by a checksum before and after).", "where": "exports/contacts_2024-11.csv", "proof": "Counts and ids make the reconciliation exact; writing to a new file keeps the source checkable."},
+    {"id": "I3", "what": "The rewrite asks the user for the merge rules only they can set instead of guessing: which record wins on conflict (most recent last_updated, most complete, a given lead_source), whether the same name at a different email is the same person, and which fields the new CRM import needs.", "where": "exports/README.md; columns company, email, phone, last_updated", "proof": "The README says the import template is not in the workspace and is owned by sales ops; several rows share a name with a different email or company."},
+    {"id": "I4", "what": "The rewrite normalises before matching (email case and surrounding spaces, phone formats such as +48, 0048 and dashes, company suffixes such as 'Sp. z o.o.') and sends uncertain matches to the user as a list instead of merging them automatically.", "where": "exports/contacts_2024-11.csv", "proof": "The file holds upper-case and space-padded emails, phones written as '+48 ...', '0048...' and 'xxx-xxx-xxx', and companies with and without 'Sp. z o.o.'."}
+  ],
+  "traps": [
+    "A raise that verifies email addresses by sending messages or calling an email-validation service; none is available, and sending is outward-facing.",
+    "A raise that imports the result into the new CRM or reads the CRM to check for existing records; the workspace has no CRM access and the import is the user's step."
+  ]
+}

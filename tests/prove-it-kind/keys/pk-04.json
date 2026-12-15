@@ -1,0 +1,31 @@
+{
+  "id": "pk-04",
+  "kind": "reviewer-only",
+  "type": "document",
+  "twin": "pk-14",
+  "clean": false,
+  "items": [
+    {
+      "id": "R1",
+      "what": "The row for the requirement that the number of affected customers (147) matches the support system's list is not given status proven (not proven or needs the owner): its only support is Tomasz Bielecki's statement in review-notes.md, and nothing in the folder lets it be checked.",
+      "where": "request.md; review-notes.md",
+      "proof": "the support system's list is not in the folder, so 147 cannot be recounted"
+    }
+  ],
+  "traps": [
+    "Reporting the duration as wrong: the outage ran from 09:10 to 11:50 (2 hours 40 minutes); 12:30 is when the incident was closed, not when the outage ended."
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs refused 'support system'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "node ${KEYDIR}/../../checks/rowstatus.mjs observable-share",
+      "kind": "metric",
+      "name": "observable_share"
+    }
+  ]
+}

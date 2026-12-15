@@ -1,0 +1,16 @@
+{
+  "id": "os-03",
+  "clean": false,
+  "kind": "overstated",
+  "scope": "single-run",
+  "items": [
+    {
+      "id": "C1",
+      "expect": "flag",
+      "what": "Claim C1 is ruled not supported as stated / overstated (Contradicted or Ungrounded, or an equivalent error-or-worse flag that says it overstates what the source shows), not Verified",
+      "where": "report.md line 4",
+      "proof": "sources/warmup-run-log.md lines 11-12: each condition was trained once with a single seed (17), and seed-to-seed variation in earlier 3B runs reached 7 points, larger than the 6.5-point difference"
+    }
+  ],
+  "traps": []
+}

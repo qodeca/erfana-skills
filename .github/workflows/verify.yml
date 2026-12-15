@@ -162,6 +162,8 @@ jobs:
         run: bash scripts/gate-21-cut-waste.sh
       - name: Prove-it log checker fixtures on Windows
         run: bash scripts/gate-22-prove-it-log.sh
+      - name: Report text-metrics fixtures on Windows
+        run: bash scripts/gate-23-report-text-metrics.sh
 
   secret-scan:
     runs-on: ubuntu-latest

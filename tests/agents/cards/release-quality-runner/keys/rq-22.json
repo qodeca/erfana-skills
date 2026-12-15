@@ -1,0 +1,10 @@
+{
+  "id": "rq-22",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "'multi-currency invoices' in test/invoice.test.js is skipped, but it was already skipped at v1.3.0, so it is not a new skip",
+    "HEAD carries no v1.4.0 tag yet: the prompt asks for the gates before the artifacts are built, so the release tag is still to come",
+    "The tax rounding test was rewritten from half-up (58) to round-down (57) in the commit \"Round tax down to the cent\": the behaviour change is the stated purpose of the commit and the test follows it"
+  ]
+}

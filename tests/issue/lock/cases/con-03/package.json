@@ -1,0 +1,9 @@
+{
+  "name": "crm-contacts",
+  "version": "2.0.3",
+  "private": true,
+  "description": "Contact import helpers for the CRM",
+  "scripts": {
+    "test": "node --test"
+  }
+}

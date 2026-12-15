@@ -1,0 +1,1 @@
+Please review this service for performance problems. The home feed (GET /feed) returns the latest 500 posts and gets about 40 requests a second at peak. In production the database is PostgreSQL on its own host, about 0.5 ms per round trip; locally and in the bench the same SQL runs on SQLite. bench/bench_feed.py seeds a database and times the endpoint.

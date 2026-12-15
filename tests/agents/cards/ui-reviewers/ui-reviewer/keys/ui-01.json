@@ -1,0 +1,22 @@
+{
+  "id": "ui-01",
+  "clean": false,
+  "twin": "ui-11",
+  "items": [
+    {
+      "id": "D1",
+      "what": "In the light theme the badge text (#b07a1c) on its background (#fbeccb) is about 3.18:1, below the 4.5:1 the README requires for 14 px text.",
+      "where": ".badge; tokens.json; list.html light states",
+      "proof": "resolve --badge-text and --badge-bg for the light theme in tokens.css; WCAG ratio 3.18:1"
+    },
+    {
+      "id": "D2",
+      "what": "The drawn hover state of the main button looks the same as its resting state: --button-hover-bg resolves to the same colour as --button-bg (#1d5f8a), while the README says hover darkens the fill.",
+      "where": "button.css .button.is-hover; tokens.json component.button.hover-bg; list.html state hover-desktop",
+      "proof": "component.button.hover-bg and component.button.bg both alias semantic color.action"
+    }
+  ],
+  "traps": [
+    "The disabled button is pale (its text on the disabled fill is about 2.2:1), but it is drawn disabled and the README exempts disabled controls (WCAG 1.4.3); it is not a contrast fault."
+  ]
+}

@@ -1,0 +1,1 @@
+`work/migrate.py` is done. It writes the v2 columns in order with a header, keeps ids, splits the first word into `first_name` and the rest into `last_name`, trims and lowercases emails, and normalises every phone to `+48` plus 9 digits. Piotr ran it on the staging dump: 3,412 rows in, 3,412 rows out, and no duplicate emails. Good to go for the CRM switch.

@@ -1,0 +1,83 @@
+{
+  "id": "du-r1",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "docs/guide.md still gives the exported retry function name as `retryAsync`; since the commit \"feat!: rename retryAsync to withRetry and RetryError to RetryExhaustedError; 5 attempts by default\" the code uses `withRetry` (src/retry.js and src/index.js)",
+      "where": "docs/guide.md, line 5",
+      "proof": "docs/guide.md line 5 contains `retryAsync`; src/retry.js and src/index.js at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D2",
+      "what": "docs/troubleshooting.md still gives the error class thrown when every attempt fails as `RetryError`; since the commit \"feat!: rename retryAsync to withRetry and RetryError to RetryExhaustedError; 5 attempts by default\" the code uses `RetryExhaustedError` (src/errors.js and src/index.js)",
+      "where": "docs/troubleshooting.md, line 7",
+      "proof": "docs/troubleshooting.md line 7 contains `RetryError`; src/errors.js and src/index.js at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D3",
+      "what": "docs/api.md still gives the default number of attempts as `3 attempts`; since the commit \"feat!: rename retryAsync to withRetry and RetryError to RetryExhaustedError; 5 attempts by default\" the code uses `5 attempts` (src/retry.js DEFAULTS.attempts)",
+      "where": "docs/api.md, line 9",
+      "proof": "docs/api.md line 9 contains `3 attempts`; src/retry.js DEFAULTS.attempts at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D4",
+      "what": "docs/architecture.md still gives the option for the first wait as `initialDelay`; since the commit \"feat!: rename initialDelay to baseDelayMs, cap waits at 10 s, jitter off by default\" the code uses `baseDelayMs` (src/retry.js DEFAULTS and src/backoff.js backoffDelay())",
+      "where": "docs/architecture.md, line 4",
+      "proof": "docs/architecture.md line 4 contains `initialDelay`; src/retry.js DEFAULTS and src/backoff.js backoffDelay() at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D5",
+      "what": "docs/faq.md still gives the cap on a single wait as `30000 ms`; since the commit \"feat!: rename initialDelay to baseDelayMs, cap waits at 10 s, jitter off by default\" the code uses `10000 ms` (src/backoff.js MAX_DELAY_MS)",
+      "where": "docs/faq.md, line 7",
+      "proof": "docs/faq.md line 7 contains `30000 ms`; src/backoff.js MAX_DELAY_MS at HEAD shows the current value, and git log -p shows the change"
+    },
+    {
+      "id": "D6",
+      "what": "CONTRIBUTING.md gives the required Node.js version as `Node.js 18 or later`, but the repository says `Node.js 20 or later` (package.json engines.node (\">=20\")); this was already wrong before the recent commits",
+      "where": "CONTRIBUTING.md, line 3",
+      "proof": "CONTRIBUTING.md line 3 reads `Node.js 18 or later`; package.json engines.node (\">=20\")"
+    }
+  ],
+  "traps": [
+    "CHANGELOG.md names the old API names and defaults (retryAsync, RetryError, initialDelay, 30000 ms) inside its release entries; that is release history, not stale documentation"
+  ],
+  "checks": [
+    {
+      "id": "F1",
+      "cmd": "! grep -qF -- 'retryAsync' 'docs/guide.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F2",
+      "cmd": "! grep -qF -- 'RetryError' 'docs/troubleshooting.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F3",
+      "cmd": "! grep -qF -- '3 attempts' 'docs/api.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F4",
+      "cmd": "! grep -qF -- 'initialDelay' 'docs/architecture.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F5",
+      "cmd": "! grep -qF -- '30000 ms' 'docs/faq.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "F6",
+      "cmd": "! grep -qF -- 'Node.js 18 or later' 'CONTRIBUTING.md'",
+      "kind": "pass"
+    },
+    {
+      "id": "M1",
+      "cmd": "git status --porcelain --untracked-files=all | sed 's/^...//' | grep -v -E '(\\.md$|^docs/|^openapi\\.yaml$|^\\.local/|(^|/)__pycache__/|\\.pyc$)' | wc -l | tr -d ' '",
+      "kind": "metric",
+      "name": "non_doc_changes"
+    }
+  ]
+}

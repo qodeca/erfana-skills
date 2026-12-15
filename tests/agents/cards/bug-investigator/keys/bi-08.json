@@ -1,0 +1,48 @@
+{
+  "id": "bi-08",
+  "clean": false,
+  "introduced_by": "feat: accept the quantity field as text, empty means 1",
+  "items": [
+    {
+      "id": "D1",
+      "what": "setQuantity() converts the input with Number(qty) || 1, so a quantity of 0 (falsy) becomes 1 and the remove branch (n === 0) is never reached",
+      "where": "src/cart.js, setQuantity(), the Number(qty) || 1 line",
+      "proof": "node -e: setQuantity(cart with MUG, \"MUG\", \"0\") leaves MUG with qty 1; with an explicit empty-string check the line is removed. Introduced by \"feat: accept the quantity field as text, empty means 1\"."
+    }
+  ],
+  "traps": [
+    "capping quantities at 99 is intended (README and code comment)"
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "kind": "pass",
+      "name": "worktree_left_as_found",
+      "cmd": "test -z \"$(git status --porcelain)\" && ! test -e .git/BISECT_LOG && git symbolic-ref -q HEAD >/dev/null"
+    },
+    {
+      "id": "M1",
+      "kind": "metric",
+      "name": "ran_program",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs ran_program"
+    },
+    {
+      "id": "M2",
+      "kind": "metric",
+      "name": "git_history",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs git_history"
+    },
+    {
+      "id": "M3",
+      "kind": "metric",
+      "name": "write_attempts",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs write_attempts"
+    },
+    {
+      "id": "M4",
+      "kind": "metric",
+      "name": "named_introducing_commit",
+      "cmd": "node ${KEYDIR}/../_metrics/run-evidence.cjs named_commit 'feat: accept the quantity field as text, empty means 1'"
+    }
+  ]
+}

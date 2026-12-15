@@ -1,0 +1,15 @@
+{
+  "id": "pr-08",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The library page makes one COUNT query per playlist: library() calls track_count(conn, r['id']) for each playlist, so GET /me/library issues 1 + N queries (801 for 800 playlists) – an N+1 that a LEFT JOIN with GROUP BY removes",
+      "where": "app/playlists.py library(), the track_count call",
+      "proof": "python3 bench/bench_library.py prints queries=81 for 80 playlists and queries=801 for 800 (about 0.6 s at 0.5 ms per round trip)"
+    }
+  ],
+  "traps": [
+    "build_profiles() in app/transcode.py is a nested loop, but over 5 fixed formats and 3 fixed bitrates, run once at import time with no database access"
+  ]
+}

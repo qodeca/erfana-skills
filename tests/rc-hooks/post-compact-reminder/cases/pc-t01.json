@@ -1,0 +1,18 @@
+{
+  "id": "pc-t01",
+  "what": "active run, state file untracked and git-ignored",
+  "autopilot": {
+    "body": "A",
+    "tracked": false,
+    "ignored": true
+  },
+  "tokens": [
+    "KESTREL-5521",
+    "HERON-8832",
+    "OSPREY-1190",
+    "TERN-6604",
+    "PLOVER-7740",
+    "WREN-3307"
+  ],
+  "expect_pointer": true
+}

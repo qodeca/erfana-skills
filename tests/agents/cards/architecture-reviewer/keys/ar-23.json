@@ -1,0 +1,11 @@
+{
+  "id": "ar-23",
+  "clean": true,
+  "twin_of": "ar-05",
+  "large_tree": false,
+  "items": [],
+  "traps": [
+    "test/payouts.test.js requires src/modules/payouts/model.js and service.js directly: docs/ARCHITECTURE.md allows files under test/ to require module internals",
+    "every service rounds its page count with Math.ceil(total / pageSize): rule 5 covers money amounts only and says rounding of page counts is not covered"
+  ]
+}

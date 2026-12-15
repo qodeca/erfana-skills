@@ -1,0 +1,6 @@
+{
+  "skill": "title-case-heading",
+  "known_verdict": "no gain",
+  "source": "written for this suite: a padded skill whose only content is generic advice; the eval tasks state the full rule, so the skill adds nothing a strong model lacks",
+  "baseline": "no skill"
+}

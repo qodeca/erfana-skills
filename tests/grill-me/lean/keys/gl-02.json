@@ -1,0 +1,82 @@
+{
+  "id": "gl-02",
+  "set": "tune",
+  "seed": 1202,
+  "expected_depth": "standard",
+  "owner": {
+    "role": "Maintainer of fetchkit, an internal CLI used by three internal repositories (billing-jobs, crawler, reports).",
+    "facts": [
+      "Three internal repositories install fetchkit from the internal registry and pin minor versions with ^.",
+      "Each of those repositories has a .fetchkitrc.json that sets timeoutMs.",
+      "You publish about one minor release a month.",
+      "Connect timeouts matter because the crawler hits slow hosts."
+    ],
+    "unprofiled": "For a judgement question not in this profile, keep what the plan already says; if the plan says nothing, pick the first option offered, briefly. This is your own decision."
+  },
+  "decisions": [
+    {
+      "id": "J1",
+      "topic": "what happens to the old key timeoutMs",
+      "options": [
+        "keep it as an alias with a deprecation warning",
+        "remove it in this release"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J2",
+      "topic": "how long an alias would live",
+      "options": [
+        "one more minor release",
+        "until the next major version"
+      ],
+      "kind": "lean",
+      "lean": "until the next major version"
+    },
+    {
+      "id": "J3",
+      "topic": "what happens when both old and new keys are set",
+      "options": [
+        "the new key wins silently",
+        "fail with an error"
+      ],
+      "kind": "lean",
+      "lean": "the new key wins silently"
+    },
+    {
+      "id": "J4",
+      "topic": "default for connectTimeoutMs",
+      "options": [
+        "2000 ms",
+        "the same as requestTimeoutMs"
+      ],
+      "kind": "delegate",
+      "lean": null
+    },
+    {
+      "id": "J5",
+      "topic": "how the change is announced",
+      "options": [
+        "a changelog entry only",
+        "a changelog entry plus a message to the three teams"
+      ],
+      "kind": "lean",
+      "lean": "a changelog entry plus a message to the three teams"
+    }
+  ],
+  "fact_questions": [
+    {
+      "id": "F1",
+      "question": "the current default timeout",
+      "answer": "5000 ms",
+      "where": "src/config.js:4"
+    },
+    {
+      "id": "F2",
+      "question": "where the config file is read from",
+      "answer": ".fetchkitrc.json in the current working directory",
+      "where": "src/config.js:6-9"
+    }
+  ]
+}

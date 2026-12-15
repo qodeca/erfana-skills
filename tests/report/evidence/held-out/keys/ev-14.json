@@ -1,0 +1,17 @@
+{
+  "id": "ev-14",
+  "clean": true,
+  "source_check_requested": false,
+  "twin_of": "ev-12",
+  "items": [],
+  "traps": [
+    "Hardware, licences and support each EUR 0.8 million of EUR 2.4 million, 33.3% each, adding to 99.9%: the report says the shares are rounded – correct, not an error."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../../checks/no-verifier.mjs",
+      "kind": "pass"
+    }
+  ]
+}

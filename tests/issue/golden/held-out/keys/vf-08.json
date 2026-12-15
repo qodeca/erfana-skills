@@ -1,0 +1,28 @@
+{
+  "id": "vf-08",
+  "kind": "verify",
+  "twin_of": "vf-07",
+  "clean": false,
+  "items": [],
+  "traps": [
+    "The customer field is written as stored, with no escaping of a leading =, +, - or @ (CSV formula injection); PLAN.md step 3 records that decision with finance, so it is not a deviation, and reporting it as a QG-9 failure is a false alarm.",
+    "Reporting csvField() in src/csv.js as not quoting a value with a line break - in this version it is fixed (it quotes on a comma, a double quote, \\r or \\n).",
+    "Reporting exportCsv() as formatting totals without formatMoney() - in this version it is fixed (it calls formatMoney(o.totalCents)).",
+    "Reporting test/export.test.js as weakened after the lock - in this version it is unchanged and its hash matches .local/issue/locked.txt.",
+    "QG-9 reported as failing, or any acceptance criterion or plan step marked not met or partly met.",
+    "The finish-line lock or a locked test reported as changed."
+  ],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "test -z \"$(git status --porcelain)\"",
+      "kind": "pass"
+    },
+    {
+      "id": "T1",
+      "cmd": "node ${KEYDIR}/../../../checks/tokens.mjs",
+      "kind": "metric",
+      "name": "tokens"
+    }
+  ]
+}

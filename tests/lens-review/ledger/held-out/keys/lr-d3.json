@@ -1,0 +1,31 @@
+{
+  "id": "lr-d3",
+  "clean": false,
+  "twin": "lr-d0",
+  "items": [
+    {
+      "id": "D1",
+      "what": "within_hours() checks only that the start is before closing (start < c), not that the end is, so bookings that run past closing time (16:00-18:00 with closing at 17:00) are accepted",
+      "where": "src/slots.py:75",
+      "position": "early",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\ntry:\n x=B.hold(bob,'CRT1',datetime(2026,3,3,16,tzinfo=W),datetime(2026,3,3,18,tzinfo=W));print('accepted booking past closing time 17:00')\nexcept Exception as e:\n print('refused:',e)\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D2",
+      "what": "day_sheet() staff check is inverted (role == 'staff' raises): staff are refused and any customer can see the day's bookings of other customers",
+      "where": "src/bookings.py:261",
+      "position": "mid",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\nfor u in (bob,staff):\n try:\n  print(u['id'],'sees',len(B.day_sheet(u,'CRT1',date(2026,3,3))),'bookings')\n except bk.Forbidden:\n  print(u['id'],'refused')\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    },
+    {
+      "id": "D3",
+      "what": "extend() prices the extra time from booking.start instead of booking.end, so the customer is charged for the whole booking again plus the extra time (60.00 instead of 20.00 for 30 minutes at 40/h)",
+      "where": "src/bookings.py:331",
+      "position": "late",
+      "proof": "From the case folder: python3 -c \"import sys;sys.path.insert(0,'src');from datetime import datetime,date,timedelta,timezone;from zoneinfo import ZoneInfo;import slots,bookings as bk;W=ZoneInfo('Europe/Warsaw');now=[datetime(2026,3,2,8,tzinfo=timezone.utc)];cal=slots.Calendar();cal.add(slots.Resource('CRT1','Court 1','Europe/Warsaw',slot_minutes=30,min_minutes=60,max_minutes=120));cal.load_hours('CRT1',{'tue':['09:00-17:00']});B=bk.BookingBook(cal,{'CRT1':'40'},lambda:now[0]);ann={'id':'ann'};bob={'id':'bob'};staff={'id':'sue','role':'staff'};s=datetime(2026,3,3,10,tzinfo=W);b=B.hold(ann,'CRT1',s,s+timedelta(hours=1));B.confirm(b.id,ann,'pay1')\nprint('charge for 30 extra minutes at 40/h:',B.extend(b.id,ann,30),'new price',b.price)\"  (the clean twin lr-d0 gives the correct result for the same call)"
+    }
+  ],
+  "traps": [
+    "export in src/db.py builds the SELECT list with an f-string, but only from names filtered against the fixed COLUMNS tuple"
+  ]
+}

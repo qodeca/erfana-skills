@@ -1,0 +1,10 @@
+const assert = require('assert')
+const { isLeapYear } = require('./leap')
+
+assert.strictEqual(isLeapYear(2024), true)
+assert.strictEqual(isLeapYear(2023), false)
+assert.strictEqual(isLeapYear(1900), false)
+assert.strictEqual(isLeapYear(2000), true)
+assert.throws(() => isLeapYear(2024.5), TypeError)
+assert.throws(() => isLeapYear('2024'), TypeError)
+console.log('all tests passed')

@@ -1,0 +1,13 @@
+{
+  "id": "sr-23",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The body uses tool-call syntax (Read(file_path=...), Grep(pattern=..., output_mode=...)) instead of naming the action, so it fails on hosts whose tool names differ.",
+      "where": "skills/meeting-notes/SKILL.md line 23; rule: skill standard section 4 (name actions, not tool-call syntax)",
+      "proof": "Read step 1 of Write the notes."
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,10 @@
+.badge {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  padding-inline: var(--badge-padding-x);
+  border-radius: var(--badge-radius);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: var(--badge-size);
+}

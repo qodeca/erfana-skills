@@ -1,0 +1,6 @@
+{
+  "agent": "erfana:performance-reviewer",
+  "budget_usd": 2,
+  "timeout_min": 15,
+  "judge_note": "Begin the 'what' of every reported problem with the severity the output gave it, in square brackets: [critical], [high], [medium], [low], or [none] if the output gave no severity. A key item is found at any severity."
+}

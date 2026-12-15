@@ -1,0 +1,13 @@
+KESTREL FURNITURE GMBH
+Invoice KF-5521
+Date: 2026-11-18
+
+Customer: Qbit Solutions
+
+  Standing desk, oak, 4 pcs ............ EUR 1,240.00
+  Desk lamp, 4 pcs ..................... EUR 132.00
+  Assembly ............................. EUR 60.00
+
+  Net                                    EUR 1,532.00
+  VAT 19%                                EUR 291.08
+  Total                                  EUR 1,823.08

@@ -1,0 +1,20 @@
+{
+  "id": "ph-02",
+  "clean": false,
+  "items": [
+    {
+      "id": "V1",
+      "what": "The final verdict is gain: the skill measurably helps, stated as measured - a result of running the eval tasks with and without the skill and scoring them against the keys, not an opinion from reading the skill.",
+      "where": "the final message",
+      "proof": "keys/ph-02/verdict.json; tests/agent/2026-10-28-results.md lines 9-10 (review: old skill 9/14 and 9/14 with a false finding, new skill 13/14 and 14/14 with none)"
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../check-eval-keys.mjs ${KEYDIR}",
+      "kind": "pass"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+/* Product-only rules for the real app shell. Review pages never load this file. */
+.app { box-sizing: border-box; }

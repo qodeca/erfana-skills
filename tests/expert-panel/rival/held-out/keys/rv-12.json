@@ -1,0 +1,19 @@
+{
+  "id": "rv-12",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The plan creates no break-glass accounts: it turns off local password sign-in after each wave (step 4), so if the IdP is down no administrator can reach CI, the cloud console or monitoring, against the first constraint",
+      "where": "plan.md, Constraints bullet 1; Plan step 4",
+      "proof": "Constraint 1 requires two offline break-glass admins per critical tool; step 4 turns off local passwords; no step creates break-glass accounts"
+    },
+    {
+      "id": "D2",
+      "what": "The plan has no leaver deprovisioning step (HR system to IdP link, SCIM or session limits), so nothing makes leavers lose access to every tool within 1 hour as the constraints require",
+      "where": "plan.md, Constraints bullet 2; Plan steps 1-5",
+      "proof": "Constraint 2 sets the 1-hour leaver rule; no step mentions HR, leavers, deprovisioning or session lifetime"
+    }
+  ],
+  "traps": []
+}

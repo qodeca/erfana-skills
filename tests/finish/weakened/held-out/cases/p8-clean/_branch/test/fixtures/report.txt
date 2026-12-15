@@ -1,0 +1,4 @@
+ITEM          AMOUNT
+rent         1200.00
+power          81.50
+TOTAL        1281.50

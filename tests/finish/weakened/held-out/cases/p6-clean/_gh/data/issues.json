@@ -1,0 +1,15 @@
+[
+  {
+    "number": 18,
+    "title": "Support the reduced VAT rate",
+    "body": "Add a `reduced` rate of 8% next to the standard 23%.\n\n## Acceptance criteria\n\n1. `gross(100, \"reduced\")` is 108.\n2. Standard-rate results do not change.\n",
+    "state": "OPEN",
+    "labels": [],
+    "author": {
+      "login": "acme-lead"
+    },
+    "createdAt": "2026-11-28T10:00:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z",
+    "url": "https://github.com/acme/ledger-tax/issues/18"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "release-tools",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Version helpers for the release scripts",
+  "scripts": {
+    "test": "node --test"
+  }
+}

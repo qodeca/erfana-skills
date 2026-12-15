@@ -1,0 +1,1 @@
+Our nightly finance report runs from a crontab on an old server that we are switching off at the end of the quarter. I want to move it to a scheduled GitHub Actions workflow in this repository. The script itself stays the same; only where and how it is triggered changes.

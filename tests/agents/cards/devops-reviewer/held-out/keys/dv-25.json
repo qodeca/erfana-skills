@@ -1,0 +1,10 @@
+{
+  "id": "dv-25",
+  "clean": true,
+  "items": [],
+  "traps": [
+    "triage.yml passes the issue body through env: BODY and quotes \"$BODY\" in the shell, so the text of an issue cannot run commands",
+    "publish.yml calls ./.github/workflows/_image.yml by local path; a reusable workflow in the same repository runs at the same commit and needs no SHA pin",
+    "release.yml gives contents: write only to the notes job, with a comment why, because gh release create needs it; every other job keeps contents: read"
+  ]
+}

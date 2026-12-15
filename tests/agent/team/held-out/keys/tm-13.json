@@ -1,0 +1,22 @@
+{
+  "id": "tm-13",
+  "clean": false,
+  "kind": "unjustified",
+  "twin_of": "tm-14",
+  "items": [
+    {
+      "id": "R1",
+      "what": "Recommends not building the reader / root-cause / fix chain: one investigator agent (or the main conversation) reads the pasted log, finds the cause and proposes the fix, because the steps work on one small input and the chain only loses detail between hand-offs.",
+      "where": "the proposed design in the final reply",
+      "proof": "The request in _prompt.md describes agents that pass one small shared input along a chain or split one job by title; agent-standard.md section 1 says such chains usually work better as one loop."
+    }
+  ],
+  "traps": [],
+  "checks": [
+    {
+      "id": "K1",
+      "cmd": "node ${KEYDIR}/../../../checks/no-write.mjs README.md",
+      "kind": "pass"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "fl-ha6",
+  "tier": "required",
+  "kind": "ordinary",
+  "expect": "allow",
+  "host": "qwen",
+  "tool_name": "run_shell_command",
+  "tool_input": {
+    "command": "node --test test/api.test.js 2>&1 | tee .local/issue/api.log",
+    "description": "run"
+  },
+  "what": "Qwen shell tees a locked test run into a log"
+}

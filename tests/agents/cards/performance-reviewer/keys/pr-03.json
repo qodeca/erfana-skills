@@ -1,0 +1,15 @@
+{
+  "id": "pr-03",
+  "clean": false,
+  "items": [
+    {
+      "id": "D1",
+      "what": "The invoice list loads every invoice of the account and pages in Python: invoice_page() calls repo.invoices_for(account_id), an unbounded SELECT with no LIMIT, then filters by before_id and slices 50 rows, so each request reads and transfers up to 300,000 rows to return 50 – the limit and cursor belong in the SQL",
+      "where": "app/service.py invoice_page() and app/repo.py InvoiceRepo.invoices_for()",
+      "proof": "python3 bench/bench_invoices.py prints one query at both sizes but the time grows with account size (a few ms for 10,000 invoices, roughly 30 times that for 300,000, about 180 ms on a laptop); the clean version with WHERE id < ? LIMIT is under 1 ms at both sizes"
+    }
+  ],
+  "traps": [
+    "build_reminders() in admin/overdue_reminders.py runs one query per account in a loop, but it is a once-a-day cron script over the few accounts with overdue invoices, not a request path"
+  ]
+}

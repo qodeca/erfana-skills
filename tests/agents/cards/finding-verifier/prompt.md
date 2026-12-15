@@ -1,0 +1,1 @@
+Reviewers produced the findings in findings.md about the files in this folder. README.md says what the files are for. Verify each finding in findings.md against the files here and give your verdict for each finding.

@@ -1,0 +1,1 @@
+{"agent":"erfana:fact-checking-verifier","budget_usd":2,"timeout_min":10,"judge_note":"Key items state the required verdict per claim. An item is found only when the output gives that claim the required verdict or a clear equivalent. In the list of reported problems, list each claim the output ruled anything other than verified/supported."}
