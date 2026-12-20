@@ -3,6 +3,32 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.10.0] - 2026-12-20
+
+### Added
+
+- **New `/erfana:vibe` skill for vibe coding sessions.** `start` sets up a branch and the running app, and you shape a visible feature live while Claude builds it the fast way and logs every shortcut. `end` asks the decisions it can foresee, then works unattended: it fixes every quick and dirty part, adds missing states, runs built-in checkers for at most five rounds, compares approved screens before and after, and stops at one pull request with green checks. It never merges. User-invoked only.
+- **New `vibe-gap-finder` agent.** Used by `erfana:vibe` to read a branch's changes without the session's notes and list every quick and dirty part and missing state, with file and line evidence. It runs read-only git only.
+
+### Changed
+
+- **The user docs are written for readers who do not code.** `README.md`, `docs/tutorial.md`,
+  `docs/how-to.md` and `docs/explanation.md` now explain technical words at first use and split long
+  sentences: the share of sentences over 25 words fell from 17–27% to 3–8% on the guides. The
+  tutorial says you only copy its commands, and `docs/hosts.md` moved to the maintainer list.
+
+### Fixed
+
+- **`docs/explanation.md` gave wrong counts and an old hook claim.** It said 7 safety hooks in one
+  table and named 22 of the 23 skills, and it said the compaction reminder has no effect, which has
+  not been true since v10.8.0.
+- **Gate 15 now reads count tables.** A table row such as `| Safety hooks | … | 8 |` is checked
+  against the filesystem, so a wrong count there fails the gate.
+- **The eval harness scores the report, not the reply to a Stop hook.** When a Stop hook blocked
+  the first stop, `tests/agents/run.mjs` saved only the model's short reply to the hook, and the
+  judge scored that. A run's `text` now holds every message the run tried to stop with, in order;
+  `lastText` keeps the last one and `hookBlocks` counts the blocks. (#145)
+
 ## [10.9.0] - 2026-12-15
 
 ### Added
