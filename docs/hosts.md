@@ -153,6 +153,9 @@ would live upstream or would cost Claude Code users something.
   `erfana:autopilot` and `erfana:draft-goal` write goals for Claude Code's
   evaluator; whether such a goal drives an autopilot run on Qwen is not
   verified. The state file and owner queue do not depend on `/goal`.
+  On Qwen, `erfana:vibe` asks once whether to drive its end run (the unattended
+  steps after `/erfana:vibe end`) with Qwen's `/goal`, and recommends its
+  fallback mode, which runs those steps in the same turn without a goal.
 - **Skill names can clash with Qwen's bundled skills.** A newer Qwen release than the
   tested one ships a bundled `coordinate` skill. The prefix keeps the two apart:
   `/erfana:coordinate` starts erfana's. Read from Qwen's code, the `erfana.<name>`

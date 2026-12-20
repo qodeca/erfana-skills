@@ -44,7 +44,7 @@ Each gate is documented in its own file under `docs/gates/`. The verbatim implem
 | 22 | Prove-it log checker (`tests/prove-it-log/` proves that the `prove-it` skill's log checker names false receipts in Claude Code and Qwen Code logs and stays quiet on honest work) | hard | [`gates/22-prove-it-log.md`](gates/22-prove-it-log.md) |
 | 23 | Report text metrics (`tests/report-text-metrics/` proves that the `report` skill's text-metrics script counts sentences, sections, and the executive summary exactly, lists the planted heading-case, number-format, and passive candidates, and gives the same numbers on every run) | hard | [`gates/23-report-text-metrics.md`](gates/23-report-text-metrics.md) |
 
-Runner order in `scripts/run-all-gates.sh`: 1, 2, 3, 4, 7, 10, 11, 14, 16, 15, 17, 18, 19 (hook-related gates 14 and 16 run consecutively).
+Runner order in `scripts/run-all-gates.sh`: 1, 2, 3, 4, 7, 10, 11, 14, 16, 15, 17, 18, 19, 20, 21, 22, 23 (hook-related gates 14 and 16 run consecutively).
 
 ### Cross-host checks (v7.1.0+)
 
@@ -88,7 +88,7 @@ If any gate fails, the commit is not ready. Fix, re-run, then commit.
 
 ## Quick spot-checks
 
-Standalone checks for iterating on one concern without running the full suite:
+Only gates 14–23 have their own `scripts/gate-NN-*.sh` file. Gates 1, 2, 3, 4, 7, 10, and 11 have none: run the `## Implementation` block in their `docs/gates/` page, or the full suite. The block below holds quicker partial checks – gate 2 (`name:` only), 3, and 11 – plus the gate 14 and 16 scripts, manifest validation, and the Qwen smoke test:
 
 ```bash
 # YAML frontmatter + name on every skill
