@@ -18,6 +18,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 
 | Skill | Last updated | Last change |
 |---|---|---|
+| vibe | uncommitted | not yet committed |
 | cut-waste | 2026-12-15 | feat: Wave 2 – three rc hooks, four agent and skill wins (#141) |
 | draft-goal | 2026-12-15 | feat: Wave 2 – three rc hooks, four agent and skill wins (#141) |
 | issue | 2026-12-15 | feat: Wave 2 – three rc hooks, four agent and skill wins (#141) |
@@ -42,7 +43,7 @@ and checked by Gate 18, which hard-fails if this list stops matching
 | grill-me | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 | handoff | 2026-10-28 | feat!: v9.0.0 – every skill, agent and command on the Opus 5.5 brief ... |
 
-23 skills, one row per folder under `skills/`.
+24 skills, one row per folder under `skills/`.
 
 ## Reading the dates
 

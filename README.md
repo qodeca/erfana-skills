@@ -100,7 +100,7 @@ New to erfana? The [tutorial](docs/tutorial.md) takes you through a first sessio
 
 ## What is inside
 
-erfana ships 23 skills, 42 shared agents, 7 slash commands, and 8 safety hooks. A slash command is a prompt you start by typing `/` and its name. Claude loads a skill when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask "which erfana skill should I use for this?" and the [`using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
+erfana ships 24 skills, 43 shared agents, 7 slash commands, and 8 safety hooks. A slash command is a prompt you start by typing `/` and its name. Claude loads a skill when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask "which erfana skill should I use for this?" and the [`using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
 
 | Build and plan | What it does |
 |---|---|
@@ -131,6 +131,7 @@ erfana ships 23 skills, 42 shared agents, 7 slash commands, and 8 safety hooks. 
 | [`coordinate`](docs/reference.md#erfanacoordinate) | Keeps several sessions on one repository from taking the same issue |
 | [`backlog`](docs/reference.md#erfanabacklog) \* | Merges duplicate issues and checks every open issue against the code; changes GitHub only after you approve the plan |
 | [`cut-waste`](docs/reference.md#erfanacut-waste) \* | Finds where a project's past sessions wasted tokens and time, and turns the biggest items into rules you approve. Claude Code only |
+| [`vibe`](docs/reference.md#erfanavibe) \* | Lets you shape a feature live in your running app, then makes it production ready on its own and opens one pull request |
 | [`finish`](docs/reference.md#erfanafinish) \* | Commits, pushes, opens or merges the pull request, as far as you say |
 | [`handoff`](docs/reference.md#erfanahandoff) \* | Writes a document so another session or colleague can continue |
 
@@ -140,7 +141,7 @@ erfana ships 23 skills, 42 shared agents, 7 slash commands, and 8 safety hooks. 
 
 \* You start these seven yourself, with their slash command. Claude may not start them on its own.
 
-The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. Most of the [42 shared agents](docs/reference.md#agents-42) are helpers the skills hand work to; you can also ask for one by name.
+The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. Most of the [43 shared agents](docs/reference.md#agents-43) are helpers the skills hand work to; you can also ask for one by name.
 
 ## Documentation
 

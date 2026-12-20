@@ -17,7 +17,7 @@ a skill keeps the prefix (`/erfana:issue`) and a command has none
 when your words match its trigger phrases, unless the skill is marked
 "you start it".
 
-## Skills (23)
+## Skills (24)
 
 | Skill | Started by | What it is for |
 |---|---|---|
@@ -44,6 +44,7 @@ when your words match its trigger phrases, unless the skill is marked
 | [`erfana:skill`](#erfanaskill) | you or Claude | Creates, reviews, changes, and modernizes Claude Code skills to the current Anthropic standard for the Claude 5.5 generation – trigger-shaped descriptions, a body written as a brief with its ground rules first, least-privilege tools, and a way out when blocked – starting every create with a requirements interview. |
 | [`erfana:spec`](#erfanaspec) | you or Claude | Creates, changes, reviews, reconciles, and archives right-sized requirements specifications in four tiers (T1 issue, T2 spec, T3 lite spec, T4 standard spec), with a project registry whose spec IDs are never reused and a separate checker that reviews each spec. |
 | [`erfana:using-erfana`](#erfanausing-erfana) | you or Claude | Routes a request to the right erfana skill – agents, skills, GitHub issues, specifications, reports, articles, plan stress-tests, prompts, goals – and names the slash command for the skills only the user can start. |
+| [`erfana:vibe`](#erfanavibe) | you start it | Runs a vibe coding session, where the user shapes a visible feature live in the running app, and then turns the result into a pull request with green checks while the user is away. |
 
 ### `erfana:agent`
 
@@ -245,7 +246,15 @@ Routes a request to the right erfana skill – agents, skills, GitHub issues, sp
 - **Trigger phrases:** "which erfana skill", "what can erfana do", "help me pick a skill", "create an agent", "create a skill", "implement issue", "create a spec", "write an article", "create a report", "grill me", "write a prompt", "draft a goal", "pick the next issues", "claim issue", "fan out specialists", "have specialists review this plan", "run this unattended", "raise the bar", "review my skill", "stress-test this plan", "prove the work is done", "fact-check this", "humanize this text", "merge duplicate issues", "clean up the backlog", "commit and push", "open a pull request", "hand this off to another session"
 - **Source:** [`skills/using-erfana/SKILL.md`](../skills/using-erfana/SKILL.md)
 
-## Agents (42)
+### `erfana:vibe`
+
+Runs a vibe coding session, where the user shapes a visible feature live in the running app, and then turns the result into a pull request with green checks while the user is away. Also reports the session's status. Runs only when the user invokes it.
+
+- **Start:** `/erfana:vibe` `start [topic] | end | status (default: status)`
+- **Started by:** you start it
+- **Source:** [`skills/vibe/SKILL.md`](../skills/vibe/SKILL.md)
+
+## Agents (43)
 
 Agents are helpers that skills start for a narrow job, such as a blinded
 review. You can also ask Claude to use one by name. Each runs with only the
@@ -270,7 +279,7 @@ tools listed here.
 | [`e2e-test-reviewer`](../agents/e2e-test-reviewer.md) | Reviews written e2e tests for flakiness, isolation, selector resilience, and best practices. Use after e2e tests are written or when they are flaky; for test design specs use e2e-test-design-reviewer. | Read, Glob, Grep, WebSearch | session default |
 | [`e2e-test-writer`](../agents/e2e-test-writer.md) | Writes end-to-end tests in Playwright, Cypress, or Selenium. Use when adding or extending e2e coverage for a user flow. | Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch | medium |
 | [`fact-checking-verifier`](../agents/fact-checking-verifier.md) | Used by erfana:fact-checking to verify a batch of extracted claims against confirmed source files and return a verdict with evidence for each. | Read, Grep, Glob | high |
-| [`finding-verifier`](../agents/finding-verifier.md) | Used by erfana:expert-panel, erfana:issue, erfana:backlog, and /erfana:lens-review to rule findings confirmed, rejected, not proven, or needs external check. | Read, Grep, Glob | medium |
+| [`finding-verifier`](../agents/finding-verifier.md) | Used by erfana:expert-panel, issue, backlog, vibe, and /erfana:lens-review to rule findings confirmed, rejected, not proven, or needs external check. | Read, Grep, Glob | medium |
 | [`humanize-checker`](../agents/humanize-checker.md) | Used by erfana:humanize to compare a rewrite with its original and report changed facts, shifted meaning, added content, leftover patterns, and reader faults. | Read | medium |
 | [`issue-review-judge`](../agents/issue-review-judge.md) | Used by erfana:issue to rule each medium or low embedded-review finding fix, accept as tech debt, or not worth it. | Read, Grep, Glob | medium |
 | [`issue-solution-designer`](../agents/issue-solution-designer.md) | Used by erfana:issue to plan an implementation and to verify the finished change against the plan and the acceptance criteria. | Read, Grep, Glob, Write | high |
@@ -285,7 +294,7 @@ tools listed here.
 | [`solution-architect`](../agents/solution-architect.md) | Designs system-level solutions – integrations, data models, API contracts – and records decisions as ADRs. Use when a feature or integration needs a design before implementation; for code-level conventions use technical-architect. | Read, Glob, Grep, Edit, Write, WebSearch, WebFetch | session default |
 | [`solution-reviewer`](../agents/solution-reviewer.md) | Reviews solution designs, data models, API contracts, and ADRs for coherence before implementation. Use after solution-architect produces a design. | Read, Glob, Grep, WebSearch, WebFetch | medium |
 | [`spec-app-researcher`](../agents/spec-app-researcher.md) | Used by erfana:spec to research how similar products solve a feature and return sourced patterns for its requirements. | WebSearch, WebFetch, Read | medium |
-| [`spec-compliance-checker`](../agents/spec-compliance-checker.md) | Used by erfana:spec and erfana:issue to check code against a spec's requirements and report each gap with file evidence. | Read, Grep, Glob | medium |
+| [`spec-compliance-checker`](../agents/spec-compliance-checker.md) | Used by erfana:spec, erfana:issue, and erfana:vibe to check code against a spec's requirements and report each gap with file evidence. | Read, Grep, Glob | medium |
 | [`spec-validator`](../agents/spec-validator.md) | Used by erfana:spec to review a spec against the review checks and return every finding with its evidence. | Read, Grep, Glob | medium |
 | [`technical-architect`](../agents/technical-architect.md) | Sets code-level architecture and engineering standards – conventions, code structure, code-level ADRs. Use when a coding pattern or convention needs deciding; for system-level design use solution-architect, for audits architecture-reviewer. | Read, Glob, Grep, Edit, Write, WebSearch, WebFetch, Bash | session default |
 | [`test-reviewer`](../agents/test-reviewer.md) | Reviews unit and integration tests for weak checks, heavy mocking, flakiness, and missing cases, and reports whether they would catch a real bug. Use after test-writer or when tests pass but bugs escape; for e2e tests use e2e-test-reviewer. | Read, Grep, Glob | medium |
@@ -295,6 +304,7 @@ tools listed here.
 | [`ux-designer`](../agents/ux-designer.md) | Designs user flows, interaction patterns, information architecture, and accessibility requirements for web, desktop, and mobile. Use for how users navigate and interact; for visual design use ui-designer. | Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch | medium |
 | [`ux-reviewer`](../agents/ux-reviewer.md) | Reviews UI code against usability heuristics, accessibility standards, and platform guidelines. Use for UX and accessibility audits; for visual design quality use ui-reviewer. | Read, Glob, Grep, Bash, WebSearch, WebFetch | medium |
 | [`ux-writer`](../agents/ux-writer.md) | Writes and reviews interface text – labels, buttons, hints, errors, empty states, help – in plain words for non-technical users, in English or Polish. Use when screens or design-system pages gain or change text; for flows use ux-designer, for usability audits ux-reviewer. | Read, Grep, Glob, Edit | medium |
+| [`vibe-gap-finder`](../agents/vibe-gap-finder.md) | Used by erfana:vibe to read a branch's changes as a stranger and list every quick and dirty part and missing state, with evidence. | Read, Grep, Glob, Bash | medium |
 
 ## Slash commands (7)
 
