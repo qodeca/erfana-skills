@@ -28,7 +28,7 @@
   <a href="https://github.com/qodeca/erfana-skills/discussions">Discussions</a>
 </p>
 
-A coding agent says "done" when the work looks finished. **erfana** is an open-source plugin by [Qodeca](https://github.com/qodeca) that gives the agent a method for each kind of job. When it writes a spec, builds an issue, or writes a report or an article, separate agents review the result. It is for developers and the people who work with them – product owners, analysts, consultants – who want repeatable, reviewed results instead of one-off prompts.
+A coding agent is an AI assistant that works in your project's files. It says "done" when the work looks finished. **erfana** is an open-source plugin – an add-on package – by [Qodeca](https://github.com/qodeca). It gives the agent a method for each kind of job. Each method is called a skill. When the agent writes a spec, builds an issue, or writes a report or an article, separate review agents check the result. They are helpers that each do one task ([glossary](docs/explanation.md#glossary)). erfana is for developers and the people who work with them – product owners, analysts, consultants – who want repeatable, reviewed results instead of one-off prompts.
 
 ## See it work
 
@@ -51,16 +51,16 @@ This is a real run on [a test job](tests/prove-it/README.md): a made-up ferry co
 
 ## Install
 
-On **Claude Code**, run these inside a session:
+On **Claude Code**, run these inside a session. The first line adds the marketplace, the list Claude Code installs erfana from. The second line installs the plugin:
 
 ```text
 /plugin marketplace add qodeca/erfana-skills
 /plugin install erfana@erfana-skills
 ```
 
-Then restart Claude Code – type `/exit`, then run `claude` again – because skills, agents, and hooks load when a session starts. To check it worked, type `/erfana:` – autocomplete lists the erfana skills and commands. The full [install check](docs/how-to.md#check-the-install) also tests the safety hooks.
+Then restart Claude Code: type `/exit`, then run `claude` again. Skills, agents, and hooks load when a session starts. Hooks are scripts that Claude Code runs on its own at set moments, such as before a command. To check it worked, type `/erfana:` – autocomplete lists the erfana skills and commands. The full [install check](docs/how-to.md#check-the-install) also tests the safety hooks.
 
-On **Qwen Code**, run this in a shell and accept the prompt Qwen shows, then start a new `qwen` session:
+On **Qwen Code**, run this in a terminal, the window where you type commands. Accept the prompt Qwen shows, then start a new `qwen` session:
 
 ```bash
 qwen extensions install qodeca/erfana-skills:erfana
@@ -73,8 +73,8 @@ On Qwen Code, skills keep the prefix (`/erfana:issue`) and commands do not have 
 | Need | For |
 |---|---|
 | Claude Code with the `/plugin` command, or Qwen Code 0.29.7 or later | Running erfana |
-| `jq` on your `PATH` (macOS: `brew install jq`) | Seven of the eight safety hooks. Without it they skip themselves and protect nothing. On Windows, the hooks need Git Bash and `powershell.exe` instead |
-| GitHub CLI (`gh`), signed in | Only what reads or changes GitHub, such as `issue`, `backlog`, and `/erfana:lens-review` on a pull request ([full list](docs/how-to.md#install-on-claude-code)) |
+| [`jq`](docs/explanation.md#glossary), a small tool most hooks need (macOS: install [Homebrew](https://brew.sh), then `brew install jq`) | Seven of the eight safety hooks. Without it they skip themselves and protect nothing. On Windows, the hooks need Git Bash (a terminal that comes with Git for Windows) and `powershell.exe` instead |
+| GitHub CLI (`gh`), the command-line tool for GitHub, signed in | Only what reads or changes GitHub, such as `issue`, `backlog`, and `/erfana:lens-review` on a pull request ([full list](docs/how-to.md#install-on-claude-code)) |
 | Node (18 or later for `cut-waste`) | Only the skills `design` and `cut-waste`, and one check in `prove-it` |
 
 Updating, removing, proxies, and other install problems are covered in the [how-to guides](docs/how-to.md#install-on-claude-code).
@@ -94,13 +94,13 @@ New to erfana? The [tutorial](docs/tutorial.md) takes you through a first sessio
 ## How the work gets checked
 
 - **The writer does not judge its own work.** For specs, reports, articles, and issues it implements, [separate agents review the result](docs/explanation.md#why-reviews-are-blinded). They see the work and the standard, not your conversation.
-- **Findings get a second check.** In `expert-panel`, `/erfana:lens-review`, and the reviews inside an issue run, another agent [checks the serious findings](docs/explanation.md#why-findings-get-a-second-check) before anyone acts on them.
-- **You decide.** Skills draft, you approve: pushing, publishing, and other steps outside your project [wait for your word](docs/explanation.md#you-decide-claude-does-the-work).
+- **Findings get a second check.** This happens in `expert-panel`, `/erfana:lens-review`, and the reviews inside an issue run. Another agent [checks the serious findings](docs/explanation.md#why-findings-get-a-second-check) before anyone acts on them.
+- **You decide.** Skills draft, and you approve. Some steps reach outside your project, such as publishing or pushing (sending your changes to GitHub). Those steps [wait for your word](docs/explanation.md#you-decide-claude-does-the-work).
 - **Safety hooks run on their own.** They [block risky actions](docs/reference.md#safety-hooks-8), such as deleting your home folder or writing an API key into a file.
 
 ## What is inside
 
-erfana ships 23 skills, 42 shared agents, 7 slash commands, and 8 safety hooks. Claude loads a skill when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask "which erfana skill should I use for this?" and the [`using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
+erfana ships 24 skills, 43 shared agents, 7 slash commands, and 8 safety hooks. A slash command is a prompt you start by typing `/` and its name. Claude loads a skill when your words match its trigger phrases, or you start it with `/erfana:<name>`. Not sure which one fits? Ask "which erfana skill should I use for this?" and the [`using-erfana`](docs/reference.md#erfanausing-erfana) router points you to one.
 
 | Build and plan | What it does |
 |---|---|
@@ -131,6 +131,7 @@ erfana ships 23 skills, 42 shared agents, 7 slash commands, and 8 safety hooks. 
 | [`coordinate`](docs/reference.md#erfanacoordinate) | Keeps several sessions on one repository from taking the same issue |
 | [`backlog`](docs/reference.md#erfanabacklog) \* | Merges duplicate issues and checks every open issue against the code; changes GitHub only after you approve the plan |
 | [`cut-waste`](docs/reference.md#erfanacut-waste) \* | Finds where a project's past sessions wasted tokens and time, and turns the biggest items into rules you approve. Claude Code only |
+| [`vibe`](docs/reference.md#erfanavibe) \* | Lets you shape a feature live in your running app, then makes it production ready on its own and opens one pull request |
 | [`finish`](docs/reference.md#erfanafinish) \* | Commits, pushes, opens or merges the pull request, as far as you say |
 | [`handoff`](docs/reference.md#erfanahandoff) \* | Writes a document so another session or colleague can continue |
 
@@ -140,7 +141,7 @@ erfana ships 23 skills, 42 shared agents, 7 slash commands, and 8 safety hooks. 
 
 \* You start these seven yourself, with their slash command. Claude may not start them on its own.
 
-The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. Most of the [42 shared agents](docs/reference.md#agents-42) are helpers the skills hand work to; you can also ask for one by name.
+The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a task list timer, project cleanup, documentation refresh, issue explanations, and researched code review. Most of the [43 shared agents](docs/reference.md#agents-43) are helpers the skills hand work to; you can also ask for one by name.
 
 ## Documentation
 
@@ -152,7 +153,7 @@ The [slash commands](docs/reference.md#slash-commands-7) cover status briefs, a 
 | Understand how erfana works and why | The [explanation](docs/explanation.md) |
 | See every page, including maintainer docs | The [docs home](docs/README.md) |
 
-*This page describes erfana v10.9.0. See the [changelog](CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.10.0. See the [changelog](CHANGELOG.md) for what changed since.*
 
 ## Your data
 
@@ -173,14 +174,14 @@ Everything you send through a skill or agent goes to the model provider your hos
 
 Copyright © 2025-2026 Qodeca sp. z o.o.
 
-Licensed under the [GNU General Public License v3.0 only](LICENSE) (`GPL-3.0-only`). You are free to use, study, share, and change it; distributed derivatives must stay under the same license and ship their source. The license covers code, documentation, and bundled assets. Per-file licensing follows the [REUSE](https://reuse.software) specification; run `reuse lint` to check it.
+Licensed under the [GNU General Public License v3.0 only](LICENSE) (`GPL-3.0-only`). You are free to use, study, share, and change it. Distributed derivatives must stay under the same license and ship their source. The license covers code, documentation, and bundled assets. Per-file licensing follows the [REUSE](https://reuse.software) specification; run `reuse lint` to check it.
 
-The license does not grant rights to the "Erfana" or "Qodeca" names or logos, which are trademarks of Qodeca sp. z o.o. – see [`TRADEMARKS.md`](TRADEMARKS.md).
+The license does not grant rights to the "Erfana" or "Qodeca" names or logos. They are trademarks of Qodeca sp. z o.o. – see [`TRADEMARKS.md`](TRADEMARKS.md).
 
 - "Claude" and "Claude Code" are trademarks of Anthropic. Erfana Skills is an independent, third-party plugin and is not affiliated with, sponsored by, or endorsed by Anthropic.
 - "GitHub" and "GitHub Actions" are trademarks of GitHub, Inc. Erfana Skills works through their public API and is not affiliated with or endorsed by GitHub or Microsoft.
 - "Playwright" is a trademark of Microsoft Corporation. Erfana Skills ships agents that write and review Playwright tests and is not affiliated with or endorsed by Microsoft.
-- "Qwen" and "Qwen Code" are trademarks of their respective owners. Erfana Skills is an independent, third-party plugin that Qwen Code can convert and run, and is not affiliated with or endorsed by them.
+- "Qwen" and "Qwen Code" are trademarks of their respective owners. Erfana Skills is an independent, third-party plugin that Qwen Code can convert and run. It is not affiliated with or endorsed by those owners.
 
 ## About
 

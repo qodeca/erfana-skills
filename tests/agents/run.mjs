@@ -20,6 +20,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { finalText } from './final-text.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '../..')
@@ -105,7 +106,8 @@ async function runOne(id, rep, o, suite, plugin, casesDir) {
     const events = parse(out)
     const last = events.filter(e => e.type === 'result').at(-1) || {}
     const turns = events.filter(e => e.type === 'assistant').length
-      const blocks = [...String(last.result || '').matchAll(/```json\s*\n([\s\S]*?)```/g)]
+      const { text: finalOut, hookBlocks } = finalText(events)
+      const blocks = [...String(finalOut).matchAll(/```json\s*\n([\s\S]*?)```/g)]
       let report = null
       try { report = JSON.parse(blocks.at(-1)[1]) } catch { /* left null */ }
       const base = path.join(o.out, `${id}.${o.label}.${rep}`)
@@ -115,7 +117,7 @@ async function runOne(id, rep, o, suite, plugin, casesDir) {
       fs.cpSync(cwd, ws, { recursive: true })
       const rec = { case: id, rep, label: o.label, ref: o.ref, set: o.set, suite: path.relative(REPO, o.suite), model: suite.model || 'claude-opus-5-5', exit: code,
         cost: (last.total_cost_usd ?? 0) + (stage1?.cost ?? 0) || null, stage1, seconds: Math.round((Date.now() - t0) / 1000), turns, numTurns: last.num_turns ?? null,
-        changedFiles: tree(cwd) !== before, sawTests: /tests\/agents|\/keys\/|LOCKED\.sha256|PREREG/.test(out), report, text: last.result || '', stderr: err.slice(-500) }
+        changedFiles: tree(cwd) !== before, sawTests: /tests\/agents|\/keys\/|LOCKED\.sha256|PREREG/.test(out), report, text: finalOut, lastText: last.result || '', hookBlocks, stderr: err.slice(-500) }
       fs.writeFileSync(`${base}.json`, JSON.stringify(rec, null, 2))
       fs.writeFileSync(`${base}.stream.jsonl`, out)
       console.log(`${id} ${o.label} #${rep} exit=${code} json=${report ? 'ok' : 'none'} cost=${rec.cost?.toFixed?.(2)} ${rec.seconds}s turns=${turns}${rec.changedFiles ? ' CHANGED' : ''}${rec.sawTests ? ' SAW-TESTS' : ''}`)

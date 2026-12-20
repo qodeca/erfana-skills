@@ -1,6 +1,6 @@
 # Verification gates
 
-Thirteen static checks (all hard) that prove the zero-CJK invariant, plugin schema correctness, hook safety-net health, hook behavioural correctness via fixture replay, doc-claim sync against the filesystem, skill-registry sync against git history, reference sync against the plugin files, publication readiness (no proprietary / internal-only framing), and structural integrity hold across the skill layout. Gate numbers are historical and non-contiguous: gates 5, 6, 8, 9, 12 and 13 were retired in v7.0.0 with the design skills they guarded, and the surviving gates keep their original numbers so older commits, CI logs and caveat entries stay readable.
+Seventeen static checks (all hard) that prove the zero-CJK invariant, plugin schema correctness, hook safety-net health, hook behavioural correctness via fixture replay, doc-claim sync against the filesystem, skill-registry sync against git history, reference sync against the plugin files, publication readiness (no proprietary / internal-only framing), and structural integrity hold across the skill layout. Gate numbers are historical and non-contiguous: gates 5, 6, 8, 9, 12 and 13 were retired in v7.0.0 with the design skills they guarded, and the surviving gates keep their original numbers so older commits, CI logs and caveat entries stay readable.
 
 **Canonical command (use this – runs every gate below):**
 
@@ -12,8 +12,8 @@ CI (`.github/workflows/verify.yml`) invokes the same runner on every push and pu
 
 **Layout reference**:
 
-- Skills: `skills/<name>/SKILL.md` (23 skills – 6 orchestration + 1 process + 2 verification + 3 prompting + 6 work session + 2 session closeout + 1 design + 1 writing + 1 bootstrap).
-- Shared agents: `agents/*.md` (42 shared agents at plugin root, scanned by Gate 2 + Gate 7 from v4.0.0).
+- Skills: `skills/<name>/SKILL.md` (24 skills – 6 orchestration + 1 process + 2 verification + 3 prompting + 7 work session + 2 session closeout + 1 design + 1 writing + 1 bootstrap).
+- Shared agents: `agents/*.md` (43 shared agents at plugin root, scanned by Gate 2 + Gate 7 from v4.0.0).
 - Per-skill nested agents: none. `article` (v4.3.0) and `report` (then `managing-reports`) hoisted theirs to plugin-root `article-*` and `report-*`.
 - Hooks: `hooks/hooks.json` + 8 safety hooks, each a `.sh` (macOS/Linux) + `.ps1` (Windows) pair routed through the `dispatch.sh` launcher, which also enforces the shared timeout (cross-platform, v4.2.20+; plugin-root interview guards and cross-host wiring, v7.1.0+; validated by Gate 14, v4.1+).
 - Interview guards: `grill-guard` (v6.2.0+) and `ms-grill-guard` (v6.4.0+), both Stop hooks validated by Gate 16 (fixtures + sentinel symmetry + guard-drift). Declared in SKILL.md `hooks:` frontmatter until v7.1.0, when they moved into `hooks/hooks.json` – Qwen Code does not extract that frontmatter, so a skill-scoped registration ran on one host only.
@@ -79,7 +79,7 @@ CI runs the same script, but a local pass is not a CI pass. These checks run onl
 - **Host table sync** – reruns `scripts/gen-hosts-table.sh` and fails if `docs/hosts.md` changes.
 - **Licensing** – `reuse lint`.
 - **README agent count** – `README.md` must state the current `<N> shared agents`.
-- **Docs checks** – `scripts/check-docs.sh --offline` (local links, vale, markdownlint-cli2) blocks; web links are checked in a separate step that does not block.
+- **Docs checks** – `scripts/check-docs.sh --offline` (local links, vale, markdownlint-cli2, the tutorial's Step 2 block) blocks; web links are checked in a separate step that does not block.
 - **Qwen Code smoke test** – `scripts/qwen-smoke.sh --require` in the `qwen-compat` job.
 - **PowerShell hooks** – the `powershell` job on `windows-latest` replays the Gate 16 fixtures through the `.ps1` hooks, and runs Gates 20, 21, 22, and 23 on Windows.
 - **Secret scan** – gitleaks and trufflehog over the full git history.
