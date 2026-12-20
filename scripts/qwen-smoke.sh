@@ -151,7 +151,7 @@ note_pass "installed from ${INSTALL_SOURCE} into a throwaway profile"
 # tests/ included, so count what `git archive` would publish from HEAD instead:
 # that is the tree GitHub builds a release tarball from, minus every path
 # .gitattributes marks export-ignore.
-PAYLOAD_MAX=1000
+PAYLOAD_MAX=600
 if [ "$FROM_MARKETPLACE" -eq 1 ]; then
   payload_label="installed extension"
   payload_n="$(find "$EXT" -type f | wc -l | tr -d ' ')"
