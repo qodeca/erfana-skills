@@ -1,6 +1,6 @@
 ---
 name: finding-verifier
-description: "Used by erfana:expert-panel, erfana:issue, erfana:backlog, and /erfana:lens-review to rule findings confirmed, rejected, not proven, or needs external check."
+description: "Used by erfana:expert-panel, issue, backlog, vibe, and /erfana:lens-review to rule findings confirmed, rejected, not proven, or needs external check."
 tools: Read, Grep, Glob
 effort: medium
 color: red

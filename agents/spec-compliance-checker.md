@@ -1,6 +1,6 @@
 ---
 name: spec-compliance-checker
-description: "Used by erfana:spec and erfana:issue to check code against a spec's requirements and report each gap with file evidence."
+description: "Used by erfana:spec, erfana:issue, and erfana:vibe to check code against a spec's requirements and report each gap with file evidence."
 tools: Read, Grep, Glob
 effort: medium
 color: green
