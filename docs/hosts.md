@@ -35,8 +35,8 @@ happens on the user's machine, after the release.
 **Qwen resolves the latest GitHub release tag, not a branch.** Verified from a
 real install of a newer Qwen release than the tested one: `qwen extensions list`
 reports a header line
-`✓ erfana (10.10.0)`, then `Source: https://github.com/qodeca/erfana-skills
-(Type: github-release)` and `Release tag: v10.10.0`. Two consequences for maintainers. A fix reaches Qwen
+`✓ erfana (10.10.1)`, then `Source: https://github.com/qodeca/erfana-skills
+(Type: github-release)` and `Release tag: v10.10.1`. Two consequences for maintainers. A fix reaches Qwen
 users when it is **released**, not when it merges to `main` – so a correction
 worth shipping needs a release, not just a merge. And the tree a Qwen user runs
 is the tagged tree, while `scripts/qwen-smoke.sh` installs the working tree by
@@ -44,6 +44,13 @@ default (CI uses that default). After a release, run
 `bash scripts/qwen-smoke.sh --from-marketplace` to install and check the
 published tag instead. Users update with
 `qwen extensions update erfana`.
+
+**The release has no asset, so Qwen downloads GitHub's source archive of the
+tag.** That archive leaves out every path that `.gitattributes` marks
+`export-ignore`: `tests/` and the other development-only files. Keep it that way.
+Qwen opens every file of the extension while it starts, and v10.10.0, which
+shipped `tests/` (11,356 files), made Qwen Code hang at "Initializing…".
+`scripts/qwen-smoke.sh` fails when the payload is over 600 files.
 
 It also runs a variable-replacement pass over **every** `.md` in the tree, not
 only agent frontmatter: `${CLAUDE_PLUGIN_ROOT}` becomes the extension path,
@@ -153,6 +160,9 @@ would live upstream or would cost Claude Code users something.
   `erfana:autopilot` and `erfana:draft-goal` write goals for Claude Code's
   evaluator; whether such a goal drives an autopilot run on Qwen is not
   verified. The state file and owner queue do not depend on `/goal`.
+  On Qwen, `erfana:vibe` asks once whether to drive its end run (the unattended
+  steps after `/erfana:vibe end`) with Qwen's `/goal`, and recommends its
+  fallback mode, which runs those steps in the same turn without a goal.
 - **Skill names can clash with Qwen's bundled skills.** A newer Qwen release than the
   tested one ships a bundled `coordinate` skill. The prefix keeps the two apart:
   `/erfana:coordinate` starts erfana's. Read from Qwen's code, the `erfana.<name>`

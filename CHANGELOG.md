@@ -3,6 +3,24 @@
 All notable changes to the erfana plugin for Claude Code are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.10.1] - 2026-12-21
+
+### Changed
+
+- **Maintainer docs say how to run one gate.** Only gates 14–23 have their own script; `docs/verification-gates.md`
+  and `.claude/CLAUDE.md` now point to the `## Implementation` block in each `docs/gates/` page for the others,
+  and the runner order lists gates 20–23. `CONTRIBUTING.md` names the vale word list, `docs/hosts.md` notes how
+  `erfana:vibe` handles Qwen's `/goal`, and the release skill says how Claude runs the Qwen update when asked.
+
+### Fixed
+
+- **Qwen Code no longer hangs at start because of erfana's test files.** v10.10.0 shipped its
+  `tests/` folder (11,356 files) in the release archive that Qwen Code installs, and Qwen Code
+  stopped at "Initializing..." while it opened them. `.gitattributes` now marks `tests/` and the other
+  development-only files `export-ignore`, so the archive holds about 450 files, and
+  `scripts/qwen-smoke.sh` fails when the payload grows past 600 files. Until you update, run
+  `mv ~/.qwen/extensions/erfana/tests ~/.qwen/extensions-aside/` to start Qwen Code again. (#159)
+
 ## [10.10.0] - 2026-12-20
 
 ### Added

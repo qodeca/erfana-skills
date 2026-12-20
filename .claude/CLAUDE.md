@@ -6,7 +6,7 @@ Maintainer-facing entry point for Claude Code (or any maintainer agent) working 
 
 The **erfana** plugin for Claude Code – an open-source (GPL-3.0-only) orchestration toolkit, distributed via a single-plugin GitHub marketplace at `github.com/qodeca/erfana-skills`. Since v7.1.0 the same package also installs on **Qwen Code** (0.29.7+), which converts Claude Code plugins at install time – one package, no second manifest, no build step, no second release train. Everything the two hosts do differently lives in [`docs/hosts.md`](../docs/hosts.md), generated from `scripts/_lib/host_matrix.py`; read that before changing a hook matcher, a skill frontmatter key, or agent frontmatter. Maintained by Qodeca sp. z o.o. End-user docs: `README.md`. Full catalog, per-command detail, and version history: [`docs/architecture.md`](../docs/architecture.md).
 
-Current version: **v10.10.0**. The plugin ships 24 auto-discovered skills + 43 shared agents + 8 safety hooks + 7 slash commands. Load-bearing summary below.
+Current version: **v10.10.1**. The plugin ships 24 auto-discovered skills + 43 shared agents + 8 safety hooks + 7 slash commands. Load-bearing summary below.
 
 **Skills (24)** – all invoke as `/erfana:<name>`:
 
@@ -56,7 +56,7 @@ Pre-commit + CI verification – single command for all 17 gates (all hard):
 bash scripts/run-all-gates.sh
 ```
 
-While you work, run only the gate for what you changed (`bash scripts/gate-NN-*.sh`, listed in [`docs/gates/`](../docs/gates/)). Run the full suite, `bash scripts/check-docs.sh`, `claude plugin validate .`, `bash scripts/qwen-smoke.sh`, and the generators once at the end – before committing and again after, as the pre-commit checklist asks. In the last audit (8 sessions, 2026-10-28 to 2026-11-19), the full suite ran 254 times, the doc checks 127, and the generators 108, about 4.4 hours in all; one session ran the full suite 36 times for 8 edits. After this rule (7 sessions to 2026-12-13) the full suite fell to 14.9 runs a session, but `claude plugin validate .`, which the rule did not name, rose from 3.4 to 7.3.
+While you work, run only the gate for what you changed (`bash scripts/gate-NN-*.sh`, listed in [`docs/gates/`](../docs/gates/)); only gates 14–23 have such a script – for the others, run the `## Implementation` block in that gate's `docs/gates/NN-*.md` page, or the full suite. Run the full suite, `bash scripts/check-docs.sh`, `claude plugin validate .`, `bash scripts/qwen-smoke.sh`, and the generators once at the end – before committing and again after, as the pre-commit checklist asks. In the last audit (8 sessions, 2026-10-28 to 2026-11-19), the full suite ran 254 times, the doc checks 127, and the generators 108, about 4.4 hours in all; one session ran the full suite 36 times for 8 edits. After this rule (7 sessions to 2026-12-13) the full suite fell to 14.9 runs a session, but `claude plugin validate .`, which the rule did not name, rose from 3.4 to 7.3.
 
 Pass condition: `=== ALL GATES PASSED ===` plus `claude plugin validate` returning `Validation passed`. Gate numbers are non-contiguous by design: retired gates leave gaps, and the survivors keep their numbers. Gate 15 (doc-claim sync) is hard – nine checks blocking releases that ship with version banner, per-skill and shared agent counts, skills count, hooks count, slash command count, or per-gate detail-file count drifted from the filesystem, a Qwen Code version that disagrees with `host_matrix.py`, or a total count in words or in the manifests.
 

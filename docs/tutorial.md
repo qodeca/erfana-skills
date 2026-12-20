@@ -1,6 +1,6 @@
 # Your first erfana session
 
-*This page describes erfana v10.10.0. See the [changelog](../CHANGELOG.md) for what changed since.*
+*This page describes erfana v10.10.1. See the [changelog](../CHANGELOG.md) for what changed since.*
 
 In this tutorial you install erfana and make a small practice project. Then you use the `erfana:draft-goal` skill to write a `/goal` condition for it. A `/goal` condition is a short text that tells Claude Code what "done" means. Claude Code can then keep working, turn after turn, until every check passes.
 

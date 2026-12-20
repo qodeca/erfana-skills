@@ -38,3 +38,20 @@ docs/assets/**             linguist-documentation
 # so git must keep their bytes, or their hash locks fail on a fresh checkout.
 tests/prove-it-kind/cases/pk-13/data/staging-users-v1.csv  -text
 tests/rc-hooks/post-compact-reminder/_bodies/C.md          -text
+
+# Keep development-only files out of the release archive. Qwen Code installs
+# erfana from the GitHub release's source archive (the tarball GitHub builds
+# from the tag), and `git archive` drops every path marked export-ignore.
+# Release v10.10.0 shipped tests/ (11,356 files), and Qwen Code 0.30.8 hung at
+# "Initializing..." while it opened them all. Nothing here is read at run time.
+# Claude Code installs from a git clone, so these rules do not change what it
+# gets. Use the `dir/**` form: a pathspec attribute test (qwen-smoke.sh) sees
+# only file-level matches, and `git archive` honours both forms.
+tests/**                  export-ignore
+.github/**                export-ignore
+changelog.d/**            export-ignore
+.vale/**                  export-ignore
+.vale.ini                 export-ignore
+.markdownlint-cli2.jsonc  export-ignore
+lychee.toml               export-ignore
+.gitleaksignore           export-ignore

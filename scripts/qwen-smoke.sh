@@ -142,6 +142,29 @@ if [ ! -d "$EXT" ]; then
 fi
 note_pass "installed from ${INSTALL_SOURCE} into a throwaway profile"
 
+# --- Payload size ------------------------------------------------------------
+#
+# Qwen opens every file of an installed extension while its config starts.
+# v10.10.0 shipped tests/ (11,356 files) and Qwen Code 0.30.8 hung at
+# "Initializing..." on it. A marketplace install is the published archive, so
+# count what Qwen copied. A working-tree install copies the whole checkout,
+# tests/ included, so count what `git archive` would publish from HEAD instead:
+# that is the tree GitHub builds a release tarball from, minus every path
+# .gitattributes marks export-ignore.
+PAYLOAD_MAX=600
+if [ "$FROM_MARKETPLACE" -eq 1 ]; then
+  payload_label="installed extension"
+  payload_n="$(find "$EXT" -type f | wc -l | tr -d ' ')"
+else
+  payload_label="release archive of HEAD"
+  payload_n="$(git -C "$REPO_ROOT" archive HEAD | tar -tf - | grep -vc '/$' || true)"
+fi
+if [ "$payload_n" -le "$PAYLOAD_MAX" ]; then
+  note_pass "$payload_label holds $payload_n files (limit $PAYLOAD_MAX)"
+else
+  note_fail "$payload_label holds $payload_n files (limit $PAYLOAD_MAX): mark dev-only paths export-ignore in .gitattributes"
+fi
+
 # --- Conversion fidelity ---------------------------------------------------
 
 check_count() {
@@ -296,7 +319,8 @@ fi
 # Count only files git tracks, and look for each one at the same path in the
 # installed copy: a working tree can hold ignored folders (.local/, a nested
 # worktree) that a release never ships, and counting those made a correct
-# --from-marketplace install fail.
+# --from-marketplace install fail. Skip export-ignore paths (tests/ and other
+# dev-only files) for the same reason: the release archive leaves them out.
 for sentinel in 'erfana:status-template' 'erfana:explain-template' \
                 'erfana:grill-open' 'erfana:ms-grill-open'; do
   repo_n=0
@@ -304,7 +328,7 @@ for sentinel in 'erfana:status-template' 'erfana:explain-template' \
   while IFS= read -r -d '' rel; do
     repo_n=$((repo_n + 1))
     grep -qF "$sentinel" "$EXT/$rel" 2>/dev/null || lost="$lost $rel"
-  done < <(git -C "$REPO_ROOT" grep -lzF "$sentinel" -- . 2>/dev/null)
+  done < <(git -C "$REPO_ROOT" grep -lzF "$sentinel" -- ':(attr:!export-ignore)' 2>/dev/null)
   if [ "$repo_n" -eq 0 ]; then
     note_fail "sentinel $sentinel: no tracked file carries it"
   elif [ -z "$lost" ]; then
