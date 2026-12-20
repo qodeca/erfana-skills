@@ -12,8 +12,8 @@ The plugin is four kinds of parts in one folder:
 
 | Part | Where it lives | Count today |
 |---|---|---|
-| Skills | `skills/<name>/SKILL.md` | 23 |
-| Agents | `agents/<name>.md` | 42 |
+| Skills | `skills/<name>/SKILL.md` | 24 |
+| Agents | `agents/<name>.md` | 43 |
 | Slash commands | `commands/<name>.md` | 7 |
 | Safety hooks | `hooks/`, wired in `hooks/hooks.json` | 8 |
 
@@ -25,7 +25,7 @@ Three design rules shape the rest of this page:
 - **Every skill stands alone.** A skill carries its own reference notes and templates in its own folder. There is no shared bundle. A few skills link to a note in another skill's folder, and a check in the repository fails when such a link breaks.
 - **No skill starts another skill or a slash command.** When a skill wants you to run something next, it prints the command and stops. That way you see what is about to run before it runs. The one skill that only picks other skills, `erfana:using-erfana`, works the same way. It names the skill to use and leaves the work to that skill.
 
-The skills fall into a few groups. Six manage a whole piece of work from start to finish (`agent`, `article`, `issue`, `report`, `skill`, `spec`). One stress-tests a plan by questioning you (`grill-me`). One checks a document against its sources (`fact-checking`), and one checks finished work against its request (`prove-it`). Three help you write prompts and goals (`prompt`, `draft-goal`, `raise-the-bar`). Six are for long or parallel sessions, the issue list behind them, and the waste they leave (`autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog`, `cut-waste`). Two close a session (`finish`, `handoff`). One rewrites AI-sounding text as good human writing (`humanize`), and one designs screens and design systems (`design`). The last is the router, `using-erfana`, which points you to the right skill. Each one is described in the [skills reference](reference.md#skills-23).
+The skills fall into a few groups. Six manage a whole piece of work from start to finish (`agent`, `article`, `issue`, `report`, `skill`, `spec`). One stress-tests a plan by questioning you (`grill-me`). One checks a document against its sources (`fact-checking`), and one checks finished work against its request (`prove-it`). Three help you write prompts and goals (`prompt`, `draft-goal`, `raise-the-bar`). Seven are for long or parallel sessions, the issue list behind them, the waste they leave, and fast hands-on building (`autopilot`, `next-batch`, `coordinate`, `expert-panel`, `backlog`, `cut-waste`, `vibe`). Two close a session (`finish`, `handoff`). One rewrites AI-sounding text as good human writing (`humanize`), and one designs screens and design systems (`design`). The last is the router, `using-erfana`, which points you to the right skill. Each one is described in the [skills reference](reference.md#skills-24).
 
 ## Skills, agents, commands, and hooks
 

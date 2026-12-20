@@ -645,7 +645,7 @@ Check the spelling of the source: `qodeca/erfana-skills:erfana` – the reposito
 
 ### A request does not start the skill you expected
 
-Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases (the words that tell Claude a skill fits) in the [skills reference](reference.md#skills-23). Or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
+Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases (the words that tell Claude a skill fits) in the [skills reference](reference.md#skills-24). Or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.
 
 Seven skills never start from a phrase, such as `erfana:finish`. Type their slash command; [Pick the right skill](#pick-the-right-skill) lists them. On Qwen Code, skill choice from a request may be less reliable; name the skill.
 
