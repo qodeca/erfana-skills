@@ -45,6 +45,13 @@ default (CI uses that default). After a release, run
 published tag instead. Users update with
 `qwen extensions update erfana`.
 
+**The release has no asset, so Qwen downloads GitHub's source archive of the
+tag.** That archive leaves out every path that `.gitattributes` marks
+`export-ignore`: `tests/` and the other development-only files. Keep it that way.
+Qwen opens every file of the extension while it starts, and v10.10.0, which
+shipped `tests/` (11,356 files), made Qwen Code hang at "Initializing…".
+`scripts/qwen-smoke.sh` fails when the payload is over 1,000 files.
+
 It also runs a variable-replacement pass over **every** `.md` in the tree, not
 only agent frontmatter: `${CLAUDE_PLUGIN_ROOT}` becomes the extension path,
 `` ```! `` fences become `!{...}`, and `~/.claude/` becomes `~/.qwen/`. Diffing
