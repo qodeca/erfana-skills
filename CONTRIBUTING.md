@@ -54,7 +54,7 @@ bash scripts/check-docs.sh             # all four checks, web links included
 bash scripts/check-docs.sh --offline   # all four, web links skipped – what CI blocks on
 ```
 
-A missing tool counts as a failure, not a skip. CI runs the `--offline` form as a blocking step and checks web links in a separate step that reports but does not block.
+A missing tool counts as a failure, not a skip. CI runs the `--offline` form as a blocking step and checks web links in a separate step that reports but does not block. When vale flags a correct word as a spelling error, such as a product name, add it on its own line to `.vale/styles/Erfana/accept-words.txt`, the list its spelling rule reads.
 
 The user pages (`README.md`, `docs/README.md`, `docs/tutorial.md`, `docs/how-to.md`, `docs/explanation.md`) are written for readers who may not code. Explain a technical word in a few plain words the first time a page uses it, or link it to the [glossary](docs/explanation.md#glossary). Split a sentence over 25 words where it reads naturally, as the [GOV.UK writing guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/) advises. The maintainer pages listed in [`docs/README.md`](docs/README.md) may assume a technical reader. The text in `docs/reference.md` comes from the skill, agent, command, and hook files, so change it there and regenerate the page.
 
