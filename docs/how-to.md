@@ -643,6 +643,25 @@ Use the HTTPS form `qodeca/erfana-skills` for the marketplace. An SSH marketplac
 
 Check the spelling of the source: `qodeca/erfana-skills:erfana` – the repository, a colon, and the plugin name – not the repository alone. The install reaches GitHub over the network, so the proxy advice above applies too. Nothing is written to `~/.qwen/extensions/` until you accept Qwen Code's security prompt.
 
+### Qwen Code hangs at start
+
+Qwen Code stops at "Initializing…". erfana v10.10.0 shipped about 11,000 test files to it, and Qwen Code opens every file of an extension when it starts. Update to v10.10.1 or later, which leaves them out. The update also removes the old test files. Even when Qwen Code does not start, the `qwen extensions` commands still work. Check your version with `qwen extensions list`, then update:
+
+```bash
+qwen extensions update erfana
+```
+
+Answer yes when it asks `Do you want to continue? [Y/n]`, then start a new `qwen` session.
+
+If you cannot update yet, move the extension's `tests` folder out of the way. The skills keep working without it:
+
+```bash
+mkdir -p ~/.qwen/extensions-aside
+mv ~/.qwen/extensions/erfana/tests ~/.qwen/extensions-aside/
+```
+
+After you update, you can delete `~/.qwen/extensions-aside`.
+
 ### A request does not start the skill you expected
 
 Check that the plugin is enabled with `claude plugin list`. Then use a phrase close to the skill's trigger phrases (the words that tell Claude a skill fits) in the [skills reference](reference.md#skills-24). Or name what you are working on: "issue", "spec", "article", "report", "agent", or "skill". Typing the slash command, such as `/erfana:spec`, always works.

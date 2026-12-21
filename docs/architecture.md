@@ -131,9 +131,9 @@ erfana-skills/
 │   ├── gate-14-hooks.sh, gate-15-doc-claims.sh, gate-16-hook-fixtures.sh, gate-17-publication-readiness.sh, gate-18-skill-registry.sh, gate-19-reference.sh, gate-20-design-checker.sh, gate-21-cut-waste.sh, gate-22-prove-it-log.sh, gate-23-report-text-metrics.sh
 │   ├── gen-skill-registry.sh, gen-reference.sh, gen-hosts-table.sh ← generators for docs/skill-registry.md, docs/reference.md, docs/hosts.md
 │   ├── check-docs.sh        ← lychee + vale + markdownlint-cli2 + the tutorial's Step 2 block in one command (--offline skips web links)
-│   ├── qwen-smoke.sh        ← cross-host install check (outside the gates)
+│   ├── qwen-smoke.sh        ← cross-host install check and the payload file-count limit (outside the gates)
 │   └── _lib/                ← host_matrix.py (host vocabulary), gate2_detector.py
-├── tests/
+├── tests/                   ← dev-only: export-ignore in .gitattributes keeps it and the other dev-only paths out of the Qwen release archive (docs/hosts.md)
 │   ├── hooks/               ← fixtures replayed by Gate 16: bash-safety, secret-detector (Claude Code and Qwen Code payloads), verify-completion, grill-guard, ms-grill-guard, prove-it-guard, plus _fixtures (slow hooks for the timeout test)
 │   ├── cut-waste/           ← scanner test (builds made-up session logs at run time), run by Gate 21
 │   ├── prove-it-log/        ← log-checker test (builds made-up Claude Code and Qwen Code logs at run time), run by Gate 22
